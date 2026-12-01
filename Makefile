@@ -82,8 +82,14 @@ shell: image ## Dev shell with the repo mounted (edit + `build.sh` inside; GUI-c
 	$(CONTAINER_CMD) run -it $(SHELL_RUN_FLAGS) /usr/local/bin/shell.sh
 
 .PHONY: shell-exec
-shell-exec: image ## Batch twin of shell: make shell-exec SCRIPT=<repo-relative path> | CMD='...'
+# First line of a target that runs in the image and must not build it: say what to run
+# when the image is absent.
+REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
+	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
+
+shell-exec: ## Batch twin of shell: make shell-exec SCRIPT=<repo-relative path> | CMD='...'
 	@[ -n "$(SCRIPT)$(CMD)" ] || { echo "usage: make shell-exec SCRIPT=<path> | CMD='...'"; exit 2; }
+	$(REQUIRE_IMAGE)
 	$(CONTAINER_CMD) run $(SHELL_RUN_FLAGS) /usr/local/bin/shell.sh $(SHELL_EXEC_ARGS)
 
 .PHONY: build
