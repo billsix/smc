@@ -88,7 +88,7 @@ REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
 	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
 
 shell-exec: ## Batch twin of shell: make shell-exec SCRIPT=<repo-relative path> | CMD='...'
-	@[ -n "$(SCRIPT)$(CMD)" ] || { echo "usage: make shell-exec SCRIPT=<path> | CMD='...'"; exit 2; }
+	$(if $(strip $(SCRIPT)$(CMD)),,$(error usage: make shell-exec SCRIPT=<path> | CMD='...'))
 	$(REQUIRE_IMAGE)
 	$(CONTAINER_CMD) run $(SHELL_RUN_FLAGS) /usr/local/bin/shell.sh $(SHELL_EXEC_ARGS)
 
