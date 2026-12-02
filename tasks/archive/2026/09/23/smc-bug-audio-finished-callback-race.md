@@ -7,6 +7,7 @@ channels, guarded by `Mix_Playing` against channel reuse, and is the only place 
 vector. `Mix_ChannelFinished` is registered once in `cAudio::Init` (was re-registered on every
 `Play`). Added `#include <atomic>`. Compiles green. The race is fixed by construction (no shared
 mutable state crosses the thread boundary); no runtime repro was attempted, as noted below.
+
 **Priority:** 3 · **Difficulty:** 4
 
 ## BLUF

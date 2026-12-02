@@ -1,8 +1,10 @@
 # smc: resolve `-Wsign-conversion` and add it to the gate
 
 **Status:** DONE 2026-10-17 (work committed by the maintainer; this doc is the retrospective).
+
 **Priority:** 6 · **Difficulty:** 7 (anticipated) → in practice far smaller once third-party headers
 were excluded. **Created:** 2026-10-17 (William Emerison Six <billsix@gmail.com>)
+
 **Follows:** `smc-const-sweep-and-warning-gate.md`, which raised the gate to the fleet set **minus
 `-Wsign-conversion`** and deferred this class. This task added `-Wsign-conversion` to the gate and drove
 it to zero.

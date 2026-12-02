@@ -1,6 +1,7 @@
 # Modernize step 1 — the `override` sweep
 
 **Status:** DONE 2026-09-24 (branch `modernize-cpp`).
+
 **Part of:** `tasks/smc-modernize-cpp.md`. **Next:** step 2 (`nullptr`/`using`/…).
 
 ## Done

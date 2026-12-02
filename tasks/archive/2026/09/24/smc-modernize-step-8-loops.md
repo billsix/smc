@@ -2,9 +2,12 @@
 
 **Status:** DONE (loops = range-for, merged) — William Emerison Six <billsix@gmail.com>,
 2026-09-24
+
 **Priority:** 4 · **Difficulty:** 4
+
 **Part of:** `smc-modernize-cpp.md` (umbrella step 8, loops/strings/input — this task is the LOOPS
 sub-part; strings/`std::format` and the input struct come later)
+
 **Depends on:** steps 0–4 (merged). Gate: `make image` + `tools/smoke_headless.sh`.
 
 ## BLUF

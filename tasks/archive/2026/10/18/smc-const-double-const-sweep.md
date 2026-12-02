@@ -1,7 +1,9 @@
 # smc: double-`const` correctness sweep of first-party C++ (the delta since the 2026-10-15 pass)
 
 **Status:** DONE 2026-10-17 (work committed by the maintainer; this doc is the retrospective).
+
 **Priority:** 6 · **Difficulty:** 5 · **Created:** 2026-10-17 (William Emerison Six <billsix@gmail.com>)
+
 **Follows:** `smc-const-sweep-and-warning-gate.md` (the warning-gate half). Split out at the maintainer's
 instruction because smc is ~10× the sibling C projects and had already had a `const`-by-default pass on
 2026-10-15 (`tasks/archive/2026/10/15/smc-apply-cpp-coding-standard.md`).

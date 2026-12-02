@@ -2,7 +2,9 @@
 
 **Status:** assessed, deferred as its own task (William Emerison Six <billsix@gmail.com>,
 2026-09-24). Two distinct jobs; both are large and behavioral. Resume deliberately.
+
 **Priority:** 5 · **Difficulty:** 7
+
 **Part of:** the SMC C++ modernization (umbrella archived at `tasks/archive/2026/09/24/smc-modernize-cpp.md`; overview in `tasks/reference/refactoring-to-modern-cpp.md`)
 
 ## BLUF

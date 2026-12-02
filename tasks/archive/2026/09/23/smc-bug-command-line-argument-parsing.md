@@ -5,6 +5,7 @@ now iterates `option = i + 1 .. size` (was `i + i` with the outer counter, re-re
 `arguments[2*i]`), consuming each token via `i = option`; and the `--world` branch tests
 `arguments[i]` (was `arguments[1]`). Compiles green. The later `--level`/`--world` value handling
 (reading `arguments[1]`/`[2]` directly) was already correct and untouched.
+
 **Priority:** 6 · **Difficulty:** 2
 
 ## BLUF

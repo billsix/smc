@@ -1,6 +1,7 @@
 # Modernize step 2 — nullptr, using, bool literals
 
 **Status:** DONE 2026-09-24 (branch `modernize-cpp`); one sub-item deferred (below).
+
 **Part of:** `tasks/smc-modernize-cpp.md`. **Next:** step 3 (drop Boost).
 
 ## Done

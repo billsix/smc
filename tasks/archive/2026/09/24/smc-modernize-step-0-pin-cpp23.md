@@ -1,6 +1,7 @@
 # Modernize step 0 — pin the C++ standard to C++23
 
 **Status:** DONE 2026-09-24 (branch `modernize-cpp`).
+
 **Part of:** `tasks/smc-modernize-cpp.md` (umbrella). **Next:** step 1 (override sweep).
 
 ## Done

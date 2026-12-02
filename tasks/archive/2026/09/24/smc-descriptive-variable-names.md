@@ -1,6 +1,7 @@
 # Give loop/local variables descriptive, type-anchored names
 
 **Status:** done (William Emerison Six <billsix@gmail.com>, 2026-09-24) — branch `descriptive-variable-names` off master; not merged (maintainer merges)
+
 **Priority:** 6 · **Difficulty:** 4
 
 ## BLUF

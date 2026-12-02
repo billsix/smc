@@ -5,6 +5,7 @@
 (`m_max_texture_size / dimension`) instead of an integer `scale_down` that truncated to 1 and
 squashed images wider/taller than the GPU cap. Both branches fixed, with a `>= 1` floor. Compiles
 green. (Rarely hit on modern hardware; wrong when it fires.)
+
 **Priority:** 6 · **Difficulty:** 2
 
 ## BLUF

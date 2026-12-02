@@ -4,6 +4,7 @@
 `cLevel_Player::Draw_Animation`, the CAPE→SMALL branch's fourth term was `new_mtype == MARYO_CAPE`
 (impossible with `new_mtype == MARYO_SMALL`); changed to `maryo_type_old == MARYO_CAPE`, so a
 caped Maryo downgraded to small now runs `Change_Size(5.0f, 12.0f)`. Compiles green.
+
 **Priority:** 5 · **Difficulty:** 2
 
 ## BLUF

@@ -1,7 +1,9 @@
 # Add a vendored-dependency update target for CEGUI (like Craft's)
 
 **Status:** proposed — needs go-ahead (deferred: do after the F45 branch merges)
+
 **Priority:** 6
+
 **Difficulty:** 4
 
 ## BLUF

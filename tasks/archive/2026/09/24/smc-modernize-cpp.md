@@ -107,12 +107,15 @@ The remaining plan items are all deferred by cost/risk: step 7 (enum class + dis
 (enemy dedup + CEGUI lambdas), and the step-8 residue (int_to_string churn, input struct) — each
 parked in its own task with the reasoning. `tasks/smc-descriptive-variable-names.md` is the agreed
 LAST item once the maintainer calls the cpp modernization done.
+
 **Priority:** 4 · **Difficulty:** 8 (77 `.cpp` / 85 `.h`, a 6-deep sprite hierarchy dispatched by
 type tags, 35 global raw pointers; each step must keep the game playable)
+
 **Depends on:** the container build (done: `tasks/archive/2026/09/23/smc-container-build.md`); `make
 image` + `tools/smoke_headless.sh` are the regression check for every step here. **Grounded in**
 the verified reference set `tasks/reference/smc/` (built by `tasks/archive/2026/09/23/smc-source-analysis-reference-set.md`,
 done 2026-09-23) — the Context below is reconciled to it; read the set before starting.
+
 **Recommended first:** the standalone bug/dead-code fixes indexed by
 `tasks/smc-pre-modernization-fixes.md` — landing them on the current tree keeps this rewrite from
 carrying known bugs and dead code. Step 3 (Boost drop) and `smc-remove-dead-code.md` both touch the

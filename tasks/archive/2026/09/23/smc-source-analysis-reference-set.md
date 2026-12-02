@@ -6,13 +6,17 @@ study of the source"). The reference set is `tasks/reference/smc/` (17 docs: the
 input-flow, editors — and 10 subsystem docs). `tasks/smc-modernize-cpp.md` rewritten from the
 findings. **Archive owed:** move this task to `tasks/archive/2026/09/23/` in its own commit after
 the work commit; the reference set stays (never archived).
+
 **Started / finished:** 2026-09-23
+
 **Method note:** ten subsystem readers ran in parallel; six (`core`, `level`, `video`, `gui`,
 `user`, `audio`) finished on Fable before a rate-limit; the other four (`objects`, `enemies`,
 `overworld`, `input`) and all synthesis were done directly on Opus 4.8. Each reader's report became
 its subsystem doc (promoted into the set, not kept as a separate worklog); the two `cObject_Manager`
 bugs were re-verified independently against the source.
+
 **Priority:** 3 · **Difficulty:** 5 (done)
+
 **Next:** `tasks/smc-modernize-cpp.md` (proposed) — its Context and Plan were rewritten from this
 analysis (step 6 below).
 

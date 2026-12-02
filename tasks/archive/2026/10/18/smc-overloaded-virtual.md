@@ -1,7 +1,9 @@
 # smc: re-enable `-Woverloaded-virtual` (269 sites)
 
 **Status:** DONE 2026-10-18 (work committed by the maintainer; this doc is the retrospective).
+
 **Priority:** 6 · **Difficulty:** 6 · **Created:** 2026-10-17 (William Emerison Six <billsix@gmail.com>)
+
 **Follows:** `tasks/archive/2026/10/18/smc-const-sweep-and-warning-gate.md`, which dropped
 `-Woverloaded-virtual` (the mechanical `using` fix broke the build) and deferred it here.
 

@@ -3,7 +3,9 @@
 **Status:** deferred / parked (William Emerison Six <billsix@gmail.com>, 2026-09-24). The LOOPS
 part of step 8 (range-for) and the `sprintf`→`snprintf` HUD safety fix already landed; this task is
 the remaining, lower-value/behavioral residue.
+
 **Priority:** 7 · **Difficulty:** 5
+
 **Part of:** the SMC C++ modernization — umbrella archived at
 `tasks/archive/2026/09/24/smc-modernize-cpp.md`; overview in
 `tasks/reference/refactoring-to-modern-cpp.md`.

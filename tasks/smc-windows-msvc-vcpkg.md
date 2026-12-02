@@ -1,7 +1,9 @@
 # Build on Windows with MSVC via vcpkg
 
 **Status:** proposed — needs go-ahead (William Emerison Six <billsix@gmail.com>, 2026-09-24)
+
 **Priority:** 5 · **Difficulty:** 7
+
 **Depends on:** `tasks/archive/2026/11/07/smc-port-build-to-cmake.md` (done 2026-11-07) (a CMake build is the prerequisite).
 
 ## BLUF

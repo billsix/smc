@@ -1,8 +1,11 @@
 # Modernize step 4 — safe clang-tidy modernize sweep (loops, emplace, = default/delete, C headers)
 
 **Status:** DONE 2026-09-24 — branch `modernize-cpp`, William Emerison Six <billsix@gmail.com>
+
 **Priority:** 4 · **Difficulty:** 3
+
 **Part of:** `smc-modernize-cpp.md` (umbrella)
+
 **Depends on:** steps 0–3 (done); `make image` + `tools/smoke_headless.sh` is the regression gate.
 
 ## BLUF

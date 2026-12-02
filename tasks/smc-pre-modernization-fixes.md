@@ -6,6 +6,7 @@ commit + a separate archive commit, compiles green). The dead-code task is a sub
 first pass, left IN PROGRESS with a documented remainder. The clang-format reformat that precedes
 these already landed on `master` (the maintainer ran `make format`). This umbrella archives when
 the dead-code task completes.
+
 **Priority:** 4 · **Difficulty:** — (umbrella; the work is in the child tasks)
 
 ## Progress (2026-09-23)

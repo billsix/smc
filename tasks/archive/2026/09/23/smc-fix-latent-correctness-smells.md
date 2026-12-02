@@ -12,6 +12,7 @@ uses `m_text_old.clear()` (was `.empty()`); (10) `Add_Kill_Multiplier` rounds be
 every-fifth modulo (float drift missed multiples) — reward kept as `Add_Gold(100)`, see the open
 question. **Item 2** (`cObject_Manager::Delete(size_t)`/`Switch_Array_Num`) is dead code, handled
 by `tasks/smc-remove-dead-code.md`, not here.
+
 **Priority:** 6 · **Difficulty:** 3
 
 ## BLUF

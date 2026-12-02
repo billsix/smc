@@ -5,8 +5,10 @@ work branch); `.git-blame-ignore-revs` lists it; `smc/smc/.clang-format` is in p
 `make format` maintains it; `CLAUDE.md` records "smc/src is clang-format google style". Verified
 token-identical at the time and the game has built + smoked green through all later work
 (William Emerison Six <billsix@gmail.com>, 2026-09-23 landed; archived 2026-09-24).
+
 **Priority:** 3 · **Difficulty:** 3 (mechanical, but the preview + region-protection + blame-ignore
 steps need care)
+
 **Do before:** `tasks/smc-pre-modernization-fixes.md` and `tasks/smc-modernize-cpp.md` — a clean,
 consistent base means every later fix and rewrite diffs cleanly on top.
 

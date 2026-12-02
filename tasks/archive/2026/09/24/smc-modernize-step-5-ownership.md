@@ -2,8 +2,11 @@
 
 **Status:** DONE 2026-09-24 (ownership migration complete; merged/on modernize-cpp-3) — William Emerison Six
 <billsix@gmail.com>, 2026-09-24
+
 **Priority:** 4 · **Difficulty:** 8
+
 **Part of:** `smc-modernize-cpp.md` (umbrella step 5)
+
 **Depends on:** steps 0–4 (merged to master). Gate: `make image` + `tools/smoke_headless.sh`.
 
 ## BLUF

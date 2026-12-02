@@ -1,9 +1,12 @@
 # Apply the updated C++ advice to smc — Phase 0 (doc) + the raised `-Werror` warning gate
 
 **Status:** DONE 2026-10-17 (work committed by the maintainer; this doc is the retrospective).
+
 **Priority:** 5 · **Difficulty:** 6 · **Created:** 2026-10-17 (William Emerison Six <billsix@gmail.com>)
+
 **Decisions (2026-10-17):** full fleet warning set + `-Werror`; run on `master` (no branch); gate must
 be green under **both gcc and clang**.
+
 **Siblings:** the const-correctness sweep (Phase 1) was split into
 `smc-const-double-const-sweep.md` (done) and `-Wsign-conversion` into `smc-sign-conversion-sweep.md`
 (done); `-Woverloaded-virtual` was deferred to `tasks/archive/2026/10/18/smc-overloaded-virtual.md` (done 2026-10-18).

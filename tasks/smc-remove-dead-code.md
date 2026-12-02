@@ -2,7 +2,9 @@
 
 **Status:** IN PROGRESS 2026-09-23 (branch `pre-modernization-fixes`) — a verified, build-green
 first pass is done; a documented remainder is deferred (below). NOT archived.
+
 **Priority:** 6 · **Difficulty:** 3 (mechanical, but re-verify each removal against a fresh grep)
+
 **Do before:** `tasks/smc-modernize-cpp.md` (deleting before rewriting means less to modernize).
 
 ## Done this pass (each re-verified zero-caller by fresh grep, compiles green)

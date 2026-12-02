@@ -6,7 +6,9 @@
 `tasks/adhoc/container-build/patch_sdl2.py` and the `data/smoke-*.log` worklogs were removed in
 the archive commit (the script stays readable as `git show d438165:tasks/adhoc/container-build/
 patch_sdl2.py`; the screenshot stays — the reference doc cites it).
+
 **Priority:** 2 · **Difficulty:** 6
+
 **Started:** 2026-09-23 (maintainer: "use the standard build system I use with dockerfile and
 makefile to get an environment to build this project, smc, and do the minimal changes necessary
 to get it to run"; "it's perfectly fine to vendor source into this repo"; "sdl 1.2 doesn't need to

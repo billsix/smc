@@ -1,6 +1,7 @@
 # Modernize step 3 — drop Boost
 
 **Status:** DONE 2026-09-24 (branch `modernize-cpp`).
+
 **Part of:** `tasks/smc-modernize-cpp.md`. **Next:** step 4 (ownership → `unique_ptr`).
 
 ## Done

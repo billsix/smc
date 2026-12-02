@@ -5,6 +5,7 @@ say-so). **Done:** `cMenu_Options::Joystick_Name_Click` in `gui/menu_data.cpp` n
 `getWindow("joystick_combo")` (was `"combo_joy"`, which threw `UnknownObjectException` and
 terminated). One-line name fix + a comment; compiles green (`build.sh game`). On-screen verify of
 the Options → Joystick label click is still the maintainer's to do.
+
 **Priority:** 3 · **Difficulty:** 2 (a crash, but a one-word fix)
 
 ## BLUF

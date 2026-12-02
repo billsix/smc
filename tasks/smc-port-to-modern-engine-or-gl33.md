@@ -2,6 +2,7 @@
 
 **Status:** proposed — needs go-ahead; INVESTIGATION first (William Emerison Six
 <billsix@gmail.com>, 2026-09-24)
+
 **Priority:** 6 · **Difficulty:** 9
 
 ## BLUF

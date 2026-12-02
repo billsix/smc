@@ -2,7 +2,9 @@
 
 **Status:** parked — the maintainer chose to stay on 0.7.9 for now (William Emerison Six
 <billsix@gmail.com>, 2026-11-07). Revisit when he wants smc off the 2011 GUI library.
+
 **Priority:** 9
+
 **Difficulty:** 8
 
 ## BLUF

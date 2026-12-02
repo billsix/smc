@@ -4,6 +4,7 @@
 jump-right slot in `cLevel_Player::Load_Images` for fire/ice/flying/ghost now loads
 `maryo/<costume>/jump_right` (was `fall_right`); jump_left was already correct. Verified all four
 `jump_right.png` assets exist; small/big were already right. Compiles green.
+
 **Priority:** 5 · **Difficulty:** 2
 
 ## BLUF
