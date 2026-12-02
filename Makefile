@@ -108,6 +108,7 @@ run: image ## Run the image's /usr/local/bin/smc on the host display (gamepads p
 .PHONY: format
 format: image ## clang-format the game's C++ (opt-in; upstream style otherwise untouched)
 	$(CONTAINER_CMD) run $(SHELL_RUN_FLAGS) /usr/local/bin/format.sh
+	$(MAKE) format-markdown
 
 .PHONY: image-export
 image-export: ## Export the image to a timestamped tar in the repo root (gitignored)
@@ -120,3 +121,9 @@ image-import: ## Load an exported image tar: make image-import FILE=foo.tar
 .PHONY: help
 help:
 	@grep --extended-regexp '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+
+.PHONY: format-markdown
+format-markdown: image ## Rewrap the repo's Markdown to 88 columns (mdformat in the image; .mdformat.toml)
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm --entrypoint /bin/bash \
+		-v $(CURDIR):/markdown:z -w /markdown $(CONTAINER_NAME) \
+		entrypoint/format-markdown.sh
