@@ -10,5 +10,23 @@
 # payload (-c '…'); with no args this is the interactive shell.
 set -e
 cd /smc
+
+# clangd reads /opt/smc-build/compile_commands.json (named by the repo's .clangd).
+# CMake records absolute paths, so a build dir configured outside this
+# container (another mount path) gives clangd paths that do not exist here.
+# Configure one for this mount when it is missing, was set up elsewhere, or
+# has no database; configuring writes compile_commands.json without compiling.
+build_source=$(sed -n 's/^CMAKE_HOME_DIRECTORY:INTERNAL=//p' \
+    /opt/smc-build/CMakeCache.txt 2>/dev/null || true)
+if [ "$build_source" != "/smc/smc" ] ||
+    [ ! -f /opt/smc-build/compile_commands.json ]; then
+    if [ -n "$build_source" ] && [ "$build_source" != "/smc/smc" ]; then
+        echo "shell.sh: /opt/smc-build was configured for $build_source;" \
+            "reconfiguring it for /smc/smc" >&2
+        rm -rf /opt/smc-build
+    fi
+    cmake -S smc -B /opt/smc-build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_EXPORT_COMPILE_COMMANDS=ON >/dev/null ||
+        echo "shell.sh: configuring /opt/smc-build failed; clangd has no compile database" >&2
+fi
 [ "$#" -eq 0 ] && echo "smc dev shell -- build.sh rebuilds the game; run.sh runs it (needs a display)."
 exec bash "$@"

@@ -83,3 +83,5 @@ Thumbs.db
 /smc/compile
 /smc/po/
 *.tar
+# clangd's background index
+.cache/
