@@ -60,7 +60,8 @@ build_game() {
     # container's CMake cache. The cache records the source path ($SMC/smc), which
     # is the same baked or mounted, so `build.sh game` in `make shell` is an
     # incremental rebuild of the mounted sources.
-    cmake -S "$SMC/smc" -B "$GAME_BUILD_DIR" -G Ninja -DCMAKE_INSTALL_PREFIX="$PREFIX"
+    cmake -S "$SMC/smc" -B "$GAME_BUILD_DIR" -G Ninja -DCMAKE_INSTALL_PREFIX="$PREFIX" \
+        -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
     cmake --build "$GAME_BUILD_DIR" -j"$JOBS"
     cmake --install "$GAME_BUILD_DIR"
     echo "== built: $PREFIX/bin/smc (data: $PREFIX/share/smc)"
