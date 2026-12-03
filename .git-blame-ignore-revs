@@ -14,3 +14,6 @@ cfbc1d538d30bbec4ac6b2d115de9303dd54f251
 
 # Markdown: rewrap to 88 columns with mdformat
 4d0628067a55348a48df71f99056cb2e91d52ab6
+
+# Reformat smc/src with the one-argument-per-line clang-format (2026-12-03)
+6e2a43d53d7271b326fd00947b767f871156b025
