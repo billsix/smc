@@ -83,7 +83,8 @@ std::unique_ptr<cSprite> cStaticEnemy::Copy(void) const {
 void cStaticEnemy::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // rotation speed
   Set_Rotation_Speed(
       static_cast<float>(attributes.getValueAsFloat("rotation_speed", -7.5f)));
@@ -320,8 +321,12 @@ void cStaticEnemy::Handle_Collision_Enemy(cObjectCollision* collision) {
 
   // kill enemy
   pAudio->Play_Sound(enemy->m_kill_sound);
-  pHud_Points->Add_Points(enemy->m_kill_points, m_pos_x, m_pos_y - 5.0f, "",
-                          static_cast<Uint8>(255), true);
+  pHud_Points->Add_Points(enemy->m_kill_points,
+                          m_pos_x,
+                          m_pos_y - 5.0f,
+                          "",
+                          static_cast<Uint8>(255),
+                          true);
   enemy->DownGrade(true);
 }
 
@@ -340,28 +345,33 @@ void cStaticEnemy::Editor_Activate(void) {
       CEGUI::Event::Subscriber(&cStaticEnemy::Editor_Image_Text_Changed, this));
 
   // rotation speed
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_static_enemy_rotation_speed"));
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_static_enemy_rotation_speed"));
   Editor_Add(UTF8_("Rotation Speed"), UTF8_("Rotation Speed"), editbox, 120);
 
   editbox->setValidationString("[-+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_rotation_speed, 6, false));
-  editbox->subscribeEvent(
-      CEGUI::Editbox::EventTextChanged,
-      CEGUI::Event::Subscriber(
-          &cStaticEnemy::Editor_Rotation_Speed_Text_Changed, this));
+  editbox->subscribeEvent(CEGUI::Editbox::EventTextChanged,
+                          CEGUI::Event::Subscriber(
+                              &cStaticEnemy::Editor_Rotation_Speed_Text_Changed,
+                              this));
 
   // path
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_static_enemy_path_identifier"));
-  Editor_Add(UTF8_("Path Identifier"), UTF8_("Name of the Path to move along."),
-             editbox, 120);
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_static_enemy_path_identifier"));
+  Editor_Add(UTF8_("Path Identifier"),
+             UTF8_("Name of the Path to move along."),
+             editbox,
+             120);
 
   editbox->setText(m_path_state.m_path_identifier.c_str());
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cStaticEnemy::Editor_Path_Identifier_Text_Changed, this));
+          &cStaticEnemy::Editor_Path_Identifier_Text_Changed,
+          this));
 
   // speed
   editbox = static_cast<CEGUI::Editbox*>(
@@ -375,10 +385,14 @@ void cStaticEnemy::Editor_Activate(void) {
       CEGUI::Event::Subscriber(&cStaticEnemy::Editor_Speed_Text_Changed, this));
 
   // fire resistant
-  CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(wmgr.createWindow(
-      "TaharezLook/Combobox", "editor_static_enemy_fire_resistant"));
-  Editor_Add(UTF8_("Fire Resistant"), UTF8_("If it is resistant against fire"),
-             combobox, 120, 80);
+  CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
+      wmgr.createWindow("TaharezLook/Combobox",
+                        "editor_static_enemy_fire_resistant"));
+  Editor_Add(UTF8_("Fire Resistant"),
+             UTF8_("If it is resistant against fire"),
+             combobox,
+             120,
+             80);
 
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Enabled")));
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Disabled")));
@@ -395,17 +409,20 @@ void cStaticEnemy::Editor_Activate(void) {
                                this));
 
   // ice resistance
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_static_enemy_ice_resistance"));
-  Editor_Add(UTF8_("Ice Resistance"), UTF8_("Resistance against Ice (0.0-1.0)"),
-             editbox, 120);
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_static_enemy_ice_resistance"));
+  Editor_Add(UTF8_("Ice Resistance"),
+             UTF8_("Resistance against Ice (0.0-1.0)"),
+             editbox,
+             120);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_ice_resistance, 6, false));
-  editbox->subscribeEvent(
-      CEGUI::Editbox::EventTextChanged,
-      CEGUI::Event::Subscriber(
-          &cStaticEnemy::Editor_Ice_Resistance_Text_Changed, this));
+  editbox->subscribeEvent(CEGUI::Editbox::EventTextChanged,
+                          CEGUI::Event::Subscriber(
+                              &cStaticEnemy::Editor_Ice_Resistance_Text_Changed,
+                              this));
 
   // init
   Editor_Init();

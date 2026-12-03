@@ -162,7 +162,8 @@ int cSavegame::Load_Game(unsigned int save_slot) {
   // check if unsupported save
   if (savegame->m_version <= SAVEGAME_VERSION_UNSUPPORTED) {
     printf("Warning : Savegame %d : Versions %d and below are unsupported\n",
-           save_slot, SAVEGAME_VERSION_UNSUPPORTED);
+           save_slot,
+           SAVEGAME_VERSION_UNSUPPORTED);
   }
 
   // reset custom level mode type
@@ -181,7 +182,8 @@ int cSavegame::Load_Game(unsigned int save_slot) {
           pOverworld_Manager->Get_from_Name(save_overworld->m_name);
 
       if (!overworld) {
-        printf("Warning : Savegame %d : Overworld %s not found\n", save_slot,
+        printf("Warning : Savegame %d : Overworld %s not found\n",
+               save_slot,
                save_overworld->m_name.c_str());
         continue;
       }
@@ -194,7 +196,8 @@ int cSavegame::Load_Game(unsigned int save_slot) {
         // not found
         if (!waypoint) {
           printf("Warning : Savegame %d : Overworld %s Waypoint %s not found\n",
-                 save_slot, save_overworld->m_name.c_str(),
+                 save_slot,
+                 save_overworld->m_name.c_str(),
                  save_waypoint->m_destination.c_str());
           continue;
         }
@@ -210,7 +213,8 @@ int cSavegame::Load_Game(unsigned int save_slot) {
     // Set active overworld
     if (!pOverworld_Manager->Set_Active(savegame->m_overworld_active)) {
       printf("Warning : Savegame %d : Couldn't set Overworld active %s\n",
-             save_slot, savegame->m_overworld_active.c_str());
+             save_slot,
+             savegame->m_overworld_active.c_str());
     }
 
     // Current waypoint
@@ -218,7 +222,8 @@ int cSavegame::Load_Game(unsigned int save_slot) {
             static_cast<int>(savegame->m_overworld_current_waypoint))) {
       printf(
           "Warning : Savegame %d : Overworld Current Waypoint %d is invalid\n",
-          save_slot, savegame->m_overworld_current_waypoint);
+          save_slot,
+          savegame->m_overworld_current_waypoint);
     }
   }
   // overworld is not active
@@ -232,10 +237,12 @@ int cSavegame::Load_Game(unsigned int save_slot) {
   // below version 8 the state was the type
   if (savegame->m_version < 8) {
     pLevel_Player->Set_Type(static_cast<Maryo_type>(savegame->m_player_state),
-                            false, false);
+                            false,
+                            false);
   } else {
     pLevel_Player->Set_Type(static_cast<Maryo_type>(savegame->m_player_type),
-                            false, false);
+                            false,
+                            false);
     pLevel_Player->m_state =
         static_cast<Moving_state>(savegame->m_player_state);
   }
@@ -293,14 +300,19 @@ int cSavegame::Load_Game(unsigned int save_slot) {
         int const posy = string_to_int(save_object->Get_Value("posy"));
 
         // get level object
-        cSprite* level_object = level->m_sprite_manager.Get_from_Position(
-            posx, posy, save_object->m_type, 1);
+        cSprite* level_object =
+            level->m_sprite_manager.Get_from_Position(posx,
+                                                      posy,
+                                                      save_object->m_type,
+                                                      1);
 
         // if not anymore available
         if (!level_object) {
           printf(
               "Warning : Savegame object type %d on x %d, y %d not available\n",
-              save_object->m_type, posx, posy);
+              save_object->m_type,
+              posx,
+              posy);
           continue;
         }
 
@@ -500,9 +512,11 @@ int cSavegame::Save(unsigned int save_slot, cSave* savegame) {
   // begin
   stream.openTag("information");
   Write_Property(stream, "version", savegame->m_version);
-  Write_Property(stream, "level_engine_version",
+  Write_Property(stream,
+                 "level_engine_version",
                  savegame->m_level_engine_version);
-  Write_Property(stream, "save_time",
+  Write_Property(stream,
+                 "save_time",
                  static_cast<Uint64>(savegame->m_save_time));
   Write_Property(stream, "description", savegame->m_description);
   // end information
@@ -521,7 +535,8 @@ int cSavegame::Save(unsigned int save_slot, cSave* savegame) {
     Write_Property(stream, "level_time", savegame->m_level_time);
   }
   Write_Property(stream, "overworld_active", savegame->m_overworld_active);
-  Write_Property(stream, "overworld_current_waypoint",
+  Write_Property(stream,
+                 "overworld_current_waypoint",
                  savegame->m_overworld_current_waypoint);
   // end player
   stream.closeTag();
@@ -697,17 +712,22 @@ cSavegame_XML_Handler::cSavegame_XML_Handler(const std::string& filename) {
 // fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
 #ifdef _WIN32
     CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this, (const CEGUI::utf8*)filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/" + xsd_name, "");
+        *this,
+        (const CEGUI::utf8*)filename.c_str(),
+        DATA_DIR "/" GAME_SCHEMA_DIR "/" + xsd_name,
+        "");
 #else
     CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this, filename.c_str(), DATA_DIR "/" GAME_SCHEMA_DIR "/" + xsd_name,
+        *this,
+        filename.c_str(),
+        DATA_DIR "/" GAME_SCHEMA_DIR "/" + xsd_name,
         "");
 #endif
   }
   // catch CEGUI Exceptions
   catch (CEGUI::Exception& ex) {
-    printf("Loading Savegame %s CEGUI Exception %s\n", filename.c_str(),
+    printf("Loading Savegame %s CEGUI Exception %s\n",
+           filename.c_str(),
            ex.getMessage().c_str());
     pHud_Debug->Set_Text(_("Savegame Loading failed : ") +
                          (const std::string)ex.getMessage().c_str());
@@ -726,7 +746,8 @@ std::unique_ptr<cSave> cSavegame_XML_Handler::Acquire_Savegame(void) {
 }
 
 void cSavegame_XML_Handler::elementStart(
-    const CEGUI::String& element, const CEGUI::XMLAttributes& attributes) {
+    const CEGUI::String& element,
+    const CEGUI::XMLAttributes& attributes) {
   if (element == "property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));
@@ -743,8 +764,9 @@ void cSavegame_XML_Handler::elementEnd(const CEGUI::String& element) {
 
   if (element == "information" || element == "Information") {
     m_savegame->m_version = m_xml_attributes.getValueAsInteger("version");
-    m_savegame->m_level_engine_version = m_xml_attributes.getValueAsInteger(
-        "level_engine_version", m_savegame->m_level_engine_version);
+    m_savegame->m_level_engine_version =
+        m_xml_attributes.getValueAsInteger("level_engine_version",
+                                           m_savegame->m_level_engine_version);
     m_savegame->m_save_time = static_cast<time_t>(string_to_int64(
         m_xml_attributes.getValueAsString("save_time").c_str()));
     m_savegame->m_description =
@@ -844,10 +866,13 @@ void cSavegame_XML_Handler::Handle_Level_Object(
 }
 
 void cSavegame_XML_Handler::Handle_Level_Spawned_Object(
-    const CEGUI::String& element, CEGUI::XMLAttributes& attributes) {
-  std::unique_ptr<cSprite> sprite = Create_Level_Object_From_XML(
-      element, attributes, m_savegame->m_level_engine_version,
-      &pActive_Level->m_sprite_manager);
+    const CEGUI::String& element,
+    CEGUI::XMLAttributes& attributes) {
+  std::unique_ptr<cSprite> sprite =
+      Create_Level_Object_From_XML(element,
+                                   attributes,
+                                   m_savegame->m_level_engine_version,
+                                   &pActive_Level->m_sprite_manager);
 
   if (!sprite) {
     return;
@@ -899,7 +924,8 @@ void cSavegame_XML_Handler::Handle_Overworld(
 
   if (!overworld) {
     printf("Warning : Savegame %s Overworld %s not found\n",
-           m_savegame->m_description.c_str(), name.c_str());
+           m_savegame->m_description.c_str(),
+           name.c_str());
   }
 
   // Create savegame overworld

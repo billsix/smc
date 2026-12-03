@@ -47,9 +47,14 @@ void cCampaign_Manager::Load(void) {
 
   vector<std::string> const user_files =
       Get_Directory_Files(pResource_Manager->user_data_dir + USER_CAMPAIGN_DIR,
-                          "smccpn", false, false);
-  vector<std::string> game_files = Get_Directory_Files(
-      DATA_DIR "/" GAME_CAMPAIGN_DIR, "smccpn", false, false);
+                          "smccpn",
+                          false,
+                          false);
+  vector<std::string> game_files =
+      Get_Directory_Files(DATA_DIR "/" GAME_CAMPAIGN_DIR,
+                          "smccpn",
+                          false,
+                          false);
 
   // get directory length for erasing
   int const user_dir_length = user_dir.length() + 1;
@@ -124,14 +129,16 @@ cCampaign_XML_Handler::cCampaign_XML_Handler(const CEGUI::String& filename) {
 // fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
 #ifdef _WIN32
     CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this, (const CEGUI::utf8*)filename.c_str(),
+        *this,
+        (const CEGUI::utf8*)filename.c_str(),
         DATA_DIR "/" GAME_SCHEMA_DIR
                  "/"
                  "Campaign.xsd",
         "");
 #else
     CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this, filename.c_str(),
+        *this,
+        filename.c_str(),
         DATA_DIR "/" GAME_SCHEMA_DIR
                  "/"
                  "Campaign.xsd",
@@ -140,7 +147,8 @@ cCampaign_XML_Handler::cCampaign_XML_Handler(const CEGUI::String& filename) {
   }
   // catch CEGUI Exceptions
   catch (CEGUI::Exception& ex) {
-    printf("Loading Campaign %s CEGUI Exception %s\n", filename.c_str(),
+    printf("Loading Campaign %s CEGUI Exception %s\n",
+           filename.c_str(),
            ex.getMessage().c_str());
     pHud_Debug->Set_Text(_("Campaign Loading failed : ") +
                          (const std::string)ex.getMessage().c_str());
@@ -150,7 +158,8 @@ cCampaign_XML_Handler::cCampaign_XML_Handler(const CEGUI::String& filename) {
 cCampaign_XML_Handler::~cCampaign_XML_Handler(void) = default;
 
 void cCampaign_XML_Handler::elementStart(
-    const CEGUI::String& element, const CEGUI::XMLAttributes& attributes) {
+    const CEGUI::String& element,
+    const CEGUI::XMLAttributes& attributes) {
   if (element == "property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));

@@ -246,7 +246,8 @@ cImage_Settings_Parser::~cImage_Settings_Parser(void) {
 }
 
 std::unique_ptr<cImage_Settings_Data> cImage_Settings_Parser::Get(
-    const std::string& filename, bool load_base_settings /* = 1 */) {
+    const std::string& filename,
+    bool load_base_settings /* = 1 */) {
   m_load_base = load_base_settings;
   m_settings_temp = std::make_unique<cImage_Settings_Data>();
 
@@ -260,14 +261,16 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   if (parts[0].compare("base") == 0) {
     if (count < 2 || count > 3) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2-3 parameters");
       return false;
     }
 
     if (!Is_Valid_Number(parts[2])) {
       printf("%s : line %d Error : ",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("%s is not a valid integer value\n", parts[1].c_str());
       return false;
     }
@@ -318,14 +321,16 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("int_x") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
 
     if (!Is_Valid_Number(parts[1])) {
       printf("%s : line %d Error : ",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("%s is not a valid integer value\n", parts[1].c_str());
       return false;
     }
@@ -334,14 +339,16 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("int_y") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
 
     if (!Is_Valid_Number(parts[1])) {
       printf("%s : line %d Error : ",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("%s is not a valid integer value\n", parts[1].c_str());
       return false;
     }
@@ -350,7 +357,8 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("col_rect") == 0) {
     if (count != 5) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 5 parameters");
       return false;
     }
@@ -358,7 +366,8 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
     for (unsigned int i = 1; i < 5; i++) {
       if (!Is_Valid_Number(parts[i])) {
         printf("%s : line %d Error : ",
-               Trim_Filename(data_file, false, false).c_str(), line);
+               Trim_Filename(data_file, false, false).c_str(),
+               line);
         printf("%s is not a valid integer value\n", parts[1].c_str());
         return false;
       }
@@ -373,14 +382,16 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("width") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
 
     if (!Is_Valid_Number(parts[1])) {
       printf("%s : line %d Error : ",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("%s is not a valid integer value\n", parts[1].c_str());
       return false;
     }
@@ -389,14 +400,16 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("height") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
 
     if (!Is_Valid_Number(parts[1])) {
       printf("%s : line %d Error : ",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("%s is not a valid integer value\n", parts[1].c_str());
       return false;
     }
@@ -405,14 +418,16 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("rotation") == 0) {
     if (count < 2 || count > 5) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2-5 parameters");
       return false;
     }
 
     if (!Is_Valid_Number(parts[1])) {
       printf("%s : line %d Error : ",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("%s is not a valid integer value\n", parts[1].c_str());
       return false;
     }
@@ -424,7 +439,8 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
     if (count > 2) {
       if (!Is_Valid_Number(parts[2])) {
         printf("%s : line %d Error : ",
-               Trim_Filename(data_file, false, false).c_str(), line);
+               Trim_Filename(data_file, false, false).c_str(),
+               line);
         printf("%s is not a valid integer value\n", parts[2].c_str());
         return false;  // error
       }
@@ -435,7 +451,8 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
     if (count > 3) {
       if (!Is_Valid_Number(parts[3])) {
         printf("%s : line %d Error : ",
-               Trim_Filename(data_file, false, false).c_str(), line);
+               Trim_Filename(data_file, false, false).c_str(),
+               line);
         printf("%s is not a valid integer value\n", parts[3].c_str());
         return false;
       }
@@ -445,14 +462,16 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("mipmap") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
 
     if (!Is_Valid_Number(parts[1])) {
       printf("%s : line %d Error : ",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("%s is not a valid integer value\n", parts[1].c_str());
       return false;
     }
@@ -464,7 +483,8 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("editor_tags") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
@@ -473,7 +493,8 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("name") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
@@ -482,7 +503,8 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("type") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
@@ -491,7 +513,8 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("ground_type") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
@@ -500,7 +523,8 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("author") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
@@ -509,14 +533,16 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
   } else if (parts[0].compare("obsolete") == 0) {
     if (count != 2) {
       printf("%s : line %d Error :\n",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("Error : %s %s\n", parts[0].c_str(), "needs 2 parameters");
       return false;
     }
 
     if (!Is_Valid_Number(parts[1])) {
       printf("%s : line %d Error : ",
-             Trim_Filename(data_file, false, false).c_str(), line);
+             Trim_Filename(data_file, false, false).c_str(),
+             line);
       printf("%s is not a valid integer value\n", parts[1].c_str());
       return false;  // error
     }
@@ -527,7 +553,8 @@ bool cImage_Settings_Parser::HandleMessage(const std::string* parts,
     }
   } else {
     printf("%s : line %d Error : ",
-           Trim_Filename(data_file, false, false).c_str(), line);
+           Trim_Filename(data_file, false, false).c_str(),
+           line);
     printf("Unknown Command : %s\n", parts[0].c_str());
     return false;
   }

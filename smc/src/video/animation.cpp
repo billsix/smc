@@ -86,7 +86,8 @@ void cAnimation::Set_Pos_Z(float pos, float pos_rand /* = 0.0f */) {
 /* *** *** *** *** *** *** *** cAnimation_Goldpiece *** *** *** *** *** *** *** *** *** *** */
 
 cAnimation_Goldpiece::cAnimation_Goldpiece(cSprite_Store* sprite_manager,
-                                           float posx, float posy,
+                                           float posx,
+                                           float posy,
                                            float height /* = 40.0f */,
                                            float width /* = 20.0f */)
     : cAnimation(sprite_manager) {
@@ -107,8 +108,10 @@ cAnimation_Goldpiece::cAnimation_Goldpiece(cSprite_Store* sprite_manager,
     obj->Set_Scale_X(m_scale_x, true);
     obj->Set_Scale_Y(m_scale_y, true);
     obj->Set_Color(m_color);
-    obj->Set_Color_Combine(m_combine_color[0], m_combine_color[1],
-                           m_combine_color[2], m_combine_type);
+    obj->Set_Color_Combine(m_combine_color[0],
+                           m_combine_color[1],
+                           m_combine_color[2],
+                           m_combine_type);
 
     m_objects.push_back(std::move(obj));
   }
@@ -209,7 +212,8 @@ void cAnimation_Goldpiece::Draw(cSurface_Request* request /* = nullptr */) {
 /* *** *** *** *** *** *** *** cAnimation_Fireball *** *** *** *** *** *** *** *** *** *** */
 
 cAnimation_Fireball::cAnimation_Fireball(cSprite_Store* sprite_manager,
-                                         float posx, float posy,
+                                         float posx,
+                                         float posy,
                                          unsigned int power /* = 5 */)
     : cAnimation(sprite_manager) {
   Set_Pos(posx, posy, true);
@@ -289,7 +293,8 @@ void cAnimation_Fireball::Draw(cSurface_Request* request /* = nullptr */) {
     fire_item->m_image->Blit(
         fire_item->m_pos_x - (pActive_Camera->m_x - m_pos_x),
         fire_item->m_pos_y - (pActive_Camera->m_y - m_pos_y),
-        fire_item->m_pos_z, item_request.get());
+        fire_item->m_pos_z,
+        item_request.get());
 
     // scale
     item_request->m_scale_x = fire_item->m_scale_x;
@@ -508,7 +513,9 @@ std::unique_ptr<cSprite> cParticle_Emitter::Copy(void) const {
   particle_animation->Set_Quota(m_emitter_quota);
   particle_animation->Set_Time_to_Live(m_time_to_live, m_time_to_live_rand);
   particle_animation->Set_Speed(m_vel, m_vel_rand);
-  particle_animation->Set_Rotation(m_start_rot_x, m_start_rot_y, m_start_rot_z,
+  particle_animation->Set_Rotation(m_start_rot_x,
+                                   m_start_rot_y,
+                                   m_start_rot_z,
                                    true);
   particle_animation->Set_Start_Rot_Z_Uses_Direction(
       m_start_rot_z_uses_direction);
@@ -533,29 +540,36 @@ void cParticle_Emitter::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   Set_Pos_Z(attributes.getValueAsFloat("pos_z", m_pos_z),
             attributes.getValueAsFloat("pos_z_rand", m_pos_z_rand));
   // emitter based on camera pos
-  Set_Based_On_Camera_Pos(attributes.getValueAsBool(
-      "emitter_based_on_camera_pos", m_emitter_based_on_camera_pos));
+  Set_Based_On_Camera_Pos(
+      attributes.getValueAsBool("emitter_based_on_camera_pos",
+                                m_emitter_based_on_camera_pos));
   // particle based on emitter pos
-  Set_Particle_Based_On_Emitter_Pos(attributes.getValueAsFloat(
-      "particle_based_on_emitter_pos", m_particle_based_on_emitter_pos));
+  Set_Particle_Based_On_Emitter_Pos(
+      attributes.getValueAsFloat("particle_based_on_emitter_pos",
+                                 m_particle_based_on_emitter_pos));
   // emitter rect
-  Set_Emitter_Rect(static_cast<float>(attributes.getValueAsInteger(
-                       "pos_x", static_cast<int>(m_pos_x))),
-                   static_cast<float>(attributes.getValueAsInteger(
-                       "pos_y", static_cast<int>(m_pos_y))),
-                   static_cast<float>(attributes.getValueAsInteger(
-                       "size_x", static_cast<int>(m_start_rect.m_w))),
-                   static_cast<float>(attributes.getValueAsInteger(
-                       "size_y", static_cast<int>(m_start_rect.m_h))));
+  Set_Emitter_Rect(
+      static_cast<float>(
+          attributes.getValueAsInteger("pos_x", static_cast<int>(m_pos_x))),
+      static_cast<float>(
+          attributes.getValueAsInteger("pos_y", static_cast<int>(m_pos_y))),
+      static_cast<float>(
+          attributes.getValueAsInteger("size_x",
+                                       static_cast<int>(m_start_rect.m_w))),
+      static_cast<float>(
+          attributes.getValueAsInteger("size_y",
+                                       static_cast<int>(m_start_rect.m_h))));
   // emitter time to live
   Set_Emitter_Time_to_Live(attributes.getValueAsFloat("emitter_time_to_live",
                                                       m_emitter_time_to_live));
   // emitter interval
-  Set_Emitter_Iteration_Interval(attributes.getValueAsFloat(
-      "emitter_interval", m_emitter_iteration_interval));
+  Set_Emitter_Iteration_Interval(
+      attributes.getValueAsFloat("emitter_interval",
+                                 m_emitter_iteration_interval));
   // quota/count
-  Set_Quota(static_cast<unsigned int>(attributes.getValueAsInteger(
-      "quota", static_cast<int>(m_emitter_quota))));
+  Set_Quota(static_cast<unsigned int>(
+      attributes.getValueAsInteger("quota",
+                                   static_cast<int>(m_emitter_quota))));
   // time for particle to live
   Set_Time_to_Live(
       attributes.getValueAsFloat("time_to_live", m_time_to_live),
@@ -566,9 +580,11 @@ void cParticle_Emitter::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // start rotation
   Set_Rotation(attributes.getValueAsFloat("rot_x", m_start_rot_x),
                attributes.getValueAsFloat("rot_y", m_start_rot_y),
-               attributes.getValueAsFloat("rot_z", m_start_rot_z), true);
-  Set_Start_Rot_Z_Uses_Direction(attributes.getValueAsBool(
-      "start_rot_z_uses_direction", m_start_rot_z_uses_direction));
+               attributes.getValueAsFloat("rot_z", m_start_rot_z),
+               true);
+  Set_Start_Rot_Z_Uses_Direction(
+      attributes.getValueAsBool("start_rot_z_uses_direction",
+                                m_start_rot_z_uses_direction));
   // constant rotation x
   Set_Const_Rotation_X(
       attributes.getValueAsFloat("const_rot_x", m_const_rot_x),
@@ -597,13 +613,17 @@ void cParticle_Emitter::Load_From_XML(CEGUI::XMLAttributes& attributes) {
       attributes.getValueAsFloat("gravity_y_rand", m_gravity_y_rand));
   // clip rect
   Set_Clip_Rect(static_cast<float>(attributes.getValueAsInteger(
-                    "clip_x", static_cast<int>(m_clip_rect.m_x))),
+                    "clip_x",
+                    static_cast<int>(m_clip_rect.m_x))),
                 static_cast<float>(attributes.getValueAsInteger(
-                    "clip_y", static_cast<int>(m_clip_rect.m_y))),
+                    "clip_y",
+                    static_cast<int>(m_clip_rect.m_y))),
                 static_cast<float>(attributes.getValueAsInteger(
-                    "clip_w", static_cast<int>(m_clip_rect.m_w))),
+                    "clip_w",
+                    static_cast<int>(m_clip_rect.m_w))),
                 static_cast<float>(attributes.getValueAsInteger(
-                    "clip_h", static_cast<int>(m_clip_rect.m_h))));
+                    "clip_h",
+                    static_cast<int>(m_clip_rect.m_h))));
   // clip mode
   Set_Clip_Mode(static_cast<ParticleClipMode>(
       attributes.getValueAsInteger("clip_mode", m_clip_mode)));
@@ -619,10 +639,12 @@ void cParticle_Emitter::Save_To_XML(CEGUI::XMLSerializer& stream) {
   Write_Property(stream, "pos_z", m_pos_z);
   Write_Property(stream, "pos_z_rand", m_pos_z_rand);
   // emitter based on camera pos
-  Write_Property(stream, "emitter_based_on_camera_pos",
+  Write_Property(stream,
+                 "emitter_based_on_camera_pos",
                  m_emitter_based_on_camera_pos);
   // particle based on emitter pos
-  Write_Property(stream, "particle_based_on_emitter_pos",
+  Write_Property(stream,
+                 "particle_based_on_emitter_pos",
                  m_particle_based_on_emitter_pos);
   // emitter rect
   Write_Property(stream, "pos_x", static_cast<int>(m_start_pos_x));
@@ -645,7 +667,8 @@ void cParticle_Emitter::Save_To_XML(CEGUI::XMLSerializer& stream) {
   Write_Property(stream, "rot_x", m_start_rot_x);
   Write_Property(stream, "rot_y", m_start_rot_y);
   Write_Property(stream, "rot_z", m_start_rot_z);
-  Write_Property(stream, "start_rot_z_uses_direction",
+  Write_Property(stream,
+                 "start_rot_z_uses_direction",
                  m_start_rot_z_uses_direction);
   // constant rotation x
   Write_Property(stream, "const_rot_x", m_const_rot_x);
@@ -935,10 +958,13 @@ void cParticle_Emitter::Draw(cSurface_Request* request /* = nullptr */) {
       // draw emitter rect
       GL_rect color_rect = GL_rect(m_start_pos_x - pActive_Camera->m_x,
                                    m_start_pos_y - pActive_Camera->m_y,
-                                   m_col_rect.m_w, m_col_rect.m_h);
+                                   m_col_rect.m_w,
+                                   m_col_rect.m_h);
 
       auto rect_request = std::make_unique<cRect_Request>();
-      pVideo->Draw_Rect(&color_rect, m_editor_pos_z, &darkgreen,
+      pVideo->Draw_Rect(&color_rect,
+                        m_editor_pos_z,
+                        &darkgreen,
                         rect_request.get());
       rect_request->m_filled = false;
       pRenderer->Add(std::move(rect_request));
@@ -950,10 +976,13 @@ void cParticle_Emitter::Draw(cSurface_Request* request /* = nullptr */) {
           color_rect =
               GL_rect(m_start_pos_x + m_clip_rect.m_x - pActive_Camera->m_x,
                       m_start_pos_y + m_clip_rect.m_y - pActive_Camera->m_y,
-                      m_clip_rect.m_w, m_clip_rect.m_h);
+                      m_clip_rect.m_w,
+                      m_clip_rect.m_h);
 
           rect_request = std::make_unique<cRect_Request>();
-          pVideo->Draw_Rect(&color_rect, m_editor_pos_z, &lightgrey,
+          pVideo->Draw_Rect(&color_rect,
+                            m_editor_pos_z,
+                            &lightgrey,
                             rect_request.get());
           rect_request->m_filled = false;
           rect_request->m_line_width = 2.0f;
@@ -965,7 +994,8 @@ void cParticle_Emitter::Draw(cSurface_Request* request /* = nullptr */) {
 }
 
 void cParticle_Emitter::Keep_Particles_In_Rect(
-    const GL_rect& clip_rect, ParticleClipMode mode /* = PCM_MOVE */) {
+    const GL_rect& clip_rect,
+    ParticleClipMode mode /* = PCM_MOVE */) {
   // temporary obj rect
   GL_rect obj_rect;
 
@@ -1130,7 +1160,9 @@ void cParticle_Emitter::Set_Particle_Based_On_Emitter_Pos(float val) {
   m_particle_based_on_emitter_pos = val;
 }
 
-void cParticle_Emitter::Set_Emitter_Rect(float x, float y, float w /* = 0 */,
+void cParticle_Emitter::Set_Emitter_Rect(float x,
+                                         float y,
+                                         float w /* = 0 */,
                                          float h /* = 0 */) {
   // hack: don't set x/y to 0 or the next Set_Pos call will overwrite the start position
   if (Is_Float_Equal(x, 0.0f) && Is_Float_Equal(y, 0.0f)) {
@@ -1245,22 +1277,26 @@ void cParticle_Emitter::Set_Color(
   if (m_color.red + col_rand.red > 255) {
     printf(
         "cParticle_Emitter::Set_Color random color red (%d) is too high for %s\n",
-        col_rand.red, m_image_filename.c_str());
+        col_rand.red,
+        m_image_filename.c_str());
   }
   if (m_color.green + col_rand.green > 255) {
     printf(
         "cParticle_Emitter::Set_Color random color green (%d) is too high for %s\n",
-        col_rand.green, m_image_filename.c_str());
+        col_rand.green,
+        m_image_filename.c_str());
   }
   if (m_color.blue + col_rand.blue > 255) {
     printf(
         "cParticle_Emitter::Set_Color random color blue (%d) is too high for %s\n",
-        col_rand.blue, m_image_filename.c_str());
+        col_rand.blue,
+        m_image_filename.c_str());
   }
   if (m_color.alpha + col_rand.alpha > 255) {
     printf(
         "cParticle_Emitter::Set_Color random color alpha (%d) is too high for %s\n",
-        col_rand.alpha, m_image_filename.c_str());
+        col_rand.alpha,
+        m_image_filename.c_str());
   }
 #endif
 }
@@ -1302,27 +1338,34 @@ void cParticle_Emitter::Editor_Activate(void) {
       wmgr.createWindow("TaharezLook/Editbox", "emitter_pos_z_base"));
   Editor_Add(UTF8_("Position z"),
              UTF8_("Initial depth position. Use values from 0.00011 to 0.12."),
-             editbox, 150);
+             editbox,
+             150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_pos_z, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Pos_Z_Base_Text_Changed, this));
+          &cParticle_Emitter::Editor_Pos_Z_Base_Text_Changed,
+          this));
 
   // position z rand
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_pos_z_rand"));
-  Editor_Add(UTF8_("Random"), UTF8_("Additional random value"), editbox, 150,
-             28, false);
+  Editor_Add(UTF8_("Random"),
+             UTF8_("Additional random value"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_pos_z_rand, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Pos_Z_Rand_Text_Changed, this));
+          &cParticle_Emitter::Editor_Pos_Z_Rand_Text_Changed,
+          this));
 
   // image filename
   editbox = static_cast<CEGUI::Editbox*>(
@@ -1340,7 +1383,8 @@ void cParticle_Emitter::Editor_Activate(void) {
       wmgr.createWindow("TaharezLook/Checkbox", "emitter_based_on_camera_pos"));
   Editor_Add(UTF8_("Based on camera pos."),
              UTF8_("The emitter position is based on the camera position"),
-             checkbox, 50);
+             checkbox,
+             50);
 
   checkbox->setSelected(m_emitter_based_on_camera_pos);
   checkbox->subscribeEvent(
@@ -1350,11 +1394,13 @@ void cParticle_Emitter::Editor_Activate(void) {
           this));
 
   // particle position based on emitter pos
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "emitter_particle_based_on_emitter_pos"));
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "emitter_particle_based_on_emitter_pos"));
   Editor_Add(UTF8_("Particles Based on Emitter pos."),
              UTF8_("The particle position is based on the emitter position"),
-             editbox, 150);
+             editbox,
+             150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_particle_based_on_emitter_pos, 6, false));
@@ -1368,62 +1414,77 @@ void cParticle_Emitter::Editor_Activate(void) {
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_width"));
   Editor_Add(UTF8_("Emitter width"),
-             UTF8_("Emitter width in which the particles spawn"), editbox, 150);
+             UTF8_("Emitter width in which the particles spawn"),
+             editbox,
+             150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_rect.m_w, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Emitter_Width_Text_Changed, this));
+          &cParticle_Emitter::Editor_Emitter_Width_Text_Changed,
+          this));
 
   // emitter height
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_height"));
   Editor_Add(UTF8_("Height"),
-             UTF8_("Emitter height in which the particles spawn"), editbox, 150,
-             28, false);
+             UTF8_("Emitter height in which the particles spawn"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_rect.m_h, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Emitter_Height_Text_Changed, this));
+          &cParticle_Emitter::Editor_Emitter_Height_Text_Changed,
+          this));
 
   // emitter time to live
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_time_to_live"));
   Editor_Add(UTF8_("Emitter TTL"),
-             UTF8_("Emitter time to live. Set -1 for infinite."), editbox, 150);
+             UTF8_("Emitter time to live. Set -1 for infinite."),
+             editbox,
+             150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_emitter_time_to_live, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Emitter_Time_To_Live_Text_Changed, this));
+          &cParticle_Emitter::Editor_Emitter_Time_To_Live_Text_Changed,
+          this));
 
   // emitter interval
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_interval"));
   Editor_Add(UTF8_("Emitter interval"),
              UTF8_("Time between spawning particles. Amount is the quota."),
-             editbox, 150);
+             editbox,
+             150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_emitter_iteration_interval, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Emitter_Interval_Text_Changed, this));
+          &cParticle_Emitter::Editor_Emitter_Interval_Text_Changed,
+          this));
 
   // quota
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_quota"));
   Editor_Add(UTF8_("Quota"),
-             UTF8_("The amount of particles to spawn for an interval"), editbox,
-             50, 28, false);
+             UTF8_("The amount of particles to spawn for an interval"),
+             editbox,
+             50,
+             28,
+             false);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(static_cast<int>(m_emitter_quota)));
@@ -1447,8 +1508,12 @@ void cParticle_Emitter::Editor_Activate(void) {
   // time to live rand
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_ttl_rand"));
-  Editor_Add(UTF8_("Random"), UTF8_("Additional random value"), editbox, 150,
-             28, false);
+  Editor_Add(UTF8_("Random"),
+             UTF8_("Additional random value"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_time_to_live_rand, 6, false));
@@ -1460,28 +1525,36 @@ void cParticle_Emitter::Editor_Activate(void) {
   // velocity
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_vel_base"));
-  Editor_Add(UTF8_("Velocity"), UTF8_("Initial particle velocity or speed"),
-             editbox, 150);
+  Editor_Add(UTF8_("Velocity"),
+             UTF8_("Initial particle velocity or speed"),
+             editbox,
+             150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_vel, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Velocity_Base_Text_Changed, this));
+          &cParticle_Emitter::Editor_Velocity_Base_Text_Changed,
+          this));
 
   // velocity rand
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_vel_rand"));
-  Editor_Add(UTF8_("Random"), UTF8_("Additional random value"), editbox, 150,
-             28, false);
+  Editor_Add(UTF8_("Random"),
+             UTF8_("Additional random value"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_vel_rand, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Velocity_Rand_Text_Changed, this));
+          &cParticle_Emitter::Editor_Velocity_Rand_Text_Changed,
+          this));
 
   // start rotation x
   /*editbox = static_cast<CEGUI::Editbox *>(wmgr.createWindow( "TaharezLook/Editbox", "emitter_rotation_x_base" ));
@@ -1510,20 +1583,26 @@ void cParticle_Emitter::Editor_Activate(void) {
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Rotation_Z_Base_Text_Changed, this));
+          &cParticle_Emitter::Editor_Rotation_Z_Base_Text_Changed,
+          this));
 
   // start direction is added to the z rotation
-  checkbox = static_cast<CEGUI::Checkbox*>(wmgr.createWindow(
-      "TaharezLook/Checkbox", "emitter_start_rot_z_uses_direction"));
+  checkbox = static_cast<CEGUI::Checkbox*>(
+      wmgr.createWindow("TaharezLook/Checkbox",
+                        "emitter_start_rot_z_uses_direction"));
   Editor_Add(UTF8_("Add direction"),
-             UTF8_("Start direction is added to the z rotation"), checkbox, 50,
-             28, false);
+             UTF8_("Start direction is added to the z rotation"),
+             checkbox,
+             50,
+             28,
+             false);
 
   checkbox->setSelected(m_start_rot_z_uses_direction);
   checkbox->subscribeEvent(
       CEGUI::Checkbox::EventCheckStateChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Start_Rot_Z_Uses_Direction_Changed, this));
+          &cParticle_Emitter::Editor_Start_Rot_Z_Uses_Direction_Changed,
+          this));
 
   // constant rotation x
   /*editbox = static_cast<CEGUI::Editbox *>(wmgr.createWindow( "TaharezLook/Editbox", "emitter_const_rotation_x_base" ));
@@ -1558,35 +1637,47 @@ void cParticle_Emitter::Editor_Activate(void) {
 	editbox->subscribeEvent( CEGUI::Editbox::EventTextChanged, CEGUI::Event::Subscriber( &cParticle_Emitter::Editor_Const_Rotation_Y_Rand_Text_Changed, this ) );
 	*/
   // constant rotation z
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "emitter_const_rotation_z_base"));
-  Editor_Add(UTF8_("Const. rotation z"), UTF8_("Initial constant rotation z"),
-             editbox, 150);
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "emitter_const_rotation_z_base"));
+  Editor_Add(UTF8_("Const. rotation z"),
+             UTF8_("Initial constant rotation z"),
+             editbox,
+             150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_const_rot_z, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Const_Rotation_Z_Base_Text_Changed, this));
+          &cParticle_Emitter::Editor_Const_Rotation_Z_Base_Text_Changed,
+          this));
 
   // constant rotation z rand
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "emitter_const_rotation_z_rand"));
-  Editor_Add(UTF8_("Random"), UTF8_("Additional random value"), editbox, 150,
-             28, false);
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "emitter_const_rotation_z_rand"));
+  Editor_Add(UTF8_("Random"),
+             UTF8_("Additional random value"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_const_rot_z_rand, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Const_Rotation_Z_Rand_Text_Changed, this));
+          &cParticle_Emitter::Editor_Const_Rotation_Z_Rand_Text_Changed,
+          this));
 
   // direction
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_direction_base"));
-  Editor_Add(UTF8_("Direction"), UTF8_("Initial direction/angle"), editbox,
+  Editor_Add(UTF8_("Direction"),
+             UTF8_("Initial direction/angle"),
+             editbox,
              150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
@@ -1594,20 +1685,26 @@ void cParticle_Emitter::Editor_Activate(void) {
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Direction_Base_Text_Changed, this));
+          &cParticle_Emitter::Editor_Direction_Base_Text_Changed,
+          this));
 
   // direction rand
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_direction_rand"));
-  Editor_Add(UTF8_("Random"), UTF8_("Additional random value"), editbox, 150,
-             28, false);
+  Editor_Add(UTF8_("Random"),
+             UTF8_("Additional random value"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_angle_range, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Direction_Rand_Text_Changed, this));
+          &cParticle_Emitter::Editor_Direction_Rand_Text_Changed,
+          this));
 
   // scale
   editbox = static_cast<CEGUI::Editbox*>(
@@ -1619,25 +1716,33 @@ void cParticle_Emitter::Editor_Activate(void) {
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Scale_Base_Text_Changed, this));
+          &cParticle_Emitter::Editor_Scale_Base_Text_Changed,
+          this));
 
   // scale rand
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_scale_rand"));
-  Editor_Add(UTF8_("Random"), UTF8_("Additional random value"), editbox, 150,
-             28, false);
+  Editor_Add(UTF8_("Random"),
+             UTF8_("Additional random value"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_size_scale_rand, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Scale_Rand_Text_Changed, this));
+          &cParticle_Emitter::Editor_Scale_Rand_Text_Changed,
+          this));
 
   // horizontal gravity
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_hor_gravity_base"));
-  Editor_Add(UTF8_("Hor gravity"), UTF8_("Initial horizontal gravity"), editbox,
+  Editor_Add(UTF8_("Hor gravity"),
+             UTF8_("Initial horizontal gravity"),
+             editbox,
              150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
@@ -1651,8 +1756,12 @@ void cParticle_Emitter::Editor_Activate(void) {
   // horizontal gravity rand
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_hor_gravity_rand"));
-  Editor_Add(UTF8_("Random"), UTF8_("Additional random value"), editbox, 150,
-             28, false);
+  Editor_Add(UTF8_("Random"),
+             UTF8_("Additional random value"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_gravity_x_rand, 6, false));
@@ -1665,7 +1774,9 @@ void cParticle_Emitter::Editor_Activate(void) {
   // vertical gravity
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_ver_gravity_base"));
-  Editor_Add(UTF8_("Ver gravity"), UTF8_("Initial vertical gravity"), editbox,
+  Editor_Add(UTF8_("Ver gravity"),
+             UTF8_("Initial vertical gravity"),
+             editbox,
              150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
@@ -1673,79 +1784,103 @@ void cParticle_Emitter::Editor_Activate(void) {
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Vertical_Gravity_Base_Text_Changed, this));
+          &cParticle_Emitter::Editor_Vertical_Gravity_Base_Text_Changed,
+          this));
 
   // vertical gravity rand
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_ver_gravity_rand"));
-  Editor_Add(UTF8_("Random"), UTF8_("Additional random value"), editbox, 150,
-             28, false);
+  Editor_Add(UTF8_("Random"),
+             UTF8_("Additional random value"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_gravity_y_rand, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Vertical_Gravity_Rand_Text_Changed, this));
+          &cParticle_Emitter::Editor_Vertical_Gravity_Rand_Text_Changed,
+          this));
 
   // clip rect x
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_clip_rect_x"));
-  Editor_Add(UTF8_("Clip rect x"), UTF8_("Clipping rectangle position x"),
-             editbox, 150);
+  Editor_Add(UTF8_("Clip rect x"),
+             UTF8_("Clipping rectangle position x"),
+             editbox,
+             150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_clip_rect.m_x, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Clip_Rect_X_Text_Changed, this));
+          &cParticle_Emitter::Editor_Clip_Rect_X_Text_Changed,
+          this));
 
   // clip rect w
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_clip_rect_w"));
-  Editor_Add(UTF8_("Width"), UTF8_("Clipping rectangle width"), editbox, 150,
-             28, false);
+  Editor_Add(UTF8_("Width"),
+             UTF8_("Clipping rectangle width"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_clip_rect.m_w, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Clip_Rect_W_Text_Changed, this));
+          &cParticle_Emitter::Editor_Clip_Rect_W_Text_Changed,
+          this));
 
   // clip rect y
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_clip_rect_y"));
-  Editor_Add(UTF8_("Clip rect y"), UTF8_("Clipping rectangle position y"),
-             editbox, 150);
+  Editor_Add(UTF8_("Clip rect y"),
+             UTF8_("Clipping rectangle position y"),
+             editbox,
+             150);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_clip_rect.m_y, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Clip_Rect_Y_Text_Changed, this));
+          &cParticle_Emitter::Editor_Clip_Rect_Y_Text_Changed,
+          this));
 
   // clip rect h
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "emitter_clip_rect_h"));
-  Editor_Add(UTF8_("Height"), UTF8_("Clipping rectangle height"), editbox, 150,
-             28, false);
+  Editor_Add(UTF8_("Height"),
+             UTF8_("Clipping rectangle height"),
+             editbox,
+             150,
+             28,
+             false);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_clip_rect.m_h, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cParticle_Emitter::Editor_Clip_Rect_H_Text_Changed, this));
+          &cParticle_Emitter::Editor_Clip_Rect_H_Text_Changed,
+          this));
 
   // clip mode
   CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "emitter_clip_mode"));
   Editor_Add(UTF8_("Clip mode"),
-             UTF8_("Clipping mode if particle is out the rectangle"), combobox,
-             100, 105);
+             UTF8_("Clipping mode if particle is out the rectangle"),
+             combobox,
+             100,
+             105);
 
   combobox->addItem(new CEGUI::ListboxTextItem("move"));
   combobox->addItem(new CEGUI::ListboxTextItem("reverse"));
@@ -1840,7 +1975,9 @@ bool cParticle_Emitter::Editor_Emitter_Width_Text_Changed(
   std::string const str_text =
       static_cast<CEGUI::Editbox*>(windowEventArgs.window)->getText().c_str();
 
-  Set_Emitter_Rect(m_start_pos_x, m_start_pos_y, string_to_float(str_text),
+  Set_Emitter_Rect(m_start_pos_x,
+                   m_start_pos_y,
+                   string_to_float(str_text),
                    m_start_rect.m_h);
   Pre_Update();
 
@@ -1854,7 +1991,9 @@ bool cParticle_Emitter::Editor_Emitter_Height_Text_Changed(
   std::string const str_text =
       static_cast<CEGUI::Editbox*>(windowEventArgs.window)->getText().c_str();
 
-  Set_Emitter_Rect(m_start_pos_x, m_start_pos_y, m_start_rect.m_w,
+  Set_Emitter_Rect(m_start_pos_x,
+                   m_start_pos_y,
+                   m_start_rect.m_w,
                    string_to_float(str_text));
   Pre_Update();
 
@@ -2193,7 +2332,9 @@ bool cParticle_Emitter::Editor_Clip_Rect_X_Text_Changed(
   std::string const str_text =
       static_cast<CEGUI::Editbox*>(windowEventArgs.window)->getText().c_str();
 
-  Set_Clip_Rect(string_to_float(str_text), m_clip_rect.m_y, m_clip_rect.m_w,
+  Set_Clip_Rect(string_to_float(str_text),
+                m_clip_rect.m_y,
+                m_clip_rect.m_w,
                 m_clip_rect.m_h);
   Pre_Update();
 
@@ -2207,7 +2348,9 @@ bool cParticle_Emitter::Editor_Clip_Rect_Y_Text_Changed(
   std::string const str_text =
       static_cast<CEGUI::Editbox*>(windowEventArgs.window)->getText().c_str();
 
-  Set_Clip_Rect(m_clip_rect.m_x, string_to_float(str_text), m_clip_rect.m_w,
+  Set_Clip_Rect(m_clip_rect.m_x,
+                string_to_float(str_text),
+                m_clip_rect.m_w,
                 m_clip_rect.m_h);
   Pre_Update();
 
@@ -2221,7 +2364,9 @@ bool cParticle_Emitter::Editor_Clip_Rect_W_Text_Changed(
   std::string const str_text =
       static_cast<CEGUI::Editbox*>(windowEventArgs.window)->getText().c_str();
 
-  Set_Clip_Rect(m_clip_rect.m_x, m_clip_rect.m_y, string_to_float(str_text),
+  Set_Clip_Rect(m_clip_rect.m_x,
+                m_clip_rect.m_y,
+                string_to_float(str_text),
                 m_clip_rect.m_h);
   Pre_Update();
 
@@ -2235,7 +2380,9 @@ bool cParticle_Emitter::Editor_Clip_Rect_H_Text_Changed(
   std::string const str_text =
       static_cast<CEGUI::Editbox*>(windowEventArgs.window)->getText().c_str();
 
-  Set_Clip_Rect(m_clip_rect.m_x, m_clip_rect.m_y, m_clip_rect.m_w,
+  Set_Clip_Rect(m_clip_rect.m_x,
+                m_clip_rect.m_y,
+                m_clip_rect.m_w,
                 string_to_float(str_text));
   Pre_Update();
 

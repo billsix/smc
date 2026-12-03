@@ -81,15 +81,18 @@ void cPath_State::Save_To_Savegame(cSave_Level_Object* save_object) {
 
   // current segment
   save_object->m_properties.emplace_back(
-      "current_segment", int_to_string(static_cast<int>(m_current_segment)));
+      "current_segment",
+      int_to_string(static_cast<int>(m_current_segment)));
 
   // current segment position
   save_object->m_properties.emplace_back(
-      "current_segment_pos", float_to_string(m_current_segment_pos));
+      "current_segment_pos",
+      float_to_string(m_current_segment_pos));
 
   // forward
   save_object->m_properties.emplace_back(
-      "forward", int_to_string(static_cast<int>(m_forward)));
+      "forward",
+      int_to_string(static_cast<int>(m_forward)));
 }
 
 void cPath_State::Set_Sprite_Manager(cSprite_Store* sprite_manager) {
@@ -103,7 +106,10 @@ void cPath_State::Draw(void) {
 
   pVideo->Draw_Rect(m_path->m_col_rect.m_x + m_pos_x - 4 - pActive_Camera->m_x,
                     m_path->m_col_rect.m_y + m_pos_y - 4 - pActive_Camera->m_y,
-                    8, 8, m_path->m_editor_pos_z + 0.00002f, &orange);
+                    8,
+                    8,
+                    m_path->m_editor_pos_z + 0.00002f,
+                    &orange);
 }
 
 cPath* cPath_State::Get_Path_Object(const std::string& identifier) {
@@ -433,7 +439,8 @@ void cPath::Load_From_XML(CEGUI::XMLAttributes& attributes) {
 
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // identifier
   Set_Identifier(attributes.getValueAsString("identifier").c_str());
   // show line
@@ -502,9 +509,11 @@ std::unique_ptr<cSave_Level_Object> cPath::Save_To_Savegame(void) {
   // default values
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
-      "posx", int_to_string(static_cast<int>(m_start_pos_x)));
+      "posx",
+      int_to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
-      "posy", int_to_string(static_cast<int>(m_start_pos_y)));
+      "posy",
+      int_to_string(static_cast<int>(m_start_pos_y)));
 
   return save_object;
 }
@@ -584,7 +593,8 @@ void cPath::Remove_Link(cPath_State* path_state) {
   }
 
   // get iterator
-  auto itr = std::find(m_linked_path_states.begin(), m_linked_path_states.end(),
+  auto itr = std::find(m_linked_path_states.begin(),
+                       m_linked_path_states.end(),
                        path_state);
 
   // if available
@@ -616,8 +626,11 @@ void cPath::Draw(cSurface_Request* request /* = nullptr */) {
   // doesn’t belong to the real path.
   if (!m_show_line || editor_enabled || game_debug)
     pVideo->Draw_Rect(m_col_rect.m_x - pActive_Camera->m_x,
-                      m_col_rect.m_y - pActive_Camera->m_y, m_col_rect.m_w,
-                      m_col_rect.m_h, m_editor_pos_z, &m_editor_color);
+                      m_col_rect.m_y - pActive_Camera->m_y,
+                      m_col_rect.m_w,
+                      m_col_rect.m_h,
+                      m_editor_pos_z,
+                      &m_editor_color);
 
   // draw segments
   int count = 0;
@@ -636,7 +649,8 @@ void cPath::Draw(cSurface_Request* request /* = nullptr */) {
                       m_col_rect.m_y + obj.m_y1 - pActive_Camera->m_y,
                       m_col_rect.m_x + obj.m_x2 - pActive_Camera->m_x,
                       m_col_rect.m_y + obj.m_y2 - pActive_Camera->m_y,
-                      m_editor_pos_z + 0.00001f, &line_color,
+                      m_editor_pos_z + 0.00001f,
+                      &line_color,
                       line_request.get());
     line_request->m_line_width = 2;
     // add request
@@ -672,7 +686,8 @@ void cPath::Editor_Activate(void) {
       UTF8_("Identifier"),
       UTF8_(
           "Identifier name of the Path. This is needed for objects that can link to this."),
-      editbox, 150);
+      editbox,
+      150);
 
   editbox->setText(m_identifier.c_str());
   editbox->subscribeEvent(
@@ -684,7 +699,9 @@ void cPath::Editor_Activate(void) {
       wmgr.createWindow("TaharezLook/Combobox", "path_show_line"));
   Editor_Add(UTF8_("Show Line"),
              UTF8_("Wether or not to show the path's moving line ingame."),
-             combobox_line, 100, 105);
+             combobox_line,
+             100,
+             105);
 
   combobox_line->addItem(new CEGUI::ListboxTextItem("show"));
   combobox_line->addItem(new CEGUI::ListboxTextItem("hide"));
@@ -705,7 +722,9 @@ void cPath::Editor_Activate(void) {
       UTF8_("Move Type"),
       UTF8_(
           "Movement type. Mirror moves forth and back and rewind starts from the beginning again."),
-      combobox, 100, 105);
+      combobox,
+      100,
+      105);
 
   combobox->addItem(new CEGUI::ListboxTextItem("mirror"));
   combobox->addItem(new CEGUI::ListboxTextItem("rewind"));
@@ -723,8 +742,11 @@ void cPath::Editor_Activate(void) {
   // selected segment
   combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "path_selected_segment"));
-  Editor_Add(UTF8_("Segment"), UTF8_("Select the Segment to edit."), combobox,
-             100, 105);
+  Editor_Add(UTF8_("Segment"),
+             UTF8_("Select the Segment to edit."),
+             combobox,
+             100,
+             105);
 
   for (unsigned int count = 0; count < m_segments.size(); count++) {
     combobox->addItem(
@@ -740,8 +762,12 @@ void cPath::Editor_Activate(void) {
   // button add
   CEGUI::PushButton* pushbutton = static_cast<CEGUI::PushButton*>(
       wmgr.createWindow("TaharezLook/Button", "path_segment_add"));
-  Editor_Add("-", UTF8_("Add a Segment after the selected one."), pushbutton,
-             60, 28, false);
+  Editor_Add("-",
+             UTF8_("Add a Segment after the selected one."),
+             pushbutton,
+             60,
+             28,
+             false);
 
   pushbutton->setText(UTF8_("Add"));
   pushbutton->subscribeEvent(
@@ -752,7 +778,11 @@ void cPath::Editor_Activate(void) {
   // button delete
   pushbutton = static_cast<CEGUI::PushButton*>(
       wmgr.createWindow("TaharezLook/Button", "path_segment_delete"));
-  Editor_Add("-", UTF8_("Delete the selected Segment."), pushbutton, 70, 28,
+  Editor_Add("-",
+             UTF8_("Delete the selected Segment."),
+             pushbutton,
+             70,
+             28,
              false);
 
   pushbutton->setText(UTF8_("Delete"));
@@ -921,7 +951,9 @@ bool cPath::Editor_Selected_Segment_Select(const CEGUI::EventArgs& event) {
 
 bool cPath::Editor_Button_Add_Segment_Clicked(const CEGUI::EventArgs& event) {
   cPath_Segment new_segment = m_segments[m_editor_selected_segment];
-  new_segment.Set_Pos(new_segment.m_x2, new_segment.m_y2, new_segment.m_x2 + 20,
+  new_segment.Set_Pos(new_segment.m_x2,
+                      new_segment.m_y2,
+                      new_segment.m_x2 + 20,
                       new_segment.m_y2 - 20);
   m_segments.insert(m_segments.begin() + m_editor_selected_segment + 1,
                     new_segment);

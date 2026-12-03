@@ -75,7 +75,8 @@ class cSprite_Store {
 	 * check_pos : if set to 1 the normal position must be the same
 	 * if 2 return object also if found on the normal position
 	*/
-  cSprite* Get_from_Position(int start_pos_x, int start_pos_y,
+  cSprite* Get_from_Position(int start_pos_x,
+                             int start_pos_y,
                              const SpriteType type = TYPE_UNDEFINED,
                              int check_pos = 0) const;
 
@@ -83,13 +84,15 @@ class cSprite_Store {
 	 * editor_sort : if set sorts from editor z pos
 	 * with_player : include player
 	*/
-  void Get_Objects_sorted(cSprite_List& new_objects, bool editor_sort = false,
+  void Get_Objects_sorted(cSprite_List& new_objects,
+                          bool editor_sort = false,
                           bool with_player = false) const;
   /* Get objects colliding with the given rectangle
 	 * with_player : include player in check
 	 * exclude_sprite : exclude the given sprite from check
 	*/
-  void Get_Colliding_Objects(cSprite_List& col_objects, const GL_rect& rect,
+  void Get_Colliding_Objects(cSprite_List& col_objects,
+                             const GL_rect& rect,
                              bool with_player = false,
                              const cSprite* exclude_sprite = nullptr) const;
 

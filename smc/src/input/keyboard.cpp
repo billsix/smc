@@ -185,7 +185,8 @@ bool cKeyboard::Key_Down(SDLKey key) {
   if (key == SDLK_F6) {
     float const fixed_speedfactor = string_to_float(
         Box_Text_Input(float_to_string(pFramerate->m_force_speed_factor, 2),
-                       "Set Fixed Speedfactor", true));
+                       "Set Fixed Speedfactor",
+                       true));
 
     // disable
     if (Is_Float_Equal(fixed_speedfactor, 0.0f)) {

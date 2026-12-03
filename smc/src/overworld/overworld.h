@@ -226,8 +226,11 @@ class cOverworld : public CEGUI::XMLHandler {
  * overworld : the parent overworld
 */
 [[nodiscard]] std::unique_ptr<cSprite> Create_World_Object_From_XML(
-    const CEGUI::String& element, CEGUI::XMLAttributes& attributes,
-    int engine_version, cSprite_Store* sprite_manager, cOverworld* overworld);
+    const CEGUI::String& element,
+    CEGUI::XMLAttributes& attributes,
+    int engine_version,
+    cSprite_Store* sprite_manager,
+    cOverworld* overworld);
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */
 

@@ -21,8 +21,10 @@ namespace SMC {
 
 /* *** *** *** *** *** *** *** GL_Vector *** *** *** *** *** *** *** *** *** *** */
 
-GL_Vector::GL_Vector(float pos_x /* = 0 */, float pos_y /* = 0 */,
-                     float pos_z /* = 0 */, float pos_w /* = 1 */) {
+GL_Vector::GL_Vector(float pos_x /* = 0 */,
+                     float pos_y /* = 0 */,
+                     float pos_z /* = 0 */,
+                     float pos_w /* = 1 */) {
   x = pos_x;
   y = pos_y;
   z = pos_z;

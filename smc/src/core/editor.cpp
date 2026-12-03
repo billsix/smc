@@ -134,7 +134,8 @@ void cEditor_Item_Object::Init(std::unique_ptr<cSprite> sprite) {
 
   // create CEGUI link
   cEditor_CEGUI_Texture* texture = new cEditor_CEGUI_Texture(
-      *pGuiRenderer, sprite_obj->m_start_image->m_image,
+      *pGuiRenderer,
+      sprite_obj->m_start_image->m_image,
       CEGUI::Size(sprite_obj->m_start_image->m_tex_w,
                   sprite_obj->m_start_image->m_tex_h));
   CEGUI::String const imageset_name =
@@ -142,7 +143,9 @@ void cEditor_Item_Object::Init(std::unique_ptr<cSprite> sprite) {
       CEGUI::PropertyHelper::uintToString(m_parent->getItemCount());
   m_image =
       &CEGUI::ImagesetManager::getSingleton().create(imageset_name, *texture);
-  m_image->defineImage("default", CEGUI::Point(0, 0), texture->getSize(),
+  m_image->defineImage("default",
+                       CEGUI::Point(0, 0),
+                       texture->getSize(),
                        CEGUI::Point(0, 0));
 }
 
@@ -158,21 +161,24 @@ CEGUI::Size cEditor_Item_Object::getPixelSize(void) const {
 }
 
 void cEditor_Item_Object::draw(CEGUI::GeometryBuffer& buffer,
-                               const CEGUI::Rect& targetRect, float alpha,
+                               const CEGUI::Rect& targetRect,
+                               float alpha,
                                const CEGUI::Rect* clipper) const {
   // image
   if (m_image && pPreferences->m_editor_show_item_images) {
     m_image->draw(
         buffer,
         CEGUI::Rect(CEGUI::Point(0, 0), m_image->getTexture()->getSize()),
-        CEGUI::Rect(targetRect.d_left + 15, targetRect.d_top + 22,
+        CEGUI::Rect(targetRect.d_left + 15,
+                    targetRect.d_top + 22,
                     targetRect.d_left + 15 +
                         (sprite_obj->m_start_image->m_start_w * preview_scale *
                          global_upscalex),
                     targetRect.d_top + 22 +
                         (sprite_obj->m_start_image->m_start_h * preview_scale *
                          global_upscaley)),
-        clipper, CEGUI::ColourRect(CEGUI::colour(1.0f, 1.0f, 1.0f, alpha)),
+        clipper,
+        CEGUI::ColourRect(CEGUI::colour(1.0f, 1.0f, 1.0f, alpha)),
         CEGUI::TopLeftToBottomRight);
   }
   // name text
@@ -265,8 +271,10 @@ void cEditor::Init(void) {
   }
   // Parse Items
   CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-      *this, m_items_filename.c_str(),
-      DATA_DIR "/" GAME_SCHEMA_DIR "/Editor_Items.xsd", "");
+      *this,
+      m_items_filename.c_str(),
+      DATA_DIR "/" GAME_SCHEMA_DIR "/Editor_Items.xsd",
+      "");
 
   // Get all image items
   Load_Image_Items(DATA_DIR "/" GAME_PIXMAPS_DIR);
@@ -279,8 +287,10 @@ void cEditor::Init(void) {
   }
   // Parse Menu
   CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-      *this, m_menu_filename.c_str(),
-      DATA_DIR "/" GAME_SCHEMA_DIR "/Editor_Menu.xsd", "");
+      *this,
+      m_menu_filename.c_str(),
+      DATA_DIR "/" GAME_SCHEMA_DIR "/Editor_Menu.xsd",
+      "");
 }
 
 void cEditor::Unload(void) {
@@ -462,9 +472,12 @@ void cEditor::Draw(void) {
     }
 
     color = Color(static_cast<Uint8>(0), 0, 100, 192);
-    pVideo->Draw_Line(start_x, -pActive_Camera->m_y,
-                      static_cast<float>(game_res_w), -pActive_Camera->m_y,
-                      0.124f, &color);
+    pVideo->Draw_Line(start_x,
+                      -pActive_Camera->m_y,
+                      static_cast<float>(game_res_w),
+                      -pActive_Camera->m_y,
+                      0.124f,
+                      &color);
   }
   // Camera limit top line
   if (camera_bottom >
@@ -485,7 +498,8 @@ void cEditor::Draw(void) {
         static_cast<float>(game_res_w),
         pActive_Camera->m_limit_rect.m_y + pActive_Camera->m_limit_rect.m_h -
             pActive_Camera->m_y,
-        0.124f, &color);
+        0.124f,
+        &color);
   }
 
   // Camera limit left line
@@ -499,7 +513,11 @@ void cEditor::Draw(void) {
 
     color = Color(static_cast<Uint8>(0), 100, 0, 192);
     pVideo->Draw_Line(pActive_Camera->m_limit_rect.m_x - pActive_Camera->m_x,
-                      start_y, -pActive_Camera->m_x, 0, 0.124f, &color);
+                      start_y,
+                      -pActive_Camera->m_x,
+                      0,
+                      0.124f,
+                      &color);
   }
   // Camera limit right line
   if (camera_left <
@@ -519,7 +537,9 @@ void cEditor::Draw(void) {
         start_y,
         pActive_Camera->m_limit_rect.m_x + pActive_Camera->m_limit_rect.m_w -
             pActive_Camera->m_x,
-        0, 0.124f, &color);
+        0,
+        0.124f,
+        &color);
   }
 }
 
@@ -562,19 +582,23 @@ void cEditor::Process_Input(void) {
   }
   if (pKeyboard->m_keys[SDLK_UP] || pJoystick->m_up) {
     if (pKeyboard->Is_Shift_Down()) {
-      pActive_Camera->Move(0.0f, -(m_camera_speed * pFramerate->m_speed_factor *
-                                   3 * pPreferences->m_scroll_speed));
+      pActive_Camera->Move(0.0f,
+                           -(m_camera_speed * pFramerate->m_speed_factor * 3 *
+                             pPreferences->m_scroll_speed));
     } else {
-      pActive_Camera->Move(0.0f, -(m_camera_speed * pFramerate->m_speed_factor *
-                                   pPreferences->m_scroll_speed));
+      pActive_Camera->Move(0.0f,
+                           -(m_camera_speed * pFramerate->m_speed_factor *
+                             pPreferences->m_scroll_speed));
     }
   } else if (pKeyboard->m_keys[SDLK_DOWN] || pJoystick->m_down) {
     if (pKeyboard->Is_Shift_Down()) {
-      pActive_Camera->Move(0.0f, m_camera_speed * pFramerate->m_speed_factor *
-                                     3 * pPreferences->m_scroll_speed);
+      pActive_Camera->Move(0.0f,
+                           m_camera_speed * pFramerate->m_speed_factor * 3 *
+                               pPreferences->m_scroll_speed);
     } else {
-      pActive_Camera->Move(0.0f, m_camera_speed * pFramerate->m_speed_factor *
-                                     pPreferences->m_scroll_speed);
+      pActive_Camera->Move(0.0f,
+                           m_camera_speed * pFramerate->m_speed_factor *
+                               pPreferences->m_scroll_speed);
     }
   }
 }
@@ -627,7 +651,8 @@ bool cEditor::Key_Down(SDLKey key) {
     } else {
       CEGUI::FrameWindow* window_help = static_cast<CEGUI::FrameWindow*>(
           CEGUI::WindowManager::getSingleton().createWindow(
-              "TaharezLook/FrameWindow", "editor_help_window"));
+              "TaharezLook/FrameWindow",
+              "editor_help_window"));
       window_help->setPosition(CEGUI::UVector2(
           CEGUI::UDim(0, (game_res_w * 0.1f) * global_upscalex),
           CEGUI::UDim(0, (game_res_h * 0.1f) * global_upscalex)));
@@ -641,7 +666,8 @@ bool cEditor::Key_Down(SDLKey key) {
 
       CEGUI::Window* text_help =
           CEGUI::WindowManager::getSingleton().createWindow(
-              "TaharezLook/StaticText", "editor_help_text");
+              "TaharezLook/StaticText",
+              "editor_help_text");
       text_help->setPosition(
           CEGUI::UVector2(CEGUI::UDim(0.00f, 0.0f), CEGUI::UDim(0.00f, 0.0f)));
       text_help->setSize(
@@ -720,10 +746,12 @@ bool cEditor::Key_Down(SDLKey key) {
   else if (key == SDLK_g && pKeyboard->Is_Ctrl_Down()) {
     int const pos_x = string_to_int(
         Box_Text_Input(int_to_string(static_cast<int>(pActive_Camera->m_x)),
-                       "Position X", true));
+                       "Position X",
+                       true));
     int const pos_y = string_to_int(
         Box_Text_Input(int_to_string(static_cast<int>(pActive_Camera->m_y)),
-                       "Position Y", true));
+                       "Position Y",
+                       true));
 
     pActive_Camera->Set_Pos(static_cast<float>(pos_x),
                             static_cast<float>(pos_y));
@@ -827,7 +855,8 @@ bool cEditor::Key_Down(SDLKey key) {
     pMouseCursor->Clear_Copy_Objects();
 
     for (auto itr = pMouseCursor->m_selected_objects.begin();
-         itr != pMouseCursor->m_selected_objects.end(); ++itr) {
+         itr != pMouseCursor->m_selected_objects.end();
+         ++itr) {
       cSelectedObject const* sel_obj = itr->get();
 
       pMouseCursor->Add_Copy_Object(sel_obj->m_obj);
@@ -840,7 +869,8 @@ bool cEditor::Key_Down(SDLKey key) {
     pMouseCursor->Clear_Copy_Objects();
 
     for (auto itr = pMouseCursor->m_selected_objects.begin();
-         itr != pMouseCursor->m_selected_objects.end(); ++itr) {
+         itr != pMouseCursor->m_selected_objects.end();
+         ++itr) {
       cSelectedObject const* sel_obj = itr->get();
 
       pMouseCursor->Add_Copy_Object(sel_obj->m_obj);
@@ -960,7 +990,8 @@ void cEditor::Set_Sprite_Manager(cSprite_Store* sprite_manager) {
 }
 
 void cEditor::Add_Menu_Object(
-    const std::string& name, std::string tags,
+    const std::string& name,
+    std::string tags,
     CEGUI::colour normal_color /* = CEGUI::colour( 1, 1, 1 ) */) {
   // Create Menu Object
   cEditor_Menu_Object* new_menu = new cEditor_Menu_Object(name);
@@ -979,7 +1010,8 @@ void cEditor::Add_Menu_Object(
     tags.erase(0, 6);
 
     // header color rect
-    new_menu->setTextColours(normal_color, normal_color,
+    new_menu->setTextColours(normal_color,
+                             normal_color,
                              CEGUI::colour(0.5f, 0.5f, 0.5f),
                              CEGUI::colour(0.5f, 0.5f, 0.5f));
     // not selectable
@@ -1341,7 +1373,8 @@ cSprite_List cEditor::Copy_Direction(const cSprite_List& objects,
   return new_objects;
 }
 
-cSprite* cEditor::Copy_Direction(const cSprite* obj, const ObjectDirection dir,
+cSprite* cEditor::Copy_Direction(const cSprite* obj,
+                                 const ObjectDirection dir,
                                  int offset /* = 0 */) const {
   float w = 0.0f;
   float h = 0.0f;
@@ -1377,7 +1410,8 @@ cSprite* cEditor::Copy_Direction(const cSprite* obj, const ObjectDirection dir,
     pActive_Camera->Move(w, h);
   }
 
-  return pMouseCursor->Copy(obj, obj->m_start_pos_x + w,
+  return pMouseCursor->Copy(obj,
+                            obj->m_start_pos_x + w,
                             obj->m_start_pos_y + h);
 }
 
@@ -1479,7 +1513,8 @@ void cEditor::Replace_Sprites(void) {
 
   std::string const image_filename = Box_Text_Input(
       pMouseCursor->m_selected_objects[0]->m_obj->m_start_image->m_filename,
-      _("Change selected Sprite(s) image to"), false);
+      _("Change selected Sprite(s) image to"),
+      false);
 
   // aborted/invalid
   if (image_filename.empty()) {
@@ -1502,7 +1537,8 @@ void cEditor::Replace_Sprites(void) {
   }
 }
 
-bool cEditor::Is_Tag_Available(const std::string& str, const std::string& tag,
+bool cEditor::Is_Tag_Available(const std::string& str,
+                               const std::string& tag,
                                unsigned int search_pos /* = 0 */) {
   // found tag position
   std::string::size_type const pos = str.find(tag, search_pos);
@@ -1598,7 +1634,8 @@ void cEditor::Handle_Menu(const CEGUI::XMLAttributes& attributes) {
   std::string const name = m_xml_attributes.getValueAsString("name").c_str();
   std::string const tags = m_xml_attributes.getValueAsString("tags").c_str();
 
-  Add_Menu_Object(name, tags,
+  Add_Menu_Object(name,
+                  tags,
                   CEGUI::PropertyHelper::stringToColour(
                       m_xml_attributes.getValueAsString("color", "FFFFFFFF")));
 }

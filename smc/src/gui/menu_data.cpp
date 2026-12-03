@@ -196,7 +196,8 @@ void cMenu_Main::Init(void) {
   m_menu_pos_y += 60;
   temp_item = pMenuCore->Auto_Menu("quit.png", "", m_menu_pos_y, true);
   temp_item->m_image_menu.Set_Pos(
-      temp_item->m_pos_x + temp_item->m_col_rect.m_w + 16, temp_item->m_pos_y);
+      temp_item->m_pos_x + temp_item->m_col_rect.m_w + 16,
+      temp_item->m_pos_y);
   pMenuCore->m_handler.Add_Menu_Item(std::move(temp_item));
 
   if (m_exit_to_gamemode == MODE_NOTHING) {
@@ -233,10 +234,11 @@ void cMenu_Main::Init_GUI(void) {
   CEGUI::Window* text_version =
       CEGUI::WindowManager::getSingleton().getWindow("text_version");
   text_version->setProperty(
-      "Text", UTF8_("Version ") +
-                  CEGUI::PropertyHelper::intToString(SMC_VERSION_MAJOR) + "." +
-                  CEGUI::PropertyHelper::intToString(SMC_VERSION_MINOR) + "." +
-                  CEGUI::PropertyHelper::intToString(SMC_VERSION_PATCH));
+      "Text",
+      UTF8_("Version ") +
+          CEGUI::PropertyHelper::intToString(SMC_VERSION_MAJOR) + "." +
+          CEGUI::PropertyHelper::intToString(SMC_VERSION_MINOR) + "." +
+          CEGUI::PropertyHelper::intToString(SMC_VERSION_PATCH));
 
   // if in a level/world
   if (m_exit_to_gamemode != MODE_NOTHING) {
@@ -370,9 +372,10 @@ void cMenu_Start::Init_GUI(void) {
     // is in both
     else if (campaign->m_user == 2) {
       // mix colors
-      item->setTextColours(
-          CEGUI::colour(0.8f, 1, 0.6f), CEGUI::colour(0.8f, 1, 0.6f),
-          CEGUI::colour(1, 0.8f, 0.6f), CEGUI::colour(1, 0.8f, 0.6f));
+      item->setTextColours(CEGUI::colour(0.8f, 1, 0.6f),
+                           CEGUI::colour(0.8f, 1, 0.6f),
+                           CEGUI::colour(1, 0.8f, 0.6f),
+                           CEGUI::colour(1, 0.8f, 0.6f));
     }
 
     item->setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
@@ -427,9 +430,10 @@ void cMenu_Start::Init_GUI(void) {
     // is in both
     else if (world->m_user == 2) {
       // mix colors
-      item->setTextColours(
-          CEGUI::colour(0.8f, 1, 0.6f), CEGUI::colour(0.8f, 1, 0.6f),
-          CEGUI::colour(1, 0.8f, 0.6f), CEGUI::colour(1, 0.8f, 0.6f));
+      item->setTextColours(CEGUI::colour(0.8f, 1, 0.6f),
+                           CEGUI::colour(0.8f, 1, 0.6f),
+                           CEGUI::colour(1, 0.8f, 0.6f),
+                           CEGUI::colour(1, 0.8f, 0.6f));
     }
 
     item->setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
@@ -702,12 +706,14 @@ void cMenu_Start::Load_Campaign(std::string name) {
 
     Game_Action_Data_Start.add("music_fadeout", "1000");
     Game_Action_Data_Start.add(
-        "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+        "screen_fadeout",
+        CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
     Game_Action_Data_Start.add("screen_fadeout_speed", "3");
     Game_Action_Data_Middle.add("unload_menu", "1");
     Game_Action_Data_Middle.add("reset_save", "1");
     Game_Action_Data_End.add(
-        "screen_fadein", CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+        "screen_fadein",
+        CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
     Game_Action_Data_End.add("screen_fadein_speed", "3");
   }
 }
@@ -729,13 +735,15 @@ void cMenu_Start::Load_World(std::string name) {
     Game_Action = GA_ENTER_WORLD;
     Game_Action_Data_Start.add("music_fadeout", "1000");
     Game_Action_Data_Start.add(
-        "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+        "screen_fadeout",
+        CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
     Game_Action_Data_Start.add("screen_fadeout_speed", "3");
     Game_Action_Data_Middle.add("enter_world", name.c_str());
     Game_Action_Data_Middle.add("unload_menu", "1");
     Game_Action_Data_Middle.add("reset_save", "1");
     Game_Action_Data_End.add(
-        "screen_fadein", CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+        "screen_fadein",
+        CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
     Game_Action_Data_End.add("screen_fadein_speed", "3");
   }
 }
@@ -759,13 +767,15 @@ bool cMenu_Start::Load_Level(std::string level_name) {
   Game_Mode_Type = MODE_TYPE_LEVEL_CUSTOM;
   Game_Action_Data_Start.add("music_fadeout", "1000");
   Game_Action_Data_Start.add(
-      "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+      "screen_fadeout",
+      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_Middle.add("load_level", level_name.c_str());
   Game_Action_Data_Middle.add("unload_menu", "1");
   Game_Action_Data_Middle.add("reset_save", "1");
   Game_Action_Data_End.add(
-      "screen_fadein", CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+      "screen_fadein",
+      CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
   Game_Action_Data_End.add("screen_fadein_speed", "3");
 
   return true;
@@ -949,7 +959,8 @@ bool cMenu_Start::Listbox_Character_Key(const CEGUI::EventArgs& e) {
 
   if (listbox->getFont()->isCodepointAvailable(ke.codepoint)) {
     m_listbox_search_buffer_counter = speedfactor_fps;
-    m_listbox_search_buffer.insert(m_listbox_search_buffer.end(), 1,
+    m_listbox_search_buffer.insert(m_listbox_search_buffer.end(),
+                                   1,
                                    ke.codepoint);
 
     // new selected if found
@@ -1312,8 +1323,11 @@ void cMenu_Options::Init_GUI_Game(void) {
   m_game_combo_language->addItem(item);
 
   // get available languages
-  vector<std::string> language_files = Get_Directory_Files(
-      DATA_DIR "/" GAME_TRANSLATION_DIR, ".none", true, false);
+  vector<std::string> language_files =
+      Get_Directory_Files(DATA_DIR "/" GAME_TRANSLATION_DIR,
+                          ".none",
+                          true,
+                          false);
   // add english as it is the base language and not in the translation directory
   language_files.emplace_back(DATA_DIR "/" GAME_TRANSLATION_DIR
                                        "/"
@@ -1535,7 +1549,8 @@ void cMenu_Options::Init_GUI_Video(void) {
   m_video_slider_geometry_quality->subscribeEvent(
       CEGUI::Slider::EventValueChanged,
       CEGUI::Event::Subscriber(
-          &cMenu_Options::Video_Slider_Geometry_Quality_Changed, this));
+          &cMenu_Options::Video_Slider_Geometry_Quality_Changed,
+          this));
 
   // Texture quality
   CEGUI::Window* text_texture_quality =
@@ -1548,7 +1563,8 @@ void cMenu_Options::Init_GUI_Video(void) {
   m_video_slider_texture_quality->subscribeEvent(
       CEGUI::Slider::EventValueChanged,
       CEGUI::Event::Subscriber(
-          &cMenu_Options::Video_Slider_Texture_Quality_Changed, this));
+          &cMenu_Options::Video_Slider_Texture_Quality_Changed,
+          this));
 
   // Reset
   CEGUI::PushButton* button_reset =
@@ -1574,7 +1590,8 @@ void cMenu_Options::Init_GUI_Video(void) {
   button_recreate_cache->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(
-          &cMenu_Options::Video_Button_Recreate_Cache_Clicked, this));
+          &cMenu_Options::Video_Button_Recreate_Cache_Clicked,
+          this));
   button_recreate_cache->setText(UTF8_("Recreate Cache"));
 }
 
@@ -1729,7 +1746,8 @@ void cMenu_Options::Init_GUI_Keyboard(void) {
   slider_scoll_speed->subscribeEvent(
       CEGUI::Slider::EventValueChanged,
       CEGUI::Event::Subscriber(
-          &cMenu_Options::Keyboard_Slider_Scroll_Speed_Changed, this));
+          &cMenu_Options::Keyboard_Slider_Scroll_Speed_Changed,
+          this));
 
   // Reset Keyboard
   CEGUI::PushButton* button_reset_keyboard =
@@ -1843,7 +1861,8 @@ void cMenu_Options::Init_GUI_Joystick(void) {
   spinner_joystick_axis_hor->subscribeEvent(
       CEGUI::Spinner::EventValueChanged,
       CEGUI::Event::Subscriber(
-          &cMenu_Options::Joystick_Spinner_Axis_Hor_Changed, this));
+          &cMenu_Options::Joystick_Spinner_Axis_Hor_Changed,
+          this));
 
   // Joystick axis vertical
   CEGUI::Window* text_joystick_axis_ver =
@@ -1857,7 +1876,8 @@ void cMenu_Options::Init_GUI_Joystick(void) {
   spinner_joystick_axis_ver->subscribeEvent(
       CEGUI::Spinner::EventValueChanged,
       CEGUI::Event::Subscriber(
-          &cMenu_Options::Joystick_Spinner_Axis_Ver_Changed, this));
+          &cMenu_Options::Joystick_Spinner_Axis_Ver_Changed,
+          this));
 
   // Joystick shortcut listbox
   CEGUI::Window* text_joystick_shortcuts =
@@ -1914,7 +1934,8 @@ void cMenu_Options::Init_GUI_Editor(void) {
   m_game_combo_editor_show_item_images->subscribeEvent(
       CEGUI::Combobox::EventListSelectionAccepted,
       CEGUI::Event::Subscriber(
-          &cMenu_Options::Game_Editor_Show_Item_Images_Select, this));
+          &cMenu_Options::Game_Editor_Show_Item_Images_Select,
+          this));
 
   // item image size
   CEGUI::Window* text_editor_item_image_size = static_cast<CEGUI::Window*>(
@@ -1929,7 +1950,8 @@ void cMenu_Options::Init_GUI_Editor(void) {
   m_game_spinner_editor_item_image_size->subscribeEvent(
       CEGUI::Spinner::EventValueChanged,
       CEGUI::Event::Subscriber(
-          &cMenu_Options::Game_Editor_Item_Image_Size_Select, this));
+          &cMenu_Options::Game_Editor_Item_Image_Size_Select,
+          this));
 
   // editor mouse auto hide
   CEGUI::Window* text_editor_mouse_auto_hide = static_cast<CEGUI::Window*>(
@@ -1955,7 +1977,8 @@ void cMenu_Options::Init_GUI_Editor(void) {
   m_game_combo_editor_mouse_auto_hide->subscribeEvent(
       CEGUI::Combobox::EventListSelectionAccepted,
       CEGUI::Event::Subscriber(
-          &cMenu_Options::Game_Editor_Auto_Hide_Mouse_Select, this));
+          &cMenu_Options::Game_Editor_Auto_Hide_Mouse_Select,
+          this));
 
   // Reset Editor
   CEGUI::PushButton* button_reset_editor =
@@ -2023,7 +2046,8 @@ void cMenu_Options::Change_Game_Setting(int setting) {
   else if (pMenuCore->m_handler.m_active == 8) {
     unsigned int const selected = m_game_combo_language->getItemIndex(
         m_game_combo_language->findItemWithText(
-            m_game_combo_language->getText(), nullptr));
+            m_game_combo_language->getText(),
+            nullptr));
 
     CEGUI::ListboxItem* new_selected = nullptr;
 
@@ -2045,7 +2069,8 @@ void cMenu_Options::Change_Game_Setting(int setting) {
   else if (pMenuCore->m_handler.m_active == 9) {
     unsigned int const selected = m_game_combo_menu_level->getItemIndex(
         m_game_combo_menu_level->findItemWithText(
-            m_game_combo_menu_level->getText(), nullptr));
+            m_game_combo_menu_level->getText(),
+            nullptr));
 
     CEGUI::ListboxItem* new_selected = nullptr;
 
@@ -2071,7 +2096,8 @@ void cMenu_Options::Change_Video_Setting(int setting) {
     // Resolution
     unsigned int const selected = m_video_combo_resolution->getItemIndex(
         m_video_combo_resolution->findItemWithText(
-            m_video_combo_resolution->getText(), nullptr));
+            m_video_combo_resolution->getText(),
+            nullptr));
 
     CEGUI::ListboxItem* new_selected = nullptr;
 
@@ -2129,9 +2155,9 @@ void cMenu_Options::Change_Video_Setting(int setting) {
 void cMenu_Options::Change_Audio_Setting(int setting) {
   // Hz
   if (pMenuCore->m_handler.m_active == 5) {
-    unsigned int const selected =
-        m_audio_combo_hz->getItemIndex(m_audio_combo_hz->findItemWithText(
-            m_audio_combo_hz->getText(), nullptr));
+    unsigned int const selected = m_audio_combo_hz->getItemIndex(
+        m_audio_combo_hz->findItemWithText(m_audio_combo_hz->getText(),
+                                           nullptr));
 
     CEGUI::ListboxItem* new_selected = nullptr;
 
@@ -2234,23 +2260,32 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
 
   // Keyboard
   if (!joystick) {
-    shortcuts.emplace_back(UTF8_("Up"), &pPreferences->m_key_up,
+    shortcuts.emplace_back(UTF8_("Up"),
+                           &pPreferences->m_key_up,
                            &pPreferences->m_key_up_default);
-    shortcuts.emplace_back(UTF8_("Down"), &pPreferences->m_key_down,
+    shortcuts.emplace_back(UTF8_("Down"),
+                           &pPreferences->m_key_down,
                            &pPreferences->m_key_down_default);
-    shortcuts.emplace_back(UTF8_("Left"), &pPreferences->m_key_left,
+    shortcuts.emplace_back(UTF8_("Left"),
+                           &pPreferences->m_key_left,
                            &pPreferences->m_key_left_default);
-    shortcuts.emplace_back(UTF8_("Right"), &pPreferences->m_key_right,
+    shortcuts.emplace_back(UTF8_("Right"),
+                           &pPreferences->m_key_right,
                            &pPreferences->m_key_right_default);
-    shortcuts.emplace_back(UTF8_("Jump"), &pPreferences->m_key_jump,
+    shortcuts.emplace_back(UTF8_("Jump"),
+                           &pPreferences->m_key_jump,
                            &pPreferences->m_key_jump_default);
-    shortcuts.emplace_back(UTF8_("Shoot"), &pPreferences->m_key_shoot,
+    shortcuts.emplace_back(UTF8_("Shoot"),
+                           &pPreferences->m_key_shoot,
                            &pPreferences->m_key_shoot_default);
-    shortcuts.emplace_back(UTF8_("Item"), &pPreferences->m_key_item,
+    shortcuts.emplace_back(UTF8_("Item"),
+                           &pPreferences->m_key_item,
                            &pPreferences->m_key_item_default);
-    shortcuts.emplace_back(UTF8_("Action"), &pPreferences->m_key_action,
+    shortcuts.emplace_back(UTF8_("Action"),
+                           &pPreferences->m_key_action,
                            &pPreferences->m_key_action_default);
-    shortcuts.emplace_back(UTF8_("Screenshot"), &pPreferences->m_key_screenshot,
+    shortcuts.emplace_back(UTF8_("Screenshot"),
+                           &pPreferences->m_key_screenshot,
                            &pPreferences->m_key_screenshot_default);
     shortcuts.emplace_back(UTF8_("Editor fast copy up"),
                            &pPreferences->m_key_editor_fast_copy_up,
@@ -2280,15 +2315,20 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
   }
   // Joystick
   else {
-    shortcuts.emplace_back(UTF8_("Jump"), &pPreferences->m_joy_button_jump,
+    shortcuts.emplace_back(UTF8_("Jump"),
+                           &pPreferences->m_joy_button_jump,
                            &pPreferences->m_joy_button_jump_default);
-    shortcuts.emplace_back(UTF8_("Shoot"), &pPreferences->m_joy_button_shoot,
+    shortcuts.emplace_back(UTF8_("Shoot"),
+                           &pPreferences->m_joy_button_shoot,
                            &pPreferences->m_joy_button_shoot_default);
-    shortcuts.emplace_back(UTF8_("Action"), &pPreferences->m_joy_button_action,
+    shortcuts.emplace_back(UTF8_("Action"),
+                           &pPreferences->m_joy_button_action,
                            &pPreferences->m_joy_button_action_default);
-    shortcuts.emplace_back(UTF8_("Item"), &pPreferences->m_joy_button_item,
+    shortcuts.emplace_back(UTF8_("Item"),
+                           &pPreferences->m_joy_button_item,
                            &pPreferences->m_joy_button_item_default);
-    shortcuts.emplace_back(UTF8_("Exit"), &pPreferences->m_joy_button_exit,
+    shortcuts.emplace_back(UTF8_("Exit"),
+                           &pPreferences->m_joy_button_exit,
                            &pPreferences->m_joy_button_exit_default);
   }
 
@@ -2296,8 +2336,10 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
   for (const auto& shortcut : shortcuts) {
     cShortcut_item const shortcut_item = shortcut;
 
-    CEGUI::ListboxTextItem* item = new CEGUI::ListboxTextItem(
-        shortcut_item.m_name, 0, shortcut_item.m_key);
+    CEGUI::ListboxTextItem* item =
+        new CEGUI::ListboxTextItem(shortcut_item.m_name,
+                                   0,
+                                   shortcut_item.m_key);
     item->setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
     item->setSelectionBrushImage("TaharezLook", "ListboxSelectionBrush");
     unsigned int const row_id = listbox->addRow(item, 0);
@@ -2343,7 +2385,8 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
   }
 }
 
-void cMenu_Options::Set_Shortcut(std::string name, void* data,
+void cMenu_Options::Set_Shortcut(std::string name,
+                                 void* data,
                                  bool joystick /* = 0 */) {
   std::string info_text;
 
@@ -2354,7 +2397,9 @@ void cMenu_Options::Set_Shortcut(std::string name, void* data,
   }
 
   Draw_Static_Text(info_text + _(" for ") + name + _(". Press ESC to cancel."),
-                   &orange, nullptr, false);
+                   &orange,
+                   nullptr,
+                   false);
 
   bool sub_done = false;
 
@@ -2533,7 +2578,8 @@ bool cMenu_Options::Video_Resolution_Select(const CEGUI::EventArgs& event) {
       string_to_int(temp.substr(temp.find("x") + 1, height_end)));
 
   // is it supported
-  if (!pVideo->Test_Video(static_cast<int>(w), static_cast<int>(h),
+  if (!pVideo->Test_Video(static_cast<int>(w),
+                          static_cast<int>(h),
                           static_cast<int>(m_vid_bpp))) {
     return false;
   }
@@ -2554,7 +2600,8 @@ bool cMenu_Options::Video_Bpp_Select(const CEGUI::EventArgs& event) {
   unsigned int const bpp =
       static_cast<unsigned int>(string_to_int(item->getText().c_str()));
 
-  if (!pVideo->Test_Video(static_cast<int>(m_vid_w), static_cast<int>(m_vid_h),
+  if (!pVideo->Test_Video(static_cast<int>(m_vid_w),
+                          static_cast<int>(m_vid_h),
                           static_cast<int>(bpp))) {
     return false;
   }
@@ -2644,7 +2691,8 @@ bool cMenu_Options::Video_Button_Reset_Clicked(const CEGUI::EventArgs& event) {
   }
 
   list_item = m_video_combo_bpp->findItemWithText(
-      int_to_string(cPreferences::m_video_screen_bpp_default), nullptr);
+      int_to_string(cPreferences::m_video_screen_bpp_default),
+      nullptr);
   if (list_item) {
     m_video_combo_bpp->setItemSelectState(list_item, true);
     m_vid_bpp = cPreferences::m_video_screen_bpp_default;
@@ -2688,8 +2736,12 @@ bool cMenu_Options::Video_Button_Apply_Clicked(const CEGUI::EventArgs& event) {
   SDL_GL_SwapWindow(screen);
 
   // apply new settings
-  pPreferences->Apply_Video(m_vid_w, m_vid_h, m_vid_bpp, m_vid_fullscreen,
-                            m_vid_vsync, m_vid_geometry_detail,
+  pPreferences->Apply_Video(m_vid_w,
+                            m_vid_h,
+                            m_vid_bpp,
+                            m_vid_fullscreen,
+                            m_vid_vsync,
+                            m_vid_geometry_detail,
                             m_vid_texture_detail);
 
   // clear
@@ -3229,7 +3281,8 @@ void cMenu_Savegames::Update_Load(void) {
   }
 
   Game_Action_Data_Start.add(
-      "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+      "screen_fadeout",
+      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_Middle.add("unload_menu", "1");
   Game_Action_Data_Middle.add("load_savegame", int_to_string(save_num));
@@ -3274,7 +3327,8 @@ void cMenu_Savegames::Update_Save(void) {
 #endif
   // save
   pSavegame->Save_Game(
-      static_cast<unsigned int>(pMenuCore->m_handler.m_active + 1), descripion);
+      static_cast<unsigned int>(pMenuCore->m_handler.m_active + 1),
+      descripion);
 
   Game_Action = GA_ENTER_MENU;
   Game_Action_Data_Middle.add("load_menu", int_to_string(MENU_MAIN));
@@ -3313,7 +3367,8 @@ std::string cMenu_Savegames::Set_Save_Description(unsigned int save_slot) {
     auto_erase_description = true;
   }
 
-  return Box_Text_Input(save_description, _("Enter Description"),
+  return Box_Text_Input(save_description,
+                        _("Enter Description"),
                         auto_erase_description);
 }
 
@@ -3350,11 +3405,17 @@ void cMenu_Credits::Init(void) {
   Add_Credits_Line(" - Forum and Wiki Moderator", 0, -3);
   Add_Credits_Line(" - Game Tester", 0, -3);
 
-  Add_Credits_Line("Anthony Smith (mrvertigo27)", 0, 20,
-                   Color(0.58f, 0.52f, 1.0f), 1.0f);
+  Add_Credits_Line("Anthony Smith (mrvertigo27)",
+                   0,
+                   20,
+                   Color(0.58f, 0.52f, 1.0f),
+                   1.0f);
   Add_Credits_Line(" - Graphic Designer", 0, -3);
 
-  Add_Credits_Line("Fabian ... (Fabianius)", 0, 20, Color(0.5f, 0.9f, 0.0f),
+  Add_Credits_Line("Fabian ... (Fabianius)",
+                   0,
+                   20,
+                   Color(0.5f, 0.9f, 0.0f),
                    1.0f);
   Add_Credits_Line(" - Graphic Designer", 0, -3);
 
@@ -3364,7 +3425,10 @@ void cMenu_Credits::Init(void) {
   Add_Credits_Line("... (Crabmaster)", 0, 20, Color(0.8f, 0.35f, 0.25f), 1.0f);
   Add_Credits_Line(" - Graphic Designer", 0, -3);
 
-  Add_Credits_Line("Norbu Tsering (Naerbu)", 0, 20, Color(0.8f, 0.0f, 0.0f),
+  Add_Credits_Line("Norbu Tsering (Naerbu)",
+                   0,
+                   20,
+                   Color(0.8f, 0.0f, 0.0f),
                    1.0f);
   Add_Credits_Line(" - Music Artist", 0, -3);
 
@@ -3394,12 +3458,18 @@ void cMenu_Credits::Init(void) {
   Add_Credits_Line("... (Simpletoon)", 0, 20, Color(0.2f, 0.2f, 0.8f), 1.0f);
   Add_Credits_Line(" - Developer", 0, -3);
 
-  Add_Credits_Line("David Hernandez (vencabot_teppoo)", 0, 20,
-                   Color(0.8f, 0.6f, 0.2f), 1.0f);
+  Add_Credits_Line("David Hernandez (vencabot_teppoo)",
+                   0,
+                   20,
+                   Color(0.8f, 0.6f, 0.2f),
+                   1.0f);
   Add_Credits_Line(" - Music Artist", 0, -3);
 
-  Add_Credits_Line("Markus Hiebl (Frostbringer)", 0, 20,
-                   Color(0.9f, 0.1f, 0.8f), 1.0f);
+  Add_Credits_Line("Markus Hiebl (Frostbringer)",
+                   0,
+                   20,
+                   Color(0.9f, 0.1f, 0.8f),
+                   1.0f);
   Add_Credits_Line(" - Graphic Designer", 0, -3);
   Add_Credits_Line(" - Level Contributor", 0, -3);
 
@@ -3417,12 +3487,18 @@ void cMenu_Credits::Init(void) {
   Add_Credits_Line("... (Polilla86)", 0, 20, Color(0.7f, 0.1f, 0.2f), 1.0f);
   Add_Credits_Line(" - Graphic Designer", 0, -3);
 
-  Add_Credits_Line("Ursula ... (Pipgirl)", 0, 20, Color(0.2f, 0.9f, 0.2f),
+  Add_Credits_Line("Ursula ... (Pipgirl)",
+                   0,
+                   20,
+                   Color(0.2f, 0.9f, 0.2f),
                    1.0f);
   Add_Credits_Line(" - Graphic Designer", 0, -3);
 
-  Add_Credits_Line("Tobias Maasland (Weirdnose)", 0, 20,
-                   Color(0.9f, 0.7f, 0.2f), 1.0f);
+  Add_Credits_Line("Tobias Maasland (Weirdnose)",
+                   0,
+                   20,
+                   Color(0.9f, 0.7f, 0.2f),
+                   1.0f);
   Add_Credits_Line(" - Level and World Contributor", 0, -3);
   Add_Credits_Line(" - Assistant Developer", 0, -3);
 
@@ -3575,7 +3651,8 @@ void cMenu_Credits::Update(void) {
           anim->Set_Emitter_Rect(
               Get_Random_Float(game_res_w * 0.1f, game_res_w * 0.8f),
               -Get_Random_Float(game_res_h * 0.8f, game_res_h * 0.9f),
-              Get_Random_Float(0.0f, 5.0f), Get_Random_Float(0.0f, 5.0f));
+              Get_Random_Float(0.0f, 5.0f),
+              Get_Random_Float(0.0f, 5.0f));
           unsigned int quota = 4;
 
           // multi-explosion
@@ -3650,7 +3727,8 @@ void cMenu_Credits::Draw(void) {
   // darken background
   auto request = std::make_unique<cRect_Request>();
   pVideo->Draw_Rect(
-      nullptr, 0.095f,
+      nullptr,
+      0.095f,
       &pMenuCore->m_handler.m_level.Gradient_Background().m_color_2,
       request.get());
   request->m_color.red = static_cast<Uint8>(request->m_color.red * 0.1f);
@@ -3662,7 +3740,8 @@ void cMenu_Credits::Draw(void) {
   Draw_End();
 }
 
-void cMenu_Credits::Add_Credits_Line(const std::string& text, float posx,
+void cMenu_Credits::Add_Credits_Line(const std::string& text,
+                                     float posx,
                                      float posy,
                                      const Color& shadow_color /* = black */,
                                      float shadow_pos /* = 0.0f */) {
@@ -3696,8 +3775,8 @@ void cMenu_Credits::Menu_Fade(bool fade_in /* = 1 */) {
 
   // get logo
   cSprite* logo =
-      pMenuCore->m_handler.m_level.m_sprite_manager.Get_from_Position(
-          180, logo_pos_y, TYPE_FRONT_PASSIVE, 2);
+      pMenuCore->m_handler.m_level.m_sprite_manager
+          .Get_from_Position(180, logo_pos_y, TYPE_FRONT_PASSIVE, 2);
 
   // fade out
   while (true) {
@@ -3755,7 +3834,8 @@ void cMenu_Credits::Menu_Fade(bool fade_in /* = 1 */) {
     // create request
     auto request = std::make_unique<cRect_Request>();
     pVideo->Draw_Rect(
-        nullptr, 0.095f,
+        nullptr,
+        0.095f,
         &pMenuCore->m_handler.m_level.Gradient_Background().m_color_2,
         request.get());
     request->m_color.red = static_cast<Uint8>(request->m_color.red * 0.1f);

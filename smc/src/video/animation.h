@@ -67,8 +67,11 @@ class cAnimation : public cAnimated_Sprite {
 
 class cAnimation_Goldpiece : public cAnimation {
  public:
-  cAnimation_Goldpiece(cSprite_Store* sprite_manager, float posx, float posy,
-                       float height = 40.0f, float width = 20.0f);
+  cAnimation_Goldpiece(cSprite_Store* sprite_manager,
+                       float posx,
+                       float posy,
+                       float height = 40.0f,
+                       float width = 20.0f);
   ~cAnimation_Goldpiece(void) override;
 
   // update
@@ -97,7 +100,9 @@ class cAnimation_Fireball_Item : public cAnimated_Sprite {
 
 class cAnimation_Fireball : public cAnimation {
  public:
-  cAnimation_Fireball(cSprite_Store* sprite_manager, float posx, float posy,
+  cAnimation_Fireball(cSprite_Store* sprite_manager,
+                      float posx,
+                      float posy,
                       unsigned int power = 5);
   ~cAnimation_Fireball(void) override;
 
@@ -254,9 +259,9 @@ class cParticle_Emitter : public cAnimation {
   // Set vertical gravity
   void Set_Vertical_Gravity(float start, float random = 0.0f);
   // Set the Color
-  virtual void Set_Color(const Color& col,
-                         const Color& col_rand = Color(static_cast<Uint8>(0), 0,
-                                                       0, 0));
+  virtual void Set_Color(
+      const Color& col,
+      const Color& col_rand = Color(static_cast<Uint8>(0), 0, 0, 0));
   // Set fading type
   void Set_Fading_Size(bool enable);
   void Set_Fading_Alpha(bool enable);

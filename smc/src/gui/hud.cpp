@@ -360,10 +360,11 @@ void cPlayerPoints::Draw(cSurface_Request* request /* = nullptr */) {
       points_request->m_shadow_pos = 1;
 
       // color
-      points_request->m_color = Color(
-          static_cast<Uint8>(255 - (obj->m_points / 150)),
-          static_cast<Uint8>(255 - (obj->m_points / 150)),
-          static_cast<Uint8>(255 - (obj->m_points / 30)), obj->m_color.alpha);
+      points_request->m_color =
+          Color(static_cast<Uint8>(255 - (obj->m_points / 150)),
+                static_cast<Uint8>(255 - (obj->m_points / 150)),
+                static_cast<Uint8>(255 - (obj->m_points / 30)),
+                obj->m_color.alpha);
 
       // add request
       pRenderer->Add(std::move(points_request));
@@ -377,13 +378,17 @@ void cPlayerPoints::Set_Points(long points) {
   pLevel_Player->m_points = points;
 
   char text[70];
-  snprintf(text, sizeof(text), _("Points %08d"),
+  snprintf(text,
+           sizeof(text),
+           _("Points %08d"),
            static_cast<int>(pLevel_Player->m_points));
   Set_Image(pFont->Render_Text(pFont->m_font_normal, text, white), false);
 }
 
 void cPlayerPoints::Add_Points(
-    unsigned int points, float x /* = 0.0f */, float y /* = 0.0f */,
+    unsigned int points,
+    float x /* = 0.0f */,
+    float y /* = 0.0f */,
     std::string strtext /* = "" */,
     const Color& color /* = static_cast<Uint8>(255) */,
     bool allow_multiplier /* = 0 */) {
@@ -454,8 +459,11 @@ void cGoldDisplay::Set_Gold(int gold) {
     pHud_Lives->Add_Lives(1);
 
     pHud_Points->Add_Points(
-        0, pLevel_Player->m_pos_x + pLevel_Player->m_image->m_w / 3,
-        pLevel_Player->m_pos_y + 5, "1UP", lightred);
+        0,
+        pLevel_Player->m_pos_x + pLevel_Player->m_image->m_w / 3,
+        pLevel_Player->m_pos_y + 5,
+        "1UP",
+        lightred);
   }
 
   pLevel_Player->m_goldpieces = static_cast<unsigned int>(gold);
@@ -564,7 +572,10 @@ void cTimeDisplay::Update(void) {
   const Uint32 minutes = seconds / 60;
 
   // Set new time
-  snprintf(m_text, sizeof(m_text), _("Time %02d:%02d"), minutes,
+  snprintf(m_text,
+           sizeof(m_text),
+           _("Time %02d:%02d"),
+           minutes,
            seconds - (minutes * 60));
   Set_Image(pFont->Render_Text(pFont->m_font_normal, m_text, white), false);
 }
@@ -799,9 +810,11 @@ cDebugDisplay::cDebugDisplay(cSprite_Store* sprite_manager)
 
   // Debug type text
   m_sprites[4]->Set_Image(
-      pFont->Render_Text(pFont->m_font_small, _("Level"), lightblue), false);
+      pFont->Render_Text(pFont->m_font_small, _("Level"), lightblue),
+      false);
   m_sprites[16]->Set_Image(
-      pFont->Render_Text(pFont->m_font_small, _("Player"), lightblue), false);
+      pFont->Render_Text(pFont->m_font_small, _("Player"), lightblue),
+      false);
 
   m_counter = 0.0f;
 }
@@ -861,7 +874,8 @@ void cDebugDisplay::Update(void) {
         CEGUI::UVector2(CEGUI::UDim(0, (text_width + 15) * global_upscalex),
                         CEGUI::UDim(0, (text_height + 15) * global_upscaley)));
     m_text_debug_text->setXPosition(CEGUI::UDim(
-        0, ((game_res_w * 0.5f) - text_width * 0.5f) * global_upscalex));
+        0,
+        ((game_res_w * 0.5f) - text_width * 0.5f) * global_upscalex));
   }
 }
 
@@ -929,13 +943,21 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
   // black background
   Color const color = blackalpha128;
   pVideo->Draw_Rect(static_cast<float>(game_res_w) - 205,
-                    static_cast<float>(game_res_h) * 0.08f, 190, 390,
-                    m_pos_z - 0.00001f, &color);
+                    static_cast<float>(game_res_h) * 0.08f,
+                    190,
+                    390,
+                    m_pos_z - 0.00001f,
+                    &color);
 
   // Active objects rect
   auto request = std::make_unique<cRect_Request>();
-  pVideo->Draw_Rect(m_sprites[11]->m_pos_x - 4, m_sprites[11]->m_pos_y - 4, 135,
-                    95, m_pos_z, &white, request.get());
+  pVideo->Draw_Rect(m_sprites[11]->m_pos_x - 4,
+                    m_sprites[11]->m_pos_y - 4,
+                    135,
+                    95,
+                    m_pos_z,
+                    &white,
+                    request.get());
   request->m_filled = false;
   pRenderer->Add(std::move(request));
 
@@ -949,7 +971,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
               int_to_string(static_cast<int>(pActive_Camera->m_x)) + ", Y " +
               int_to_string(static_cast<int>(pActive_Camera->m_y));
   m_sprites[3]->Set_Image(
-      pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+      pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+      false);
 
   // Level information
   if (pActive_Level->m_level_filename.compare(m_level_old) != 0) {
@@ -959,7 +982,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     m_level_old = pActive_Level->m_level_filename;
 
     m_sprites[5]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, lvl_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, lvl_text, white),
+        false);
   }
 
   // Level objects
@@ -968,7 +992,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
 
     temp_text = _("Objects : ") + int_to_string(m_obj_counter);
     m_sprites[6]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+        false);
   }
   // Passive
   if (m_pass_counter !=
@@ -978,7 +1003,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
 
     temp_text = _("Passive : ") + int_to_string(m_pass_counter);
     m_sprites[7]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+        false);
   }
   // Massive
   if (m_mass_counter !=
@@ -988,7 +1014,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
 
     temp_text = _("Massive : ") + int_to_string(m_mass_counter);
     m_sprites[8]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+        false);
   }
   // Enemy
   if (m_enemy_counter !=
@@ -998,7 +1025,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
 
     temp_text = _("Enemy : ") + int_to_string(m_enemy_counter);
     m_sprites[9]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+        false);
   }
   // Active
   if (m_active_counter !=
@@ -1008,7 +1036,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
 
     temp_text = _("Active : ") + int_to_string(m_active_counter);
     m_sprites[10]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+        false);
 
     // Halfmassive
     unsigned int halfmassive = 0;
@@ -1023,7 +1052,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     temp_text =
         _("Halfmassive : ") + int_to_string(static_cast<int>(halfmassive));
     m_sprites[11]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+        false);
 
     // Moving Platform
     unsigned int moving_platform = 0;
@@ -1038,7 +1068,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     temp_text = _("Moving Platform : ") +
                 int_to_string(static_cast<int>(moving_platform));
     m_sprites[12]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+        false);
 
     // Goldbox
     unsigned int goldbox = 0;
@@ -1056,7 +1087,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
 
     temp_text = _("Goldbox : ") + int_to_string(static_cast<int>(goldbox));
     m_sprites[13]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+        false);
 
     // Bonusbox
     unsigned int bonusbox_count = 0;
@@ -1075,7 +1107,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     temp_text =
         _("Bonusbox : ") + int_to_string(static_cast<int>(bonusbox_count));
     m_sprites[14]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+        false);
 
     // Other
     unsigned int const active_other =
@@ -1084,34 +1117,39 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
 
     temp_text = _("Other : ") + int_to_string(static_cast<int>(active_other));
     m_sprites[15]->Set_Image(
-        pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+        pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+        false);
   }
 
   // Player information
   // position x
-  temp_text =
-      "X1 " + float_to_string(pActive_Player->m_pos_x, 4) + "  X2 " +
-      float_to_string(
-          pLevel_Player->m_col_rect.m_x + pLevel_Player->m_col_rect.m_w, 4);
+  temp_text = "X1 " + float_to_string(pActive_Player->m_pos_x, 4) + "  X2 " +
+              float_to_string(
+                  pLevel_Player->m_col_rect.m_x + pLevel_Player->m_col_rect.m_w,
+                  4);
   m_sprites[17]->Set_Image(
-      pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+      pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+      false);
   // position y
-  temp_text =
-      "Y1 " + float_to_string(pActive_Player->m_pos_y, 4) + "  Y2 " +
-      float_to_string(
-          pLevel_Player->m_col_rect.m_y + pLevel_Player->m_col_rect.m_h, 4);
+  temp_text = "Y1 " + float_to_string(pActive_Player->m_pos_y, 4) + "  Y2 " +
+              float_to_string(
+                  pLevel_Player->m_col_rect.m_y + pLevel_Player->m_col_rect.m_h,
+                  4);
   m_sprites[18]->Set_Image(
-      pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+      pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+      false);
   // velocity
   temp_text = _("Velocity X ") + float_to_string(pLevel_Player->m_velx, 2) +
               " ,Y " + float_to_string(pLevel_Player->m_vely, 2);
   m_sprites[19]->Set_Image(
-      pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+      pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+      false);
   // moving state
   temp_text = _("Moving State ") +
               int_to_string(static_cast<int>(pLevel_Player->m_state));
   m_sprites[20]->Set_Image(
-      pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+      pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+      false);
   // ground type
   std::string ground_type;
   if (pLevel_Player->m_ground_object) {
@@ -1122,12 +1160,14 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
   }
   temp_text = _("Ground ") + ground_type;
   m_sprites[21]->Set_Image(
-      pFont->Render_Text(pFont->m_font_very_small, temp_text, white), false);
+      pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
+      false);
   // game mode
   if (Game_Mode != m_game_mode_last) {
     m_sprites[22]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small,
-                           _("Game Mode : ") + int_to_string(Game_Mode), white),
+                           _("Game Mode : ") + int_to_string(Game_Mode),
+                           white),
         false);
   }
 

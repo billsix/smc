@@ -78,7 +78,8 @@ std::unique_ptr<cSprite> cBall::Copy(void) const {
 void cBall::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // direction
   m_direction =
       static_cast<ObjectDirection>(attributes.getValueAsInteger("direction"));
@@ -144,15 +145,19 @@ std::unique_ptr<cSave_Level_Object> cBall::Save_To_Savegame(void) {
   // default values
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
-      "posx", int_to_string(static_cast<int>(m_start_pos_x)));
+      "posx",
+      int_to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
-      "posy", int_to_string(static_cast<int>(m_start_pos_y)));
+      "posy",
+      int_to_string(static_cast<int>(m_start_pos_y)));
 
   // new position
   save_object->m_properties.emplace_back(
-      "new_posx", int_to_string(static_cast<int>(m_pos_x)));
+      "new_posx",
+      int_to_string(static_cast<int>(m_pos_x)));
   save_object->m_properties.emplace_back(
-      "new_posy", int_to_string(static_cast<int>(m_pos_y)));
+      "new_posy",
+      int_to_string(static_cast<int>(m_pos_y)));
 
   // direction
   save_object->m_properties.emplace_back("direction",
@@ -201,9 +206,10 @@ void cBall::Destroy(void) {
   }
 
   if (m_ball_type == FIREBALL_DEFAULT) {
-    pActive_Animation_Manager->Add(std::make_unique<cAnimation_Fireball>(
-        m_sprite_manager, m_pos_x + m_col_rect.m_w / 2,
-        m_pos_y + m_col_rect.m_h / 2));
+    pActive_Animation_Manager->Add(
+        std::make_unique<cAnimation_Fireball>(m_sprite_manager,
+                                              m_pos_x + m_col_rect.m_w / 2,
+                                              m_pos_y + m_col_rect.m_h / 2));
   } else if (m_ball_type == ICEBALL_DEFAULT) {
     // create animation
     auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
@@ -284,11 +290,15 @@ void cBall::Draw(cSurface_Request* request /* = nullptr */) {
   }
 
   if (m_ball_type == FIREBALL_DEFAULT) {
-    Set_Color_Combine(m_glim_counter, m_glim_counter / 1.6f, m_glim_counter / 3,
+    Set_Color_Combine(m_glim_counter,
+                      m_glim_counter / 1.6f,
+                      m_glim_counter / 3,
                       GL_ADD);
   } else if (m_ball_type == ICEBALL_DEFAULT) {
-    Set_Color_Combine(m_glim_counter / 6.0f, m_glim_counter / 6.0f,
-                      m_glim_counter / 6.0f, GL_ADD);
+    Set_Color_Combine(m_glim_counter / 6.0f,
+                      m_glim_counter / 6.0f,
+                      m_glim_counter / 6.0f,
+                      GL_ADD);
   }
 
   cAnimated_Sprite::Draw(request);
@@ -438,17 +448,21 @@ void cBall::Handle_Collision_Enemy(cObjectCollision* collision) {
 
         Color anim_color, anim_color_rand;
         if (m_ball_type == FIREBALL_DEFAULT) {
-          anim_color = Color(static_cast<Uint8>(250), static_cast<Uint8>(170),
+          anim_color = Color(static_cast<Uint8>(250),
+                             static_cast<Uint8>(170),
                              static_cast<Uint8>(150));
           anim_color_rand = Color(static_cast<Uint8>(Random_Below(5)),
                                   static_cast<Uint8>(Random_Below(85)),
-                                  static_cast<Uint8>(Random_Below(25)), 0);
+                                  static_cast<Uint8>(Random_Below(25)),
+                                  0);
         } else {
-          anim_color = Color(static_cast<Uint8>(150), static_cast<Uint8>(150),
+          anim_color = Color(static_cast<Uint8>(150),
+                             static_cast<Uint8>(150),
                              static_cast<Uint8>(240));
           anim_color_rand = Color(static_cast<Uint8>(Random_Below(80)),
                                   static_cast<Uint8>(Random_Below(80)),
-                                  static_cast<Uint8>(Random_Below(10)), 0);
+                                  static_cast<Uint8>(Random_Below(10)),
+                                  0);
         }
         anim->Set_Color(anim_color, anim_color_rand);
         anim->Emit();
@@ -462,8 +476,12 @@ void cBall::Handle_Collision_Enemy(cObjectCollision* collision) {
 
     if (m_ball_type == FIREBALL_DEFAULT) {
       // get points
-      pHud_Points->Add_Points(enemy->m_kill_points, m_pos_x, m_pos_y, "",
-                              static_cast<Uint8>(255), true);
+      pHud_Points->Add_Points(enemy->m_kill_points,
+                              m_pos_x,
+                              m_pos_y,
+                              "",
+                              static_cast<Uint8>(255),
+                              true);
 
       // create goldpiece
       auto goldpiece = std::make_unique<cFGoldpiece>(m_sprite_manager,
@@ -501,9 +519,10 @@ void cBall::Handle_Collision_Massive(cObjectCollision* collision) {
       m_vely = -10.0f;
 
       // create animation
-      auto anim = std::make_unique<cAnimation_Fireball>(
-          m_sprite_manager, m_pos_x + m_col_rect.m_w / 2,
-          m_pos_y + m_col_rect.m_h / 2);
+      auto anim =
+          std::make_unique<cAnimation_Fireball>(m_sprite_manager,
+                                                m_pos_x + m_col_rect.m_w / 2,
+                                                m_pos_y + m_col_rect.m_h / 2);
       anim->Set_Fading_Speed(3.0f);
       pActive_Animation_Manager->Add(std::move(anim));
     } else if (m_ball_type == ICEBALL_DEFAULT) {
@@ -511,7 +530,8 @@ void cBall::Handle_Collision_Massive(cObjectCollision* collision) {
 
       // create animation
       auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
-      anim->Set_Pos(m_pos_x + m_col_rect.m_w / 2, m_pos_y + m_col_rect.m_h / 2,
+      anim->Set_Pos(m_pos_x + m_col_rect.m_w / 2,
+                    m_pos_y + m_col_rect.m_h / 2,
                     true);
       anim->Set_Image(pVideo->Get_Surface("animation/particles/cloud.png"));
       anim->Set_Direction_Range(0, 180);

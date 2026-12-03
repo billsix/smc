@@ -124,7 +124,8 @@ std::unique_ptr<cSprite> cMoving_Platform::Copy(void) const {
 void cMoving_Platform::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // move type
   Set_Move_Type(static_cast<Moving_Platform_Type>(
       attributes.getValueAsInteger("move_type", m_move_type)));
@@ -138,11 +139,11 @@ void cMoving_Platform::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   if (m_move_type == MOVING_PLATFORM_TYPE_LINE ||
       m_move_type == MOVING_PLATFORM_TYPE_CIRCLE) {
     // direction
-    Set_Direction(Get_Direction_Id(
-                      attributes
-                          .getValueAsString("direction", Get_Direction_Name(
+    Set_Direction(Get_Direction_Id(attributes
+                                       .getValueAsString("direction",
+                                                         Get_Direction_Name(
                                                              m_start_direction))
-                          .c_str()),
+                                       .c_str()),
                   true);
     // max distance
     Set_Max_Distance(
@@ -163,8 +164,9 @@ void cMoving_Platform::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   Set_Touch_Move_Time(
       attributes.getValueAsFloat("touch_move_time", m_touch_move_time));
   // middle image count
-  Set_Middle_Count(static_cast<unsigned int>(attributes.getValueAsInteger(
-      "middle_img_count", static_cast<int>(m_middle_count))));
+  Set_Middle_Count(static_cast<unsigned int>(
+      attributes.getValueAsInteger("middle_img_count",
+                                   static_cast<int>(m_middle_count))));
   // image top left
   Set_Image_Top_Left(pVideo->Get_Surface(
       attributes
@@ -223,13 +225,16 @@ void cMoving_Platform::Save_To_XML(CEGUI::XMLSerializer& stream) {
   // middle image count
   Write_Property(stream, "middle_img_count", m_middle_count);
   // image top left
-  Write_Property(stream, "image_top_left",
+  Write_Property(stream,
+                 "image_top_left",
                  m_images[0].m_image->Get_Filename(1));
   // image top middle
-  Write_Property(stream, "image_top_middle",
+  Write_Property(stream,
+                 "image_top_middle",
                  m_images[1].m_image->Get_Filename(1));
   // image top right
-  Write_Property(stream, "image_top_right",
+  Write_Property(stream,
+                 "image_top_right",
                  m_images[2].m_image->Get_Filename(1));
 
   // end
@@ -289,9 +294,11 @@ std::unique_ptr<cSave_Level_Object> cMoving_Platform::Save_To_Savegame(void) {
   // default values
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
-      "posx", int_to_string(static_cast<int>(m_start_pos_x)));
+      "posx",
+      int_to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
-      "posy", int_to_string(static_cast<int>(m_start_pos_y)));
+      "posy",
+      int_to_string(static_cast<int>(m_start_pos_y)));
 
   // direction
   save_object->m_properties.emplace_back("direction",
@@ -304,9 +311,11 @@ std::unique_ptr<cSave_Level_Object> cMoving_Platform::Save_To_Savegame(void) {
   // new position ( only save if needed )
   if (m_start_pos_x != m_pos_x || m_start_pos_y != m_pos_y) {
     save_object->m_properties.emplace_back(
-        "new_posx", int_to_string(static_cast<int>(m_pos_x)));
+        "new_posx",
+        int_to_string(static_cast<int>(m_pos_x)));
     save_object->m_properties.emplace_back(
-        "new_posy", int_to_string(static_cast<int>(m_pos_y)));
+        "new_posy",
+        int_to_string(static_cast<int>(m_pos_y)));
   }
 
   // velocity
@@ -785,26 +794,34 @@ void cMoving_Platform::Draw(cSurface_Request* request /* = nullptr */) {
       if (m_start_direction == DIR_RIGHT) {
         pVideo->Draw_Rect(m_start_pos_x - pActive_Camera->m_x,
                           m_start_pos_y - pActive_Camera->m_y,
-                          m_max_distance + m_col_rect.m_w, 2, m_pos_z - 0.0001f,
+                          m_max_distance + m_col_rect.m_w,
+                          2,
+                          m_pos_z - 0.0001f,
                           &m_editor_color);
       } else if (m_start_direction == DIR_DOWN) {
         pVideo->Draw_Rect(m_start_pos_x - pActive_Camera->m_x,
-                          m_start_pos_y - pActive_Camera->m_y, 2,
-                          m_max_distance + m_col_rect.m_h, m_pos_z - 0.0001f,
+                          m_start_pos_y - pActive_Camera->m_y,
+                          2,
+                          m_max_distance + m_col_rect.m_h,
+                          m_pos_z - 0.0001f,
                           &m_editor_color);
       }
       // added in version 1.7
       else if (m_start_direction == DIR_UP) {
         pVideo->Draw_Rect(m_start_pos_x - pActive_Camera->m_x,
                           m_start_pos_y - pActive_Camera->m_y - m_max_distance,
-                          2, m_max_distance + m_col_rect.m_h, m_pos_z - 0.0001f,
+                          2,
+                          m_max_distance + m_col_rect.m_h,
+                          m_pos_z - 0.0001f,
                           &m_editor_color);
       }
       // added in version 1.7
       else if (m_start_direction == DIR_LEFT) {
         pVideo->Draw_Rect(m_start_pos_x - pActive_Camera->m_x - m_max_distance,
                           m_start_pos_y - pActive_Camera->m_y,
-                          m_max_distance + m_col_rect.m_w, 2, m_pos_z - 0.0001f,
+                          m_max_distance + m_col_rect.m_w,
+                          2,
+                          m_pos_z - 0.0001f,
                           &m_editor_color);
       }
     } else if (m_move_type == MOVING_PLATFORM_TYPE_CIRCLE) {
@@ -812,8 +829,10 @@ void cMoving_Platform::Draw(cSurface_Request* request /* = nullptr */) {
       auto circle_request = std::make_unique<cCircle_Request>();
       pVideo->Draw_Circle(m_start_pos_x - pActive_Camera->m_x,
                           m_start_pos_y - m_max_distance - pActive_Camera->m_y,
-                          static_cast<float>(m_max_distance), m_pos_z - 0.0001f,
-                          &m_editor_color, circle_request.get());
+                          static_cast<float>(m_max_distance),
+                          m_pos_z - 0.0001f,
+                          &m_editor_color,
+                          circle_request.get());
       circle_request->m_line_width = 2;
       // add request
       pRenderer->Add(std::move(circle_request));
@@ -954,8 +973,9 @@ void cMoving_Platform::Editor_Activate(void) {
   CEGUI::WindowManager& wmgr = CEGUI::WindowManager::getSingleton();
 
   // move type
-  CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(wmgr.createWindow(
-      "TaharezLook/Combobox", "editor_moving_platform_move_type"));
+  CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
+      wmgr.createWindow("TaharezLook/Combobox",
+                        "editor_moving_platform_move_type"));
   Editor_Add(UTF8_("Move Type"), UTF8_("Movement type."), combobox, 100, 105);
 
   combobox->addItem(new CEGUI::ListboxTextItem("line"));
@@ -979,21 +999,29 @@ void cMoving_Platform::Editor_Activate(void) {
                                this));
 
   // path identifier
-  CEGUI::Editbox* editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_moving_platform_path_identifier"));
-  Editor_Add(UTF8_("Path Identifier"), UTF8_("Name of the Path to move along."),
-             editbox, 150);
+  CEGUI::Editbox* editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_moving_platform_path_identifier"));
+  Editor_Add(UTF8_("Path Identifier"),
+             UTF8_("Name of the Path to move along."),
+             editbox,
+             150);
 
   editbox->setText(m_path_state.m_path_identifier.c_str());
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cMoving_Platform::Editor_Path_Identifier_Text_Changed, this));
+          &cMoving_Platform::Editor_Path_Identifier_Text_Changed,
+          this));
 
   // direction
-  combobox = static_cast<CEGUI::Combobox*>(wmgr.createWindow(
-      "TaharezLook/Combobox", "editor_moving_platform_direction"));
-  Editor_Add(UTF8_("Direction"), UTF8_("Starting direction."), combobox, 100,
+  combobox = static_cast<CEGUI::Combobox*>(
+      wmgr.createWindow("TaharezLook/Combobox",
+                        "editor_moving_platform_direction"));
+  Editor_Add(UTF8_("Direction"),
+             UTF8_("Starting direction."),
+             combobox,
+             100,
              120);
 
   combobox->addItem(new CEGUI::ListboxTextItem("up"));
@@ -1008,20 +1036,23 @@ void cMoving_Platform::Editor_Activate(void) {
                                this));
 
   // max distance
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_moving_platform_max_distance"));
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_moving_platform_max_distance"));
   Editor_Add(
       UTF8_("Distance"),
       UTF8_(
           "Movable distance into its direction if type is line or radius if circle."),
-      editbox, 120);
+      editbox,
+      120);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(m_max_distance));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cMoving_Platform::Editor_Max_Distance_Text_Changed, this));
+          &cMoving_Platform::Editor_Max_Distance_Text_Changed,
+          this));
 
   // speed
   editbox = static_cast<CEGUI::Editbox*>(
@@ -1036,92 +1067,113 @@ void cMoving_Platform::Editor_Activate(void) {
                                this));
 
   // touch time
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_moving_platform_touch_time"));
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_moving_platform_touch_time"));
   Editor_Add(UTF8_("Touch time"),
-             UTF8_("Time when touched until shaking starts"), editbox, 120);
+             UTF8_("Time when touched until shaking starts"),
+             editbox,
+             120);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_touch_time, 6, false));
-  editbox->subscribeEvent(
-      CEGUI::Editbox::EventTextChanged,
-      CEGUI::Event::Subscriber(
-          &cMoving_Platform::Editor_Touch_Time_Text_Changed, this));
+  editbox->subscribeEvent(CEGUI::Editbox::EventTextChanged,
+                          CEGUI::Event::Subscriber(
+                              &cMoving_Platform::Editor_Touch_Time_Text_Changed,
+                              this));
 
   // shake time
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_moving_platform_shake_time"));
-  Editor_Add(UTF8_("Shake time"), UTF8_("Time it's shaking until falling"),
-             editbox, 120);
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_moving_platform_shake_time"));
+  Editor_Add(UTF8_("Shake time"),
+             UTF8_("Time it's shaking until falling"),
+             editbox,
+             120);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_shake_time, 6, false));
-  editbox->subscribeEvent(
-      CEGUI::Editbox::EventTextChanged,
-      CEGUI::Event::Subscriber(
-          &cMoving_Platform::Editor_Shake_Time_Text_Changed, this));
+  editbox->subscribeEvent(CEGUI::Editbox::EventTextChanged,
+                          CEGUI::Event::Subscriber(
+                              &cMoving_Platform::Editor_Shake_Time_Text_Changed,
+                              this));
 
   // touch move time
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_moving_platform_move_time"));
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_moving_platform_move_time"));
   Editor_Add(
       UTF8_("Touch move time"),
       UTF8_("If set does not move until this time has elapsed after touched"),
-      editbox, 120);
+      editbox,
+      120);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_touch_move_time, 6, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cMoving_Platform::Editor_Touch_Move_Time_Text_Changed, this));
+          &cMoving_Platform::Editor_Touch_Move_Time_Text_Changed,
+          this));
 
   // horizontal middle image count
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_moving_platform_hor_middle_count"));
-  Editor_Add(UTF8_("Hor image count"), UTF8_("Horizontal middle image count"),
-             editbox, 120);
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_moving_platform_hor_middle_count"));
+  Editor_Add(UTF8_("Hor image count"),
+             UTF8_("Horizontal middle image count"),
+             editbox,
+             120);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(static_cast<int>(m_middle_count)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cMoving_Platform::Editor_Hor_Middle_Count_Text_Changed, this));
+          &cMoving_Platform::Editor_Hor_Middle_Count_Text_Changed,
+          this));
 
   // image top left
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_moving_platform_image_top_left"));
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_moving_platform_image_top_left"));
   Editor_Add(UTF8_("Image top left"), UTF8_("Image top left"), editbox, 200);
 
   editbox->setText(m_images[0].m_image->Get_Filename(1));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cMoving_Platform::Editor_Image_Top_Left_Text_Changed, this));
+          &cMoving_Platform::Editor_Image_Top_Left_Text_Changed,
+          this));
 
   // image top middle
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_moving_platform_image_top_middle"));
-  Editor_Add(UTF8_("Image top middle"), UTF8_("Image top middle"), editbox,
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_moving_platform_image_top_middle"));
+  Editor_Add(UTF8_("Image top middle"),
+             UTF8_("Image top middle"),
+             editbox,
              200);
 
   editbox->setText(m_images[1].m_image->Get_Filename(1));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cMoving_Platform::Editor_Image_Top_Middle_Text_Changed, this));
+          &cMoving_Platform::Editor_Image_Top_Middle_Text_Changed,
+          this));
 
   // image top right
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_moving_platform_image_top_right"));
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_moving_platform_image_top_right"));
   Editor_Add(UTF8_("Image top right"), UTF8_("Image top right"), editbox, 200);
 
   editbox->setText(m_images[2].m_image->Get_Filename(1));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cMoving_Platform::Editor_Image_Top_Right_Text_Changed, this));
+          &cMoving_Platform::Editor_Image_Top_Right_Text_Changed,
+          this));
 
   // init
   Editor_Init();

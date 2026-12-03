@@ -45,7 +45,9 @@ class cCollidingSprite {
 	 * valid_type : validation type
 	*/
   [[nodiscard]] std::unique_ptr<cObjectCollision> Create_Collision_Object(
-      const cSprite* base, cSprite* col, Col_Valid_Type valid_type) const;
+      const cSprite* base,
+      cSprite* col,
+      Col_Valid_Type valid_type) const;
   /* Add a collision object to the collision list (takes ownership)
 	 * returns true if successful
 	 * add_if_new : add the collision only if the collision object doesn't already collide with us (it is freed if it does)
@@ -110,7 +112,8 @@ class cSprite : public cCollidingSprite {
   cSprite(cSprite_Store* sprite_manager,
           const std::string type_name = "sprite");
   // create from stream
-  cSprite(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager,
+  cSprite(CEGUI::XMLAttributes& attributes,
+          cSprite_Store* sprite_manager,
           const std::string type_name = "sprite");
   // destructor
   ~cSprite(void) override;
@@ -182,8 +185,10 @@ class cSprite : public cCollidingSprite {
     m_shadow_color = shadow;
   };
   // Set image color
-  inline void Set_Color(const Uint8 red_value, const Uint8 green_value,
-                        const Uint8 blue_value, const Uint8 alpha = 255) {
+  inline void Set_Color(const Uint8 red_value,
+                        const Uint8 green_value,
+                        const Uint8 blue_value,
+                        const Uint8 alpha = 255) {
     m_color.red = red_value;
     m_color.green = green_value;
     m_color.blue = blue_value;
@@ -201,8 +206,10 @@ class cSprite : public cCollidingSprite {
 	 * 1.0 is the maximum and the given color has maximum value
 	 * 0.0 is the minimum and the given color has minimum value
 	*/
-  void Set_Color_Combine(const float red_value, const float green_value,
-                         const float blue_value, const GLint com_type);
+  void Set_Color_Combine(const float red_value,
+                         const float green_value,
+                         const float blue_value,
+                         const GLint com_type);
 
   /* Set if rotation affects the collision rect
 	 * only supports 90� steps currently
@@ -245,7 +252,9 @@ class cSprite : public cCollidingSprite {
   // Set the Z rotation
   void Set_Rotation_Z(float rot, bool new_start_rot = false);
   // Set the rotation
-  inline void Set_Rotation(float x, float y, float z,
+  inline void Set_Rotation(float x,
+                           float y,
+                           float z,
                            bool new_start_rot = false) {
     Set_Rotation_X(x, new_start_rot);
     Set_Rotation_Y(y, new_start_rot);
@@ -387,9 +396,12 @@ class cSprite : public cCollidingSprite {
   virtual void Destroy(void);
 
   // editor add window object
-  void Editor_Add(const CEGUI::String& name, const CEGUI::String& tooltip,
-                  CEGUI::Window* window_setting, float obj_width,
-                  float obj_height = 28, bool advance_row = true);
+  void Editor_Add(const CEGUI::String& name,
+                  const CEGUI::String& tooltip,
+                  CEGUI::Window* window_setting,
+                  float obj_width,
+                  float obj_height = 28,
+                  bool advance_row = true);
   // editor activation
   virtual void Editor_Activate(void);
   // editor deactivation

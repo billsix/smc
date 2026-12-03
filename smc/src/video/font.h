@@ -44,7 +44,8 @@ class cFont_Manager {
 
   // Renders the given text into a new surface
   [[nodiscard]] std::unique_ptr<cGL_Surface> Render_Text(
-      TTF_Font* font, const std::string& text,
+      TTF_Font* font,
+      const std::string& text,
       const Color color = static_cast<Uint8>(0));
 
   /* Saves hardware textures in software memory

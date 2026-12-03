@@ -27,7 +27,8 @@ namespace SMC {
 
 /* *** *** *** *** *** *** cResource_Manager *** *** *** *** *** *** *** *** *** *** *** */
 
-std::string Trim_Filename(std::string filename, bool keep_dir /* = 1 */,
+std::string Trim_Filename(std::string filename,
+                          bool keep_dir /* = 1 */,
                           bool keep_end /* = 1 */) {
   if (!keep_dir && filename.find("/") != std::string::npos) {
     filename.erase(0, filename.rfind("/") + 1);
@@ -129,8 +130,10 @@ void Convert_Path_Separators(std::string& str) {
 }
 
 vector<std::string> Get_Directory_Files(
-    const std::string& dir, const std::string& file_type /* = "" */,
-    bool with_directories /* = 0 */, bool search_in_sub_directories /* = 1 */) {
+    const std::string& dir,
+    const std::string& file_type /* = "" */,
+    bool with_directories /* = 0 */,
+    bool search_in_sub_directories /* = 1 */) {
   vector<std::string> valid_files;
 
 // Windows paths are UTF-16: convert the UTF-8 name first.
@@ -160,9 +163,12 @@ vector<std::string> Get_Directory_Files(
 
         // load all items from the sub-directory
         if (search_in_sub_directories) {
-          vector<std::string> new_valid_files = Get_Directory_Files(
-              dir + "/" + filename_str, file_type, with_directories);
-          valid_files.insert(valid_files.end(), new_valid_files.begin(),
+          vector<std::string> new_valid_files =
+              Get_Directory_Files(dir + "/" + filename_str,
+                                  file_type,
+                                  with_directories);
+          valid_files.insert(valid_files.end(),
+                             new_valid_files.begin(),
                              new_valid_files.end());
         }
       }
@@ -203,7 +209,10 @@ std::string Get_User_Directory(void) {
 #ifdef _WIN32
   TCHAR path_appdata[MAX_PATH + 1];
 
-  if (FAILED(SHGetFolderPath(NULL, CSIDL_APPDATA, NULL, SHGFP_TYPE_CURRENT,
+  if (FAILED(SHGetFolderPath(NULL,
+                             CSIDL_APPDATA,
+                             NULL,
+                             SHGFP_TYPE_CURRENT,
                              path_appdata))) {
     printf(
         "Error : Couldn't get Windows user data directory. Defaulting to the Application directory.\n");

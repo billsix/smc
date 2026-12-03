@@ -218,8 +218,9 @@ int cDialogBox_Question::Enter(std::string text, bool with_cancel /* = 0 */) {
 
   if (text_width > 250) {
     box_window->setWidth(CEGUI::UDim(0, (text_width + 15) * global_upscalex));
-    box_window->setXPosition(CEGUI::UDim(
-        0, (game_res_w * 0.5f - text_width * 0.5f) * global_upscalex));
+    box_window->setXPosition(
+        CEGUI::UDim(0,
+                    (game_res_w * 0.5f - text_width * 0.5f) * global_upscalex));
   }
 
   // Button Yes
@@ -338,11 +339,12 @@ void Draw_Static_Text(const std::string& text,
       CEGUI::WindowManager::getSingleton().getWindow("text_default"));
 
   // set text
-  text_default->setProperty(
-      "TextColours", CEGUI::PropertyHelper::colourToString(CEGUI::colour(
-                         static_cast<float>(color_text->red) / 255,
-                         static_cast<float>(color_text->green) / 255,
-                         static_cast<float>(color_text->blue) / 255, 1)));
+  text_default->setProperty("TextColours",
+                            CEGUI::PropertyHelper::colourToString(CEGUI::colour(
+                                static_cast<float>(color_text->red) / 255,
+                                static_cast<float>(color_text->green) / 255,
+                                static_cast<float>(color_text->blue) / 255,
+                                1)));
   CEGUI::String const gui_text =
       reinterpret_cast<const CEGUI::utf8*>(text.c_str());
   text_default->setText(gui_text);
@@ -353,8 +355,9 @@ void Draw_Static_Text(const std::string& text,
   float const text_width = font->getTextExtent(gui_text) * global_downscalex;
 
   text_default->setWidth(CEGUI::UDim(0, (text_width + 15) * global_upscalex));
-  text_default->setXPosition(CEGUI::UDim(
-      0, (game_res_w * 0.5f - text_width * 0.5f) * global_upscalex));
+  text_default->setXPosition(
+      CEGUI::UDim(0,
+                  (game_res_w * 0.5f - text_width * 0.5f) * global_upscalex));
   text_default->moveToFront();
 
   float text_height = font->getLineSpacing();

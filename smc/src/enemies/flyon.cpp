@@ -83,7 +83,8 @@ std::unique_ptr<cSprite> cFlyon::Copy(void) const {
 void cFlyon::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // direction
   Set_Direction(Get_Direction_Id(
       attributes
@@ -450,25 +451,33 @@ void cFlyon::Draw(cSurface_Request* request /* = nullptr */) {
       pVideo->Draw_Rect(
           m_start_pos_x - pActive_Camera->m_x,
           m_start_pos_y + (m_rect.m_h * 0.5f) - 5.0f - pActive_Camera->m_y,
-          m_max_distance + m_rect.m_w, 10.0f, m_editor_pos_z - 0.000001f,
+          m_max_distance + m_rect.m_w,
+          10.0f,
+          m_editor_pos_z - 0.000001f,
           &whitealpha128);
     } else if (m_start_direction == DIR_LEFT) {
       pVideo->Draw_Rect(
           m_start_pos_x - pActive_Camera->m_x + m_rect.m_w,
           m_start_pos_y + (m_rect.m_h * 0.5f) - 5.0f - pActive_Camera->m_y,
-          -(m_rect.m_w + m_max_distance), 10.0f, m_editor_pos_z - 0.000001f,
+          -(m_rect.m_w + m_max_distance),
+          10.0f,
+          m_editor_pos_z - 0.000001f,
           &whitealpha128);
     } else if (m_start_direction == DIR_DOWN) {
       pVideo->Draw_Rect(
           m_start_pos_x + (m_rect.m_w * 0.5f) - 5.0f - pActive_Camera->m_x,
-          m_start_pos_y - pActive_Camera->m_y, 10.0f,
-          m_max_distance + m_rect.m_h, m_editor_pos_z - 0.000001f,
+          m_start_pos_y - pActive_Camera->m_y,
+          10.0f,
+          m_max_distance + m_rect.m_h,
+          m_editor_pos_z - 0.000001f,
           &whitealpha128);
     } else if (m_start_direction == DIR_UP) {
       pVideo->Draw_Rect(
           m_start_pos_x + (m_rect.m_w * 0.5f) - 5.0f - pActive_Camera->m_x,
-          m_start_pos_y - pActive_Camera->m_y + m_rect.m_h, 10.0f,
-          -(m_rect.m_h + m_max_distance), m_editor_pos_z - 0.000001f,
+          m_start_pos_y - pActive_Camera->m_y + m_rect.m_h,
+          10.0f,
+          -(m_rect.m_h + m_max_distance),
+          m_editor_pos_z - 0.000001f,
           &whitealpha128);
     }
   }
@@ -577,8 +586,11 @@ void cFlyon::Editor_Activate(void) {
   // direction
   CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "editor_flyon_direction"));
-  Editor_Add(UTF8_("Direction"), UTF8_("Direction it moves into."), combobox,
-             100, 110);
+  Editor_Add(UTF8_("Direction"),
+             UTF8_("Direction it moves into."),
+             combobox,
+             100,
+             110);
 
   combobox->addItem(new CEGUI::ListboxTextItem("up"));
   combobox->addItem(new CEGUI::ListboxTextItem("down"));
@@ -593,8 +605,10 @@ void cFlyon::Editor_Activate(void) {
   // image dir
   CEGUI::Editbox* editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_flyon_image_dir"));
-  Editor_Add(UTF8_("Image directory"), UTF8_("Directory containing the images"),
-             editbox, 200);
+  Editor_Add(UTF8_("Image directory"),
+             UTF8_("Directory containing the images"),
+             editbox,
+             200);
 
   editbox->setText(m_img_dir.c_str());
   editbox->subscribeEvent(
@@ -604,19 +618,24 @@ void cFlyon::Editor_Activate(void) {
   // max distance
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_flyon_max_distance"));
-  Editor_Add(UTF8_("Distance"), _("Movable Distance into its direction"),
-             editbox, 90);
+  Editor_Add(UTF8_("Distance"),
+             _("Movable Distance into its direction"),
+             editbox,
+             90);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(static_cast<int>(m_max_distance)));
-  editbox->subscribeEvent(CEGUI::Editbox::EventTextChanged,
-                          CEGUI::Event::Subscriber(
-                              &cFlyon::Editor_Max_Distance_Text_Changed, this));
+  editbox->subscribeEvent(
+      CEGUI::Editbox::EventTextChanged,
+      CEGUI::Event::Subscriber(&cFlyon::Editor_Max_Distance_Text_Changed,
+                               this));
 
   // speed
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_flyon_speed"));
-  Editor_Add(UTF8_("Speed"), UTF8_("Initial speed when jumping out"), editbox,
+  Editor_Add(UTF8_("Speed"),
+             UTF8_("Initial speed when jumping out"),
+             editbox,
              120);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");

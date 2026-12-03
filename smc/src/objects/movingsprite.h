@@ -59,7 +59,8 @@ class cMovingSprite : public cSprite {
   cMovingSprite(cSprite_Store* sprite_manager,
                 std::string type_name = "sprite");
   // create from stream
-  cMovingSprite(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager,
+  cMovingSprite(CEGUI::XMLAttributes& attributes,
+                cSprite_Store* sprite_manager,
                 std::string type_name = "sprite");
   // destructor
   ~cMovingSprite(void) override;
@@ -105,8 +106,11 @@ class cMovingSprite : public cSprite {
 	 * if force is set no collision detection will be performed
 	 * if check_on_ground is set after moving onground will be checked
 	*/
-  virtual void Col_Move(float move_x, float move_y, bool real = false,
-                        bool force = false, bool check_on_ground = true);
+  virtual void Col_Move(float move_x,
+                        float move_y,
+                        bool real = false,
+                        bool force = false,
+                        bool check_on_ground = true);
 
   /* if the ground object moves then move us with it
 	 * massive moving ground can crunch us
@@ -119,7 +123,8 @@ class cMovingSprite : public cSprite {
     m_vely = y;
   };
   // Sets the velocity from the given angle and speed
-  inline void Set_Velocity_From_Angle(const float angle, const float speed,
+  inline void Set_Velocity_From_Angle(const float angle,
+                                      const float speed,
                                       const bool new_start_direction = false) {
     m_velx = cos(angle * deg_to_rad) * speed;
     m_vely = sin(angle * deg_to_rad) * speed;
@@ -138,7 +143,8 @@ class cMovingSprite : public cSprite {
 	* max : the maximum velocity
 	* real : if set the speedfactor isn't used
 	*/
-  inline void Add_Velocity_X_Max(const float x, const float max_x,
+  inline void Add_Velocity_X_Max(const float x,
+                                 const float max_x,
                                  const bool real = false) {
     Add_Velocity_X(x, real);
 
@@ -146,7 +152,8 @@ class cMovingSprite : public cSprite {
       m_velx = max_x;
     }
   }
-  inline void Add_Velocity_Y_Max(const float y, const float max_y,
+  inline void Add_Velocity_Y_Max(const float y,
+                                 const float max_y,
                                  const bool real = false) {
     Add_Velocity_Y(y, real);
 
@@ -158,7 +165,8 @@ class cMovingSprite : public cSprite {
 	* min : the minimum velocity
 	* real : if set the speedfactor isn't used
 	*/
-  inline void Add_Velocity_X_Min(const float x, const float min_x,
+  inline void Add_Velocity_X_Min(const float x,
+                                 const float min_x,
                                  const bool real = false) {
     Add_Velocity_X(x, real);
 
@@ -166,7 +174,8 @@ class cMovingSprite : public cSprite {
       m_velx = min_x;
     }
   }
-  inline void Add_Velocity_Y_Min(const float y, const float min_y,
+  inline void Add_Velocity_Y_Min(const float y,
+                                 const float min_y,
                                  const bool real = false) {
     Add_Velocity_Y(y, real);
 
@@ -200,11 +209,18 @@ class cMovingSprite : public cSprite {
 	 * The collision data should be deleted if not used anymore
 	*/
   [[nodiscard]] std::unique_ptr<cObjectCollisionType> Collision_Check_Relative(
-      const float x, const float y, const float w = 0.0f, const float h = 0.0f,
+      const float x,
+      const float y,
+      const float w = 0.0f,
+      const float h = 0.0f,
       const ColCheckType check_type = COLLIDE_COMPLETE,
       cSprite_List* objects = nullptr) {
-    return Collision_Check_Absolute(m_col_rect.m_x + x, m_col_rect.m_y + y, w,
-                                    h, check_type, objects);
+    return Collision_Check_Absolute(m_col_rect.m_x + x,
+                                    m_col_rect.m_y + y,
+                                    w,
+                                    h,
+                                    check_type,
+                                    objects);
   }
   /* Check if the given position is valid
 	 * Creates a collision rect with the given values
@@ -213,7 +229,10 @@ class cMovingSprite : public cSprite {
 	 * The collision data should be deleted if not used anymore
 	*/
   [[nodiscard]] std::unique_ptr<cObjectCollisionType> Collision_Check_Absolute(
-      const float x, const float y, const float w = 0.0f, const float h = 0.0f,
+      const float x,
+      const float y,
+      const float w = 0.0f,
+      const float h = 0.0f,
       const ColCheckType check_type = COLLIDE_COMPLETE,
       cSprite_List* objects = nullptr);
   /* Check if the given position is valid
@@ -223,7 +242,8 @@ class cMovingSprite : public cSprite {
 	 * The collision data should be deleted if not used anymore
 	*/
   [[nodiscard]] std::unique_ptr<cObjectCollisionType> Collision_Check(
-      const GL_rect& new_rect, const ColCheckType check_type = COLLIDE_COMPLETE,
+      const GL_rect& new_rect,
+      const ColCheckType check_type = COLLIDE_COMPLETE,
       cSprite_List* objects = nullptr);
 
   // Check if the given movement goes out of the level rect and handle possible out of level events
@@ -321,8 +341,13 @@ class cMovingSprite : public cSprite {
 	 * stop_on_internal : if set stops moving if internal collision was found
 	*/
   [[nodiscard]] std::unique_ptr<cObjectCollisionType> Col_Move_in_Steps(
-      float move_x, float move_y, float step_size_x, float step_size_y,
-      float final_pos_x, float final_pos_y, cSprite_List sprite_list,
+      float move_x,
+      float move_y,
+      float step_size_x,
+      float step_size_y,
+      float final_pos_x,
+      float final_pos_y,
+      cSprite_List sprite_list,
       bool stop_on_internal = false);
 };
 

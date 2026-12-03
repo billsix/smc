@@ -123,7 +123,9 @@ class cPlayerPoints : public cStatusText {
   ~cPlayerPoints(void) override;
 
   void Set_Points(long points);
-  void Add_Points(unsigned int points, float x = 0.0f, float y = 0.0f,
+  void Add_Points(unsigned int points,
+                  float x = 0.0f,
+                  float y = 0.0f,
                   std::string strtext = "",
                   const Color& color = static_cast<Uint8>(255),
                   bool allow_multiplier = false);

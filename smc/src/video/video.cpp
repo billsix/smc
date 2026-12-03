@@ -110,9 +110,13 @@ void cVideo::Init_CEGUI_Fake(void) const {
   CEGUI::String const log_dump_dir = "/dev/null";
 #endif
   // create fake system and renderer
-  pGuiSystem =
-      &CEGUI::System::create(CEGUI::NullRenderer::create(), rp, nullptr,
-                             nullptr, nullptr, "", log_dump_dir);
+  pGuiSystem = &CEGUI::System::create(CEGUI::NullRenderer::create(),
+                                      rp,
+                                      nullptr,
+                                      nullptr,
+                                      nullptr,
+                                      "",
+                                      log_dump_dir);
 }
 
 void cVideo::Delete_CEGUI_Fake(void) const {
@@ -177,12 +181,22 @@ void cVideo::Init_CEGUI(void) const {
 // fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
 #ifdef _WIN32
     pGuiSystem = &CEGUI::System::create(
-        *pGuiRenderer, rp, NULL, NULL, NULL, "",
+        *pGuiRenderer,
+        rp,
+        NULL,
+        NULL,
+        NULL,
+        "",
         (const CEGUI::utf8*)((pResource_Manager->user_data_dir + "cegui.log")
                                  .c_str()));
 #else
     pGuiSystem =
-        &CEGUI::System::create(*pGuiRenderer, rp, nullptr, nullptr, nullptr, "",
+        &CEGUI::System::create(*pGuiRenderer,
+                               rp,
+                               nullptr,
+                               nullptr,
+                               nullptr,
+                               "",
                                pResource_Manager->user_data_dir + "cegui.log");
 #endif
   }
@@ -293,7 +307,8 @@ void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
 
   // failed
   if (screen_test == 0) {
-    printf("Warning : Video Resolution %dx%d is not supported\n", screen_w,
+    printf("Warning : Video Resolution %dx%d is not supported\n",
+           screen_w,
            screen_h);
 
     // set lowest available settings
@@ -309,7 +324,8 @@ void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
   }
   // can not handle bits per pixel
   else if (screen_test > 1 && screen_bpp > 0 && screen_test < screen_bpp) {
-    printf("Warning : Video Bpp %d is not supported but %d is\n", screen_bpp,
+    printf("Warning : Video Bpp %d is not supported but %d is\n",
+           screen_bpp,
            screen_test);
     // set closest supported bpp
     screen_bpp = screen_test;
@@ -383,8 +399,11 @@ void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
   // SDL 2: the window and its GL context are created once and reused; a later call (resolution
   // or fullscreen change) resizes the existing window instead of recreating the surface
   if (!screen) {
-    screen = SDL_CreateWindow(CAPTION, SDL_WINDOWPOS_CENTERED,
-                              SDL_WINDOWPOS_CENTERED, screen_w, screen_h,
+    screen = SDL_CreateWindow(CAPTION,
+                              SDL_WINDOWPOS_CENTERED,
+                              SDL_WINDOWPOS_CENTERED,
+                              screen_w,
+                              screen_h,
                               static_cast<Uint32>(flags));
 
     if (!screen) {
@@ -413,7 +432,8 @@ void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
     }
   } else {
     SDL_SetWindowFullscreen(
-        screen, (flags & SDL_WINDOW_FULLSCREEN) ? SDL_WINDOW_FULLSCREEN : 0);
+        screen,
+        (flags & SDL_WINDOW_FULLSCREEN) ? SDL_WINDOW_FULLSCREEN : 0);
     SDL_SetWindowSize(screen, screen_w, screen_h);
     SDL_GL_MakeCurrent(screen, m_gl_context);
   }
@@ -463,17 +483,20 @@ void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
   if (use_preferences) {
     if (m_rgb_size[0] < screen_rgb_size[0]) {
       printf("Warning : smaller red bit size %d as requested %d\n",
-             m_rgb_size[0], screen_rgb_size[0]);
+             m_rgb_size[0],
+             screen_rgb_size[0]);
     }
 
     if (m_rgb_size[1] < screen_rgb_size[1]) {
       printf("Warning : smaller green bit size %d as requested %d\n",
-             m_rgb_size[1], screen_rgb_size[1]);
+             m_rgb_size[1],
+             screen_rgb_size[1]);
     }
 
     if (m_rgb_size[2] < screen_rgb_size[2]) {
       printf("Warning : smaller blue bit size %d as requested %d\n",
-             m_rgb_size[2], screen_rgb_size[2]);
+             m_rgb_size[2],
+             screen_rgb_size[2]);
     }
   }
 
@@ -502,8 +525,9 @@ void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
     pFont->Restore_Textures();
 
     // send new size to CEGUI
-    pGuiSystem->notifyDisplaySizeChanged(CEGUI::Size(
-        static_cast<float>(screen_w), static_cast<float>(screen_h)));
+    pGuiSystem->notifyDisplaySizeChanged(
+        CEGUI::Size(static_cast<float>(screen_w),
+                    static_cast<float>(screen_h)));
 
     // check if CEGUI is initialized
     bool const cegui_initialized = pGuiSystem->getGUISheet() != nullptr;
@@ -554,7 +578,9 @@ void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
 
 void cVideo::Init_OpenGL(void) {
   // viewport should cover the whole screen
-  glViewport(0, 0, pPreferences->m_video_screen_w,
+  glViewport(0,
+             0,
+             pPreferences->m_video_screen_w,
              pPreferences->m_video_screen_h);
 
   // select the projection matrix
@@ -562,8 +588,12 @@ void cVideo::Init_OpenGL(void) {
   // clear it
   glLoadIdentity();
   // Set up the orthographic projection matrix
-  glOrtho(0, static_cast<float>(pPreferences->m_video_screen_w),
-          static_cast<float>(pPreferences->m_video_screen_h), 0, -1, 1);
+  glOrtho(0,
+          static_cast<float>(pPreferences->m_video_screen_w),
+          static_cast<float>(pPreferences->m_video_screen_h),
+          0,
+          -1,
+          1);
 
   // select the orthographic projection matrix
   glMatrixMode(GL_MODELVIEW);
@@ -819,10 +849,14 @@ void cVideo::Init_Image_Cache(bool recreate /* = 0 */,
     unsigned char* image_downsampled =
         new unsigned char[static_cast<unsigned int>(new_width * new_height) *
                           image_bpp];
-    bool const downsampled = Downscale_Image(
-        static_cast<unsigned char*>(sdl_surface->pixels), sdl_surface->w,
-        sdl_surface->h, static_cast<int>(image_bpp), image_downsampled,
-        reduce_block_x, reduce_block_y);
+    bool const downsampled =
+        Downscale_Image(static_cast<unsigned char*>(sdl_surface->pixels),
+                        sdl_surface->w,
+                        sdl_surface->h,
+                        static_cast<int>(image_bpp),
+                        image_downsampled,
+                        reduce_block_x,
+                        reduce_block_y);
 
     SDL_FreeSurface(sdl_surface);
 
@@ -835,8 +869,10 @@ void cVideo::Init_Image_Cache(bool recreate /* = 0 */,
 
       // save image
       Save_Surface(imgcache_dir_active + "/" + cache_filename,
-                   image_downsampled, static_cast<unsigned int>(new_width),
-                   static_cast<unsigned int>(new_height), image_bpp);
+                   image_downsampled,
+                   static_cast<unsigned int>(new_width),
+                   static_cast<unsigned int>(new_height),
+                   image_bpp);
     }
 
     delete[] image_downsampled;
@@ -869,7 +905,9 @@ void cVideo::Init_Image_Cache(bool recreate /* = 0 */,
   m_imgcache_dir = imgcache_dir_active;
 }
 
-int cVideo::Test_Video(int width, int height, int bpp,
+int cVideo::Test_Video(int width,
+                       int height,
+                       int bpp,
                        int flags /* = 0 */) const {
   // SDL 2 has no SDL_VideoModeOK: a window of any size can be created and the display mode
   // is chosen by the driver, so every request is acceptable (the closest depth is reported
@@ -952,7 +990,8 @@ void cVideo::Toggle_Fullscreen(void) {
 
   // SDL 2: fullscreen is a window property on every platform
   SDL_SetWindowFullscreen(
-      screen, pPreferences->m_video_fullscreen ? SDL_WINDOW_FULLSCREEN : 0);
+      screen,
+      pPreferences->m_video_fullscreen ? SDL_WINDOW_FULLSCREEN : 0);
 
   // set back clear color
   glClearColor(clear_color[0], clear_color[1], clear_color[2], clear_color[3]);
@@ -1063,7 +1102,8 @@ cVideo::cSoftware_Image cVideo::Load_Image(std::string filename,
     settings.reset();
 
     if (print_errors) {
-      printf("Error loading image : %s\nReason : %s\n", filename.c_str(),
+      printf("Error loading image : %s\nReason : %s\n",
+             filename.c_str(),
              SDL_GetError());
     }
 
@@ -1076,7 +1116,8 @@ cVideo::cSoftware_Image cVideo::Load_Image(std::string filename,
 }
 
 std::unique_ptr<cGL_Surface> cVideo::Load_GL_Surface(
-    std::string filename, bool use_settings /* = 1 */,
+    std::string filename,
+    bool use_settings /* = 1 */,
     bool print_errors /* = 1 */) {
   // pixmaps dir must be given
   if (filename.find(DATA_DIR "/" GAME_PIXMAPS_DIR "/") == std::string::npos) {
@@ -1098,7 +1139,8 @@ std::unique_ptr<cGL_Surface> cVideo::Load_GL_Surface(
     cSize_Int size = settings->Get_Surface_Size(sdl_surface);
     Apply_Max_Texture_Size(size.m_width, size.m_height);
     // get basic settings surface
-    image = pVideo->Create_Texture(sdl_surface, settings->m_mipmap,
+    image = pVideo->Create_Texture(sdl_surface,
+                                   settings->m_mipmap,
                                    static_cast<unsigned int>(size.m_width),
                                    static_cast<unsigned int>(size.m_height));
     // apply settings
@@ -1114,7 +1156,8 @@ std::unique_ptr<cGL_Surface> cVideo::Load_GL_Surface(
   }
   // print error
   else if (print_errors) {
-    printf("Error loading image : %s\nReason : %s\n", filename.c_str(),
+    printf("Error loading image : %s\nReason : %s\n",
+           filename.c_str(),
            SDL_GetError());
   }
 
@@ -1134,12 +1177,20 @@ SDL_Surface* cVideo::Convert_To_Final_Software_Image(
       height != static_cast<unsigned int>(surface->h) ||
       surface->format->BitsPerPixel != 32) {
     // create power of 2 and 32 bits per pixel surface
-    SDL_Surface* final = SDL_CreateRGBSurface(
-        SDL_SWSURFACE, static_cast<int>(width), static_cast<int>(height), 32,
+    SDL_Surface* final = SDL_CreateRGBSurface(SDL_SWSURFACE,
+                                              static_cast<int>(width),
+                                              static_cast<int>(height),
+                                              32,
 #if SDL_BYTEORDER == SDL_BIG_ENDIAN
-        0xff000000, 0x00ff0000, 0x0000ff00, 0x000000ff);
+                                              0xff000000,
+                                              0x00ff0000,
+                                              0x0000ff00,
+                                              0x000000ff);
 #else
-        0x000000ff, 0x0000ff00, 0x00ff0000, 0xff000000);
+                                              0x000000ff,
+                                              0x0000ff00,
+                                              0x00ff0000,
+                                              0xff000000);
 #endif
 
     // set the entire surface alpha to 0
@@ -1157,7 +1208,8 @@ SDL_Surface* cVideo::Convert_To_Final_Software_Image(
 }
 
 std::unique_ptr<cGL_Surface> cVideo::Create_Texture(
-    SDL_Surface* surface, bool mipmap /* = 0 */,
+    SDL_Surface* surface,
+    bool mipmap /* = 0 */,
     unsigned int force_width /* = 0 */,
     unsigned int force_height /* = 0 */) const {
   if (!surface) {
@@ -1219,9 +1271,13 @@ std::unique_ptr<cGL_Surface> cVideo::Create_Texture(
     // create scaled image
     unsigned char* new_pixels = static_cast<unsigned char*>(
         SDL_malloc(static_cast<size_t>(texture_width * texture_height * 4)));
-    Downscale_Image(static_cast<unsigned char*>(surface->pixels), surface->w,
-                    surface->h, surface->format->BytesPerPixel, new_pixels,
-                    reduce_block_x, reduce_block_y);
+    Downscale_Image(static_cast<unsigned char*>(surface->pixels),
+                    surface->w,
+                    surface->h,
+                    surface->format->BytesPerPixel,
+                    new_pixels,
+                    reduce_block_x,
+                    reduce_block_y);
     SDL_free(surface->pixels);
     surface->pixels = new_pixels;
   }
@@ -1241,7 +1297,8 @@ std::unique_ptr<cGL_Surface> cVideo::Create_Texture(
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
   // upload to OpenGL texture
   Create_GL_Texture(static_cast<unsigned int>(texture_width),
-                    static_cast<unsigned int>(texture_height), surface->pixels,
+                    static_cast<unsigned int>(texture_height),
+                    surface->pixels,
                     mipmap);
 
   // unset pixel store mode
@@ -1274,14 +1331,16 @@ std::unique_ptr<cGL_Surface> cVideo::Create_Texture(
   return image;
 }
 
-void cVideo::Create_GL_Texture(unsigned int width, unsigned int height,
+void cVideo::Create_GL_Texture(unsigned int width,
+                               unsigned int height,
                                const void* pixels,
                                bool mipmap /* = 0 */) const {
   // unsigned byte is an unsigned 8-bit integer (1 byte)
   // create mipmaps
   if (mipmap) {
     // enable mipmap filter
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+    glTexParameteri(GL_TEXTURE_2D,
+                    GL_TEXTURE_MIN_FILTER,
                     GL_LINEAR_MIPMAP_LINEAR);
 
     // if OpenGL 1.4 or higher
@@ -1289,15 +1348,25 @@ void cVideo::Create_GL_Texture(unsigned int width, unsigned int height,
       // use glTexImage2D to create Mipmaps
       glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, 1);
       // copy the software bitmap into the opengl texture
-      glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, static_cast<GLsizei>(width),
-                   static_cast<GLsizei>(height), 0, GL_RGBA, GL_UNSIGNED_BYTE,
+      glTexImage2D(GL_TEXTURE_2D,
+                   0,
+                   GL_RGBA,
+                   static_cast<GLsizei>(width),
+                   static_cast<GLsizei>(height),
+                   0,
+                   GL_RGBA,
+                   GL_UNSIGNED_BYTE,
                    pixels);
     }
     // OpenGL below 1.4
     else {
       // use glu to create Mipmaps
-      gluBuild2DMipmaps(GL_TEXTURE_2D, GL_RGBA, static_cast<GLsizei>(width),
-                        static_cast<GLsizei>(height), GL_RGBA, GL_UNSIGNED_BYTE,
+      gluBuild2DMipmaps(GL_TEXTURE_2D,
+                        GL_RGBA,
+                        static_cast<GLsizei>(width),
+                        static_cast<GLsizei>(height),
+                        GL_RGBA,
+                        GL_UNSIGNED_BYTE,
                         pixels);
     }
   }
@@ -1306,8 +1375,14 @@ void cVideo::Create_GL_Texture(unsigned int width, unsigned int height,
     // default texture minifying function
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     // copy the software bitmap into the opengl texture
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, static_cast<GLsizei>(width),
-                 static_cast<GLsizei>(height), 0, GL_RGBA, GL_UNSIGNED_BYTE,
+    glTexImage2D(GL_TEXTURE_2D,
+                 0,
+                 GL_RGBA,
+                 static_cast<GLsizei>(width),
+                 static_cast<GLsizei>(height),
+                 0,
+                 GL_RGBA,
+                 GL_UNSIGNED_BYTE,
                  pixels);
   }
 }
@@ -1316,17 +1391,28 @@ void cVideo::Clear_Screen(void) const {
   pRenderer->Add(std::make_unique<cClear_Request>());
 }
 
-void cVideo::Draw_Rect(const GL_rect* rect, float z, const Color* color,
+void cVideo::Draw_Rect(const GL_rect* rect,
+                       float z,
+                       const Color* color,
                        cRect_Request* request /* = nullptr */) const {
   if (!rect) {
-    Draw_Rect(0, 0, static_cast<float>(game_res_w),
-              static_cast<float>(game_res_h), z, color, request);
+    Draw_Rect(0,
+              0,
+              static_cast<float>(game_res_w),
+              static_cast<float>(game_res_h),
+              z,
+              color,
+              request);
   } else {
     Draw_Rect(rect->m_x, rect->m_y, rect->m_w, rect->m_h, z, color, request);
   }
 }
 
-void cVideo::Draw_Rect(float x, float y, float width, float height, float z,
+void cVideo::Draw_Rect(float x,
+                       float y,
+                       float width,
+                       float height,
+                       float z,
                        const Color* color,
                        cRect_Request* request /* = nullptr */) const {
   if (!color || height == 0 || width == 0) {
@@ -1357,21 +1443,42 @@ void cVideo::Draw_Rect(float x, float y, float width, float height, float z,
   }
 }
 
-void cVideo::Draw_Gradient(const GL_rect* rect, float z, const Color* color_1,
-                           const Color* color_2, ObjectDirection direction,
+void cVideo::Draw_Gradient(const GL_rect* rect,
+                           float z,
+                           const Color* color_1,
+                           const Color* color_2,
+                           ObjectDirection direction,
                            cGradient_Request* request /* = nullptr */) const {
   if (!rect) {
-    Draw_Gradient(0, 0, static_cast<float>(game_res_w),
-                  static_cast<float>(game_res_h), z, color_1, color_2,
-                  direction, request);
+    Draw_Gradient(0,
+                  0,
+                  static_cast<float>(game_res_w),
+                  static_cast<float>(game_res_h),
+                  z,
+                  color_1,
+                  color_2,
+                  direction,
+                  request);
   } else {
-    Draw_Gradient(rect->m_x, rect->m_y, rect->m_w, rect->m_h, z, color_1,
-                  color_2, direction, request);
+    Draw_Gradient(rect->m_x,
+                  rect->m_y,
+                  rect->m_w,
+                  rect->m_h,
+                  z,
+                  color_1,
+                  color_2,
+                  direction,
+                  request);
   }
 }
 
-void cVideo::Draw_Gradient(float x, float y, float width, float height, float z,
-                           const Color* color_1, const Color* color_2,
+void cVideo::Draw_Gradient(float x,
+                           float y,
+                           float width,
+                           float height,
+                           float z,
+                           const Color* color_1,
+                           const Color* color_2,
                            ObjectDirection direction,
                            cGradient_Request* request /* = nullptr */) const {
   if (!color_1 || !color_2 || height == 0 || width == 0) {
@@ -1406,7 +1513,10 @@ void cVideo::Draw_Gradient(float x, float y, float width, float height, float z,
   }
 }
 
-void cVideo::Draw_Circle(float x, float y, float radius, float z,
+void cVideo::Draw_Circle(float x,
+                         float y,
+                         float radius,
+                         float z,
                          const Color* color,
                          cCircle_Request* request /* = nullptr */) const {
   if (!color || radius <= 0) {
@@ -1437,7 +1547,9 @@ void cVideo::Draw_Circle(float x, float y, float radius, float z,
   }
 }
 
-void cVideo::Draw_Line(const GL_line* line, float z, const Color* color,
+void cVideo::Draw_Line(const GL_line* line,
+                       float z,
+                       const Color* color,
                        cLine_Request* request /* = nullptr */) const {
   if (!line) {
     return;
@@ -1446,7 +1558,11 @@ void cVideo::Draw_Line(const GL_line* line, float z, const Color* color,
   Draw_Line(line->m_x1, line->m_y1, line->m_x2, line->m_y2, z, color, request);
 }
 
-void cVideo::Draw_Line(float x1, float y1, float x2, float y2, float z,
+void cVideo::Draw_Line(float x1,
+                       float y1,
+                       float x2,
+                       float y2,
+                       float z,
                        const Color* color,
                        cLine_Request* request /* = nullptr */) const {
   if (!color) {
@@ -1477,7 +1593,9 @@ void cVideo::Draw_Line(float x1, float y1, float x2, float y2, float z,
   }
 }
 
-float cVideo::Get_Scale(const cGL_Surface* image, float width, float height,
+float cVideo::Get_Scale(const cGL_Surface* image,
+                        float width,
+                        float height,
                         bool only_downscale /* = 1 */) const {
   if (!image) {
     return 0;
@@ -1527,9 +1645,13 @@ void cVideo::Apply_Max_Texture_Size(int& width, int& height) const {
  * from image helper functions
  * MIT license
 */
-bool cVideo::Downscale_Image(const unsigned char* const orig, int width,
-                             int height, int channels, unsigned char* resampled,
-                             int block_size_x, int block_size_y) const {
+bool cVideo::Downscale_Image(const unsigned char* const orig,
+                             int width,
+                             int height,
+                             int channels,
+                             unsigned char* resampled,
+                             int block_size_x,
+                             int block_size_y) const {
   // error check
   if (width <= 0 || height <= 0 || channels <= 0 || orig == nullptr ||
       resampled == nullptr || block_size_x <= 0 || block_size_y <= 0) {
@@ -1606,12 +1728,20 @@ void cVideo::Save_Screenshot(void) {
       std::vector<GLubyte> data(static_cast<size_t>(
           pPreferences->m_video_screen_w * pPreferences->m_video_screen_h * 3));
       // read opengl screen
-      glReadPixels(0, 0, pPreferences->m_video_screen_w,
-                   pPreferences->m_video_screen_h, GL_RGB, GL_UNSIGNED_BYTE,
+      glReadPixels(0,
+                   0,
+                   pPreferences->m_video_screen_w,
+                   pPreferences->m_video_screen_h,
+                   GL_RGB,
+                   GL_UNSIGNED_BYTE,
                    static_cast<GLvoid*>(data.data()));
       // save
-      Save_Surface(filename, data.data(), pPreferences->m_video_screen_w,
-                   pPreferences->m_video_screen_h, 3, true);
+      Save_Surface(filename,
+                   data.data(),
+                   pPreferences->m_video_screen_w,
+                   pPreferences->m_video_screen_h,
+                   3,
+                   true);
 
       // show info
       pHud_Debug->Set_Text(
@@ -1625,8 +1755,10 @@ void cVideo::Save_Screenshot(void) {
 }
 
 void cVideo::Save_Surface(const std::string& filename,
-                          const unsigned char* data, unsigned int width,
-                          unsigned int height, unsigned int bpp /* = 4 */,
+                          const unsigned char* data,
+                          unsigned int width,
+                          unsigned int height,
+                          unsigned int bpp /* = 4 */,
                           bool reverse_data /* = 0 */) const {
   Uint32 format;
   if (bpp == 4) {
@@ -1635,7 +1767,8 @@ void cVideo::Save_Surface(const std::string& filename,
     format = SDL_PIXELFORMAT_RGB24;
   } else {
     printf("Warning: cVideo :: Save_Surface : %s Unknown bytes per pixel %d\n",
-           filename.c_str(), bpp);
+           filename.c_str(),
+           bpp);
     return;
   }
 
@@ -1645,14 +1778,18 @@ void cVideo::Save_Surface(const std::string& filename,
   std::vector<unsigned char> image(row_bytes * height);
   for (unsigned int row = 0; row < height; ++row) {
     unsigned int const source_row = reverse_data ? height - 1 - row : row;
-    std::copy_n(data + source_row * row_bytes, row_bytes,
+    std::copy_n(data + source_row * row_bytes,
+                row_bytes,
                 image.data() + row * row_bytes);
   }
 
   std::unique_ptr<SDL_Surface, decltype(&SDL_FreeSurface)> const surface(
-      SDL_CreateRGBSurfaceWithFormatFrom(
-          image.data(), static_cast<int>(width), static_cast<int>(height),
-          static_cast<int>(bpp * 8), static_cast<int>(row_bytes), format),
+      SDL_CreateRGBSurfaceWithFormatFrom(image.data(),
+                                         static_cast<int>(width),
+                                         static_cast<int>(height),
+                                         static_cast<int>(bpp * 8),
+                                         static_cast<int>(row_bytes),
+                                         format),
       &SDL_FreeSurface);
   if (!surface) {
     printf("Warning: cVideo :: Save_Surface : %s\n", SDL_GetError());
@@ -1735,8 +1872,14 @@ void Draw_Effect_Out(Effect_Fadeout effect /* = EFFECT_OUT_RANDOM */,
           pos -= 20 * pFramerate->m_speed_factor;
           pos_end = static_cast<float>(game_res_w) - pos;
           // left
-          pVideo->Draw_Gradient(0, 0, pos_end, static_cast<float>(game_res_h),
-                                0.9f, &color, &black, DIR_HORIZONTAL,
+          pVideo->Draw_Gradient(0,
+                                0,
+                                pos_end,
+                                static_cast<float>(game_res_h),
+                                0.9f,
+                                &color,
+                                &black,
+                                DIR_HORIZONTAL,
                                 gradient_request.get());
         }
         // vertical
@@ -1744,8 +1887,14 @@ void Draw_Effect_Out(Effect_Fadeout effect /* = EFFECT_OUT_RANDOM */,
           pos -= 15 * pFramerate->m_speed_factor;
           pos_end = static_cast<float>(game_res_h) - pos;
           // top
-          pVideo->Draw_Gradient(0, 0, static_cast<float>(game_res_w), pos_end,
-                                0.9f, &color, &black, DIR_VERTICAL,
+          pVideo->Draw_Gradient(0,
+                                0,
+                                static_cast<float>(game_res_w),
+                                pos_end,
+                                0.9f,
+                                &color,
+                                &black,
+                                DIR_VERTICAL,
                                 gradient_request.get());
         }
 
@@ -1758,17 +1907,27 @@ void Draw_Effect_Out(Effect_Fadeout effect /* = EFFECT_OUT_RANDOM */,
         // horizontal
         if (hor) {
           // right
-          pVideo->Draw_Gradient(static_cast<float>(game_res_w) - pos_end, 0,
-                                pos_end, static_cast<float>(game_res_h), 0.9f,
-                                &color, &black, DIR_HORIZONTAL,
+          pVideo->Draw_Gradient(static_cast<float>(game_res_w) - pos_end,
+                                0,
+                                pos_end,
+                                static_cast<float>(game_res_h),
+                                0.9f,
+                                &color,
+                                &black,
+                                DIR_HORIZONTAL,
                                 gradient_request.get());
         }
         // vertical
         else {
           // down
-          pVideo->Draw_Gradient(0, static_cast<float>(game_res_h) - pos_end,
-                                static_cast<float>(game_res_w), pos_end, 0.9f,
-                                &color, &black, DIR_VERTICAL,
+          pVideo->Draw_Gradient(0,
+                                static_cast<float>(game_res_h) - pos_end,
+                                static_cast<float>(game_res_w),
+                                pos_end,
+                                0.9f,
+                                &color,
+                                &black,
+                                DIR_VERTICAL,
                                 gradient_request.get());
         }
 
@@ -1811,15 +1970,17 @@ void Draw_Effect_Out(Effect_Fadeout effect /* = EFFECT_OUT_RANDOM */,
 
         f += 0.9f * pFramerate->m_speed_factor * speed * (f / 7);
 
-        color = Color(
-            static_cast<Uint8>(255 - (f * 4)), 255 - static_cast<Uint8>(f * 4),
-            255 - static_cast<Uint8>(f * 4), 200 - static_cast<Uint8>(f * 4));
+        color = Color(static_cast<Uint8>(255 - (f * 4)),
+                      255 - static_cast<Uint8>(f * 4),
+                      255 - static_cast<Uint8>(f * 4),
+                      200 - static_cast<Uint8>(f * 4));
 
         // ## item
         // create request
         auto request = std::make_unique<cSurface_Request>();
         image->Blit((game_res_w * 0.5f) - ((image->m_w * f) / 2),
-                    game_res_h * 0.5f - ((image->m_h * f) / 2), 0.9f,
+                    game_res_h * 0.5f - ((image->m_h * f) / 2),
+                    0.9f,
                     request.get());
 
         request->m_blend_sfactor = GL_SRC_ALPHA;
@@ -1886,7 +2047,10 @@ void Draw_Effect_Out(Effect_Fadeout effect /* = EFFECT_OUT_RANDOM */,
                                              game_res_w - rect_size * 0.5f),
                             Get_Random_Float(-rect_size * 0.5f,
                                              game_res_h - rect_size * 0.5f),
-                            rect_size, rect_size, 0.9f, &rand_color,
+                            rect_size,
+                            rect_size,
+                            0.9f,
+                            &rand_color,
                             request.get());
 
           request->m_render_count = 2;
@@ -1924,7 +2088,9 @@ void Draw_Effect_Out(Effect_Fadeout effect /* = EFFECT_OUT_RANDOM */,
 
       unsigned int activated_tiles = 0;
 
-      GL_rect dest(0, 0, static_cast<float>(game_res_w) / tiles_num_hor,
+      GL_rect dest(0,
+                   0,
+                   static_cast<float>(game_res_w) / tiles_num_hor,
                    static_cast<float>(game_res_h) / tiles_num_ver);
       Color color = black;
 
@@ -2153,7 +2319,8 @@ void Loading_Screen_Init(void) {
 
   // hide all windows
   for (unsigned int i = 0, gui_windows = guisheet->getChildCount();
-       i < gui_windows; i++) {
+       i < gui_windows;
+       i++) {
     guisheet->getChildAtIdx(i)->hide();
   }
 
@@ -2213,7 +2380,8 @@ void Loading_Screen_Exit(void) {
     // show windows again
     // fixme : this should only show the hidden windows again
     for (unsigned int i = 0, gui_windows = guisheet->getChildCount();
-         i < gui_windows; i++) {
+         i < gui_windows;
+         i++) {
       guisheet->getChildAtIdx(i)->show();
     }
   }

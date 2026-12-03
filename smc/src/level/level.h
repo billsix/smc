@@ -208,8 +208,10 @@ class cLevel : public CEGUI::XMLHandler {
  * sprite_manager : needed if the engine version is below the current version and data conversion creates multiple objects
 */
 [[nodiscard]] std::unique_ptr<cSprite> Create_Level_Object_From_XML(
-    const CEGUI::String& xml_element, CEGUI::XMLAttributes& attributes,
-    int engine_version, cSprite_Store* sprite_manager);
+    const CEGUI::String& xml_element,
+    CEGUI::XMLAttributes& attributes,
+    int engine_version,
+    cSprite_Store* sprite_manager);
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */
 

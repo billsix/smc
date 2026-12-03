@@ -39,8 +39,9 @@ typename Owning_Vector<T>::iterator Find_Owned(Owning_Vector<T>& objects,
     return objects.end();
   }
 
-  return std::ranges::find_if(
-      objects, [obj](const std::unique_ptr<T>& p) { return p.get() == obj; });
+  return std::ranges::find_if(objects, [obj](const std::unique_ptr<T>& p) {
+    return p.get() == obj;
+  });
 }
 
 // Remove and free the given object; false if it is not in the vector
@@ -83,8 +84,9 @@ int Index_Of(const Owning_Vector<T>& objects, const T* obj) {
     return -1;
   }
 
-  auto itr = std::ranges::find_if(
-      objects, [obj](const std::unique_ptr<T>& p) { return p.get() == obj; });
+  auto itr = std::ranges::find_if(objects, [obj](const std::unique_ptr<T>& p) {
+    return p.get() == obj;
+  });
   return itr == objects.end() ? -1 : static_cast<int>(itr - objects.begin());
 }
 

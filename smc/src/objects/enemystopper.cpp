@@ -63,7 +63,8 @@ void cEnemyStopper::Init(void) {
 
 void cEnemyStopper::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
 }
 
 void cEnemyStopper::Save_To_XML(CEGUI::XMLSerializer& stream) {
@@ -84,8 +85,11 @@ void cEnemyStopper::Draw(cSurface_Request* request /* = nullptr */) {
   }
 
   pVideo->Draw_Rect(m_col_rect.m_x - pActive_Camera->m_x,
-                    m_col_rect.m_y - pActive_Camera->m_y, m_col_rect.m_w,
-                    m_col_rect.m_h, m_editor_pos_z, &m_editor_color);
+                    m_col_rect.m_y - pActive_Camera->m_y,
+                    m_col_rect.m_w,
+                    m_col_rect.m_h,
+                    m_editor_pos_z,
+                    &m_editor_color);
 }
 
 bool cEnemyStopper::Is_Draw_Valid(void) {

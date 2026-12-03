@@ -101,12 +101,14 @@ void cBackground::Save_To_XML(CEGUI::XMLSerializer& stream) {
   if (m_type == BG_GR_HOR || m_type == BG_GR_VER) {
     // background color 1
     Write_Property(stream, "bg_color_1_red", static_cast<int>(m_color_1.red));
-    Write_Property(stream, "bg_color_1_green",
+    Write_Property(stream,
+                   "bg_color_1_green",
                    static_cast<int>(m_color_1.green));
     Write_Property(stream, "bg_color_1_blue", static_cast<int>(m_color_1.blue));
     // background color 2
     Write_Property(stream, "bg_color_2_red", static_cast<int>(m_color_2.red));
-    Write_Property(stream, "bg_color_2_green",
+    Write_Property(stream,
+                   "bg_color_2_green",
                    static_cast<int>(m_color_2.green));
     Write_Property(stream, "bg_color_2_blue", static_cast<int>(m_color_2.blue));
   }
@@ -309,10 +311,16 @@ void cBackground::Draw_Gradient(void) {
     }
 
     if (m_type == BG_GR_VER) {
-      pVideo->Draw_Gradient(nullptr, m_pos_z, &color_start, &m_color_2,
+      pVideo->Draw_Gradient(nullptr,
+                            m_pos_z,
+                            &color_start,
+                            &m_color_2,
                             DIR_VERTICAL);
     } else if (m_type == BG_GR_HOR) {
-      pVideo->Draw_Gradient(nullptr, m_pos_z, &color_start, &m_color_2,
+      pVideo->Draw_Gradient(nullptr,
+                            m_pos_z,
+                            &color_start,
+                            &m_color_2,
                             DIR_HORIZONTAL);
     }
   }

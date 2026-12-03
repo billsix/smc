@@ -82,17 +82,21 @@ std::unique_ptr<cSave_Level_Object> cPowerUp::Save_To_Savegame(void) {
   // default values
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
-      "posx", int_to_string(static_cast<int>(m_start_pos_x)));
+      "posx",
+      int_to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
-      "posy", int_to_string(static_cast<int>(m_start_pos_y)));
+      "posy",
+      int_to_string(static_cast<int>(m_start_pos_y)));
 
   // new position ( only save if needed )
   if (!Is_Float_Equal(m_start_pos_x, m_pos_x) ||
       !Is_Float_Equal(m_start_pos_y, m_pos_y)) {
     save_object->m_properties.emplace_back(
-        "new_posx", int_to_string(static_cast<int>(m_pos_x)));
+        "new_posx",
+        int_to_string(static_cast<int>(m_pos_x)));
     save_object->m_properties.emplace_back(
-        "new_posy", int_to_string(static_cast<int>(m_pos_y)));
+        "new_posy",
+        int_to_string(static_cast<int>(m_pos_y)));
   }
 
   // direction
@@ -326,7 +330,9 @@ void cMushroom::Update(void) {
     if (m_counter > 1.0f) {
       auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
       anim->Set_Image(pVideo->Get_Surface("animation/particles/light.png"));
-      anim->Set_Emitter_Rect(m_col_rect.m_x, m_col_rect.m_y, m_col_rect.m_w,
+      anim->Set_Emitter_Rect(m_col_rect.m_x,
+                             m_col_rect.m_y,
+                             m_col_rect.m_w,
                              m_col_rect.m_h);
       anim->Set_Quota(static_cast<unsigned int>(static_cast<int>(m_counter)));
       anim->Set_Pos_Z(m_pos_z - 0.000001f);
@@ -387,7 +393,8 @@ void cMushroom::Update(void) {
         auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
         anim->Set_Emitter_Rect(m_col_rect.m_x + (m_col_rect.m_w * 0.3f),
                                m_col_rect.m_y + (m_col_rect.m_h * 0.91f),
-                               m_col_rect.m_w * 0.4f, 0);
+                               m_col_rect.m_w * 0.4f,
+                               0);
         anim->Set_Quota(static_cast<unsigned int>(static_cast<int>(m_counter)));
         anim->Set_Pos_Z(m_pos_z - 0.000001f);
         anim->Set_Time_to_Live(1.4f, 0.4f);
@@ -486,7 +493,8 @@ std::unique_ptr<cSprite> cFirePlant::Copy(void) const {
 void cFirePlant::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
 }
 
 void cFirePlant::Save_To_XML(CEGUI::XMLSerializer& stream) {
@@ -556,7 +564,9 @@ void cFirePlant::Update(void) {
   if (m_particle_counter > 1.0f) {
     auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
     anim->Set_Image(pVideo->Get_Surface("animation/particles/light.png"));
-    anim->Set_Emitter_Rect(m_col_rect.m_x, m_col_rect.m_y, m_col_rect.m_w,
+    anim->Set_Emitter_Rect(m_col_rect.m_x,
+                           m_col_rect.m_y,
+                           m_col_rect.m_w,
                            m_col_rect.m_h * 0.5f);
     anim->Set_Quota(
         static_cast<unsigned int>(static_cast<int>(m_particle_counter)));

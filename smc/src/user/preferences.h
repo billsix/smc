@@ -50,8 +50,12 @@ class cPreferences : public CEGUI::XMLHandler {
   // Set settings to current game settings
   void Apply(void);
   // Set new video settings
-  void Apply_Video(Uint16 screen_w, Uint16 screen_h, Uint8 screen_bpp,
-                   bool fullscreen, bool vsync, float geometry_detail,
+  void Apply_Video(Uint16 screen_w,
+                   Uint16 screen_h,
+                   Uint8 screen_bpp,
+                   bool fullscreen,
+                   bool vsync,
+                   float geometry_detail,
                    float texture_detail);
 
   /* *** *** *** Settings *** *** *** *** */

@@ -66,7 +66,8 @@ std::unique_ptr<cSprite> cSpika::Copy(void) const {
 void cSpika::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // color
   Set_Color(static_cast<DefaultColor>(Get_Color_Id(
       attributes.getValueAsString("color", Get_Color_Name(m_color_type))
@@ -383,8 +384,11 @@ void cSpika::Handle_Collision_Enemy(cObjectCollision* collision) {
     }
 
     pAudio->Play_Sound(enemy->m_kill_sound);
-    pHud_Points->Add_Points(enemy->m_kill_points, enemy->m_pos_x,
-                            enemy->m_pos_y - 5.0f, "", static_cast<Uint8>(255),
+    pHud_Points->Add_Points(enemy->m_kill_points,
+                            enemy->m_pos_x,
+                            enemy->m_pos_y - 5.0f,
+                            "",
+                            static_cast<Uint8>(255),
                             true);
     enemy->DownGrade(true);
   }

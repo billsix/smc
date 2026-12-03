@@ -64,7 +64,8 @@ std::unique_ptr<cSprite> cGoldpiece::Copy(void) const {
 void cGoldpiece::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // gold color
   Set_Gold_Color(Get_Color_Id(
       attributes.getValueAsString("color", Get_Color_Name(m_color_type))
@@ -110,17 +111,21 @@ std::unique_ptr<cSave_Level_Object> cGoldpiece::Save_To_Savegame(void) {
   // default values
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
-      "posx", int_to_string(static_cast<int>(m_start_pos_x)));
+      "posx",
+      int_to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
-      "posy", int_to_string(static_cast<int>(m_start_pos_y)));
+      "posy",
+      int_to_string(static_cast<int>(m_start_pos_y)));
 
   // new position ( only save if needed )
   if (!Is_Float_Equal(m_start_pos_x, m_pos_x) ||
       !Is_Float_Equal(m_start_pos_y, m_pos_y)) {
     save_object->m_properties.emplace_back(
-        "new_posx", int_to_string(static_cast<int>(m_pos_x)));
+        "new_posx",
+        int_to_string(static_cast<int>(m_pos_x)));
     save_object->m_properties.emplace_back(
-        "new_posy", int_to_string(static_cast<int>(m_pos_y)));
+        "new_posy",
+        int_to_string(static_cast<int>(m_pos_y)));
   }
 
   // active
@@ -228,9 +233,10 @@ void cGoldpiece::Activate(void) {
   }
 
   // animation
-  auto anim = std::make_unique<cAnimation_Goldpiece>(
-      m_sprite_manager, m_pos_x + (m_col_rect.m_w / 10),
-      m_pos_y + (m_col_rect.m_h / 10));
+  auto anim =
+      std::make_unique<cAnimation_Goldpiece>(m_sprite_manager,
+                                             m_pos_x + (m_col_rect.m_w / 10),
+                                             m_pos_y + (m_col_rect.m_h / 10));
 
   // gold
   unsigned int points = 0;

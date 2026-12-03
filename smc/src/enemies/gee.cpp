@@ -84,7 +84,8 @@ std::unique_ptr<cSprite> cGee::Copy(void) const {
 void cGee::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // direction
   Set_Direction(Get_Direction_Id(
       attributes
@@ -394,13 +395,17 @@ void cGee::Draw(cSurface_Request* request /* = nullptr */) {
       pVideo->Draw_Rect(
           m_start_pos_x - pActive_Camera->m_x - m_max_distance,
           m_start_pos_y + (m_rect.m_h * 0.5f) - 5.0f - pActive_Camera->m_y,
-          m_col_rect.m_w + (m_max_distance * 2.0f), 10.0f, m_pos_z - 0.000001f,
+          m_col_rect.m_w + (m_max_distance * 2.0f),
+          10.0f,
+          m_pos_z - 0.000001f,
           &whitealpha128);
     } else if (m_start_direction == DIR_VERTICAL) {
       pVideo->Draw_Rect(
           m_start_pos_x + (m_rect.m_w * 0.5f) - 5.0f - pActive_Camera->m_x,
-          m_start_pos_y - pActive_Camera->m_y - m_max_distance, 10.0f,
-          m_col_rect.m_h + (m_max_distance * 2.0f), m_pos_z - 0.000001f,
+          m_start_pos_y - pActive_Camera->m_y - m_max_distance,
+          10.0f,
+          m_col_rect.m_h + (m_max_distance * 2.0f),
+          m_pos_z - 0.000001f,
           &whitealpha128);
     }
   }
@@ -431,7 +436,8 @@ void cGee::Generate_Particles(unsigned int amount /* = 4 */) const {
   anim->Set_Pos_Z(m_pos_z - 0.00001f);
   anim->Set_Emitter_Rect(m_col_rect.m_x + (m_col_rect.m_w * 0.3f),
                          m_col_rect.m_y + (m_col_rect.m_h * 0.2f),
-                         m_col_rect.m_w * 0.4f, m_col_rect.m_h * 0.3f);
+                         m_col_rect.m_w * 0.4f,
+                         m_col_rect.m_h * 0.3f);
   anim->Set_Quota(amount);
 
   if (!m_dead) {
@@ -540,8 +546,12 @@ void cGee::Handle_Collision_Player(cObjectCollision* collision) {
     DownGrade();
     pLevel_Player->Action_Jump(true);
 
-    pHud_Points->Add_Points(m_kill_points, m_pos_x, m_pos_y - 5.0f, "",
-                            static_cast<Uint8>(255), true);
+    pHud_Points->Add_Points(m_kill_points,
+                            m_pos_x,
+                            m_pos_y - 5.0f,
+                            "",
+                            static_cast<Uint8>(255),
+                            true);
     pLevel_Player->Add_Kill_Multiplier();
   } else if (!pLevel_Player->m_invincible) {
     if (pLevel_Player->m_maryo_type != MARYO_SMALL) {
@@ -577,7 +587,10 @@ void cGee::Editor_Activate(void) {
   // direction
   CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "editor_gee_direction"));
-  Editor_Add(UTF8_("Direction"), UTF8_("Starting direction."), combobox, 100,
+  Editor_Add(UTF8_("Direction"),
+             UTF8_("Starting direction."),
+             combobox,
+             100,
              75);
 
   combobox->addItem(new CEGUI::ListboxTextItem("horizontal"));
@@ -603,7 +616,9 @@ void cGee::Editor_Activate(void) {
   combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "editor_gee_always_fly"));
   Editor_Add(UTF8_("Always fly"),
-             UTF8_("Move without stopping at the fly distance"), combobox, 120,
+             UTF8_("Move without stopping at the fly distance"),
+             combobox,
+             120,
              80);
 
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Enabled")));
@@ -623,7 +638,8 @@ void cGee::Editor_Activate(void) {
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_gee_wait_time"));
   Editor_Add(UTF8_("Wait time"),
-             UTF8_("Time to wait until moving again after a stop"), editbox,
+             UTF8_("Time to wait until moving again after a stop"),
+             editbox,
              90);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
@@ -635,8 +651,10 @@ void cGee::Editor_Activate(void) {
   // fly distance
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_gee_fly_distance"));
-  Editor_Add(UTF8_("Fly distance"), UTF8_("The distance to move each time"),
-             editbox, 90);
+  Editor_Add(UTF8_("Fly distance"),
+             UTF8_("The distance to move each time"),
+             editbox,
+             90);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(m_fly_distance));

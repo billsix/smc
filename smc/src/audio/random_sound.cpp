@@ -97,20 +97,24 @@ void cRandom_Sound::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   Set_Filename(attributes.getValueAsString("file").c_str());
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("pos_x")),
-          static_cast<float>(attributes.getValueAsInteger("pos_y")), true);
+          static_cast<float>(attributes.getValueAsInteger("pos_y")),
+          true);
   //
   Set_Continuous(attributes.getValueAsBool("continuous", m_continuous));
   // delay
-  Set_Delay_Min(static_cast<unsigned int>(attributes.getValueAsInteger(
-      "delay_min", static_cast<int>(m_delay_min))));
-  Set_Delay_Max(static_cast<unsigned int>(attributes.getValueAsInteger(
-      "delay_max", static_cast<int>(m_delay_max))));
+  Set_Delay_Min(static_cast<unsigned int>(
+      attributes.getValueAsInteger("delay_min",
+                                   static_cast<int>(m_delay_min))));
+  Set_Delay_Max(static_cast<unsigned int>(
+      attributes.getValueAsInteger("delay_max",
+                                   static_cast<int>(m_delay_max))));
   // volume
   Set_Volume_Min(attributes.getValueAsFloat("volume_min", m_volume_min));
   Set_Volume_Max(attributes.getValueAsFloat("volume_max", m_volume_max));
   // volume reduction
-  Set_Volume_Reduction_Begin(attributes.getValueAsFloat(
-      "volume_reduction_begin", m_volume_reduction_begin));
+  Set_Volume_Reduction_Begin(
+      attributes.getValueAsFloat("volume_reduction_begin",
+                                 m_volume_reduction_begin));
   Set_Volume_Reduction_End(attributes.getValueAsFloat("volume_reduction_end",
                                                       m_volume_reduction_end));
 }
@@ -298,8 +302,9 @@ void cRandom_Sound::Update(void) {
       m_next_play_delay = static_cast<float>(m_delay_min);
 
       if (m_delay_max > m_delay_min) {
-        m_next_play_delay += Get_Random_Float(
-            0.0f, static_cast<float>(m_delay_max - m_delay_min));
+        m_next_play_delay +=
+            Get_Random_Float(0.0f,
+                             static_cast<float>(m_delay_max - m_delay_min));
       }
     }
   }
@@ -349,13 +354,17 @@ void cRandom_Sound::Draw(cSurface_Request* request /* = nullptr */) {
 
   // draw color rect
   pVideo->Draw_Rect(m_col_rect.m_x - pActive_Camera->m_x,
-                    m_col_rect.m_y - pActive_Camera->m_y, m_col_rect.m_w,
-                    m_col_rect.m_h, m_editor_pos_z, &greenyellow);
+                    m_col_rect.m_y - pActive_Camera->m_y,
+                    m_col_rect.m_w,
+                    m_col_rect.m_h,
+                    m_editor_pos_z,
+                    &greenyellow);
   // volume reduction begin
   auto circle_request = std::make_unique<cCircle_Request>();
   pVideo->Draw_Circle(m_col_rect.m_x - pActive_Camera->m_x,
                       m_col_rect.m_y - pActive_Camera->m_y,
-                      m_volume_reduction_begin, m_editor_pos_z - 0.0001f,
+                      m_volume_reduction_begin,
+                      m_editor_pos_z - 0.0001f,
                       &m_editor_color_volume_reduction_begin,
                       circle_request.get());
   circle_request->m_line_width = 3;
@@ -365,7 +374,8 @@ void cRandom_Sound::Draw(cSurface_Request* request /* = nullptr */) {
   circle_request = std::make_unique<cCircle_Request>();
   pVideo->Draw_Circle(m_col_rect.m_x - pActive_Camera->m_x,
                       m_col_rect.m_y - pActive_Camera->m_y,
-                      m_volume_reduction_end, m_editor_pos_z - 0.0002f,
+                      m_volume_reduction_end,
+                      m_editor_pos_z - 0.0002f,
                       &m_editor_color_volume_reduction_end,
                       circle_request.get());
   circle_request->m_line_width = 3;
@@ -435,7 +445,8 @@ void cRandom_Sound::Editor_Activate(void) {
       UTF8_("Continuous"),
       UTF8_(
           "Check if the sound should be played continuously instead of randomly"),
-      checkbox, 50);
+      checkbox,
+      50);
 
   checkbox->setSelected(m_continuous);
   checkbox->subscribeEvent(
@@ -446,8 +457,10 @@ void cRandom_Sound::Editor_Activate(void) {
   // delay min
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_sound_delay_min"));
-  Editor_Add(UTF8_("Delay Minimum"), UTF8_("Minimal delay until played again"),
-             editbox, 90);
+  Editor_Add(UTF8_("Delay Minimum"),
+             UTF8_("Minimal delay until played again"),
+             editbox,
+             90);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(static_cast<int>(m_delay_min)));
@@ -459,8 +472,12 @@ void cRandom_Sound::Editor_Activate(void) {
   // delay max
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_sound_delay_max"));
-  Editor_Add(UTF8_("Maximum"), UTF8_("Maximal delay until played again"),
-             editbox, 90, 28, false);
+  Editor_Add(UTF8_("Maximum"),
+             UTF8_("Maximal delay until played again"),
+             editbox,
+             90,
+             28,
+             false);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(static_cast<int>(m_delay_max)));
@@ -473,7 +490,9 @@ void cRandom_Sound::Editor_Activate(void) {
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_sound_volume_min"));
   Editor_Add(UTF8_("Volume Minimum"),
-             UTF8_("Minimal random volume for each play"), editbox, 90);
+             UTF8_("Minimal random volume for each play"),
+             editbox,
+             90);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(static_cast<int>(m_volume_min)));
@@ -485,8 +504,12 @@ void cRandom_Sound::Editor_Activate(void) {
   // volume max
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_sound_volume_max"));
-  Editor_Add(UTF8_("Maximum"), UTF8_("Maximal random volume for each play"),
-             editbox, 90, 28, false);
+  Editor_Add(UTF8_("Maximum"),
+             UTF8_("Maximal random volume for each play"),
+             editbox,
+             90,
+             28,
+             false);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(static_cast<int>(m_volume_max)));
@@ -496,34 +519,42 @@ void cRandom_Sound::Editor_Activate(void) {
                                this));
 
   // volume reduction begin
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_sound_volume_reduction_begin"));
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_sound_volume_reduction_begin"));
   Editor_Add(UTF8_("Volume Reduction Begin"),
              UTF8_("Volume reduction begins gradually at this distance"),
-             editbox, 90);
+             editbox,
+             90);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(static_cast<int>(m_volume_reduction_begin)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cRandom_Sound::Editor_Volume_Reduction_Begin_Text_Changed, this));
+          &cRandom_Sound::Editor_Volume_Reduction_Begin_Text_Changed,
+          this));
 
   // volume reduction end
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_sound_volume_reduction_end"));
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_sound_volume_reduction_end"));
   Editor_Add(
       UTF8_("End"),
       UTF8_(
           "Volume reduction ends at this distance. Sound is not played beyond this."),
-      editbox, 90, 28, false);
+      editbox,
+      90,
+      28,
+      false);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(static_cast<int>(m_volume_reduction_end)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cRandom_Sound::Editor_Volume_Reduction_End_Text_Changed, this));
+          &cRandom_Sound::Editor_Volume_Reduction_End_Text_Changed,
+          this));
 
   // init
   Editor_Init();

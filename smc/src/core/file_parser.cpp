@@ -102,14 +102,15 @@ bool cFile_parser::Parse_Line(std::string str_line, int line_num) {
   parts[static_cast<size_t>(part_count)] = tempstr;
 
   // Message handler
-  bool const success =
-      HandleMessage(parts.data(), static_cast<unsigned int>(part_count),
-                    static_cast<unsigned int>(line_num));
+  bool const success = HandleMessage(parts.data(),
+                                     static_cast<unsigned int>(part_count),
+                                     static_cast<unsigned int>(line_num));
 
   return success;
 }
 
-bool cFile_parser::HandleMessage(const std::string* parts, unsigned int count,
+bool cFile_parser::HandleMessage(const std::string* parts,
+                                 unsigned int count,
                                  unsigned int line) {
   // virtual
   return true;

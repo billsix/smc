@@ -77,7 +77,8 @@ std::unique_ptr<cSprite> cKrush::Copy(void) const {
 void cKrush::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // direction
   Set_Direction(Get_Direction_Id(
       attributes
@@ -149,7 +150,8 @@ void cKrush::DownGrade(bool force /* = 0 */) {
 
       Col_Move(0.0f,
                m_images[3].m_image->m_col_h - m_images[4].m_image->m_col_h,
-               true, true);
+               true,
+               true);
 
       // animation
       auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
@@ -328,8 +330,12 @@ void cKrush::Handle_Collision_Player(cObjectCollision* collision) {
   }
 
   if (collision->m_direction == DIR_TOP && pLevel_Player->m_state != STA_FLY) {
-    pHud_Points->Add_Points(m_kill_points, m_pos_x, m_pos_y - 5.0f, "",
-                            static_cast<Uint8>(255), true);
+    pHud_Points->Add_Points(m_kill_points,
+                            m_pos_x,
+                            m_pos_y - 5.0f,
+                            "",
+                            static_cast<Uint8>(255),
+                            true);
     pAudio->Play_Sound(m_kill_sound);
 
     // big walking
@@ -394,7 +400,10 @@ void cKrush::Editor_Activate(void) {
   // direction
   CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "editor_krush_direction"));
-  Editor_Add(UTF8_("Direction"), UTF8_("Starting direction."), combobox, 100,
+  Editor_Add(UTF8_("Direction"),
+             UTF8_("Starting direction."),
+             combobox,
+             100,
              75);
 
   combobox->addItem(new CEGUI::ListboxTextItem("left"));

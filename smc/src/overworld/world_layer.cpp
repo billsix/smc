@@ -30,7 +30,8 @@ namespace SMC {
 /* *** *** *** *** *** *** *** *** cLayer_Line_Point *** *** *** *** *** *** *** *** *** */
 
 cLayer_Line_Point::cLayer_Line_Point(cSprite_Store* sprite_manager,
-                                     cOverworld* overworld, SpriteType new_type)
+                                     cOverworld* overworld,
+                                     SpriteType new_type)
     : cSprite(sprite_manager) {
   m_sprite_array = ARRAY_PASSIVE;
   m_type = new_type;
@@ -77,8 +78,11 @@ void cLayer_Line_Point::Draw(cSurface_Request* request /* = nullptr */) {
 
   // point rect
   pVideo->Draw_Rect(m_col_rect.m_x - pActive_Camera->m_x,
-                    m_col_rect.m_y - pActive_Camera->m_y, m_col_rect.m_w,
-                    m_col_rect.m_h, m_pos_z, &m_color);
+                    m_col_rect.m_y - pActive_Camera->m_y,
+                    m_col_rect.m_w,
+                    m_col_rect.m_h,
+                    m_pos_z,
+                    &m_color);
 }
 
 void cLayer_Line_Point::Destroy(void) {
@@ -115,7 +119,8 @@ cLayer_Line_Point_Start::cLayer_Line_Point_Start(cSprite_Store* sprite_manager,
 }
 
 cLayer_Line_Point_Start::cLayer_Line_Point_Start(
-    CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager,
+    CEGUI::XMLAttributes& attributes,
+    cSprite_Store* sprite_manager,
     cOverworld* overworld)
     : cLayer_Line_Point(sprite_manager, overworld, TYPE_OW_LINE_START) {
   cLayer_Line_Point_Start::Init();
@@ -136,8 +141,9 @@ void cLayer_Line_Point_Start::Init(void) {
   m_origin = 0;
 
   // create end point (owned here until the line is registered with the layer)
-  m_end_point = std::make_unique<cLayer_Line_Point>(
-      m_sprite_manager, m_overworld, TYPE_OW_LINE_END);
+  m_end_point = std::make_unique<cLayer_Line_Point>(m_sprite_manager,
+                                                    m_overworld,
+                                                    TYPE_OW_LINE_END);
   m_linked_point = m_end_point.get();
   m_linked_point->m_linked_point = this;
 }
@@ -145,8 +151,9 @@ void cLayer_Line_Point_Start::Init(void) {
 std::unique_ptr<cSprite> cLayer_Line_Point_Start::Copy(void) const {
   // create layer line
   // hack : assume it's copied with the editor
-  auto layer_line = std::make_unique<cLayer_Line_Point_Start>(
-      m_sprite_manager, pWorld_Editor->m_overworld);
+  auto layer_line =
+      std::make_unique<cLayer_Line_Point_Start>(m_sprite_manager,
+                                                pWorld_Editor->m_overworld);
   // start position
   layer_line->Set_Pos(m_pos_x, m_pos_y, true);
   // end position
@@ -159,11 +166,13 @@ std::unique_ptr<cSprite> cLayer_Line_Point_Start::Copy(void) const {
 void cLayer_Line_Point_Start::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // Start
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("X1")) - 2,
-          static_cast<float>(attributes.getValueAsInteger("Y1")) - 2, true);
+          static_cast<float>(attributes.getValueAsInteger("Y1")) - 2,
+          true);
   // End
   m_linked_point->Set_Pos(
       static_cast<float>(attributes.getValueAsInteger("X2")) - 2,
-      static_cast<float>(attributes.getValueAsInteger("Y2")) - 2, true);
+      static_cast<float>(attributes.getValueAsInteger("Y2")) - 2,
+      true);
   // origin
   m_origin = static_cast<unsigned int>(attributes.getValueAsInteger("origin"));
 }
@@ -201,7 +210,9 @@ void cLayer_Line_Point_Start::Draw(cSurface_Request* request /* = nullptr */) {
                     Get_Line_Pos_Y() - pActive_Camera->m_y,
                     m_linked_point->Get_Line_Pos_X() - pActive_Camera->m_x,
                     m_linked_point->Get_Line_Pos_Y() - pActive_Camera->m_y,
-                    0.085f, &color, line_request.get());
+                    0.085f,
+                    &color,
+                    line_request.get());
   line_request->m_line_width = 6;
 
   // add request
@@ -213,7 +224,8 @@ void cLayer_Line_Point_Start::Draw(cSurface_Request* request /* = nullptr */) {
 
 GL_line cLayer_Line_Point_Start::Get_Line(void) const {
   return GL_line(
-      m_pos_x + (m_col_rect.m_w * 0.5f), m_pos_y + (m_col_rect.m_h * 0.5f),
+      m_pos_x + (m_col_rect.m_w * 0.5f),
+      m_pos_y + (m_col_rect.m_h * 0.5f),
       m_linked_point->m_pos_x + (m_linked_point->m_col_rect.m_w * 0.5f),
       m_linked_point->m_pos_y + (m_linked_point->m_col_rect.m_h * 0.5f));
 }
@@ -254,7 +266,8 @@ void cLayer_Line_Point_Start::Editor_Activate(void) {
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cLayer_Line_Point_Start::Editor_Origin_Text_Changed, this));
+          &cLayer_Line_Point_Start::Editor_Origin_Text_Changed,
+          this));
 
   // init
   Editor_Init();
@@ -339,17 +352,22 @@ void cLayer::Load(const std::string& filename) {
 // fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
 #ifdef _WIN32
     CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this, (const CEGUI::utf8*)filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/World/Lines.xsd", "");
+        *this,
+        (const CEGUI::utf8*)filename.c_str(),
+        DATA_DIR "/" GAME_SCHEMA_DIR "/World/Lines.xsd",
+        "");
 #else
     CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this, filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/World/Lines.xsd", "");
+        *this,
+        filename.c_str(),
+        DATA_DIR "/" GAME_SCHEMA_DIR "/World/Lines.xsd",
+        "");
 #endif
   }
   // catch CEGUI Exceptions
   catch (CEGUI::Exception& ex) {
-    printf("Loading Line Layer %s CEGUI Exception %s\n", filename.c_str(),
+    printf("Loading Line Layer %s CEGUI Exception %s\n",
+           filename.c_str(),
            ex.getMessage().c_str());
     pHud_Debug->Set_Text(_("Line Layer Loading failed : ") +
                          (const std::string)ex.getMessage().c_str());
@@ -382,9 +400,11 @@ bool cLayer::Save(const std::string& filename) {
     Write_Property(stream, "X1", static_cast<int>(line->Get_Line_Pos_X()));
     Write_Property(stream, "Y1", static_cast<int>(line->Get_Line_Pos_Y()));
     // end
-    Write_Property(stream, "X2",
+    Write_Property(stream,
+                   "X2",
                    static_cast<int>(line->m_linked_point->Get_Line_Pos_X()));
-    Write_Property(stream, "Y2",
+    Write_Property(stream,
+                   "Y2",
                    static_cast<int>(line->m_linked_point->Get_Line_Pos_Y()));
     // origin
     Write_Property(stream, "origin", line->m_origin);
@@ -419,7 +439,10 @@ cLayer_Line_Point_Start* cLayer::Get_Line_Collision_Start(
 }
 
 cLine_collision cLayer::Get_Line_Collision_Direction(
-    float x, float y, ObjectDirection dir, float dir_size /* = 10 */,
+    float x,
+    float y,
+    ObjectDirection dir,
+    float dir_size /* = 10 */,
     unsigned int check_size /* = 10 */) const {
   if (dir == DIR_UP) {
     y -= dir_size;
@@ -441,7 +464,8 @@ cLine_collision cLayer::Get_Line_Collision_Direction(
   return cLine_collision();
 }
 
-cLine_collision cLayer::Get_Nearest(float x, float y,
+cLine_collision cLayer::Get_Nearest(float x,
+                                    float y,
                                     ObjectDirection dir /* = DIR_HORIZONTAL */,
                                     unsigned int check_size /* = 15 */,
                                     int only_origin_id /* = -1 */) const {
@@ -466,7 +490,9 @@ cLine_collision cLayer::Get_Nearest(float x, float y,
 }
 
 cLine_collision cLayer::Get_Nearest_Line(
-    cLayer_Line_Point_Start* map_layer_line, float x, float y,
+    cLayer_Line_Point_Start* map_layer_line,
+    float x,
+    float y,
     ObjectDirection dir /* = DIR_HORIZONTAL */,
     unsigned int check_size /* = 15  */) const {
   GL_line line_1, line_2;
@@ -496,10 +522,13 @@ cLine_collision cLayer::Get_Nearest_Line(
     if (pOverworld_Manager->m_debug_mode && pOverworld_Manager->m_draw_layer) {
       // create request
       auto line_request = std::make_unique<cLine_Request>();
-      pVideo->Draw_Line(
-          line_1.m_x1 - pActive_Camera->m_x, line_1.m_y1 - pActive_Camera->m_y,
-          line_1.m_x2 - pActive_Camera->m_x, line_1.m_y2 - pActive_Camera->m_y,
-          map_layer_line->m_pos_z + 0.001f, &white, line_request.get());
+      pVideo->Draw_Line(line_1.m_x1 - pActive_Camera->m_x,
+                        line_1.m_y1 - pActive_Camera->m_y,
+                        line_1.m_x2 - pActive_Camera->m_x,
+                        line_1.m_y2 - pActive_Camera->m_y,
+                        map_layer_line->m_pos_z + 0.001f,
+                        &white,
+                        line_request.get());
       line_request->m_line_width = 2;
       line_request->m_render_count = 50;
       // add request
@@ -507,10 +536,13 @@ cLine_collision cLayer::Get_Nearest_Line(
 
       // create request
       line_request = std::make_unique<cLine_Request>();
-      pVideo->Draw_Line(
-          line_2.m_x1 - pActive_Camera->m_x, line_2.m_y1 - pActive_Camera->m_y,
-          line_2.m_x2 - pActive_Camera->m_x, line_2.m_y2 - pActive_Camera->m_y,
-          map_layer_line->m_pos_z + 0.001f, &black, line_request.get());
+      pVideo->Draw_Line(line_2.m_x1 - pActive_Camera->m_x,
+                        line_2.m_y1 - pActive_Camera->m_y,
+                        line_2.m_x2 - pActive_Camera->m_x,
+                        line_2.m_y2 - pActive_Camera->m_y,
+                        map_layer_line->m_pos_z + 0.001f,
+                        &black,
+                        line_request.get());
       line_request->m_line_width = 2;
       line_request->m_render_count = 50;
       // add request
@@ -564,19 +596,23 @@ void cLayer::elementEnd(const CEGUI::String& element) {
     if (m_overworld->m_engine_version < 2) {
       if (m_xml_attributes.exists("Y1")) {
         m_xml_attributes.add(
-            "Y1", CEGUI::PropertyHelper::floatToString(
-                      m_xml_attributes.getValueAsFloat("Y1") - 600.0f));
+            "Y1",
+            CEGUI::PropertyHelper::floatToString(
+                m_xml_attributes.getValueAsFloat("Y1") - 600.0f));
       }
       if (m_xml_attributes.exists("Y2")) {
         m_xml_attributes.add(
-            "Y2", CEGUI::PropertyHelper::floatToString(
-                      m_xml_attributes.getValueAsFloat("Y2") - 600.0f));
+            "Y2",
+            CEGUI::PropertyHelper::floatToString(
+                m_xml_attributes.getValueAsFloat("Y2") - 600.0f));
       }
     }
 
     // add layer line
     Add(std::make_unique<cLayer_Line_Point_Start>(
-        m_xml_attributes, &m_overworld->m_sprite_manager, m_overworld));
+        m_xml_attributes,
+        &m_overworld->m_sprite_manager,
+        m_overworld));
   } else if (element == "layer") {
     // ignore
   } else if (element.length()) {

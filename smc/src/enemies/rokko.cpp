@@ -86,7 +86,8 @@ std::unique_ptr<cSprite> cRokko::Copy(void) const {
 void cRokko::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // direction
   Set_Direction(Get_Direction_Id(
       attributes
@@ -378,15 +379,19 @@ void cRokko::Generate_Smoke(unsigned int amount /* = 10 */) const {
   // not dead
   if (!m_dead) {
     if (m_direction == DIR_LEFT) {
-      anim->Set_Emitter_Rect(m_pos_x + m_col_rect.m_w - 16, m_pos_y + 20, 6,
+      anim->Set_Emitter_Rect(m_pos_x + m_col_rect.m_w - 16,
+                             m_pos_y + 20,
+                             6,
                              m_rect.m_h - 40);
       anim->Set_Direction_Range(280, 100);
     } else if (m_direction == DIR_RIGHT) {
       anim->Set_Emitter_Rect(m_pos_x + 10, m_pos_y + 20, 6, m_rect.m_h - 40);
       anim->Set_Direction_Range(180, 100);
     } else if (m_direction == DIR_UP) {
-      anim->Set_Emitter_Rect(m_pos_x + 20, m_pos_y + m_col_rect.m_h - 16,
-                             m_rect.m_w - 40, 6);
+      anim->Set_Emitter_Rect(m_pos_x + 20,
+                             m_pos_y + m_col_rect.m_h - 16,
+                             m_rect.m_w - 40,
+                             6);
       anim->Set_Direction_Range(50, 80);
     }
     // down
@@ -401,7 +406,8 @@ void cRokko::Generate_Smoke(unsigned int amount /* = 10 */) const {
   else {
     anim->Set_Emitter_Rect(m_pos_x + (m_col_rect.m_w * 0.2f),
                            m_pos_y + (m_col_rect.m_h * 0.2f),
-                           m_col_rect.m_w * 0.3f, m_col_rect.m_h * 0.3f);
+                           m_col_rect.m_w * 0.3f,
+                           m_col_rect.m_h * 0.3f);
     anim->Set_Direction_Range(180, 180);
     anim->Set_Scale(0.3f, 0.6f);
   }
@@ -425,7 +431,8 @@ void cRokko::Generate_Sparks(unsigned int amount /* = 5 */) const {
   // animation
   auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
   anim->Set_Emitter_Rect(m_pos_x + m_col_rect.m_w * 0.2f,
-                         m_pos_y + m_rect.m_h * 0.2f, m_col_rect.m_w * 0.6f,
+                         m_pos_y + m_rect.m_h * 0.2f,
+                         m_col_rect.m_w * 0.6f,
                          m_rect.m_h * 0.6f);
   anim->Set_Pos_Z(m_pos_z + 0.00001f);
   anim->Set_Quota(amount);
@@ -497,8 +504,11 @@ void cRokko::Handle_Collision_Player(cObjectCollision* collision) {
 
     if (collision->m_direction == DIR_TOP &&
         pLevel_Player->m_state != STA_FLY) {
-      pHud_Points->Add_Points(m_kill_points, m_pos_x + m_rect.m_w / 3,
-                              m_pos_y - 10.0f, "", static_cast<Uint8>(255),
+      pHud_Points->Add_Points(m_kill_points,
+                              m_pos_x + m_rect.m_w / 3,
+                              m_pos_y - 10.0f,
+                              "",
+                              static_cast<Uint8>(255),
                               true);
       pAudio->Play_Sound(m_kill_sound);
       pLevel_Player->Action_Jump(true);
@@ -512,8 +522,12 @@ void cRokko::Handle_Collision_Player(cObjectCollision* collision) {
     if ((collision->m_direction == DIR_LEFT ||
          collision->m_direction == DIR_LEFT) &&
         pLevel_Player->m_state == STA_FLY) {
-      pHud_Points->Add_Points(m_kill_points, m_pos_x, m_pos_y - 5.0f, "",
-                              static_cast<Uint8>(255), true);
+      pHud_Points->Add_Points(m_kill_points,
+                              m_pos_x,
+                              m_pos_y - 5.0f,
+                              "",
+                              static_cast<Uint8>(255),
+                              true);
       pAudio->Play_Sound(m_kill_sound);
 
       pLevel_Player->Add_Kill_Multiplier();
@@ -535,8 +549,11 @@ void cRokko::Editor_Activate(void) {
   // direction
   CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "editor_rokko_direction"));
-  Editor_Add(UTF8_("Direction"), UTF8_("Direction it moves into."), combobox,
-             100, 110);
+  Editor_Add(UTF8_("Direction"),
+             UTF8_("Direction it moves into."),
+             combobox,
+             100,
+             110);
 
   combobox->addItem(new CEGUI::ListboxTextItem("left"));
   combobox->addItem(new CEGUI::ListboxTextItem("right"));

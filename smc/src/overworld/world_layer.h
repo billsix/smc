@@ -32,7 +32,8 @@ namespace SMC {
 class cLayer_Line_Point : public cSprite {
  public:
   // constructor
-  cLayer_Line_Point(cSprite_Store* sprite_manager, cOverworld* overworld,
+  cLayer_Line_Point(cSprite_Store* sprite_manager,
+                    cOverworld* overworld,
                     SpriteType new_type);
   // destructor
   ~cLayer_Line_Point(void) override;
@@ -68,7 +69,8 @@ class cLayer_Line_Point_Start : public cLayer_Line_Point {
   ~cLayer_Line_Point_Start(void) override;
   // create from stream
   cLayer_Line_Point_Start(CEGUI::XMLAttributes& attributes,
-                          cSprite_Store* sprite_manager, cOverworld* overworld);
+                          cSprite_Store* sprite_manager,
+                          cOverworld* overworld);
 
   // init defaults
   void Init(void) override;
@@ -170,20 +172,25 @@ class cLayer : public CEGUI::XMLHandler {
 	 * if not found returns a NULL line in the class
 	*/
   cLine_collision Get_Line_Collision_Direction(
-      float x, float y, ObjectDirection dir, float dir_size = 15,
+      float x,
+      float y,
+      ObjectDirection dir,
+      float dir_size = 15,
       unsigned int check_size = 10) const;
 
   /* Return the collision data between the nearest line and the given position
 	 * check_size is maximum size for both direction checking lines
 	 * if only_origin_id is set only checks lines with the given id
 	*/
-  cLine_collision Get_Nearest(float x, float y,
+  cLine_collision Get_Nearest(float x,
+                              float y,
                               ObjectDirection dir = DIR_HORIZONTAL,
                               unsigned int check_size = 15,
                               int only_origin_id = -1) const;
   // Return the collision data between the given line and position
   cLine_collision Get_Nearest_Line(cLayer_Line_Point_Start* map_layer_line,
-                                   float x, float y,
+                                   float x,
+                                   float y,
                                    ObjectDirection dir = DIR_HORIZONTAL,
                                    unsigned int check_size = 15) const;
 

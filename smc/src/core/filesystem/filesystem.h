@@ -23,7 +23,8 @@ namespace SMC {
 /* *** *** *** *** *** filesystem functions *** *** *** *** *** *** *** *** *** *** *** *** */
 
 // Return the trimmed filename with the given options
-std::string Trim_Filename(std::string filename, bool keep_dir = true,
+std::string Trim_Filename(std::string filename,
+                          bool keep_dir = true,
                           bool keep_end = true);
 
 // Check if the file exists

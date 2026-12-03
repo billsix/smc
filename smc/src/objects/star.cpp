@@ -66,7 +66,8 @@ std::unique_ptr<cSprite> cjStar::Copy(void) const {
 void cjStar::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
 }
 
 void cjStar::Save_To_XML(CEGUI::XMLSerializer& stream) {
@@ -90,7 +91,9 @@ void cjStar::Activate(void) {
 
   // animation
   Generate_Particles(m_pos_x + m_col_rect.m_w * 0.5f,
-                     m_pos_y + m_col_rect.m_h * 0.5f, true, 20);
+                     m_pos_y + m_col_rect.m_h * 0.5f,
+                     true,
+                     20);
 
   // activate star
   pLevel_Player->Get_Item(TYPE_STAR);
@@ -133,7 +136,9 @@ void cjStar::Update(void) {
 
   if (m_anim_counter > 1.0f) {
     Generate_Particles(
-        m_pos_x, m_pos_y, true,
+        m_pos_x,
+        m_pos_y,
+        true,
         static_cast<unsigned int>(static_cast<int>(m_anim_counter)));
     m_anim_counter -= static_cast<int>(m_anim_counter);
   }
@@ -161,13 +166,16 @@ void cjStar::Draw(cSurface_Request* request /* = nullptr */) {
     return;
   }
 
-  Set_Color_Combine(m_glim_counter / 0.8f, m_glim_counter / 0.9f,
-                    m_glim_counter, GL_ADD);
+  Set_Color_Combine(m_glim_counter / 0.8f,
+                    m_glim_counter / 0.9f,
+                    m_glim_counter,
+                    GL_ADD);
 
   cPowerUp::Draw();
 }
 
-void cjStar::Generate_Particles(float x /* = 0.0f */, float y /* = 0.0f */,
+void cjStar::Generate_Particles(float x /* = 0.0f */,
+                                float y /* = 0.0f */,
                                 bool random /* = 1 */,
                                 unsigned int quota /* = 2 */) const {
   if (Is_Float_Equal(x, 0.0f)) {
@@ -220,7 +228,8 @@ void cjStar::Handle_Collision_Massive(cObjectCollision* collision) {
     if (m_ground_object) {
       // clamp x to the ground object position
       const float clamped_x = Clamp(
-          m_rect.m_x + (m_rect.m_w / 2), m_ground_object->m_col_rect.m_x,
+          m_rect.m_x + (m_rect.m_w / 2),
+          m_ground_object->m_col_rect.m_x,
           m_ground_object->m_col_rect.m_x + m_ground_object->m_col_rect.m_w);
       Generate_Particles(clamped_x, m_ground_object->m_col_rect.m_y, false, 5);
     }

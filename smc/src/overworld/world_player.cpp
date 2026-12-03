@@ -198,7 +198,8 @@ void cOverworld_Player::Draw_Debug_Text(void) {
     m_debug_lines.Set_Image(
         pFont->Render_Text(
             pFont->m_font_small,
-            "Lines : " + int_to_string(m_overworld->m_layer.size()), blue),
+            "Lines : " + int_to_string(m_overworld->m_layer.size()),
+            blue),
         true);
   }
   // Update Current Line Texts
@@ -214,7 +215,8 @@ void cOverworld_Player::Draw_Debug_Text(void) {
     m_debug_current_waypoint.Set_Image(
         pFont->Render_Text(
             pFont->m_font_small,
-            "Curr Waypoint : " + int_to_string(m_current_waypoint), green),
+            "Curr Waypoint : " + int_to_string(m_current_waypoint),
+            green),
         true);
   }
 
@@ -307,7 +309,8 @@ void cOverworld_Player::Activate_Waypoint(void) {
         CEGUI::PropertyHelper::intToString(EFFECT_OUT_FIXED_COLORBOX));
     Game_Action_Data_Middle.add("load_level", waypoint->Get_Destination());
     Game_Action_Data_End.add(
-        "screen_fadein", CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+        "screen_fadein",
+        CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
   }
   // world link waypoint
   else if (waypoint->m_waypoint_type == WAYPOINT_WORLD_LINK) {
@@ -499,10 +502,12 @@ void cOverworld_Player::Update_Walk(void) {
     if (pOverworld_Manager->m_debug_mode) {
       if (m_direction == DIR_UP || m_direction == DIR_DOWN) {
         printf("horizontal line connection broken : num %d diff %f\n",
-               m_line_hor.m_line_number, m_line_hor.m_difference);
+               m_line_hor.m_line_number,
+               m_line_hor.m_difference);
       } else if (m_direction == DIR_LEFT || m_direction == DIR_RIGHT) {
         printf("vertical line connection broken : num %d diff %f\n",
-               m_line_ver.m_line_number, m_line_ver.m_difference);
+               m_line_ver.m_line_number,
+               m_line_ver.m_difference);
       }
     }
 
@@ -632,12 +637,18 @@ void cOverworld_Player::Update_Path_Diff(unsigned int check_size /* = 25 */) {
   }
 
   // get nearest lines
-  m_line_hor = m_overworld->m_layer.Get_Nearest(
-      x, y, DIR_HORIZONTAL, check_size + hor_advance,
-      static_cast<int>(m_line_waypoint));
-  m_line_ver = m_overworld->m_layer.Get_Nearest(
-      x, y, DIR_VERTICAL, check_size + ver_advance,
-      static_cast<int>(m_line_waypoint));
+  m_line_hor =
+      m_overworld->m_layer.Get_Nearest(x,
+                                       y,
+                                       DIR_HORIZONTAL,
+                                       check_size + hor_advance,
+                                       static_cast<int>(m_line_waypoint));
+  m_line_ver =
+      m_overworld->m_layer.Get_Nearest(x,
+                                       y,
+                                       DIR_VERTICAL,
+                                       check_size + ver_advance,
+                                       static_cast<int>(m_line_waypoint));
 }
 
 void cOverworld_Player::Change_Direction(void) {
@@ -654,16 +665,24 @@ void cOverworld_Player::Change_Direction(void) {
   if (m_direction == DIR_RIGHT || m_direction == DIR_LEFT) {
     // search for a line with increasing distance
     for (unsigned int i = 0; i < 30; i++) {
-      m_line_ver = m_overworld->m_layer.Get_Nearest(
-          x - i, y, DIR_VERTICAL, 80, static_cast<int>(m_line_waypoint));
+      m_line_ver =
+          m_overworld->m_layer.Get_Nearest(x - i,
+                                           y,
+                                           DIR_VERTICAL,
+                                           80,
+                                           static_cast<int>(m_line_waypoint));
 
       // found
       if (m_line_ver.m_line_number >= 0) {
         break;
       }
 
-      m_line_ver = m_overworld->m_layer.Get_Nearest(
-          x + i, y, DIR_VERTICAL, 80, static_cast<int>(m_line_waypoint));
+      m_line_ver =
+          m_overworld->m_layer.Get_Nearest(x + i,
+                                           y,
+                                           DIR_VERTICAL,
+                                           80,
+                                           static_cast<int>(m_line_waypoint));
 
       // found
       if (m_line_ver.m_line_number >= 0) {
@@ -686,16 +705,24 @@ void cOverworld_Player::Change_Direction(void) {
   } else if (m_direction == DIR_UP || m_direction == DIR_DOWN) {
     // search for a line with increasing distance
     for (unsigned int i = 0; i < 30; i++) {
-      m_line_hor = m_overworld->m_layer.Get_Nearest(
-          x, y + i, DIR_HORIZONTAL, 80, static_cast<int>(m_line_waypoint));
+      m_line_hor =
+          m_overworld->m_layer.Get_Nearest(x,
+                                           y + i,
+                                           DIR_HORIZONTAL,
+                                           80,
+                                           static_cast<int>(m_line_waypoint));
 
       // found
       if (m_line_hor.m_line_number >= 0) {
         break;
       }
 
-      m_line_hor = m_overworld->m_layer.Get_Nearest(
-          x, y - i, DIR_HORIZONTAL, 80, static_cast<int>(m_line_waypoint));
+      m_line_hor =
+          m_overworld->m_layer.Get_Nearest(x,
+                                           y - i,
+                                           DIR_HORIZONTAL,
+                                           80,
+                                           static_cast<int>(m_line_waypoint));
 
       // found
       if (m_line_hor.m_line_number >= 0) {

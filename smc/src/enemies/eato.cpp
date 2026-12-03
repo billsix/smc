@@ -72,7 +72,8 @@ std::unique_ptr<cSprite> cEato::Copy(void) const {
 void cEato::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // image directory
   Set_Image_Dir(attributes.getValueAsString("image_dir", m_img_dir).c_str());
   // direction
@@ -305,8 +306,10 @@ void cEato::Editor_Activate(void) {
   // image dir
   CEGUI::Editbox* editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_eato_image_dir"));
-  Editor_Add(UTF8_("Image directory"), UTF8_("Directory containing the images"),
-             editbox, 200);
+  Editor_Add(UTF8_("Image directory"),
+             UTF8_("Directory containing the images"),
+             editbox,
+             200);
 
   editbox->setText(m_img_dir.c_str());
   editbox->subscribeEvent(

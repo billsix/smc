@@ -277,7 +277,8 @@ bool cMouseCursor::Handle_Mouse_Up(Uint8 button) {
 }
 
 std::unique_ptr<cObjectCollision> cMouseCursor::Get_First_Editor_Collsion(
-    float px /* = 0.0f */, float py /* = 0.0f */) {
+    float px /* = 0.0f */,
+    float py /* = 0.0f */) {
   if (m_mover_mode) {
     return nullptr;
   }
@@ -799,7 +800,8 @@ void cMouseCursor::Delete_Selected_Objects(void) {
   Clear_Selected_Objects();
 }
 
-bool cMouseCursor::Get_Snap_Pos(GL_point& new_pos, int snap,
+bool cMouseCursor::Get_Snap_Pos(GL_point& new_pos,
+                                int snap,
                                 cSelectedObject* src_obj) {
   GL_rect src_rect;
   GL_rect full_snap_rect;
@@ -808,8 +810,10 @@ bool cMouseCursor::Get_Snap_Pos(GL_point& new_pos, int snap,
   // set bounding box for multiple objects
   if (m_selected_objects.size() > 1) {
     src_rect = Get_Selected_Objects_Rect();
-    full_snap_rect = GL_rect(src_rect.m_x - snap, src_rect.m_y - snap,
-                             src_rect.m_w + snap * 2, src_rect.m_h + snap * 2);
+    full_snap_rect = GL_rect(src_rect.m_x - snap,
+                             src_rect.m_y - snap,
+                             src_rect.m_w + snap * 2,
+                             src_rect.m_h + snap * 2);
 
     // offset between selected object and bounding box
     multiselect_offset.m_x = src_obj->m_obj->m_start_rect.m_x - src_rect.m_x;
@@ -1071,7 +1075,8 @@ void cMouseCursor::Clear_Active_Object(void) {
   m_active_object = nullptr;
 }
 
-cSprite* cMouseCursor::Copy(const cSprite* copy_object, float px,
+cSprite* cMouseCursor::Copy(const cSprite* copy_object,
+                            float px,
                             float py) const {
   if (!copy_object) {
     return nullptr;
@@ -1145,7 +1150,8 @@ void cMouseCursor::Set_Object_Position(cSelectedObject* sel_obj) {
   // if in snap mode and snap available
   if (m_snap_to_object_mode && m_snap_pos_available) {
     sel_obj->m_obj->Set_Pos(m_snap_pos.m_x - sel_obj->m_mouse_offset_x,
-                            m_snap_pos.m_y - sel_obj->m_mouse_offset_y, true);
+                            m_snap_pos.m_y - sel_obj->m_mouse_offset_y,
+                            true);
   } else {
     // set new position
     sel_obj->m_obj->Set_Pos(static_cast<float>(static_cast<int>(m_pos_x) -
@@ -1249,8 +1255,12 @@ void cMouseCursor::Draw_Object_Rects(void) {
     auto rect_request = std::make_unique<cRect_Request>();
     GL_rect const sel_rect = Get_Selected_Objects_Rect();
     pVideo->Draw_Rect(sel_rect.m_x - pActive_Camera->m_x,
-                      sel_rect.m_y - pActive_Camera->m_y, sel_rect.m_w,
-                      sel_rect.m_h, 0.51f, &lightgrey, rect_request.get());
+                      sel_rect.m_y - pActive_Camera->m_y,
+                      sel_rect.m_w,
+                      sel_rect.m_h,
+                      0.51f,
+                      &lightgrey,
+                      rect_request.get());
 
     // not filled
     rect_request->m_filled = false;
@@ -1337,7 +1347,10 @@ void cMouseCursor::Update_Selection(void) {
   auto rect_request = std::make_unique<cRect_Request>();
   pVideo->Draw_Rect(m_selection_rect.m_x - pActive_Camera->m_x + 0.5f,
                     m_selection_rect.m_y - pActive_Camera->m_y + 0.5f,
-                    m_selection_rect.m_w, m_selection_rect.m_h, 0.509f, &white,
+                    m_selection_rect.m_w,
+                    m_selection_rect.m_h,
+                    0.509f,
+                    &white,
                     rect_request.get());
 
   // not filled
@@ -1353,8 +1366,11 @@ void cMouseCursor::Update_Selection(void) {
   rect_request = std::make_unique<cRect_Request>();
   pVideo->Draw_Rect(m_selection_rect.m_x - pActive_Camera->m_x,
                     m_selection_rect.m_y - pActive_Camera->m_y,
-                    m_selection_rect.m_w, m_selection_rect.m_h, 0.51f,
-                    &lightblue, rect_request.get());
+                    m_selection_rect.m_w,
+                    m_selection_rect.m_h,
+                    0.51f,
+                    &lightblue,
+                    rect_request.get());
 
   // not filled
   rect_request->m_filled = false;
@@ -1382,7 +1398,8 @@ void cMouseCursor::Mover_Update(Sint16 move_x, Sint16 move_y) {
   // mouse moves the camera
   pActive_Camera->Move(move_x, move_y);
   // keep mouse at it's position
-  SDL_WarpMouseInWindow(screen, static_cast<int>(m_x * global_upscalex),
+  SDL_WarpMouseInWindow(screen,
+                        static_cast<int>(m_x * global_upscalex),
                         static_cast<int>(m_y * global_upscaley));
 
   SDL_Event inEvent;
@@ -1497,7 +1514,9 @@ void cMouseCursor::Editor_Update(void) {
     // create request
     auto request = std::make_unique<cSurface_Request>();
     position_info->Blit(static_cast<float>(m_x + 20),
-                        static_cast<float>(m_y + 35), 0.52f, request.get());
+                        static_cast<float>(m_y + 35),
+                        0.52f,
+                        request.get());
     request->m_delete_texture = true;
 
     // shadow
@@ -1532,7 +1551,9 @@ void cMouseCursor::Editor_Update(void) {
       // create request
       request = std::make_unique<cSurface_Request>();
       position_info->Blit(static_cast<float>(m_x + 20),
-                          static_cast<float>(m_y + 55), 0.52f, request.get());
+                          static_cast<float>(m_y + 55),
+                          0.52f,
+                          request.get());
       request->m_delete_texture = true;
 
       // shadow

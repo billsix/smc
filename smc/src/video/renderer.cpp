@@ -333,7 +333,8 @@ void cGradient_Request::Draw(void) {
   // set camera position
   if (!m_no_camera) {
     glTranslatef(m_rect.m_x - pActive_Camera->m_x,
-                 m_rect.m_y - pActive_Camera->m_y, m_pos_z);
+                 m_rect.m_y - pActive_Camera->m_y,
+                 m_pos_z);
   }
   // ignore camera position
   else {
@@ -393,7 +394,8 @@ void cCircle_Request::Draw(void) {
   // set camera position
   if (!m_no_camera) {
     glTranslatef(m_pos.m_x - pActive_Camera->m_x,
-                 m_pos.m_y - pActive_Camera->m_y, m_pos_z);
+                 m_pos.m_y - pActive_Camera->m_y,
+                 m_pos_z);
   }
   // ignore camera position
   else {
@@ -502,7 +504,8 @@ void cSurface_Request::Draw(void) {
     const Color temp_color = m_color;
     const float temp_shadow_pos = m_shadow_pos;
     const GLint temp_combine_type = m_combine_type;
-    const float temp_combine_color[3] = {m_combine_color[0], m_combine_color[1],
+    const float temp_combine_color[3] = {m_combine_color[0],
+                                         m_combine_color[1],
                                          m_combine_color[2]};
 
     // temporarily unset to prevent endless loop

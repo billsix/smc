@@ -147,8 +147,9 @@ void Handle_Generic_Game_Events(const CEGUI::XMLAttributes& action_data) {
   if (action_data.exists("load_menu")) {
     MenuID const menu =
         static_cast<MenuID>(action_data.getValueAsInteger("load_menu"));
-    pMenuCore->Load(menu, static_cast<GameMode>(action_data.getValueAsInteger(
-                              "menu_exit_back_to")));
+    pMenuCore->Load(menu,
+                    static_cast<GameMode>(
+                        action_data.getValueAsInteger("menu_exit_back_to")));
 
     if (menu == MENU_START && action_data.exists("menu_start_current_level")) {
       cMenu_Start* menu_start =
@@ -328,26 +329,46 @@ void Preload_Images(bool draw_gui /* = 0 */) {
   vector<std::string> image_files;
 
   // player
-  vector<std::string> player_small_images = Get_Directory_Files(
-      DATA_DIR "/" GAME_PIXMAPS_DIR "/maryo/small", ".png", false, false);
-  vector<std::string> player_big_images = Get_Directory_Files(
-      DATA_DIR "/" GAME_PIXMAPS_DIR "/maryo/big", ".png", false, false);
-  vector<std::string> player_fire_images = Get_Directory_Files(
-      DATA_DIR "/" GAME_PIXMAPS_DIR "/maryo/fire", ".png", false, false);
-  vector<std::string> player_ice_images = Get_Directory_Files(
-      DATA_DIR "/" GAME_PIXMAPS_DIR "/maryo/ice", ".png", false, false);
-  vector<std::string> player_ghost_images = Get_Directory_Files(
-      DATA_DIR "/" GAME_PIXMAPS_DIR "/maryo/ghost", ".png", false, false);
+  vector<std::string> player_small_images =
+      Get_Directory_Files(DATA_DIR "/" GAME_PIXMAPS_DIR "/maryo/small",
+                          ".png",
+                          false,
+                          false);
+  vector<std::string> player_big_images =
+      Get_Directory_Files(DATA_DIR "/" GAME_PIXMAPS_DIR "/maryo/big",
+                          ".png",
+                          false,
+                          false);
+  vector<std::string> player_fire_images =
+      Get_Directory_Files(DATA_DIR "/" GAME_PIXMAPS_DIR "/maryo/fire",
+                          ".png",
+                          false,
+                          false);
+  vector<std::string> player_ice_images =
+      Get_Directory_Files(DATA_DIR "/" GAME_PIXMAPS_DIR "/maryo/ice",
+                          ".png",
+                          false,
+                          false);
+  vector<std::string> player_ghost_images =
+      Get_Directory_Files(DATA_DIR "/" GAME_PIXMAPS_DIR "/maryo/ghost",
+                          ".png",
+                          false,
+                          false);
 
-  image_files.insert(image_files.end(), player_small_images.begin(),
+  image_files.insert(image_files.end(),
+                     player_small_images.begin(),
                      player_small_images.end());
-  image_files.insert(image_files.end(), player_big_images.begin(),
+  image_files.insert(image_files.end(),
+                     player_big_images.begin(),
                      player_big_images.end());
-  image_files.insert(image_files.end(), player_fire_images.begin(),
+  image_files.insert(image_files.end(),
+                     player_fire_images.begin(),
                      player_fire_images.end());
-  image_files.insert(image_files.end(), player_ice_images.begin(),
+  image_files.insert(image_files.end(),
+                     player_ice_images.begin(),
                      player_ice_images.end());
-  image_files.insert(image_files.end(), player_ghost_images.begin(),
+  image_files.insert(image_files.end(),
+                     player_ghost_images.begin(),
                      player_ghost_images.end());
 
   // Mushrooms
@@ -588,7 +609,8 @@ void Preload_Sounds(bool draw_gui /* = 0 */) {
   }
 }
 
-void Write_Property(CEGUI::XMLSerializer& stream, const CEGUI::String& name,
+void Write_Property(CEGUI::XMLSerializer& stream,
+                    const CEGUI::String& name,
                     CEGUI::String val) {
   // CEGUI doesn't handle line breaks
   cegui_string_replace_all(val, "\n", "<br/>");

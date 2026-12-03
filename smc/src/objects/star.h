@@ -51,7 +51,9 @@ class cjStar : public cPowerUp {
   void Draw(cSurface_Request* request = nullptr) override;
 
   // Adds Star Particles
-  void Generate_Particles(float x = 0.0f, float y = 0.0f, bool random = true,
+  void Generate_Particles(float x = 0.0f,
+                          float y = 0.0f,
+                          bool random = true,
                           unsigned int quota = 2) const;
 
   // collision from player

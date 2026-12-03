@@ -53,7 +53,8 @@ class cCamera {
   /* moves to the given position with the given frames gradually
 	 * returns 0 if reached the nearest possible position
 	*/
-  bool Move_to_Position_Gradually(const float pos_x, const float pos_y,
+  bool Move_to_Position_Gradually(const float pos_x,
+                                  const float pos_y,
                                   const unsigned int frames = 200);
   /* move one step to the given position gradually
 	 * returns 0 if reached the nearest possible position

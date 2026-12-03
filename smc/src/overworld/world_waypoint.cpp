@@ -89,7 +89,8 @@ std::unique_ptr<cSprite> cWaypoint::Copy(void) const {
 void cWaypoint::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("x")),
-          static_cast<float>(attributes.getValueAsInteger("y")), true);
+          static_cast<float>(attributes.getValueAsInteger("y")),
+          true);
   // image
   /*if( attributes.exists( "image" ) )
 	{
@@ -147,10 +148,12 @@ void cWaypoint::Save_To_XML(CEGUI::XMLSerializer& stream) {
   // destination
   Write_Property(stream, "destination", m_destination);
   // direction backward
-  Write_Property(stream, "direction_backward",
+  Write_Property(stream,
+                 "direction_backward",
                  Get_Direction_Name(m_direction_backward));
   // direction forward
-  Write_Property(stream, "direction_forward",
+  Write_Property(stream,
+                 "direction_forward",
                  Get_Direction_Name(m_direction_forward));
   // access
   Write_Property(stream, "access", m_access_default);
@@ -269,16 +272,19 @@ void cWaypoint::Draw(cSurface_Request* request /* = nullptr */) {
     // default color
     if (!pOverworld_Manager->m_debug_mode) {
       request->m_color = Color(static_cast<Uint8>(255),
-                               100 + static_cast<Uint8>(m_glim_color), 10);
+                               100 + static_cast<Uint8>(m_glim_color),
+                               10);
     }
     // change to debug color
     else {
       if (m_access) {
         request->m_color = Color(static_cast<Uint8>(255),
-                                 100 + static_cast<Uint8>(m_glim_color), 200);
+                                 100 + static_cast<Uint8>(m_glim_color),
+                                 200);
       } else {
         request->m_color = Color(static_cast<Uint8>(20),
-                                 100 + static_cast<Uint8>(m_glim_color), 10);
+                                 100 + static_cast<Uint8>(m_glim_color),
+                                 10);
       }
     }
 
@@ -381,7 +387,9 @@ void cWaypoint::Editor_Activate(void) {
   // destination
   CEGUI::Editbox* editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "waypoint_destination"));
-  Editor_Add(UTF8_("Destination"), UTF8_("Destination level or world"), editbox,
+  Editor_Add(UTF8_("Destination"),
+             UTF8_("Destination level or world"),
+             editbox,
              150);
 
   editbox->setText(Get_Destination());
@@ -393,8 +401,11 @@ void cWaypoint::Editor_Activate(void) {
   // backward direction
   combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "waypoint_backward_direction"));
-  Editor_Add(UTF8_("Backward Direction"), UTF8_("Backward Direction"), combobox,
-             100, 105);
+  Editor_Add(UTF8_("Backward Direction"),
+             UTF8_("Backward Direction"),
+             combobox,
+             100,
+             105);
 
   combobox->addItem(new CEGUI::ListboxTextItem("up"));
   combobox->addItem(new CEGUI::ListboxTextItem("down"));
@@ -410,8 +421,11 @@ void cWaypoint::Editor_Activate(void) {
   // forward direction
   combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "waypoint_forward_direction"));
-  Editor_Add(UTF8_("Forward Direction"), UTF8_("Forward Direction"), combobox,
-             100, 105);
+  Editor_Add(UTF8_("Forward Direction"),
+             UTF8_("Forward Direction"),
+             combobox,
+             100,
+             105);
 
   combobox->addItem(new CEGUI::ListboxTextItem("up"));
   combobox->addItem(new CEGUI::ListboxTextItem("down"));
@@ -429,7 +443,9 @@ void cWaypoint::Editor_Activate(void) {
       wmgr.createWindow("TaharezLook/Combobox", "waypoint_access"));
   Editor_Add(UTF8_("Default Access"),
              UTF8_("Enable if the Waypoint should be always accessible."),
-             combobox, 120, 80);
+             combobox,
+             120,
+             80);
 
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Enabled")));
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Disabled")));
