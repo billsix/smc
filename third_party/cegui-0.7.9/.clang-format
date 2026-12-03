@@ -1,0 +1,5 @@
+# Third-party code (CEGUI 0.7.9, cegui.org.uk): never reformat it, so it stays diffable
+# against upstream. clang-format reads the nearest .clang-format, so this
+# also covers an editor or a by-hand run.
+DisableFormat: true
+SortIncludes: Never

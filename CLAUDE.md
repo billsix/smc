@@ -33,9 +33,12 @@ github.com/FluXy/SMC grafted onto `v1.9` (pristine SHAs at tag
   singletons with a `cApplication` that owns them — now through a `cOwned<T>` wrapper
   destroyed in reverse declaration order, after the 2026-10-15 coding-standard pass —
   and added `override` throughout — see `tasks/reference/refactoring-to-modern-cpp.md`.)
-- **`smc/src` is clang-format google style** (`smc/.clang-format`; `make format`
-  maintains it). The whole-tree reformat commit is listed in `.git-blame-ignore-revs`,
-  so run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone and
+- **`smc/src` is clang-format google style**, one argument per line when a call or
+  declaration does not fit (`smc/.clang-format`; `make format` maintains it).
+  `third_party/` is never formatted (`third_party/cegui-0.7.9/.clang-format` holds
+  `DisableFormat: true`). The whole-tree reformat commit is listed in
+  `.git-blame-ignore-revs`, so run
+  `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone and
   `git blame` skips it to the real author (GitHub does this automatically). The C++
   modernization is DONE on the `modernize-cpp-3` branch (umbrella archived at
   `tasks/archive/2026/09/24/smc-modernize-cpp.md`; worked example in
