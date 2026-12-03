@@ -8,3 +8,9 @@ bec58406b5a43df913df67ee9581e95e14fe0b83
 
 # reformat smc/src with clang-format 23.1.4 (google, layout-only) — 2026-11-07
 cfbc1d538d30bbec4ac6b2d115de9303dd54f251
+
+# tasks: give each header field its own paragraph (blank lines only)
+482c303df58ee40f686c01cdce53816d5ef5eaac
+
+# Markdown: rewrap to 88 columns with mdformat
+4d0628067a55348a48df71f99056cb2e91d52ab6
