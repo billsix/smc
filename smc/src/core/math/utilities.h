@@ -52,7 +52,8 @@ inline T Random_Below(T n) {
     return T{0};
   }
   std::uniform_int_distribution<long long> distribution(
-      0, static_cast<long long>(n) - 1);
+      0,
+      static_cast<long long>(n) - 1);
   return static_cast<T>(distribution(Random_Engine()));
 }
 

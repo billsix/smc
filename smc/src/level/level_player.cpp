@@ -337,7 +337,8 @@ animation_end:
     auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
     anim->Set_Emitter_Rect(sprite->m_rect.m_x + pActive_Camera->m_x,
                            sprite->m_rect.m_y + pActive_Camera->m_y,
-                           sprite->m_rect.m_w, sprite->m_rect.m_h);
+                           sprite->m_rect.m_w,
+                           sprite->m_rect.m_h);
     anim->Set_Emitter_Time_to_Live(24.0f);
     anim->Set_Emitter_Iteration_Interval(0.1f);
     anim->Set_Quota(1);
@@ -419,7 +420,8 @@ animation_end:
   // fade out
   Game_Action_Data_Start.add("music_fadeout", "1500");
   Game_Action_Data_Start.add(
-      "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+      "screen_fadeout",
+      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   // delay unload level
   Game_Action_Data_Middle.add("unload_levels", "1");
@@ -434,8 +436,12 @@ void cLevel_Player::Move_Player(float velocity, float vel_wrongway) {
   }
 
   // get collision list
-  std::unique_ptr<cObjectCollisionType> col_list = Collision_Check_Relative(
-      velocity, 0.0f, 0.0f, 0.0f, COLLIDE_ONLY_BLOCKING);
+  std::unique_ptr<cObjectCollisionType> col_list =
+      Collision_Check_Relative(velocity,
+                               0.0f,
+                               0.0f,
+                               0.0f,
+                               COLLIDE_ONLY_BLOCKING);
   // if collision with a blocking object
   bool is_col = false;
 
@@ -515,7 +521,8 @@ void cLevel_Player::Generate_Feet_Clouds(
     anim = owned_anim.get();
   }
 
-  anim->Set_Emitter_Rect(m_col_rect.m_x, m_col_rect.m_y + m_col_rect.m_h - 2.0f,
+  anim->Set_Emitter_Rect(m_col_rect.m_x,
+                         m_col_rect.m_y + m_col_rect.m_h - 2.0f,
                          m_col_rect.m_w);
   anim->Set_Pos_Z(m_pos_z - 0.000001f);
 
@@ -674,7 +681,8 @@ void cLevel_Player::Update_Running(void) {
       auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
       anim->Set_Emitter_Rect(m_col_rect.m_x + m_col_rect.m_w * 0.25f,
                              m_col_rect.m_y + m_col_rect.m_h * 0.1f,
-                             m_col_rect.m_w * 0.5f, m_col_rect.m_h * 0.8f);
+                             m_col_rect.m_w * 0.5f,
+                             m_col_rect.m_h * 0.8f);
       anim->Set_Image(pVideo->Get_Surface("animation/particles/light.png"));
       anim->Set_Pos_Z(m_pos_z + 0.000001f);
       anim->Set_Time_to_Live(0.1f + vel * 0.03f);
@@ -944,8 +952,9 @@ void cLevel_Player::Start_Ducking(void) {
   Release_Item(true, true);
 
   // set ducking image ( without Check_OutofLevel from cMovingSprite )
-  cSprite::Move(
-      0.0f, m_image->m_col_h - m_images[MARYO_IMG_DUCK].m_image->m_col_h, true);
+  cSprite::Move(0.0f,
+                m_image->m_col_h - m_images[MARYO_IMG_DUCK].m_image->m_col_h,
+                true);
   Set_Image_Num(static_cast<int>(MARYO_IMG_DUCK) +
                 static_cast<int>(m_direction));
 
@@ -1004,7 +1013,8 @@ void cLevel_Player::Update_Ducking(void) {
       auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
       anim->Set_Emitter_Rect(m_col_rect.m_x,
                              m_col_rect.m_y + (m_col_rect.m_h * 0.8f),
-                             m_col_rect.m_w * 0.9f, m_col_rect.m_h * 0.1f);
+                             m_col_rect.m_w * 0.9f,
+                             m_col_rect.m_h * 0.1f);
       anim->Set_Quota(static_cast<unsigned int>(
           static_cast<int>(m_ducked_animation_counter)));
       anim->Set_Image(pVideo->Get_Surface("animation/particles/star_2.png"));
@@ -1337,7 +1347,8 @@ void cLevel_Player::Update_Item(void) {
 
     // check the next player position for objects
     std::unique_ptr<cObjectCollisionType> col_list = Collision_Check_Relative(
-        (m_direction == DIR_LEFT) ? (check_x) : (m_col_rect.m_w), 0,
+        (m_direction == DIR_LEFT) ? (check_x) : (m_col_rect.m_w),
+        0,
         (m_direction == DIR_LEFT) ? (-check_x) : (check_x));
 
     // possible objects
@@ -1469,16 +1480,24 @@ void cLevel_Player::Release_Item(bool set_position /* = 1 */,
     // check for a valid position to release the object
     while (step_size < 50.0f) {
       // check left side
-      col_list = m_active_object->Collision_Check_Relative(
-          step_size, 0.0f, 0.0f, 0.0f, COLLIDE_ONLY_BLOCKING);
+      col_list =
+          m_active_object->Collision_Check_Relative(step_size,
+                                                    0.0f,
+                                                    0.0f,
+                                                    0.0f,
+                                                    COLLIDE_ONLY_BLOCKING);
 
       // collides with a blocking object on the left side
       if (!col_list->empty() && (col_list->Is_Included(ARRAY_MASSIVE) ||
                                  col_list->Is_Included(ARRAY_ACTIVE) ||
                                  col_list->Is_Included(ARRAY_ENEMY))) {
         // check right side
-        col_list = m_active_object->Collision_Check_Relative(
-            -step_size, 0.0f, 0.0f, 0.0f, COLLIDE_ONLY_BLOCKING);
+        col_list =
+            m_active_object->Collision_Check_Relative(-step_size,
+                                                      0.0f,
+                                                      0.0f,
+                                                      0.0f,
+                                                      COLLIDE_ONLY_BLOCKING);
 
         // also collides on the right side
         if (!col_list->empty() && (col_list->Is_Included(ARRAY_MASSIVE) ||
@@ -1530,8 +1549,10 @@ void cLevel_Player::Release_Item(bool set_position /* = 1 */,
   Load_Images();
 }
 
-void cLevel_Player::Set_Type(SpriteType item_type, bool animation /* = 1 */,
-                             bool sound /* = 1 */, bool temp_power /* = 0 */) {
+void cLevel_Player::Set_Type(SpriteType item_type,
+                             bool animation /* = 1 */,
+                             bool sound /* = 1 */,
+                             bool temp_power /* = 0 */) {
   if (item_type == TYPE_PLAYER) {
     Set_Type(MARYO_SMALL, animation, sound, temp_power);
   } else if (item_type == TYPE_MUSHROOM_DEFAULT) {
@@ -1545,8 +1566,10 @@ void cLevel_Player::Set_Type(SpriteType item_type, bool animation /* = 1 */,
   }
 }
 
-void cLevel_Player::Set_Type(Maryo_type new_type, bool animation /* = 1 */,
-                             bool sound /* = 1 */, bool temp_power /* = 0 */) {
+void cLevel_Player::Set_Type(Maryo_type new_type,
+                             bool animation /* = 1 */,
+                             bool sound /* = 1 */,
+                             bool temp_power /* = 0 */) {
   // already set
   if (m_maryo_type == new_type) {
     return;
@@ -1649,8 +1672,9 @@ void cLevel_Player::Set_Moving_State(Moving_state new_state) {
   }
   // was flying
   else if (m_state == STA_FLY) {
-    Change_Size(0, -(m_images[MARYO_IMG_FALL].m_image->m_h -
-                     m_images[MARYO_IMG_FLY].m_image->m_h));
+    Change_Size(0,
+                -(m_images[MARYO_IMG_FALL].m_image->m_h -
+                  m_images[MARYO_IMG_FLY].m_image->m_h));
     Set_Image_Num(static_cast<int>(MARYO_IMG_FALL) +
                   static_cast<int>(m_direction));
 
@@ -1710,8 +1734,12 @@ bool cLevel_Player::Change_Size(float x, float y, bool only_check /* = 0 */) {
   }
 
   while (!valid_hor) {
-    std::unique_ptr<cObjectCollisionType> col_list = Collision_Check_Relative(
-        check_pos, 0.0f, 0.0f, 0.0f, COLLIDE_ONLY_BLOCKING);
+    std::unique_ptr<cObjectCollisionType> col_list =
+        Collision_Check_Relative(check_pos,
+                                 0.0f,
+                                 0.0f,
+                                 0.0f,
+                                 COLLIDE_ONLY_BLOCKING);
 
     if (col_list->empty()) {
       if (!only_check) {
@@ -1749,8 +1777,12 @@ bool cLevel_Player::Change_Size(float x, float y, bool only_check /* = 0 */) {
   }
 
   while (!valid_ver) {
-    std::unique_ptr<cObjectCollisionType> col_list = Collision_Check_Relative(
-        0.0f, check_pos, 0.0f, 0.0f, COLLIDE_ONLY_BLOCKING);
+    std::unique_ptr<cObjectCollisionType> col_list =
+        Collision_Check_Relative(0.0f,
+                                 check_pos,
+                                 0.0f,
+                                 0.0f,
+                                 COLLIDE_ONLY_BLOCKING);
 
     if (col_list->empty()) {
       if (!only_check) {
@@ -1950,7 +1982,8 @@ void cLevel_Player::Update(void) {
         auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
         anim->Set_Emitter_Rect(m_col_rect.m_x + m_col_rect.m_w * 0.1f,
                                m_col_rect.m_y + m_col_rect.m_h * 0.1f,
-                               m_col_rect.m_w * 0.8f, m_col_rect.m_h * 0.8f);
+                               m_col_rect.m_w * 0.8f,
+                               m_col_rect.m_h * 0.8f);
         anim->Set_Quota(static_cast<unsigned int>(
             static_cast<int>(m_invincible_star_counter)));
         anim->Set_Image(pVideo->Get_Surface("animation/particles/star.png"));
@@ -2147,8 +2180,10 @@ void cLevel_Player::Draw(cSurface_Request* request /* = nullptr */) {
   if (m_invincible > 0.0f) {
     // star invincible
     if (m_invincible_star > 0.0f) {
-      Set_Color_Combine(m_invincible_mod / 130, m_invincible_mod / 130,
-                        m_invincible_mod / 180, GL_ADD);
+      Set_Color_Combine(m_invincible_mod / 130,
+                        m_invincible_mod / 130,
+                        m_invincible_mod / 180,
+                        GL_ADD);
     }
     // default invincible
     else {
@@ -2193,8 +2228,10 @@ void cLevel_Player::Draw(cSurface_Request* request /* = nullptr */) {
         // create request
         auto rect_request = std::make_unique<cRect_Request>();
         // draw
-        pVideo->Draw_Rect(&m_ground_object->m_col_rect, m_pos_z + 0.000009f,
-                          &grey, rect_request.get());
+        pVideo->Draw_Rect(&m_ground_object->m_col_rect,
+                          m_pos_z + 0.000009f,
+                          &grey,
+                          rect_request.get());
         rect_request->m_no_camera = false;
         // blending
         rect_request->m_blend_sfactor = GL_SRC_COLOR;
@@ -2714,7 +2751,8 @@ void cLevel_Player::Load_Images(void) {
       static_cast<int>(Get_Image() + static_cast<unsigned int>(m_direction)));
 }
 
-void cLevel_Player::Get_Item(SpriteType item_type, bool force /* = 0 */,
+void cLevel_Player::Get_Item(SpriteType item_type,
+                             bool force /* = 0 */,
                              cMovingSprite* base /* = nullptr */) {
   Maryo_type current_maryo_type;
   bool use_temp_power;
@@ -2785,7 +2823,8 @@ void cLevel_Player::Get_Item(SpriteType item_type, bool force /* = 0 */,
       }
 
       Ball_Add(FIREBALL_EXPLOSION, 180, ball_amount);
-      pHud_Points->Add_Points(1000, m_pos_x + (m_col_rect.m_w / 2),
+      pHud_Points->Add_Points(1000,
+                              m_pos_x + (m_col_rect.m_w / 2),
                               m_pos_y + 2);
     }
     // move item to itembox
@@ -2821,7 +2860,8 @@ void cLevel_Player::Get_Item(SpriteType item_type, bool force /* = 0 */,
       }
 
       Ball_Add(ICEBALL_EXPLOSION, 180, ball_amount);
-      pHud_Points->Add_Points(1000, m_pos_x + (m_col_rect.m_w / 2),
+      pHud_Points->Add_Points(1000,
+                              m_pos_x + (m_col_rect.m_w / 2),
                               m_pos_y + 2);
     }
     // move item to itembox
@@ -3319,7 +3359,8 @@ bool cLevel_Player::Ball_Add(ball_effect effect_type /* = FIREBALL_DEFAULT */,
 
       // add ball
       auto ball = std::make_unique<cBall>(m_sprite_manager);
-      ball->Set_Pos(m_pos_x + m_col_rect.m_w / 2, m_pos_y + m_col_rect.m_h / 2,
+      ball->Set_Pos(m_pos_x + m_col_rect.m_w / 2,
+                    m_pos_y + m_col_rect.m_h / 2,
                     true);
       ball->Set_Origin(m_sprite_array, m_type);
       ball->Set_Ball_Type(effect_type);
@@ -3336,9 +3377,11 @@ bool cLevel_Player::Ball_Add(ball_effect effect_type /* = FIREBALL_DEFAULT */,
 
     // explosion animation and sound
     if (effect_type == FIREBALL_EXPLOSION) {
-      auto anim = std::make_unique<cAnimation_Fireball>(
-          m_sprite_manager, m_pos_x + (m_col_rect.m_w / 2),
-          m_pos_y + (m_col_rect.m_h / 3), 10);
+      auto anim =
+          std::make_unique<cAnimation_Fireball>(m_sprite_manager,
+                                                m_pos_x + (m_col_rect.m_w / 2),
+                                                m_pos_y + (m_col_rect.m_h / 3),
+                                                10);
       anim->Set_Fading_Speed(0.3f);
       pActive_Animation_Manager->Add(std::move(anim));
 
@@ -3667,7 +3710,11 @@ void cLevel_Player::Handle_Collision_Enemy(cObjectCollision* collision) {
       pAudio->Play_Sound("item/star_kill.ogg");
       pHud_Points->Add_Points(
           static_cast<unsigned int>(enemy->m_kill_points * 1.2f),
-          enemy->m_pos_x, enemy->m_pos_y - 5.0f, "", yellow, true);
+          enemy->m_pos_x,
+          enemy->m_pos_y - 5.0f,
+          "",
+          yellow,
+          true);
       // force complete downgrade
       enemy->DownGrade(true);
       Add_Kill_Multiplier();
@@ -3697,11 +3744,13 @@ void cLevel_Player::Handle_Collision_Enemy(cObjectCollision* collision) {
     auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
     anim->Set_Image(pVideo->Get_Surface("animation/particles/light.png"));
     anim->Set_Time_to_Live(0.6f, 0.4f);
-    anim->Set_Color(Color(static_cast<Uint8>(160), static_cast<Uint8>(160),
+    anim->Set_Color(Color(static_cast<Uint8>(160),
+                          static_cast<Uint8>(160),
                           static_cast<Uint8>(240)),
                     Color(static_cast<Uint8>(Random_Below(80)),
                           static_cast<Uint8>(Random_Below(80)),
-                          static_cast<Uint8>(Random_Below(10)), 0));
+                          static_cast<Uint8>(Random_Below(10)),
+                          0));
     anim->Set_Fading_Alpha(true);
     anim->Set_Fading_Size(true);
     anim->Set_Speed(0.5f, 0.2f);
@@ -3721,8 +3770,11 @@ void cLevel_Player::Handle_Collision_Enemy(cObjectCollision* collision) {
     pAudio->Play_Sound("item/ice_kill.wav");
 
     // get points
-    pHud_Points->Add_Points(enemy->m_kill_points, enemy->m_pos_x,
-                            enemy->m_pos_y - 10.0f, "", static_cast<Uint8>(255),
+    pHud_Points->Add_Points(enemy->m_kill_points,
+                            enemy->m_pos_x,
+                            enemy->m_pos_y - 10.0f,
+                            "",
+                            static_cast<Uint8>(255),
                             true);
 
     // kill enemy
@@ -3821,18 +3873,21 @@ void cLevel_Player::Handle_Collision_Massive(cObjectCollision* collision) {
 
           // create animation
           auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
-          anim->Set_Emitter_Rect(m_col_rect.m_x, m_col_rect.m_y + 6,
+          anim->Set_Emitter_Rect(m_col_rect.m_x,
+                                 m_col_rect.m_y + 6,
                                  m_col_rect.m_w);
           anim->Set_Image(pVideo->Get_Surface("animation/particles/light.png"));
           anim->Set_Quota(4);
           anim->Set_Pos_Z(m_pos_z - 0.000001f);
           anim->Set_Time_to_Live(0.3f);
-          anim->Set_Color(
-              Color(static_cast<Uint8>(150), static_cast<Uint8>(150),
-                    static_cast<Uint8>(150), static_cast<Uint8>(200)),
-              Color(static_cast<Uint8>(Random_Below(55)),
-                    static_cast<Uint8>(Random_Below(55)),
-                    static_cast<Uint8>(Random_Below(55)), 0));
+          anim->Set_Color(Color(static_cast<Uint8>(150),
+                                static_cast<Uint8>(150),
+                                static_cast<Uint8>(150),
+                                static_cast<Uint8>(200)),
+                          Color(static_cast<Uint8>(Random_Below(55)),
+                                static_cast<Uint8>(Random_Below(55)),
+                                static_cast<Uint8>(Random_Below(55)),
+                                0));
           anim->Set_Speed(2, 0.6f);
           anim->Set_Scale(0.6f);
           anim->Set_Direction_Range(0, 180);

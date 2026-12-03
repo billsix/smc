@@ -94,7 +94,8 @@ std::unique_ptr<cSprite> cTurtleBoss::Copy(void) const {
 void cTurtleBoss::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // direction
   Set_Direction(Get_Direction_Id(
                     attributes
@@ -535,7 +536,8 @@ void cTurtleBoss::Update(void) {
       Set_Turtle_Moving_State(TURTLEBOSS_SHELL_RUN);
       Col_Move(0.0f,
                m_images[0].m_image->m_col_h - m_images[5].m_image->m_col_h,
-               true, true);
+               true,
+               true);
 
       if (m_direction == DIR_RIGHT) {
         m_velx = m_velx_max;
@@ -586,8 +588,12 @@ bool cTurtleBoss::Hit_Enemy(cEnemy* enemy) const {
 
   // hit enemy
   pAudio->Play_Sound(enemy->m_kill_sound);
-  pHud_Points->Add_Points(enemy->m_kill_points, m_pos_x + m_image->m_w / 3,
-                          m_pos_y - 5.0f, "", static_cast<Uint8>(255), true);
+  pHud_Points->Add_Points(enemy->m_kill_points,
+                          m_pos_x + m_image->m_w / 3,
+                          m_pos_y - 5.0f,
+                          "",
+                          static_cast<Uint8>(255),
+                          true);
   enemy->DownGrade(true);
   pLevel_Player->Add_Kill_Multiplier();
 
@@ -605,7 +611,8 @@ void cTurtleBoss::Throw_Fireballs(unsigned int amount /* = 6 */) {
     ball_angle += step_size;
 
     auto ball = std::make_unique<cBall>(m_sprite_manager);
-    ball->Set_Pos(m_pos_x + m_col_rect.m_w / 2, m_pos_y + m_col_rect.m_h / 2,
+    ball->Set_Pos(m_pos_x + m_col_rect.m_w / 2,
+                  m_pos_y + m_col_rect.m_h / 2,
                   true);
     ball->Set_Origin(m_sprite_array, m_type);
     ball->Set_Ball_Type(FIREBALL_EXPLOSION);
@@ -620,9 +627,11 @@ void cTurtleBoss::Throw_Fireballs(unsigned int amount /* = 6 */) {
     m_sprite_manager->Add(std::move(ball));
   }
 
-  auto anim = std::make_unique<cAnimation_Fireball>(
-      m_sprite_manager, m_pos_x + (m_col_rect.m_w / 2),
-      m_pos_y + (m_col_rect.m_h / 3), 10);
+  auto anim =
+      std::make_unique<cAnimation_Fireball>(m_sprite_manager,
+                                            m_pos_x + (m_col_rect.m_w / 2),
+                                            m_pos_y + (m_col_rect.m_h / 3),
+                                            10);
   anim->Set_Fading_Speed(0.15f);
   anim->Set_Pos_Z(m_pos_z + 0.000001f);
   pActive_Animation_Manager->Add(std::move(anim));
@@ -780,7 +789,8 @@ void cTurtleBoss::Handle_Collision_Player(cObjectCollision* collision) {
 
   if (collision->m_direction == DIR_TOP && pLevel_Player->m_state != STA_FLY) {
     if (m_turtle_state == TURTLEBOSS_WALK) {
-      pHud_Points->Add_Points(250, pLevel_Player->m_pos_x,
+      pHud_Points->Add_Points(250,
+                              pLevel_Player->m_pos_x,
                               pLevel_Player->m_pos_y);
 
       if (m_hits + 1 == m_max_hits) {
@@ -789,11 +799,13 @@ void cTurtleBoss::Handle_Collision_Player(cObjectCollision* collision) {
         pAudio->Play_Sound("enemy/boss/turtle/hit.ogg");
       }
     } else if (m_turtle_state == TURTLEBOSS_SHELL_STAND) {
-      pHud_Points->Add_Points(100, pLevel_Player->m_pos_x,
+      pHud_Points->Add_Points(100,
+                              pLevel_Player->m_pos_x,
                               pLevel_Player->m_pos_y);
       pAudio->Play_Sound("enemy/turtle/shell/hit.ogg");
     } else if (m_turtle_state == TURTLEBOSS_SHELL_RUN) {
-      pHud_Points->Add_Points(50, pLevel_Player->m_pos_x,
+      pHud_Points->Add_Points(50,
+                              pLevel_Player->m_pos_x,
                               pLevel_Player->m_pos_y);
       pAudio->Play_Sound("enemy/turtle/shell/hit.ogg");
     }
@@ -939,13 +951,15 @@ void cTurtleBoss::Handle_Collision_Massive(cObjectCollision* collision) {
       if (collision->m_direction == DIR_RIGHT) {
         anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
         anim->Set_Pos(col_object->m_pos_x + col_object->m_col_pos.m_x + 4,
-                      m_pos_y + (m_col_rect.m_h / 1.35f), true);
+                      m_pos_y + (m_col_rect.m_h / 1.35f),
+                      true);
         anim->Set_Direction_Range(140.0f, 100.0f);
       } else {
         anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
         anim->Set_Pos(col_object->m_pos_x + col_object->m_col_pos.m_x +
                           col_object->m_col_rect.m_w - 4,
-                      m_pos_y + (m_col_rect.m_h / 1.35f), true);
+                      m_pos_y + (m_col_rect.m_h / 1.35f),
+                      true);
         anim->Set_Direction_Range(320.0f, 100.0f);
       }
 
@@ -979,7 +993,8 @@ void cTurtleBoss::Handle_Collision_Massive(cObjectCollision* collision) {
 
           // if useable
           if (box->m_useable_count != 0) {
-            pHud_Points->Add_Points(50, m_pos_x + m_image->m_w / 3,
+            pHud_Points->Add_Points(50,
+                                    m_pos_x + m_image->m_w / 3,
                                     m_pos_y - 5.0f);
             Send_Collision(collision);
             DownGrade(true);
@@ -1008,9 +1023,13 @@ void cTurtleBoss::Editor_Activate(void) {
   CEGUI::WindowManager& wmgr = CEGUI::WindowManager::getSingleton();
 
   // direction
-  CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(wmgr.createWindow(
-      "TaharezLook/Combobox", "editor_turtle_boss_direction"));
-  Editor_Add(UTF8_("Direction"), UTF8_("Starting direction."), combobox, 100,
+  CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
+      wmgr.createWindow("TaharezLook/Combobox",
+                        "editor_turtle_boss_direction"));
+  Editor_Add(UTF8_("Direction"),
+             UTF8_("Starting direction."),
+             combobox,
+             100,
              75);
 
   combobox->addItem(new CEGUI::ListboxTextItem("left"));
@@ -1034,9 +1053,12 @@ void cTurtleBoss::Editor_Activate(void) {
                                this));
 
   // max downgrades
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_turtle_boss_max_downgrade_count"));
-  Editor_Add(UTF8_("Downgrades"), UTF8_("Downgrades until death"), editbox,
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_turtle_boss_max_downgrade_count"));
+  Editor_Add(UTF8_("Downgrades"),
+             UTF8_("Downgrades until death"),
+             editbox,
              120);
 
   editbox->setValidationString("^[+]?\\d*$");
@@ -1044,13 +1066,17 @@ void cTurtleBoss::Editor_Activate(void) {
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cTurtleBoss::Editor_Max_Downgrade_Counts_Text_Changed, this));
+          &cTurtleBoss::Editor_Max_Downgrade_Counts_Text_Changed,
+          this));
 
   // max shell time
-  editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-      "TaharezLook/Editbox", "editor_turtle_boss_max_shell_time"));
-  Editor_Add(UTF8_("Shell Time"), UTF8_("Time running as shell to rise again"),
-             editbox, 200);
+  editbox = static_cast<CEGUI::Editbox*>(
+      wmgr.createWindow("TaharezLook/Editbox",
+                        "editor_turtle_boss_max_shell_time"));
+  Editor_Add(UTF8_("Shell Time"),
+             UTF8_("Time running as shell to rise again"),
+             editbox,
+             200);
 
   editbox->setValidationString("[+]?[0-9]*\\.?[0-9]*");
   editbox->setText(float_to_string(m_shell_time, 6, false));
@@ -1060,10 +1086,14 @@ void cTurtleBoss::Editor_Activate(void) {
                                this));
 
   // level ends if killed
-  combobox = static_cast<CEGUI::Combobox*>(wmgr.createWindow(
-      "TaharezLook/Combobox", "editor_turtle_boss_level_ends_if_killed"));
-  Editor_Add(UTF8_("End Level"), UTF8_("End the level if it is killed."),
-             combobox, 100, 75);
+  combobox = static_cast<CEGUI::Combobox*>(
+      wmgr.createWindow("TaharezLook/Combobox",
+                        "editor_turtle_boss_level_ends_if_killed"));
+  Editor_Add(UTF8_("End Level"),
+             UTF8_("End the level if it is killed."),
+             combobox,
+             100,
+             75);
 
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Enabled")));
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Disabled")));

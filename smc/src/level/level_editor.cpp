@@ -227,9 +227,12 @@ void cEditor_Level::Activate_Menu_Item(cEditor_Menu_Object* entry) {
 }
 
 std::unique_ptr<cSprite> cEditor_Level::Get_Object(
-    const CEGUI::String& element, CEGUI::XMLAttributes& attributes,
+    const CEGUI::String& element,
+    CEGUI::XMLAttributes& attributes,
     int engine_version) {
-  return Create_Level_Object_From_XML(element, attributes, engine_version,
+  return Create_Level_Object_From_XML(element,
+                                      attributes,
+                                      engine_version,
                                       m_sprite_manager);
 }
 
@@ -296,11 +299,13 @@ bool cEditor_Level::Function_New(void) {
   Game_Action = GA_ENTER_LEVEL;
   Game_Action_Data_Start.add("music_fadeout", "1000");
   Game_Action_Data_Start.add(
-      "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+      "screen_fadeout",
+      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_Middle.add("new_level", level_name.c_str());
   Game_Action_Data_End.add(
-      "screen_fadein", CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+      "screen_fadein",
+      CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
   Game_Action_Data_End.add("screen_fadein_speed", "3");
 
   pHud_Debug->Set_Text(_("Created ") + level_name);
@@ -313,7 +318,8 @@ void cEditor_Level::Function_Load(void) {
   // valid level
   while (level_name.length()) {
     level_name =
-        Box_Text_Input(level_name, _("Load a Level"),
+        Box_Text_Input(level_name,
+                       _("Load a Level"),
                        level_name.compare(_("Name")) == 0 ? true : false);
 
     // aborted
@@ -332,7 +338,8 @@ void cEditor_Level::Function_Load(void) {
       Game_Action_Data_Middle.add("load_level", level_name.c_str());
       Game_Action_Data_Middle.add("reset_save", "1");
       Game_Action_Data_End.add(
-          "screen_fadein", CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+          "screen_fadein",
+          CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
       Game_Action_Data_End.add("screen_fadein_speed", "3");
 
       pHud_Debug->Set_Text(_("Loaded ") +
@@ -397,7 +404,8 @@ void cEditor_Level::Function_Delete(void) {
   Game_Action = GA_ENTER_MENU;
   Game_Action_Data_Start.add("music_fadeout", "1000");
   Game_Action_Data_Start.add(
-      "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+      "screen_fadeout",
+      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_Middle.add("load_menu", int_to_string(MENU_MAIN));
   if (Game_Mode_Type != MODE_TYPE_LEVEL_CUSTOM) {
@@ -424,7 +432,8 @@ void cEditor_Level::Function_Reload(void) {
 void cEditor_Level::Function_Settings(void) {
   Game_Action = GA_ENTER_LEVEL_SETTINGS;
   Game_Action_Data_Start.add(
-      "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+      "screen_fadeout",
+      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_End.add("screen_fadein",
                            CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));

@@ -84,7 +84,8 @@ std::unique_ptr<cSprite> cThromp::Copy(void) const {
 void cThromp::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // image directory
   Set_Image_Dir(attributes.getValueAsString("image_dir", m_img_dir).c_str());
   // direction
@@ -93,8 +94,9 @@ void cThromp::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .getValueAsString("direction", Get_Direction_Name(m_start_direction))
           .c_str()));
   // max distance
-  Set_Max_Distance(static_cast<float>(attributes.getValueAsInteger(
-      "max_distance", static_cast<int>(m_max_distance))));
+  Set_Max_Distance(static_cast<float>(
+      attributes.getValueAsInteger("max_distance",
+                                   static_cast<int>(m_max_distance))));
   // speed
   Set_Speed(attributes.getValueAsFloat("speed", m_speed));
 }
@@ -623,8 +625,11 @@ void cThromp::Handle_Collision_Enemy(cObjectCollision* collision) {
       else {
         pAudio->Play_Sound(enemy->m_kill_sound);
         pHud_Points->Add_Points(enemy->m_kill_points,
-                                m_pos_x + m_image->m_w / 3, m_pos_y - 5, "",
-                                static_cast<Uint8>(255), true);
+                                m_pos_x + m_image->m_w / 3,
+                                m_pos_y - 5,
+                                "",
+                                static_cast<Uint8>(255),
+                                true);
         enemy->DownGrade(true);
 
         if (!m_move_back) {
@@ -668,8 +673,11 @@ void cThromp::Editor_Activate(void) {
   // direction
   CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "editor_thromp_direction"));
-  Editor_Add(UTF8_("Direction"), UTF8_("Direction it moves into."), combobox,
-             100, 110);
+  Editor_Add(UTF8_("Direction"),
+             UTF8_("Direction it moves into."),
+             combobox,
+             100,
+             110);
 
   combobox->addItem(new CEGUI::ListboxTextItem("up"));
   combobox->addItem(new CEGUI::ListboxTextItem("down"));
@@ -684,8 +692,10 @@ void cThromp::Editor_Activate(void) {
   // image dir
   CEGUI::Editbox* editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_thromp_image_dir"));
-  Editor_Add(UTF8_("Image directory"), UTF8_("Directory containing the images"),
-             editbox, 200);
+  Editor_Add(UTF8_("Image directory"),
+             UTF8_("Directory containing the images"),
+             editbox,
+             200);
 
   editbox->setText(m_img_dir.c_str());
   editbox->subscribeEvent(
@@ -695,8 +705,10 @@ void cThromp::Editor_Activate(void) {
   // max distance
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "editor_thromp_max_distance"));
-  Editor_Add(UTF8_("Distance"), UTF8_("Detection distance into its direction"),
-             editbox, 90);
+  Editor_Add(UTF8_("Distance"),
+             UTF8_("Detection distance into its direction"),
+             editbox,
+             90);
 
   editbox->setValidationString("^[+]?\\d*$");
   editbox->setText(int_to_string(static_cast<int>(m_max_distance)));

@@ -70,7 +70,8 @@ cBaseBox::~cBaseBox(void) {
 void cBaseBox::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   if (box_type != TYPE_SPIN_BOX && box_type != TYPE_TEXT_BOX) {
     // animation
     Set_Animation_Type(
@@ -125,9 +126,11 @@ std::unique_ptr<cSave_Level_Object> cBaseBox::Save_To_Savegame(void) {
   // default values
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
-      "posx", int_to_string(static_cast<int>(m_start_pos_x)));
+      "posx",
+      int_to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
-      "posy", int_to_string(static_cast<int>(m_start_pos_y)));
+      "posy",
+      int_to_string(static_cast<int>(m_start_pos_y)));
 
   // Useable Count
   save_object->m_properties.emplace_back("useable_count",
@@ -375,15 +378,18 @@ void cBaseBox::Check_Collision(ObjectDirection col_direction) {
   }
 
   // collision count
-  std::unique_ptr<cObjectCollisionType> col_list = Collision_Check_Relative(
-      check_x, check_y, m_col_rect.m_w - (check_x * 0.5f),
-      m_col_rect.m_h - (check_y * 0.5f));
+  std::unique_ptr<cObjectCollisionType> col_list =
+      Collision_Check_Relative(check_x,
+                               check_y,
+                               m_col_rect.m_w - (check_x * 0.5f),
+                               m_col_rect.m_h - (check_y * 0.5f));
 
   // handle collisions
   for (auto* collision : col_list->Objects()) {
     // send box collision
     collision->m_obj->Handle_Collision_Box(
-        Get_Opposite_Direction(collision->m_direction), &m_col_rect);
+        Get_Opposite_Direction(collision->m_direction),
+        &m_col_rect);
 
     // Enemy collision
     if (collision->m_array == ARRAY_ENEMY) {
@@ -399,8 +405,11 @@ void cBaseBox::Col_Enemy(cSprite* obj) {
       obj->m_type == TYPE_KRUSH) {
     cEnemy* enemy = static_cast<cEnemy*>(obj);
     pAudio->Play_Sound(enemy->m_kill_sound);
-    pHud_Points->Add_Points(enemy->m_kill_points, enemy->m_pos_x,
-                            enemy->m_pos_y - 5.0f, "", static_cast<Uint8>(255),
+    pHud_Points->Add_Points(enemy->m_kill_points,
+                            enemy->m_pos_x,
+                            enemy->m_pos_y - 5.0f,
+                            "",
+                            static_cast<Uint8>(255),
                             true);
     pLevel_Player->Add_Kill_Multiplier();
     enemy->DownGrade(true);
@@ -467,8 +476,11 @@ void cBaseBox::Draw(cSurface_Request* request /* = nullptr */) {
       }
 
       pVideo->Draw_Rect(m_start_pos_x - pActive_Camera->m_x,
-                        m_start_pos_y - pActive_Camera->m_y, m_rect.m_w,
-                        m_rect.m_h, m_pos_z, &color);
+                        m_start_pos_y - pActive_Camera->m_y,
+                        m_rect.m_w,
+                        m_rect.m_h,
+                        m_pos_z,
+                        &color);
     }
     // visible box
     else {
@@ -511,7 +523,9 @@ void cBaseBox::Generate_Activation_Particles(void) {
     }
     anim->Set_Quota(
         static_cast<unsigned int>(static_cast<int>(m_particle_counter_active)));
-    anim->Set_Emitter_Rect(m_pos_x + 4.0f, m_pos_y + 8.0f, m_rect.m_w - 8.0f,
+    anim->Set_Emitter_Rect(m_pos_x + 4.0f,
+                           m_pos_y + 8.0f,
+                           m_rect.m_w - 8.0f,
                            1.0f);
     if (box_type == TYPE_UNDEFINED) {
       anim->Set_Emitter_Time_to_Live(0.2f);
@@ -703,8 +717,9 @@ void cBaseBox::Editor_Activate(void) {
 
   if (m_type != TYPE_TEXT_BOX) {
     // useable count
-    CEGUI::Editbox* editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-        "TaharezLook/Editbox", "editor_basebox_useable_count"));
+    CEGUI::Editbox* editbox = static_cast<CEGUI::Editbox*>(
+        wmgr.createWindow("TaharezLook/Editbox",
+                          "editor_basebox_useable_count"));
     Editor_Add(UTF8_("Useable Count"), UTF8_("Useable Count"), editbox, 80);
 
     editbox->setText(int_to_string(m_start_useable_count));
@@ -721,7 +736,9 @@ void cBaseBox::Editor_Activate(void) {
       UTF8_("Invisible"),
       UTF8_(
           "Massive is invisible until activated.\nGhost is only visible and activateable if in ghost mode.\nSemi Massive is like Massive but only touchable in the activation direction."),
-      combobox, 120, 100);
+      combobox,
+      120,
+      100);
 
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Disabled")));
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Massive")));

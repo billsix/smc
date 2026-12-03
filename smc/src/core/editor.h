@@ -50,7 +50,8 @@ class cEditor_Object_Settings_Item {
 // Todo : Needed for CEGUI 0.7.5 to not delete our opengl texture. Remove this if CEGUI 0.8 has an option for it.
 class cEditor_CEGUI_Texture : public CEGUI::OpenGLTexture {
  public:
-  cEditor_CEGUI_Texture(CEGUI::OpenGLRenderer& owner, GLuint tex,
+  cEditor_CEGUI_Texture(CEGUI::OpenGLRenderer& owner,
+                        GLuint tex,
                         const CEGUI::Size& size);
   ~cEditor_CEGUI_Texture(void) override;
 
@@ -70,8 +71,10 @@ class cEditor_Item_Object : public CEGUI::ListboxItem {
   // overridden from base class
   CEGUI::Size getPixelSize(void) const override;
   // overridden from base class
-  void draw(CEGUI::GeometryBuffer& buffer, const CEGUI::Rect& targetRect,
-            float alpha, const CEGUI::Rect* clipper) const override;
+  void draw(CEGUI::GeometryBuffer& buffer,
+            const CEGUI::Rect& targetRect,
+            float alpha,
+            const CEGUI::Rect* clipper) const override;
 
   // parent
   const CEGUI::Listbox* m_parent;
@@ -156,7 +159,8 @@ class cEditor : public CEGUI::XMLHandler {
   // ##### Main Menu
 
   // Add Menu Entry
-  void Add_Menu_Object(const std::string& name, std::string tags,
+  void Add_Menu_Object(const std::string& name,
+                       std::string tags,
                        CEGUI::colour normal_color = CEGUI::colour(1, 1, 1));
   // Set Active Menu Entry
   virtual void Activate_Menu_Item(cEditor_Menu_Object* entry);
@@ -171,14 +175,16 @@ class cEditor : public CEGUI::XMLHandler {
 	 * if image is set the default object image is not used
 	 */
   void Add_Item_Object(std::unique_ptr<cSprite> sprite,
-                       std::string new_name = "", cGL_Surface* image = nullptr);
+                       std::string new_name = "",
+                       cGL_Surface* image = nullptr);
   // Loads all Image Items
   void Load_Image_Items(std::string dir);
   // Active Item Entry
   virtual void Activate_Item(cEditor_Item_Object* entry);
   // return the sprite object
   [[nodiscard]] virtual std::unique_ptr<cSprite> Get_Object(
-      const CEGUI::String& element, CEGUI::XMLAttributes& attributes,
+      const CEGUI::String& element,
+      CEGUI::XMLAttributes& attributes,
       int engine_version);
 
   // #### Editor Functions
@@ -188,7 +194,8 @@ class cEditor : public CEGUI::XMLHandler {
 	*/
   cSprite_List Copy_Direction(const cSprite_List& objects,
                               const ObjectDirection dir) const;
-  cSprite* Copy_Direction(const cSprite* obj, const ObjectDirection dir,
+  cSprite* Copy_Direction(const cSprite* obj,
+                          const ObjectDirection dir,
                           int offset = 0) const;
   /* Select same obect types
 	 * if type is basic sprite the image filename and massivetype is also compared
@@ -246,7 +253,8 @@ class cEditor : public CEGUI::XMLHandler {
 
  protected:
   // Check if the given tag is available in the string
-  bool Is_Tag_Available(const std::string& str, const std::string& tag,
+  bool Is_Tag_Available(const std::string& str,
+                        const std::string& tag,
                         unsigned int search_pos = 0);
 
   // Exit the help window

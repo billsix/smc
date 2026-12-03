@@ -102,26 +102,32 @@ void Preload_Images(bool draw_gui = false);
 void Preload_Sounds(bool draw_gui = false);
 
 // Write a property line to the serializer
-void Write_Property(CEGUI::XMLSerializer& stream, const CEGUI::String& name,
+void Write_Property(CEGUI::XMLSerializer& stream,
+                    const CEGUI::String& name,
                     CEGUI::String val);
 inline void Write_Property(CEGUI::XMLSerializer& stream,
-                           const CEGUI::String& name, int val) {
+                           const CEGUI::String& name,
+                           int val) {
   Write_Property(stream, name, CEGUI::PropertyHelper::intToString(val));
 };
 inline void Write_Property(CEGUI::XMLSerializer& stream,
-                           const CEGUI::String& name, unsigned int val) {
+                           const CEGUI::String& name,
+                           unsigned int val) {
   Write_Property(stream, name, CEGUI::PropertyHelper::uintToString(val));
 };
 inline void Write_Property(CEGUI::XMLSerializer& stream,
-                           const CEGUI::String& name, Uint64 val) {
+                           const CEGUI::String& name,
+                           Uint64 val) {
   Write_Property(stream, name, int64_to_string(val));
 };
 inline void Write_Property(CEGUI::XMLSerializer& stream,
-                           const CEGUI::String& name, long val) {
+                           const CEGUI::String& name,
+                           long val) {
   Write_Property(stream, name, long_to_string(val));
 };
 inline void Write_Property(CEGUI::XMLSerializer& stream,
-                           const CEGUI::String& name, float val) {
+                           const CEGUI::String& name,
+                           float val) {
   Write_Property(stream, name, CEGUI::PropertyHelper::floatToString(val));
 };
 

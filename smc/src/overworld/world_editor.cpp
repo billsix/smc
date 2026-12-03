@@ -142,10 +142,14 @@ void cEditor_World::Activate_Menu_Item(cEditor_Menu_Object* entry) {
 }
 
 std::unique_ptr<cSprite> cEditor_World::Get_Object(
-    const CEGUI::String& element, CEGUI::XMLAttributes& attributes,
+    const CEGUI::String& element,
+    CEGUI::XMLAttributes& attributes,
     int engine_version) {
-  return Create_World_Object_From_XML(element, attributes, engine_version,
-                                      m_sprite_manager, m_overworld);
+  return Create_World_Object_From_XML(element,
+                                      attributes,
+                                      engine_version,
+                                      m_sprite_manager,
+                                      m_overworld);
 }
 
 bool cEditor_World::Function_New(void) {
@@ -165,7 +169,8 @@ bool cEditor_World::Function_New(void) {
     Game_Action_Data_Start.add("screen_fadeout_speed", "3");
     Game_Action_Data_Middle.add("enter_world", world_name.c_str());
     Game_Action_Data_End.add(
-        "screen_fadein", CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+        "screen_fadein",
+        CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
     Game_Action_Data_End.add("screen_fadein_speed", "3");
 
     pHud_Debug->Set_Text(_("Created ") + world_name);
@@ -183,7 +188,8 @@ void cEditor_World::Function_Load(void) {
   // valid world
   while (world_name.length()) {
     world_name =
-        Box_Text_Input(world_name, _("Load an Overworld"),
+        Box_Text_Input(world_name,
+                       _("Load an Overworld"),
                        world_name.compare(_("Name")) == 0 ? true : false);
 
     // break if empty
@@ -200,7 +206,8 @@ void cEditor_World::Function_Load(void) {
       Game_Action_Data_Start.add("screen_fadeout_speed", "3");
       Game_Action_Data_Middle.add("enter_world", world_name.c_str());
       Game_Action_Data_End.add(
-          "screen_fadein", CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+          "screen_fadein",
+          CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
       Game_Action_Data_End.add("screen_fadein_speed", "3");
 
       pHud_Debug->Set_Text(_("Loaded ") + world_name);

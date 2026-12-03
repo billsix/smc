@@ -150,8 +150,13 @@ void cMovingSprite::Move(float move_x, float move_y, bool real /* = 0 */) {
 }
 
 std::unique_ptr<cObjectCollisionType> cMovingSprite::Col_Move_in_Steps(
-    float move_x, float move_y, float step_size_x, float step_size_y,
-    float final_pos_x, float final_pos_y, cSprite_List sprite_list,
+    float move_x,
+    float move_y,
+    float step_size_x,
+    float step_size_y,
+    float final_pos_x,
+    float final_pos_y,
+    cSprite_List sprite_list,
     bool stop_on_internal /* = 0 */) {
   if (sprite_list.empty()) {
     cSprite::Move(final_pos_x - m_pos_x, final_pos_y - m_pos_y, true);
@@ -177,8 +182,12 @@ std::unique_ptr<cObjectCollisionType> cMovingSprite::Col_Move_in_Steps(
 
       // collision check
       std::unique_ptr<cObjectCollisionType> col_list_temp =
-          Collision_Check_Relative(step_size_x, 0.0f, 0.0f, 0.0f,
-                                   COLLIDE_COMPLETE, &sprite_list);
+          Collision_Check_Relative(step_size_x,
+                                   0.0f,
+                                   0.0f,
+                                   0.0f,
+                                   COLLIDE_COMPLETE,
+                                   &sprite_list);
 
       bool collision_found = false;
 
@@ -253,8 +262,12 @@ std::unique_ptr<cObjectCollisionType> cMovingSprite::Col_Move_in_Steps(
 
       // collision check
       std::unique_ptr<cObjectCollisionType> col_list_temp =
-          Collision_Check_Relative(0.0f, step_size_y, 0.0f, 0.0f,
-                                   COLLIDE_COMPLETE, &sprite_list);
+          Collision_Check_Relative(0.0f,
+                                   step_size_y,
+                                   0.0f,
+                                   0.0f,
+                                   COLLIDE_COMPLETE,
+                                   &sprite_list);
 
       bool collision_found = false;
 
@@ -324,7 +337,9 @@ std::unique_ptr<cObjectCollisionType> cMovingSprite::Col_Move_in_Steps(
   return col_list;
 }
 
-void cMovingSprite::Col_Move(float move_x, float move_y, bool real /* = 0 */,
+void cMovingSprite::Col_Move(float move_x,
+                             float move_y,
+                             bool real /* = 0 */,
                              bool force /* = 0 */,
                              bool check_on_ground /* = 1 */) {
   // no need to move
@@ -364,7 +379,9 @@ void cMovingSprite::Col_Move(float move_x, float move_y, bool real /* = 0 */,
     }
 
     cSprite_List sprite_list;
-    m_sprite_manager->Get_Colliding_Objects(sprite_list, complete_rect, true,
+    m_sprite_manager->Get_Colliding_Objects(sprite_list,
+                                            complete_rect,
+                                            true,
                                             this);
 
     // step size
@@ -389,8 +406,14 @@ void cMovingSprite::Col_Move(float move_x, float move_y, bool real /* = 0 */,
 
     // move in big steps
     std::unique_ptr<cObjectCollisionType> col_list =
-        Col_Move_in_Steps(move_x, move_y, step_size_x, step_size_y, final_pos_x,
-                          final_pos_y, sprite_list, true);
+        Col_Move_in_Steps(move_x,
+                          move_y,
+                          step_size_x,
+                          step_size_y,
+                          final_pos_x,
+                          final_pos_y,
+                          sprite_list,
+                          true);
 
     // if a collision is found enter pixel checking
     if (col_list && col_list->size()) {
@@ -407,8 +430,13 @@ void cMovingSprite::Col_Move(float move_x, float move_y, bool real /* = 0 */,
         step_size_y = 1.0f;
       }
 
-      col_list = Col_Move_in_Steps(move_x, move_y, step_size_x, step_size_y,
-                                   final_pos_x, final_pos_y, sprite_list);
+      col_list = Col_Move_in_Steps(move_x,
+                                   move_y,
+                                   step_size_x,
+                                   step_size_y,
+                                   final_pos_x,
+                                   final_pos_y,
+                                   sprite_list);
 
       Add_Collisions(col_list.get(), true);
     }
@@ -430,7 +458,8 @@ void cMovingSprite::Col_Move(float move_x, float move_y, bool real /* = 0 */,
   Check_And_Handle_Out_Of_Level(move_x, move_y);
 }
 
-void cMovingSprite::Add_Velocity(const float x, const float y,
+void cMovingSprite::Add_Velocity(const float x,
+                                 const float y,
                                  const bool real /* = 0 */) {
   if (real) {
     m_velx += x;
@@ -526,7 +555,9 @@ void cMovingSprite::Draw(cSurface_Request* request /* = nullptr */) {
 }
 
 std::unique_ptr<cObjectCollisionType> cMovingSprite::Collision_Check_Absolute(
-    const float x, const float y, const float w /* = 0 */,
+    const float x,
+    const float y,
+    const float w /* = 0 */,
     const float h /* = 0 */,
     const ColCheckType check_type /* = COLLIDE_COMPLETE */,
     cSprite_List* objects /* = nullptr */) {
@@ -778,8 +809,10 @@ void cMovingSprite::Check_on_Ground(void) {
 
   // if ground object
   if (m_ground_object) {
-    GL_rect const rect2(m_col_rect.m_x, m_col_rect.m_y + m_col_rect.m_h,
-                        m_col_rect.m_w, 1.0f);
+    GL_rect const rect2(m_col_rect.m_x,
+                        m_col_rect.m_y + m_col_rect.m_h,
+                        m_col_rect.m_w,
+                        1.0f);
 
     // if on ground object
     if (m_ground_object->m_col_rect.Intersects(rect2) &&
@@ -794,8 +827,12 @@ void cMovingSprite::Check_on_Ground(void) {
   }
 
   // new onground check
-  std::unique_ptr<cObjectCollisionType> col_list = Collision_Check_Relative(
-      0.0f, m_col_rect.m_h, 0.0f, 1.0f, COLLIDE_ONLY_BLOCKING);
+  std::unique_ptr<cObjectCollisionType> col_list =
+      Collision_Check_Relative(0.0f,
+                               m_col_rect.m_h,
+                               0.0f,
+                               1.0f,
+                               COLLIDE_ONLY_BLOCKING);
 
   Reset_On_Ground();
 
@@ -891,8 +928,11 @@ void cMovingSprite::Move_With_Ground(void) {
     is_massive = true;
   }
   // move
-  Col_Move(moving_ground_object->m_velx, moving_ground_object->m_vely, false,
-           false, false);
+  Col_Move(moving_ground_object->m_velx,
+           moving_ground_object->m_vely,
+           false,
+           false,
+           false);
 
   if (is_massive) {
     moving_ground_object->m_massive_type = MASS_MASSIVE;

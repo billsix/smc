@@ -255,7 +255,9 @@ void cText_Box::Editor_Activate(void) {
   // text
   CEGUI::MultiLineEditbox* editbox = static_cast<CEGUI::MultiLineEditbox*>(
       wmgr.createWindow("TaharezLook/MultiLineEditbox", "text_box_text"));
-  Editor_Add(UTF8_("Text"), UTF8_("Text to display when activated"), editbox,
+  Editor_Add(UTF8_("Text"),
+             UTF8_("Text to display when activated"),
+             editbox,
              static_cast<float>(text_box_window_width),
              static_cast<float>(text_box_window_height));
 

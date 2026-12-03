@@ -78,9 +78,10 @@ class Color {
   }
 
   inline CEGUI::colour Get_cegui_Color(void) const {
-    return CEGUI::colour(
-        static_cast<float>(red) / 255, static_cast<float>(green) / 255,
-        static_cast<float>(blue) / 255, static_cast<float>(alpha) / 255);
+    return CEGUI::colour(static_cast<float>(red) / 255,
+                         static_cast<float>(green) / 255,
+                         static_cast<float>(blue) / 255,
+                         static_cast<float>(alpha) / 255);
   }
 
   // += operator
@@ -101,14 +102,18 @@ class Color {
 
   // + operator
   inline Color operator+(const Color& c) const {
-    return Color(static_cast<Uint8>(red + c.red), green + c.green,
-                 blue + c.blue, alpha + c.alpha);
+    return Color(static_cast<Uint8>(red + c.red),
+                 green + c.green,
+                 blue + c.blue,
+                 alpha + c.alpha);
   }
 
   // - operator
   inline Color operator-(const Color& c) const {
-    return Color(static_cast<Uint8>(red - c.red), green - c.green,
-                 blue - c.blue, alpha - c.alpha);
+    return Color(static_cast<Uint8>(red - c.red),
+                 green - c.green,
+                 blue - c.blue,
+                 alpha - c.alpha);
   }
 
   // assignment operator

@@ -126,7 +126,8 @@ void cCamera::Move(const float move_x, const float move_y) {
 }
 
 bool cCamera::Move_to_Position_Gradually(
-    const float pos_x, const float pos_y,
+    const float pos_x,
+    const float pos_y,
     const unsigned int frames /* = 200 */) {
   for (float i = 0.0f; i < frames; i += pFramerate->m_speed_factor) {
     if (Step_to_Position_Gradually(pos_x, pos_y) == 0) {
@@ -231,7 +232,9 @@ float cCamera::Get_Center_Pos_Y(void) const {
 }
 
 GL_rect cCamera::Get_Rect(void) const {
-  return GL_rect(m_x, m_y, static_cast<float>(game_res_w),
+  return GL_rect(m_x,
+                 m_y,
+                 static_cast<float>(game_res_w),
                  static_cast<float>(game_res_h));
 }
 

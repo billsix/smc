@@ -260,7 +260,8 @@ void cBonusBox::Activate(void) {
     pAudio->Play_Sound("sprout_1.ogg");
     box_item = std::make_unique<cFirePlant>(m_sprite_manager);
     box_item->Set_Pos(m_start_pos_x - ((m_item_image->m_w - m_rect.m_w) / 2),
-                      m_start_pos_y, true);
+                      m_start_pos_y,
+                      true);
   } else if (box_type == TYPE_MUSHROOM_DEFAULT ||
              box_type == TYPE_MUSHROOM_LIVE_1 ||
              box_type == TYPE_MUSHROOM_POISON ||
@@ -278,7 +279,8 @@ void cBonusBox::Activate(void) {
     pAudio->Play_Sound("sprout_1.ogg");
     auto star = std::make_unique<cjStar>(m_sprite_manager);
     star->Set_Pos(m_start_pos_x - ((m_item_image->m_w - m_rect.m_w) / 2),
-                  m_start_pos_y, true);
+                  m_start_pos_y,
+                  true);
     star->Set_On_Top(this);
     star->Set_Spawned(true);
     // add to global objects
@@ -288,7 +290,8 @@ void cBonusBox::Activate(void) {
 
     auto goldpiece = std::make_unique<cJGoldpiece>(m_sprite_manager);
     goldpiece->Set_Pos(m_start_pos_x - ((m_item_image->m_w - m_rect.m_w) / 2),
-                       m_pos_y, true);
+                       m_pos_y,
+                       true);
     goldpiece->Set_Gold_Color(m_gold_color);
     // add to global objects
     m_sprite_manager->Add(std::move(goldpiece));
@@ -400,7 +403,9 @@ void cBonusBox::Editor_Activate(void) {
       UTF8_("Animation"),
       UTF8_(
           "Use the Power animation if the box has a good or needed item for this level"),
-      combobox, 120, 100);
+      combobox,
+      120,
+      100);
 
   combobox->addItem(new CEGUI::ListboxTextItem("Default"));
   combobox->addItem(new CEGUI::ListboxTextItem("Bonus"));
@@ -415,7 +420,10 @@ void cBonusBox::Editor_Activate(void) {
   // Item
   combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "editor_bonusbox_item"));
-  Editor_Add(UTF8_("Item"), UTF8_("The item that gets spawned"), combobox, 160,
+  Editor_Add(UTF8_("Item"),
+             UTF8_("The item that gets spawned"),
+             combobox,
+             160,
              140);
 
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Empty")));
@@ -456,10 +464,13 @@ void cBonusBox::Editor_Activate(void) {
       CEGUI::Event::Subscriber(&cBonusBox::Editor_Item_Select, this));
 
   // Force best item
-  combobox = static_cast<CEGUI::Combobox*>(wmgr.createWindow(
-      "TaharezLook/Combobox", "editor_bonusbox_force_best_item"));
+  combobox = static_cast<CEGUI::Combobox*>(
+      wmgr.createWindow("TaharezLook/Combobox",
+                        "editor_bonusbox_force_best_item"));
   Editor_Add(UTF8_("Force item"),
-             UTF8_("Force best available item when activated"), combobox, 120,
+             UTF8_("Force best available item when activated"),
+             combobox,
+             120,
              80);
 
   combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Enabled")));
@@ -480,7 +491,10 @@ void cBonusBox::Editor_Activate(void) {
   combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "editor_bonusbox_gold_color"));
   Editor_Add(UTF8_("Gold color"),
-             UTF8_("Gold color if the item is a goldpiece"), combobox, 100, 80);
+             UTF8_("Gold color if the item is a goldpiece"),
+             combobox,
+             100,
+             80);
 
   combobox->addItem(new CEGUI::ListboxTextItem("yellow"));
   combobox->addItem(new CEGUI::ListboxTextItem("red"));

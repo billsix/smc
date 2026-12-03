@@ -78,7 +78,9 @@ void cAnimated_Sprite::Set_Image_Num(const int num,
   } else {
     debug_print(
         "Warning : Object image number %d bigger as the array size %u, sprite type %d, name %s\n",
-        m_curr_img, static_cast<unsigned int>(m_images.size()), m_type,
+        m_curr_img,
+        static_cast<unsigned int>(m_images.size()),
+        m_type,
         m_name.c_str());
   }
 }

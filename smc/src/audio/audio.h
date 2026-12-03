@@ -99,10 +99,14 @@ class cAudio {
   cSound* Get_Sound_File(std::string filename) const;
 
   // Play the given sound
-  bool Play_Sound(std::string filename, int res_id = -1, int volume = -1,
+  bool Play_Sound(std::string filename,
+                  int res_id = -1,
+                  int volume = -1,
                   int loops = 0);
   // If no forcing it will be played after the current music
-  bool Play_Music(std::string filename, int loops = 0, bool force = true,
+  bool Play_Music(std::string filename,
+                  int loops = 0,
+                  bool force = true,
                   unsigned int fadein_ms = 0);
 
   /* Returns a pointer to the sound if it is active.
@@ -130,7 +134,8 @@ class cAudio {
 	 * filename : fade all sounds with this filename out
 	 * overwrite_fading : overwrite an already existing fade out
 	*/
-  void Fadeout_Sounds(unsigned int ms, std::string filename,
+  void Fadeout_Sounds(unsigned int ms,
+                      std::string filename,
                       bool overwrite_fading = false);
   /* Fade out Music
 	 * ms : the time to fade out

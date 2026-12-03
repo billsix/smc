@@ -76,7 +76,8 @@ std::unique_ptr<cSprite> cTurtle::Copy(void) const {
 void cTurtle::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // direction
   Set_Direction(Get_Direction_Id(
                     attributes
@@ -242,8 +243,10 @@ void cTurtle::DownGrade(bool force /* = 0 */) {
     // normal walking
     if (m_turtle_state == TURTLE_WALK) {
       Set_Turtle_Moving_State(TURTLE_SHELL_STAND);
-      Col_Move(0, m_images[0].m_image->m_col_h - m_images[5].m_image->m_col_h,
-               true, true);
+      Col_Move(0,
+               m_images[0].m_image->m_col_h - m_images[5].m_image->m_col_h,
+               true,
+               true);
       m_counter = 0.0f;
     }
     // staying
@@ -490,8 +493,12 @@ bool cTurtle::Hit_Enemy(cEnemy* enemy) {
 
   // hit enemy
   pAudio->Play_Sound(enemy->m_kill_sound);
-  pHud_Points->Add_Points(enemy->m_kill_points, m_pos_x + m_image->m_w / 3,
-                          m_pos_y - 5.0f, "", static_cast<Uint8>(255), true);
+  pHud_Points->Add_Points(enemy->m_kill_points,
+                          m_pos_x + m_image->m_w / 3,
+                          m_pos_y - 5.0f,
+                          "",
+                          static_cast<Uint8>(255),
+                          true);
   enemy->DownGrade(true);
   pLevel_Player->Add_Kill_Multiplier();
 
@@ -789,7 +796,8 @@ void cTurtle::Handle_Collision_Enemy(cObjectCollision* collision) {
       auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
       anim->Set_Emitter_Rect(m_col_rect.m_x + (m_col_rect.m_w * 0.2f),
                              m_col_rect.m_y + (m_col_rect.m_h * 0.2f),
-                             m_col_rect.m_w * 0.6f, m_col_rect.m_h * 0.8f);
+                             m_col_rect.m_w * 0.6f,
+                             m_col_rect.m_h * 0.8f);
       anim->Set_Image(pVideo->Get_Surface("animation/particles/light.png"));
       anim->Set_Quota(5);
       anim->Set_Pos_Z(m_pos_z + 0.000001f);
@@ -833,13 +841,15 @@ void cTurtle::Handle_Collision_Massive(cObjectCollision* collision) {
       if (collision->m_direction == DIR_RIGHT) {
         anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
         anim->Set_Pos(col_object->m_pos_x + col_object->m_col_pos.m_x + 4.0f,
-                      m_pos_y + (m_col_rect.m_h / 1.35f), true);
+                      m_pos_y + (m_col_rect.m_h / 1.35f),
+                      true);
         anim->Set_Direction_Range(140.0f, 100.0f);
       } else {
         anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
         anim->Set_Pos(col_object->m_pos_x + col_object->m_col_pos.m_x +
                           col_object->m_col_rect.m_w - 4.0f,
-                      m_pos_y + (m_col_rect.m_h / 1.35f), true);
+                      m_pos_y + (m_col_rect.m_h / 1.35f),
+                      true);
         anim->Set_Direction_Range(320.0f, 100.0f);
       }
 
@@ -915,7 +925,10 @@ void cTurtle::Editor_Activate(void) {
   // direction
   CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "editor_turtle_direction"));
-  Editor_Add(UTF8_("Direction"), UTF8_("Starting direction."), combobox, 100,
+  Editor_Add(UTF8_("Direction"),
+             UTF8_("Starting direction."),
+             combobox,
+             100,
              75);
 
   combobox->addItem(new CEGUI::ListboxTextItem("left"));

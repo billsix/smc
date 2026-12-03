@@ -150,7 +150,8 @@ class cVideo {
 	 * load_settings : enable file settings if set to 1
 	 * print_errors : print errors if image couldn't be created or loaded
 	*/
-  cSoftware_Image Load_Image(std::string filename, bool load_settings = true,
+  cSoftware_Image Load_Image(std::string filename,
+                             bool load_settings = true,
                              bool print_errors = true) const;
 
   /* Load and return the hardware image
@@ -159,7 +160,9 @@ class cVideo {
 	 * The returned image should be deleted if not used anymore
 	*/
   [[nodiscard]] std::unique_ptr<cGL_Surface> Load_GL_Surface(
-      std::string filename, bool use_settings = true, bool print_errors = true);
+      std::string filename,
+      bool use_settings = true,
+      bool print_errors = true);
 
   /* Convert to a scaled software image with a power of 2 size and 32 bits per pixel.
 	 * Conversion only happens if needed.
@@ -174,48 +177,80 @@ class cVideo {
 	 * force_width/height : force the given width and height
 	*/
   [[nodiscard]] std::unique_ptr<cGL_Surface> Create_Texture(
-      SDL_Surface* surface, bool mipmap = false, unsigned int force_width = 0,
+      SDL_Surface* surface,
+      bool mipmap = false,
+      unsigned int force_width = 0,
       unsigned int force_height = 0) const;
 
   /* Copy pixels to the bound GL texture
 	 * mipmap : create texture mipmaps
 	*/
-  void Create_GL_Texture(unsigned int width, unsigned int height,
-                         const void* pixels, bool mipmap = false) const;
+  void Create_GL_Texture(unsigned int width,
+                         unsigned int height,
+                         const void* pixels,
+                         bool mipmap = false) const;
 
   // Reset and clear the screen
   void Clear_Screen(void) const;
   /* Draw a rectangle
 	 * if request is NULL automatically creates the request
 	*/
-  void Draw_Rect(const GL_rect* rect, float z, const Color* color,
+  void Draw_Rect(const GL_rect* rect,
+                 float z,
+                 const Color* color,
                  cRect_Request* request = nullptr) const;
-  void Draw_Rect(float x, float y, float width, float height, float z,
-                 const Color* color, cRect_Request* request = nullptr) const;
+  void Draw_Rect(float x,
+                 float y,
+                 float width,
+                 float height,
+                 float z,
+                 const Color* color,
+                 cRect_Request* request = nullptr) const;
   /* Draw a gradient
 	 * if request is NULL automatically creates the request
 	*/
-  void Draw_Gradient(const GL_rect* rect, float z, const Color* color_1,
-                     const Color* color_2, ObjectDirection direction,
+  void Draw_Gradient(const GL_rect* rect,
+                     float z,
+                     const Color* color_1,
+                     const Color* color_2,
+                     ObjectDirection direction,
                      cGradient_Request* request = nullptr) const;
-  void Draw_Gradient(float x, float y, float width, float height, float z,
-                     const Color* color_1, const Color* color_2,
+  void Draw_Gradient(float x,
+                     float y,
+                     float width,
+                     float height,
+                     float z,
+                     const Color* color_1,
+                     const Color* color_2,
                      ObjectDirection direction,
                      cGradient_Request* request = nullptr) const;
   // Draw a circle
   //void Draw_Circle( GL_circle *circle, float z, Color *color, cCircleRequest *request = NULL );
-  void Draw_Circle(float x, float y, float radius, float z, const Color* color,
+  void Draw_Circle(float x,
+                   float y,
+                   float radius,
+                   float z,
+                   const Color* color,
                    cCircle_Request* request = nullptr) const;
   // Draw a line
-  void Draw_Line(const GL_line* line, float z, const Color* color,
+  void Draw_Line(const GL_line* line,
+                 float z,
+                 const Color* color,
                  cLine_Request* request = nullptr) const;
-  void Draw_Line(float x1, float y1, float x2, float y2, float z,
-                 const Color* color, cLine_Request* request = nullptr) const;
+  void Draw_Line(float x1,
+                 float y1,
+                 float x2,
+                 float y2,
+                 float z,
+                 const Color* color,
+                 cLine_Request* request = nullptr) const;
 
   /* Return the scale size if the image is bigger as the given size
 	 * also upscales if only_downscale is set to 0
 	*/
-  float Get_Scale(const cGL_Surface* image, float width, float height,
+  float Get_Scale(const cGL_Surface* image,
+                  float width,
+                  float height,
                   bool only_downscale = true) const;
   // scale the size down if the width or height is bigger than the maximum supported texture size
   void Apply_Max_Texture_Size(int& width, int& height) const;
@@ -224,16 +259,23 @@ class cVideo {
 	 * Can be used for creating MIPmaps
 	 * The incoming image should have a power-of-two size
 	*/
-  bool Downscale_Image(const unsigned char* const orig, int width, int height,
-                       int channels, unsigned char* resampled, int block_size_x,
+  bool Downscale_Image(const unsigned char* const orig,
+                       int width,
+                       int height,
+                       int channels,
+                       unsigned char* resampled,
+                       int block_size_x,
                        int block_size_y) const;
 
   // Save an image of the current screen
   void Save_Screenshot(void);
   // Save data as png image
-  void Save_Surface(const std::string& filename, const unsigned char* data,
-                    unsigned int width, unsigned int height,
-                    unsigned int bpp = 4, bool reverse_data = false) const;
+  void Save_Surface(const std::string& filename,
+                    const unsigned char* data,
+                    unsigned int width,
+                    unsigned int height,
+                    unsigned int bpp = 4,
+                    bool reverse_data = false) const;
 
   // available OpenGL version
   float m_opengl_version;

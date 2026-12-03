@@ -59,7 +59,8 @@ class cDialogBox_Text : public cDialogBox {
   void Init(std::string title_text);
 
   // enter
-  std::string Enter(std::string default_text, std::string title_text,
+  std::string Enter(std::string default_text,
+                    std::string title_text,
                     bool auto_no_text = true);
 
   // CEGUI events
@@ -105,7 +106,8 @@ void Gui_Handle_Time(void);
 /* Draw a Statictext
  * if wait_for_input is given draws the text until the user pressed a key
  */
-void Draw_Static_Text(const std::string& text, const Color* color_text = &white,
+void Draw_Static_Text(const std::string& text,
+                      const Color* color_text = &white,
                       const Color* color_bg = nullptr,
                       bool wait_for_input = true);
 

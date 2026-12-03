@@ -214,7 +214,12 @@ inline bool Col_Box_full(const SDL_Rect& a, const SDL_Rect& b) {
  * circle2 - center (x2,y2) with radius r2
  * (allow distance between circles of offset)
 */
-bool Col_Circle(float x1, float y1, float r1, float x2, float y2, float r2,
+bool Col_Circle(float x1,
+                float y1,
+                float r1,
+                float x2,
+                float y2,
+                float r2,
                 int offset = 1);
 /*
  * a circle intersection detection algorithm that will use
@@ -223,8 +228,13 @@ bool Col_Circle(float x1, float y1, float r1, float x2, float y2, float r2,
  * of the surface (for example a rect of 4x6 would have r = 2.5).
 */
 
-bool Col_Circle(cGL_Surface* a, float x1, float y1, cGL_Surface* b, float x2,
-                float y2, int offset);
+bool Col_Circle(cGL_Surface* a,
+                float x1,
+                float y1,
+                cGL_Surface* b,
+                float x2,
+                float y2,
+                int offset);
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */
 

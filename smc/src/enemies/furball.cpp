@@ -81,7 +81,8 @@ std::unique_ptr<cSprite> cFurball::Copy(void) const {
 void cFurball::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // color
   Set_Color(static_cast<DefaultColor>(Get_Color_Id(
       attributes.getValueAsString("color", Get_Color_Name(m_color_type))
@@ -93,8 +94,9 @@ void cFurball::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str()));
   if (m_type == TYPE_FURBALL_BOSS) {
     // max downgrade count
-    Set_Max_Downgrade_Count(attributes.getValueAsInteger(
-        "max_downgrade_count", m_max_downgrade_count));
+    Set_Max_Downgrade_Count(
+        attributes.getValueAsInteger("max_downgrade_count",
+                                     m_max_downgrade_count));
     // level ends if killed
     Set_Level_Ends_If_Killed(attributes.getValueAsBool("level_ends_if_killed",
                                                        m_level_ends_if_killed));
@@ -556,7 +558,8 @@ void cFurball::Generate_Smoke(unsigned int amount /* = 1 */,
   // animation
   auto anim = std::make_unique<cParticle_Emitter>(m_sprite_manager);
   anim->Set_Pos(m_pos_x + (m_col_rect.m_w * 0.5f),
-                m_pos_y + (m_col_rect.m_h * 0.5f), true);
+                m_pos_y + (m_col_rect.m_h * 0.5f),
+                true);
   anim->Set_Image(
       pVideo->Get_Surface("animation/particles/smoke_grey_big.png"));
   anim->Set_Quota(amount);
@@ -707,8 +710,12 @@ void cFurball::Handle_Collision_Player(cObjectCollision* collision) {
     pLevel_Player->Action_Jump(true);
 
     if (m_dead) {
-      pHud_Points->Add_Points(m_kill_points, m_pos_x, m_pos_y - 5.0f, "",
-                              static_cast<Uint8>(255), true);
+      pHud_Points->Add_Points(m_kill_points,
+                              m_pos_x,
+                              m_pos_y - 5.0f,
+                              "",
+                              static_cast<Uint8>(255),
+                              true);
       pLevel_Player->Add_Kill_Multiplier();
     }
   } else {
@@ -766,7 +773,10 @@ void cFurball::Editor_Activate(void) {
   // direction
   CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
       wmgr.createWindow("TaharezLook/Combobox", "editor_furball_direction"));
-  Editor_Add(UTF8_("Direction"), UTF8_("Starting direction."), combobox, 100,
+  Editor_Add(UTF8_("Direction"),
+             UTF8_("Starting direction."),
+             combobox,
+             100,
              75);
 
   combobox->addItem(new CEGUI::ListboxTextItem("left"));
@@ -779,9 +789,12 @@ void cFurball::Editor_Activate(void) {
 
   if (m_type == TYPE_FURBALL_BOSS) {
     // max downgrades
-    CEGUI::Editbox* editbox = static_cast<CEGUI::Editbox*>(wmgr.createWindow(
-        "TaharezLook/Editbox", "editor_furball_max_downgrade_count"));
-    Editor_Add(UTF8_("Downgrades"), UTF8_("Downgrades until death"), editbox,
+    CEGUI::Editbox* editbox = static_cast<CEGUI::Editbox*>(
+        wmgr.createWindow("TaharezLook/Editbox",
+                          "editor_furball_max_downgrade_count"));
+    Editor_Add(UTF8_("Downgrades"),
+               UTF8_("Downgrades until death"),
+               editbox,
                120);
 
     editbox->setValidationString("^[+]?\\d*$");
@@ -789,13 +802,18 @@ void cFurball::Editor_Activate(void) {
     editbox->subscribeEvent(
         CEGUI::Editbox::EventTextChanged,
         CEGUI::Event::Subscriber(
-            &cFurball::Editor_Max_Downgrade_Count_Text_Changed, this));
+            &cFurball::Editor_Max_Downgrade_Count_Text_Changed,
+            this));
 
     // level ends if killed
-    combobox = static_cast<CEGUI::Combobox*>(wmgr.createWindow(
-        "TaharezLook/Combobox", "editor_furball_level_ends_if_killed"));
-    Editor_Add(UTF8_("End Level"), UTF8_("End the level if it is killed."),
-               combobox, 100, 75);
+    combobox = static_cast<CEGUI::Combobox*>(
+        wmgr.createWindow("TaharezLook/Combobox",
+                          "editor_furball_level_ends_if_killed"));
+    Editor_Add(UTF8_("End Level"),
+               UTF8_("End the level if it is killed."),
+               combobox,
+               100,
+               75);
 
     combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Enabled")));
     combobox->addItem(new CEGUI::ListboxTextItem(UTF8_("Disabled")));

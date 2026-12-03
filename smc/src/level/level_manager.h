@@ -79,7 +79,8 @@ class cLevel_Manager {
 	* move_camera: set how to move the camera to the new position
 	* path_identifier: set the identifier of the path to move the camera along
 	*/
-  void Goto_Sub_Level(std::string str_level, const std::string& str_entry,
+  void Goto_Sub_Level(std::string str_level,
+                      const std::string& str_entry,
                       Camera_movement move_camera = CAMERA_MOVE_FLY,
                       const std::string& path_identifier = "");
 

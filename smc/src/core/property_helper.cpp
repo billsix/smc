@@ -27,7 +27,8 @@
 
 namespace SMC {
 
-void string_replace_all(std::string& str, const std::string& search,
+void string_replace_all(std::string& str,
+                        const std::string& search,
                         const std::string& format) {
   size_t pos = 0;
 
@@ -37,7 +38,8 @@ void string_replace_all(std::string& str, const std::string& search,
   }
 }
 
-void cegui_string_replace_all(CEGUI::String& str, const CEGUI::String& search,
+void cegui_string_replace_all(CEGUI::String& str,
+                              const CEGUI::String& search,
                               const CEGUI::String& format) {
   size_t pos = 0;
 
@@ -67,7 +69,8 @@ std::string int64_to_string(const Uint64 number) {
 
 std::string long_to_string(const long number) { return std::to_string(number); }
 
-std::string float_to_string(double value, int prec /* = 6 */,
+std::string float_to_string(double value,
+                            int prec /* = 6 */,
                             bool keep_zeros /* = 1 */) {
   // Precision is limited to 6 digits after the point: a float carries ~7
   // significant digits, so more would print noise.
@@ -77,8 +80,11 @@ std::string float_to_string(double value, int prec /* = 6 */,
 
   // Fixed notation of DBL_MAX is 309 digits; 6 decimals, sign and point fit too.
   std::array<char, 330> buf;
-  auto const [end, ec] = std::to_chars(buf.data(), buf.data() + buf.size(),
-                                       value, std::chars_format::fixed, prec);
+  auto const [end, ec] = std::to_chars(buf.data(),
+                                       buf.data() + buf.size(),
+                                       value,
+                                       std::chars_format::fixed,
+                                       prec);
   std::string str(buf.data(), ec == std::errc() ? end : buf.data());
 
   // Without keep_zeros, "1.500" becomes "1.5" and "2.000" becomes "2".
@@ -198,8 +204,14 @@ std::string ucs2_to_utf8(const std::wstring& utf16) {
     return std::string();
   }
 
-  const int utf8_length = WideCharToMultiByte(
-      CP_UTF8, 0, utf16.data(), utf16.length(), NULL, 0, NULL, NULL);
+  const int utf8_length = WideCharToMultiByte(CP_UTF8,
+                                              0,
+                                              utf16.data(),
+                                              utf16.length(),
+                                              NULL,
+                                              0,
+                                              NULL,
+                                              NULL);
 
   if (utf8_length == 0) {
     printf("Warning: ucs2_to_utf8 : WideCharToMultiByte returned zero length");
@@ -208,8 +220,14 @@ std::string ucs2_to_utf8(const std::wstring& utf16) {
 
   std::string utf8(utf8_length, 0);
 
-  if (!WideCharToMultiByte(CP_UTF8, 0, utf16.data(), utf16.length(), &utf8[0],
-                           utf8.length(), NULL, NULL)) {
+  if (!WideCharToMultiByte(CP_UTF8,
+                           0,
+                           utf16.data(),
+                           utf16.length(),
+                           &utf8[0],
+                           utf8.length(),
+                           NULL,
+                           NULL)) {
     printf("Warning: ucs2_to_utf8 : WideCharToMultiByte conversion failed");
   }
 
@@ -230,7 +248,11 @@ std::wstring utf8_to_ucs2(const std::string& utf8) {
   }
 
   std::wstring utf16(utf16_length, 0);
-  if (!MultiByteToWideChar(CP_UTF8, 0, utf8.data(), utf8.length(), &utf16[0],
+  if (!MultiByteToWideChar(CP_UTF8,
+                           0,
+                           utf8.data(),
+                           utf8.length(),
+                           &utf16[0],
                            utf16.length())) {
     printf("Warning: utf8_to_ucs2 : MultiByteToWideChar conversion failed");
   }

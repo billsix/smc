@@ -35,7 +35,8 @@ class cFile_parser {
   bool Parse_Line(std::string str_line, int line_num);
 
   // Handle one tokenized line
-  virtual bool HandleMessage(const std::string* parts, unsigned int count,
+  virtual bool HandleMessage(const std::string* parts,
+                             unsigned int count,
                              unsigned int line);
 
   // data filename

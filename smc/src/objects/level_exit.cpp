@@ -92,7 +92,8 @@ std::unique_ptr<cSprite> cLevel_Exit::Copy(void) const {
 void cLevel_Exit::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // type
   Set_Type(static_cast<Level_Exit_type>(
       attributes.getValueAsInteger("type", m_exit_type)));
@@ -196,8 +197,11 @@ void cLevel_Exit::Draw(cSurface_Request* request /* = nullptr */) {
 
   // draw color rect
   pVideo->Draw_Rect(m_col_rect.m_x - pActive_Camera->m_x,
-                    m_col_rect.m_y - pActive_Camera->m_y, m_col_rect.m_w,
-                    m_col_rect.m_h, m_editor_pos_z, &m_editor_color);
+                    m_col_rect.m_y - pActive_Camera->m_y,
+                    m_col_rect.m_w,
+                    m_col_rect.m_h,
+                    m_editor_pos_z,
+                    &m_editor_color);
 
   // draw destination entry name
   if (m_editor_entry_name) {
@@ -206,7 +210,8 @@ void cLevel_Exit::Draw(cSurface_Request* request /* = nullptr */) {
     // blit
     m_editor_entry_name->Blit(
         m_col_rect.m_x + m_col_rect.m_w + 5 - pActive_Camera->m_x,
-        m_col_rect.m_y - pActive_Camera->m_y, m_editor_pos_z,
+        m_col_rect.m_y - pActive_Camera->m_y,
+        m_editor_pos_z,
         surface_request.get());
     surface_request->m_shadow_pos = 2;
     surface_request->m_shadow_color = lightgreyalpha64;
@@ -310,7 +315,9 @@ void cLevel_Exit::Activate(void) {
   }
   // enter entry
   else {
-    pLevel_Manager->Goto_Sub_Level(m_dest_level, m_dest_entry, m_exit_motion,
+    pLevel_Manager->Goto_Sub_Level(m_dest_level,
+                                   m_dest_entry,
+                                   m_exit_motion,
                                    m_path_identifier);
   }
 }
@@ -393,7 +400,10 @@ void cLevel_Exit::Editor_Activate(void) {
     // direction
     CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
         wmgr.createWindow("TaharezLook/Combobox", "level_exit_direction"));
-    Editor_Add(UTF8_("Direction"), UTF8_("Direction to move in"), combobox, 100,
+    Editor_Add(UTF8_("Direction"),
+               UTF8_("Direction to move in"),
+               combobox,
+               100,
                105);
 
     combobox->addItem(new CEGUI::ListboxTextItem("up"));
@@ -438,13 +448,15 @@ void cLevel_Exit::Editor_Activate(void) {
       UTF8_("Destination Level"),
       UTF8_(
           "Name of the level that should be entered. If empty uses the current level."),
-      editbox, 150);
+      editbox,
+      150);
 
   editbox->setText(Get_Level(false, false));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cLevel_Exit::Editor_Destination_Level_Text_Changed, this));
+          &cLevel_Exit::Editor_Destination_Level_Text_Changed,
+          this));
 
   // destination entry
   editbox = static_cast<CEGUI::Editbox*>(
@@ -453,26 +465,29 @@ void cLevel_Exit::Editor_Activate(void) {
       UTF8_("Destination Entry"),
       UTF8_(
           "Name of the Entry in the destination level. If empty the entry point is the player start position."),
-      editbox, 150);
+      editbox,
+      150);
 
   editbox->setText(m_dest_entry.c_str());
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
-          &cLevel_Exit::Editor_Destination_Entry_Text_Changed, this));
+          &cLevel_Exit::Editor_Destination_Entry_Text_Changed,
+          this));
 
   // path identifier
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.createWindow("TaharezLook/Editbox", "level_exit_path_identifier"));
   Editor_Add(UTF8_("Path Identifier"),
-             UTF8_("Name of the Path to use for the camera movement."), editbox,
+             UTF8_("Name of the Path to use for the camera movement."),
+             editbox,
              150);
 
   editbox->setText(m_path_identifier.c_str());
-  editbox->subscribeEvent(
-      CEGUI::Editbox::EventTextChanged,
-      CEGUI::Event::Subscriber(
-          &cLevel_Exit::Editor_Path_Identifier_Text_Changed, this));
+  editbox->subscribeEvent(CEGUI::Editbox::EventTextChanged,
+                          CEGUI::Event::Subscriber(
+                              &cLevel_Exit::Editor_Path_Identifier_Text_Changed,
+                              this));
 
   // init
   Editor_Init();

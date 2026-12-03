@@ -282,7 +282,8 @@ class cMenu_Options : public cMenu_Base {
   // Shortcut item
   class cShortcut_item {
    public:
-    cShortcut_item(const CEGUI::String& name, void* key,
+    cShortcut_item(const CEGUI::String& name,
+                   void* key,
                    const void* key_default) {
       m_name = name;
       m_key = key;
@@ -339,7 +340,9 @@ class cMenu_Credits : public cMenu_Base {
   void Draw(void) override;
 
   // Add a line to the credits text
-  void Add_Credits_Line(const std::string& text, float posx, float posy,
+  void Add_Credits_Line(const std::string& text,
+                        float posx,
+                        float posy,
                         const Color& shadow_color = black,
                         float shadow_pos = 0.0f);
   /* fade from the normal menu to the the credits menu

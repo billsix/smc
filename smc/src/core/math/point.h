@@ -59,7 +59,9 @@ class GL_point {
   // Return a point rotated around the given axis in 3D.
   // angle : Rotation amount
   // a_: Axis to rotate around.
-  GL_point rotate3d(float angle, const float& a_x, const float& a_y,
+  GL_point rotate3d(float angle,
+                    const float& a_x,
+                    const float& a_y,
                     const float& a_z) const {
     GL_point tmp;
 

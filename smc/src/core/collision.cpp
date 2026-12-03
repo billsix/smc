@@ -43,35 +43,40 @@ cObjectCollision* cObjectCollisionType::Add(
 // The elements are owned unique_ptrs now, so these predicates take a unique_ptr ref; this also
 // retires the std::binary_function / std::bind2nd functors (both removed in C++17).
 bool cObjectCollisionType::Is_Included(const cSprite* obj) {
-  return std::find_if(m_objects.begin(), m_objects.end(),
+  return std::find_if(m_objects.begin(),
+                      m_objects.end(),
                       [obj](const std::unique_ptr<cObjectCollision>& col) {
                         return col->m_obj == obj;
                       }) != m_objects.end();
 }
 
 bool cObjectCollisionType::Is_Included(const ArrayType type) {
-  return std::find_if(m_objects.begin(), m_objects.end(),
+  return std::find_if(m_objects.begin(),
+                      m_objects.end(),
                       [type](const std::unique_ptr<cObjectCollision>& col) {
                         return col->m_obj->m_sprite_array == type;
                       }) != m_objects.end();
 }
 
 bool cObjectCollisionType::Is_Included(const SpriteType type) {
-  return std::find_if(m_objects.begin(), m_objects.end(),
+  return std::find_if(m_objects.begin(),
+                      m_objects.end(),
                       [type](const std::unique_ptr<cObjectCollision>& col) {
                         return col->m_obj->m_type == type;
                       }) != m_objects.end();
 }
 
 bool cObjectCollisionType::Is_Included(const Col_Valid_Type type) {
-  return std::find_if(m_objects.begin(), m_objects.end(),
+  return std::find_if(m_objects.begin(),
+                      m_objects.end(),
                       [type](const std::unique_ptr<cObjectCollision>& col) {
                         return col->m_valid_type == type;
                       }) != m_objects.end();
 }
 
 cObjectCollision* cObjectCollisionType::Find_First(const ArrayType type) {
-  return std::find_if(m_objects.begin(), m_objects.end(),
+  return std::find_if(m_objects.begin(),
+                      m_objects.end(),
                       [type](const std::unique_ptr<cObjectCollision>& col) {
                         return col->m_obj->m_sprite_array == type;
                       })
@@ -79,7 +84,8 @@ cObjectCollision* cObjectCollisionType::Find_First(const ArrayType type) {
 }
 
 cObjectCollision* cObjectCollisionType::Find_First(const SpriteType type) {
-  return std::find_if(m_objects.begin(), m_objects.end(),
+  return std::find_if(m_objects.begin(),
+                      m_objects.end(),
                       [type](const std::unique_ptr<cObjectCollision>& col) {
                         return col->m_obj->m_type == type;
                       })
@@ -224,7 +230,12 @@ ObjectDirection Get_Collision_Direction(const cSprite* base,
 }
 
 // from SDL_collide ( Copyright (C) 2005 Amir Taaki ) - MIT License
-bool Col_Circle(float x1, float y1, float r1, float x2, float y2, float r2,
+bool Col_Circle(float x1,
+                float y1,
+                float r1,
+                float x2,
+                float y2,
+                float r2,
                 int offset) {
   float const xdiff = x2 - x1;  // x plane difference
   float const ydiff = y2 - y1;  // y plane difference
@@ -240,8 +251,13 @@ bool Col_Circle(float x1, float y1, float r1, float x2, float y2, float r2,
 }
 
 // from SDL_collide ( Copyright (C) 2005 Amir Taaki ) - MIT License
-bool Col_Circle(cGL_Surface* a, float x1, float y1, cGL_Surface* b, float x2,
-                float y2, int offset) {
+bool Col_Circle(cGL_Surface* a,
+                float x1,
+                float y1,
+                cGL_Surface* b,
+                float x2,
+                float y2,
+                int offset) {
   /* if radius is not specified
 	we approximate them using SDL_Surface's
 	width and height average and divide by 2*/

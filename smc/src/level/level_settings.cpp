@@ -121,7 +121,8 @@ void cLevel_Settings::Init(void) {
   // add all types
   for (unsigned int i = 0; i < LLT_LAST; i++) {
     combo_land_type->addItem(new CEGUI::ListboxTextItem(
-        Get_Level_Land_Type_Name(static_cast<LevelLandType>(i)), i));
+        Get_Level_Land_Type_Name(static_cast<LevelLandType>(i)),
+        i));
   }
   combo_land_type->setText(
       Get_Level_Land_Type_Name(m_level->m_land_type).c_str());
@@ -240,10 +241,12 @@ void cLevel_Settings::Init(void) {
   // Gradient colors
   m_bg_color_1 = Color(m_level->Gradient_Background().m_color_1.red,
                        m_level->Gradient_Background().m_color_1.green,
-                       m_level->Gradient_Background().m_color_1.blue, 255);
+                       m_level->Gradient_Background().m_color_1.blue,
+                       255);
   m_bg_color_2 = Color(m_level->Gradient_Background().m_color_2.red,
                        m_level->Gradient_Background().m_color_2.green,
-                       m_level->Gradient_Background().m_color_2.blue, 255);
+                       m_level->Gradient_Background().m_color_2.blue,
+                       255);
 
   // color 1
   editbox = static_cast<CEGUI::Editbox*>(
@@ -293,7 +296,8 @@ void cLevel_Settings::Exit(void) {
   // back to level
   Game_Action = GA_ENTER_LEVEL;
   Game_Action_Data_Start.add(
-      "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+      "screen_fadeout",
+      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_End.add("screen_fadein",
                            CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
@@ -567,41 +571,55 @@ bool cLevel_Settings::Update_BG_Colors(const CEGUI::EventArgs& event) {
   color_start_red->setProperty(
       "NormalTextColour",
       CEGUI::PropertyHelper::colourToString(
-          CEGUI::colour(1, 1 - (static_cast<float>(m_bg_color_1.red) / 255),
-                        1 - (static_cast<float>(m_bg_color_1.red) / 255), 1)));
+          CEGUI::colour(1,
+                        1 - (static_cast<float>(m_bg_color_1.red) / 255),
+                        1 - (static_cast<float>(m_bg_color_1.red) / 255),
+                        1)));
   color_start_green->setProperty(
       "NormalTextColour",
-      CEGUI::PropertyHelper::colourToString(CEGUI::colour(
-          1 - (static_cast<float>(m_bg_color_1.green) / 255), 1,
-          1 - (static_cast<float>(m_bg_color_1.green) / 255), 1)));
+      CEGUI::PropertyHelper::colourToString(
+          CEGUI::colour(1 - (static_cast<float>(m_bg_color_1.green) / 255),
+                        1,
+                        1 - (static_cast<float>(m_bg_color_1.green) / 255),
+                        1)));
   color_start_blue->setProperty(
       "NormalTextColour",
-      CEGUI::PropertyHelper::colourToString(CEGUI::colour(
-          1 - (static_cast<float>(m_bg_color_1.blue) / 255),
-          1 - (static_cast<float>(m_bg_color_1.blue) / 255), 1, 1)));
+      CEGUI::PropertyHelper::colourToString(
+          CEGUI::colour(1 - (static_cast<float>(m_bg_color_1.blue) / 255),
+                        1 - (static_cast<float>(m_bg_color_1.blue) / 255),
+                        1,
+                        1)));
   // color end
   color_end_red->setProperty(
       "NormalTextColour",
       CEGUI::PropertyHelper::colourToString(
-          CEGUI::colour(1, 1 - (static_cast<float>(m_bg_color_2.red) / 255),
-                        1 - (static_cast<float>(m_bg_color_2.red) / 255), 1)));
+          CEGUI::colour(1,
+                        1 - (static_cast<float>(m_bg_color_2.red) / 255),
+                        1 - (static_cast<float>(m_bg_color_2.red) / 255),
+                        1)));
   color_end_green->setProperty(
       "NormalTextColour",
-      CEGUI::PropertyHelper::colourToString(CEGUI::colour(
-          1 - (static_cast<float>(m_bg_color_2.green) / 255), 1,
-          1 - (static_cast<float>(m_bg_color_2.green) / 255), 1)));
+      CEGUI::PropertyHelper::colourToString(
+          CEGUI::colour(1 - (static_cast<float>(m_bg_color_2.green) / 255),
+                        1,
+                        1 - (static_cast<float>(m_bg_color_2.green) / 255),
+                        1)));
   color_end_blue->setProperty(
       "NormalTextColour",
-      CEGUI::PropertyHelper::colourToString(CEGUI::colour(
-          1 - (static_cast<float>(m_bg_color_2.blue) / 255),
-          1 - (static_cast<float>(m_bg_color_2.blue) / 255), 1, 1)));
+      CEGUI::PropertyHelper::colourToString(
+          CEGUI::colour(1 - (static_cast<float>(m_bg_color_2.blue) / 255),
+                        1 - (static_cast<float>(m_bg_color_2.blue) / 255),
+                        1,
+                        1)));
 
   CEGUI::Window* statictext = wmgr.getWindow("text_color_start");
-  statictext->setProperty("TextColours", CEGUI::PropertyHelper::colourToString(
-                                             m_bg_color_1.Get_cegui_Color()));
+  statictext->setProperty(
+      "TextColours",
+      CEGUI::PropertyHelper::colourToString(m_bg_color_1.Get_cegui_Color()));
   statictext = wmgr.getWindow("text_color_end");
-  statictext->setProperty("TextColours", CEGUI::PropertyHelper::colourToString(
-                                             m_bg_color_2.Get_cegui_Color()));
+  statictext->setProperty(
+      "TextColours",
+      CEGUI::PropertyHelper::colourToString(m_bg_color_2.Get_cegui_Color()));
 
   return true;
 }
@@ -617,8 +635,10 @@ void cLevel_Settings::Load_BG_Image_List(void) {
       continue;
     }
 
-    CEGUI::ListboxTextItem* item = new CEGUI::ListboxTextItem(
-        float_to_string(background->m_pos_z).c_str(), 0, background.get());
+    CEGUI::ListboxTextItem* item =
+        new CEGUI::ListboxTextItem(float_to_string(background->m_pos_z).c_str(),
+                                   0,
+                                   background.get());
     item->setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
     item->setSelectionBrushImage("TaharezLook", "ListboxSelectionBrush");
     listbox->addItem(static_cast<CEGUI::ListboxItem*>(item));

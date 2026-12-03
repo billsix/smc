@@ -178,7 +178,10 @@ int main(int argc, char** argv) {
       }
       // version
       else if (arguments[i] == "--version" || arguments[i] == "-v") {
-        printf("%s %d.%d.%d\n", CAPTION, SMC_VERSION_MAJOR, SMC_VERSION_MINOR,
+        printf("%s %d.%d.%d\n",
+               CAPTION,
+               SMC_VERSION_MAJOR,
+               SMC_VERSION_MINOR,
                SMC_VERSION_PATCH);
         return EXIT_SUCCESS;
       }
@@ -255,7 +258,8 @@ int main(int argc, char** argv) {
   }
 
   Game_Action_Data_Start.add(
-      "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+      "screen_fadeout",
+      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_End.add("screen_fadein",
                            CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));

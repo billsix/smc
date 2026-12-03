@@ -100,9 +100,11 @@ std::unique_ptr<cSave_Level_Object> cEnemy::Save_To_Savegame(void) {
   // default values
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
-      "posx", int_to_string(static_cast<int>(m_start_pos_x)));
+      "posx",
+      int_to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
-      "posy", int_to_string(static_cast<int>(m_start_pos_y)));
+      "posy",
+      int_to_string(static_cast<int>(m_start_pos_y)));
 
   // state
   save_object->m_properties.emplace_back("state", int_to_string(m_state));
@@ -111,9 +113,11 @@ std::unique_ptr<cSave_Level_Object> cEnemy::Save_To_Savegame(void) {
   if (!Is_Float_Equal(m_start_pos_x, m_pos_x) ||
       !Is_Float_Equal(m_start_pos_y, m_pos_y)) {
     save_object->m_properties.emplace_back(
-        "new_posx", int_to_string(static_cast<int>(m_pos_x)));
+        "new_posx",
+        int_to_string(static_cast<int>(m_pos_x)));
     save_object->m_properties.emplace_back(
-        "new_posy", int_to_string(static_cast<int>(m_pos_y)));
+        "new_posy",
+        int_to_string(static_cast<int>(m_pos_y)));
   }
 
   // direction
@@ -234,7 +238,8 @@ void cEnemy::Generate_Hit_Animation(
     anim = owned_anim.get();
   }
 
-  anim->Set_Emitter_Rect(m_col_rect.m_x, m_pos_y + (m_col_rect.m_h / 3),
+  anim->Set_Emitter_Rect(m_col_rect.m_x,
+                         m_pos_y + (m_col_rect.m_h / 3),
                          m_col_rect.m_w);
   anim->Set_Image(pVideo->Get_Surface("animation/particles/light.png"));
   anim->Set_Quota(4);
@@ -242,7 +247,8 @@ void cEnemy::Generate_Hit_Animation(
   anim->Set_Time_to_Live(0.3f);
   Color const col_rand = Color(static_cast<Uint8>(Random_Below(5)),
                                static_cast<Uint8>(Random_Below(5)),
-                               static_cast<Uint8>(Random_Below(100)), 0);
+                               static_cast<Uint8>(Random_Below(100)),
+                               0);
   // not bright enough
   /*if( col_rand.red + col_rand.green + col_rand.blue < 250 )
 	{

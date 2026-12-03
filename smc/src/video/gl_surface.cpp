@@ -102,7 +102,9 @@ cGL_Surface* cGL_Surface::Copy(void) const {
   return new_surface;
 }
 
-void cGL_Surface::Blit(float x, float y, float z,
+void cGL_Surface::Blit(float x,
+                       float y,
+                       float z,
                        cSurface_Request* request /* = nullptr */) const {
   // no request given: make one here and hand it to the renderer at the end
   std::unique_ptr<cSurface_Request> owned_request;
@@ -167,18 +169,26 @@ std::unique_ptr<cSaved_Texture> cGL_Surface::Get_Software_Texture(
     glBindTexture(GL_TEXTURE_2D, m_image);
 
     // texture settings
-    glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_WIDTH,
+    glGetTexLevelParameteriv(GL_TEXTURE_2D,
+                             0,
+                             GL_TEXTURE_WIDTH,
                              &soft_tex->m_width);
-    glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_HEIGHT,
+    glGetTexLevelParameteriv(GL_TEXTURE_2D,
+                             0,
+                             GL_TEXTURE_HEIGHT,
                              &soft_tex->m_height);
-    glGetTexLevelParameteriv(GL_TEXTURE_2D, 0, GL_TEXTURE_INTERNAL_FORMAT,
+    glGetTexLevelParameteriv(GL_TEXTURE_2D,
+                             0,
+                             GL_TEXTURE_INTERNAL_FORMAT,
                              &soft_tex->m_format);
 
     glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, &soft_tex->m_wrap_s);
     glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, &soft_tex->m_wrap_t);
-    glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+    glGetTexParameteriv(GL_TEXTURE_2D,
+                        GL_TEXTURE_MIN_FILTER,
                         &soft_tex->m_min_filter);
-    glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+    glGetTexParameteriv(GL_TEXTURE_2D,
+                        GL_TEXTURE_MAG_FILTER,
                         &soft_tex->m_mag_filter);
 
     unsigned int bpp;
@@ -198,8 +208,11 @@ std::unique_ptr<cSaved_Texture> cGL_Surface::Get_Software_Texture(
                                               soft_tex->m_height) *
                     bpp];
 
-    glGetTexImage(GL_TEXTURE_2D, 0, static_cast<GLenum>(soft_tex->m_format),
-                  GL_UNSIGNED_BYTE, soft_tex->m_pixels);
+    glGetTexImage(GL_TEXTURE_2D,
+                  0,
+                  static_cast<GLenum>(soft_tex->m_format),
+                  GL_UNSIGNED_BYTE,
+                  soft_tex->m_pixels);
   }
 
   // surface pointer
@@ -222,9 +235,11 @@ void cGL_Surface::Load_Software_Texture(cSaved_Texture* soft_tex) {
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, soft_tex->m_wrap_s);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, soft_tex->m_wrap_t);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+    glTexParameteri(GL_TEXTURE_2D,
+                    GL_TEXTURE_MIN_FILTER,
                     soft_tex->m_min_filter);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+    glTexParameteri(GL_TEXTURE_2D,
+                    GL_TEXTURE_MAG_FILTER,
                     soft_tex->m_mag_filter);
 
     // check if mipmaps are enabled
@@ -238,7 +253,8 @@ void cGL_Surface::Load_Software_Texture(cSaved_Texture* soft_tex) {
     // Create Hardware Texture
     pVideo->Create_GL_Texture(static_cast<unsigned int>(soft_tex->m_width),
                               static_cast<unsigned int>(soft_tex->m_height),
-                              soft_tex->m_pixels, mipmaps);
+                              soft_tex->m_pixels,
+                              mipmaps);
 
     m_image = tex_id;
   }

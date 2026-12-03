@@ -132,11 +132,15 @@ bool cPreferences::Load(const std::string& filename /* = "" */) {
 // fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
 #ifdef _WIN32
     CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this, (const CEGUI::utf8*)m_config_filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/Config.xsd", "");
+        *this,
+        (const CEGUI::utf8*)m_config_filename.c_str(),
+        DATA_DIR "/" GAME_SCHEMA_DIR "/Config.xsd",
+        "");
 #else
     CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this, m_config_filename, DATA_DIR "/" GAME_SCHEMA_DIR "/Config.xsd",
+        *this,
+        m_config_filename,
+        DATA_DIR "/" GAME_SCHEMA_DIR "/Config.xsd",
         "");
 #endif
   }
@@ -177,7 +181,8 @@ void cPreferences::Save(void) {
   // begin
   stream.openTag("config");
   // Game
-  Write_Property(stream, "game_version",
+  Write_Property(stream,
+                 "game_version",
                  int_to_string(SMC_VERSION_MAJOR) + "." +
                      int_to_string(SMC_VERSION_MINOR) + "." +
                      int_to_string(SMC_VERSION_PATCH));
@@ -191,7 +196,8 @@ void cPreferences::Save(void) {
   Write_Property(stream, "video_fullscreen", m_video_fullscreen);
   Write_Property(stream, "video_screen_w", m_video_screen_w);
   Write_Property(stream, "video_screen_h", m_video_screen_h);
-  Write_Property(stream, "video_screen_bpp",
+  Write_Property(stream,
+                 "video_screen_bpp",
                  static_cast<int>(m_video_screen_bpp));
   Write_Property(stream, "video_vsync", m_video_vsync);
   Write_Property(stream, "video_fps_limit", m_video_fps_limit);
@@ -200,9 +206,11 @@ void cPreferences::Save(void) {
   // Audio
   Write_Property(stream, "audio_music", m_audio_music);
   Write_Property(stream, "audio_sound", m_audio_sound);
-  Write_Property(stream, "audio_sound_volume",
+  Write_Property(stream,
+                 "audio_sound_volume",
                  static_cast<int>(pAudio->m_sound_volume));
-  Write_Property(stream, "audio_music_volume",
+  Write_Property(stream,
+                 "audio_music_volume",
                  static_cast<int>(pAudio->m_music_volume));
   Write_Property(stream, "audio_hz", m_audio_hz);
   // Keyboard
@@ -216,21 +224,29 @@ void cPreferences::Save(void) {
   Write_Property(stream, "keyboard_key_action", m_key_action);
   Write_Property(stream, "keyboard_scroll_speed", m_scroll_speed);
   Write_Property(stream, "keyboard_key_screenshot", m_key_screenshot);
-  Write_Property(stream, "keyboard_key_editor_fast_copy_up",
+  Write_Property(stream,
+                 "keyboard_key_editor_fast_copy_up",
                  m_key_editor_fast_copy_up);
-  Write_Property(stream, "keyboard_key_editor_fast_copy_down",
+  Write_Property(stream,
+                 "keyboard_key_editor_fast_copy_down",
                  m_key_editor_fast_copy_down);
-  Write_Property(stream, "keyboard_key_editor_fast_copy_left",
+  Write_Property(stream,
+                 "keyboard_key_editor_fast_copy_left",
                  m_key_editor_fast_copy_left);
-  Write_Property(stream, "keyboard_key_editor_fast_copy_right",
+  Write_Property(stream,
+                 "keyboard_key_editor_fast_copy_right",
                  m_key_editor_fast_copy_right);
-  Write_Property(stream, "keyboard_key_editor_pixel_move_up",
+  Write_Property(stream,
+                 "keyboard_key_editor_pixel_move_up",
                  m_key_editor_pixel_move_up);
-  Write_Property(stream, "keyboard_key_editor_pixel_move_down",
+  Write_Property(stream,
+                 "keyboard_key_editor_pixel_move_down",
                  m_key_editor_pixel_move_down);
-  Write_Property(stream, "keyboard_key_editor_pixel_move_left",
+  Write_Property(stream,
+                 "keyboard_key_editor_pixel_move_left",
                  m_key_editor_pixel_move_left);
-  Write_Property(stream, "keyboard_key_editor_pixel_move_right",
+  Write_Property(stream,
+                 "keyboard_key_editor_pixel_move_right",
                  m_key_editor_pixel_move_right);
   // Joystick/Gamepad
   Write_Property(stream, "joy_enabled", m_joy_enabled);
@@ -239,15 +255,20 @@ void cPreferences::Save(void) {
   Write_Property(stream, "joy_axis_hor", m_joy_axis_hor);
   Write_Property(stream, "joy_axis_ver", m_joy_axis_ver);
   Write_Property(stream, "joy_axis_threshold", m_joy_axis_threshold);
-  Write_Property(stream, "joy_button_jump",
+  Write_Property(stream,
+                 "joy_button_jump",
                  static_cast<int>(m_joy_button_jump));
-  Write_Property(stream, "joy_button_item",
+  Write_Property(stream,
+                 "joy_button_item",
                  static_cast<int>(m_joy_button_item));
-  Write_Property(stream, "joy_button_shoot",
+  Write_Property(stream,
+                 "joy_button_shoot",
                  static_cast<int>(m_joy_button_shoot));
-  Write_Property(stream, "joy_button_action",
+  Write_Property(stream,
+                 "joy_button_action",
                  static_cast<int>(m_joy_button_action));
-  Write_Property(stream, "joy_button_exit",
+  Write_Property(stream,
+                 "joy_button_exit",
                  static_cast<int>(m_joy_button_exit));
   // Special
   Write_Property(stream, "level_background_images", m_level_background_images);
@@ -382,9 +403,13 @@ void cPreferences::Apply(void) {
   }
 }
 
-void cPreferences::Apply_Video(Uint16 screen_w, Uint16 screen_h,
-                               Uint8 screen_bpp, bool fullscreen, bool vsync,
-                               float geometry_detail, float texture_detail) {
+void cPreferences::Apply_Video(Uint16 screen_w,
+                               Uint16 screen_h,
+                               Uint8 screen_bpp,
+                               bool fullscreen,
+                               bool vsync,
+                               float geometry_detail,
+                               float texture_detail) {
   /* if resolution, bpp, vsync or texture detail changed
 	 * a texture reload is necessary
 	*/

@@ -86,7 +86,8 @@ std::unique_ptr<cSprite> cLevel_Entry::Copy(void) const {
 void cLevel_Entry::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // type
   Set_Type(static_cast<Level_Entry_type>(
       attributes.getValueAsInteger("type", m_entry_type)));
@@ -159,8 +160,11 @@ void cLevel_Entry::Draw(cSurface_Request* request /* = nullptr */) {
 
   // draw color rect
   pVideo->Draw_Rect(m_col_rect.m_x - pActive_Camera->m_x,
-                    m_col_rect.m_y - pActive_Camera->m_y, m_col_rect.m_w,
-                    m_col_rect.m_h, m_editor_pos_z, &m_editor_color);
+                    m_col_rect.m_y - pActive_Camera->m_y,
+                    m_col_rect.m_w,
+                    m_col_rect.m_h,
+                    m_editor_pos_z,
+                    &m_editor_color);
 
   // draw entry name
   if (m_editor_entry_name) {
@@ -169,7 +173,8 @@ void cLevel_Entry::Draw(cSurface_Request* request /* = nullptr */) {
     // blit
     m_editor_entry_name->Blit(
         m_col_rect.m_x + m_col_rect.m_w + 5 - pActive_Camera->m_x,
-        m_col_rect.m_y - pActive_Camera->m_y, m_editor_pos_z,
+        m_col_rect.m_y - pActive_Camera->m_y,
+        m_editor_pos_z,
         surface_request.get());
     surface_request->m_shadow_pos = 2;
     surface_request->m_shadow_color = lightgreyalpha64;
@@ -370,8 +375,11 @@ void cLevel_Entry::Editor_Activate(void) {
     // direction
     CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
         wmgr.createWindow("TaharezLook/Combobox", "level_entry_direction"));
-    Editor_Add(UTF8_("Direction"), UTF8_("The direction to come out"), combobox,
-               100, 105);
+    Editor_Add(UTF8_("Direction"),
+               UTF8_("The direction to come out"),
+               combobox,
+               100,
+               105);
 
     combobox->addItem(new CEGUI::ListboxTextItem("up"));
     combobox->addItem(new CEGUI::ListboxTextItem("down"));

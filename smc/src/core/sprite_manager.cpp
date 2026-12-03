@@ -104,7 +104,8 @@ void cSprite_Store::Move_To_Front(cSprite* sprite) {
   }
 
   // get iterator
-  auto itr = std::find_if(m_objects.begin(), m_objects.end(),
+  auto itr = std::find_if(m_objects.begin(),
+                          m_objects.end(),
                           [sprite](const std::unique_ptr<cSprite>& p) {
                             return p.get() == sprite;
                           });
@@ -136,7 +137,8 @@ void cSprite_Store::Move_To_Back(cSprite* sprite) {
   }
 
   // get iterator
-  auto itr = std::find_if(m_objects.begin(), m_objects.end(),
+  auto itr = std::find_if(m_objects.begin(),
+                          m_objects.end(),
                           [sprite](const std::unique_ptr<cSprite>& p) {
                             return p.get() == sprite;
                           });
@@ -215,7 +217,8 @@ cSprite* cSprite_Store::Get_Last(const SpriteType type) const {
 }
 
 cSprite* cSprite_Store::Get_from_Position(
-    int start_pos_x, int start_pos_y,
+    int start_pos_x,
+    int start_pos_y,
     const SpriteType type /* = TYPE_UNDEFINED */,
     int check_pos /* = 0 */) const {
   for (const auto& sprite : m_objects) {
@@ -273,7 +276,9 @@ void cSprite_Store::Get_Objects_sorted(cSprite_List& new_objects,
 }
 
 void cSprite_Store::Get_Colliding_Objects(
-    cSprite_List& col_objects, const GL_rect& rect, bool with_player /* = 0 */,
+    cSprite_List& col_objects,
+    const GL_rect& rect,
+    bool with_player /* = 0 */,
     const cSprite* exclude_sprite /* = nullptr */) const {
   // Check objects
   for (const auto& sprite : m_objects) {

@@ -46,7 +46,9 @@ void I18N_Init(void) {
 
   debug_print(
       "Translation support with gettext set to:\n\tDirectory %s\n\tCodeset: %s\n\tText domain: %s\n",
-      textdomain_directory, textdomain_codeset, textdomain_default);
+      textdomain_directory,
+      textdomain_codeset,
+      textdomain_default);
 }
 
 #ifdef _WIN32
@@ -104,10 +106,12 @@ void I18N_Set_Language(const std::string& language) {
       MAKELCID(MAKELANGID(primary_language, sub_language), SORT_DEFAULT)));
 
   if (!success) {
-    debug_print("Failed to set translation locale to %d %d\n", primary_language,
+    debug_print("Failed to set translation locale to %d %d\n",
+                primary_language,
                 sub_language);
   } else {
-    debug_print("Translation locale set to %d %d\n", primary_language,
+    debug_print("Translation locale set to %d %d\n",
+                primary_language,
                 sub_language);
   }
   //putenv(("LANG=" + std::string(_nl_locale_name_default())).c_str());

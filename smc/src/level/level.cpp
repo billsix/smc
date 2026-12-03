@@ -158,17 +158,22 @@ bool cLevel::Load(std::string filename) {
 // fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
 #ifdef _WIN32
       CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-          *this, (const CEGUI::utf8*)filename.c_str(),
-          DATA_DIR "/" GAME_SCHEMA_DIR "/Level.xsd", "");
+          *this,
+          (const CEGUI::utf8*)filename.c_str(),
+          DATA_DIR "/" GAME_SCHEMA_DIR "/Level.xsd",
+          "");
 #else
       CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-          *this, filename.c_str(), DATA_DIR "/" GAME_SCHEMA_DIR "/Level.xsd",
+          *this,
+          filename.c_str(),
+          DATA_DIR "/" GAME_SCHEMA_DIR "/Level.xsd",
           "");
 #endif
     }
     // catch CEGUI Exceptions
     catch (CEGUI::Exception& ex) {
-      printf("Loading Level %s CEGUI Exception %s\n", filename.c_str(),
+      printf("Loading Level %s CEGUI Exception %s\n",
+             filename.c_str(),
              ex.getMessage().c_str());
       pHud_Debug->Set_Text(_("Loading Level failed : ") +
                            (const std::string)ex.getMessage().c_str());
@@ -251,7 +256,8 @@ void cLevel::Save(void) {
     m_level_filename = Trim_Filename(m_level_filename, false, true);
     // set user directory
     m_level_filename.insert(
-        0, pResource_Manager->user_data_dir + USER_LEVEL_DIR + "/");
+        0,
+        pResource_Manager->user_data_dir + USER_LEVEL_DIR + "/");
   }
 
 // fixme : Check if there is a more portable way f.e. with imbue()
@@ -277,7 +283,8 @@ void cLevel::Save(void) {
   // begin
   stream.openTag("information");
   // game version
-  Write_Property(stream, "game_version",
+  Write_Property(stream,
+                 "game_version",
                  int_to_string(SMC_VERSION_MAJOR) + "." +
                      int_to_string(SMC_VERSION_MINOR) + "." +
                      int_to_string(SMC_VERSION_PATCH));
@@ -301,7 +308,8 @@ void cLevel::Save(void) {
   // difficulty
   Write_Property(stream, "lvl_difficulty", static_cast<int>(m_difficulty));
   // land type
-  Write_Property(stream, "lvl_land_type",
+  Write_Property(stream,
+                 "lvl_land_type",
                  Get_Level_Land_Type_Name(m_land_type));
   // camera limits
   Write_Property(stream, "cam_limit_x", static_cast<int>(m_camera_limits.m_x));
@@ -321,12 +329,15 @@ void cLevel::Save(void) {
   // begin
   stream.openTag("player");
   // position
-  Write_Property(stream, "posx",
+  Write_Property(stream,
+                 "posx",
                  static_cast<int>(pLevel_Player->m_start_pos_x));
-  Write_Property(stream, "posy",
+  Write_Property(stream,
+                 "posy",
                  static_cast<int>(pLevel_Player->m_start_pos_y));
   // direction
-  Write_Property(stream, "direction",
+  Write_Property(stream,
+                 "direction",
                  Get_Direction_Name(pLevel_Player->m_start_direction));
   // end player
   stream.closeTag();
@@ -583,8 +594,12 @@ void cLevel::Draw_Layer_2(LevelDrawType type /* = LVL_DRAW */) {
                                        (pLevel_Player->m_ghost_time * 0.01f));
     }
 
-    pVideo->Draw_Rect(0, 0, static_cast<float>(game_res_w),
-                      static_cast<float>(game_res_h), 0.12f, &color,
+    pVideo->Draw_Rect(0,
+                      0,
+                      static_cast<float>(game_res_w),
+                      static_cast<float>(game_res_h),
+                      0.12f,
+                      &color,
                       request.get());
 
     request->m_combine_type = GL_MODULATE;
@@ -620,7 +635,9 @@ bool cLevel::Key_Down(const SDLKey key) {
     anim->Set_Emitter_Rect(
         pLevel_Player->m_pos_x +
             static_cast<float>(pLevel_Player->m_col_rect.m_w / 2),
-        pLevel_Player->m_pos_y - 100, 10, 10);
+        pLevel_Player->m_pos_y - 100,
+        10,
+        10);
     anim->Set_Emitter_Time_to_Live(-1);
     anim->Set_Emitter_Iteration_Interval(5);
     anim->Set_Quota(200);
@@ -1015,10 +1032,12 @@ void cLevel::elementEnd(const CEGUI::String& element) {
     // position
     m_player_start_pos_x =
         static_cast<float>(m_xml_attributes.getValueAsInteger(
-            "posx", static_cast<int>(cLevel_Player::m_default_pos_x)));
+            "posx",
+            static_cast<int>(cLevel_Player::m_default_pos_x)));
     m_player_start_pos_y =
         static_cast<float>(m_xml_attributes.getValueAsInteger(
-            "posy", static_cast<int>(cLevel_Player::m_default_pos_y)));
+            "posy",
+            static_cast<int>(cLevel_Player::m_default_pos_y)));
 
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (m_engine_version < 35) {
@@ -1046,8 +1065,11 @@ void cLevel::elementEnd(const CEGUI::String& element) {
     }
   } else if (Is_Level_Object_Element(element)) {
     // create sprite
-    std::unique_ptr<cSprite> object = Create_Level_Object_From_XML(
-        element, m_xml_attributes, m_engine_version, &m_sprite_manager);
+    std::unique_ptr<cSprite> object =
+        Create_Level_Object_From_XML(element,
+                                     m_xml_attributes,
+                                     m_engine_version,
+                                     &m_sprite_manager);
 
     // valid
     if (object) {
@@ -1064,8 +1086,10 @@ void cLevel::elementEnd(const CEGUI::String& element) {
 }
 
 std::unique_ptr<cSprite> Create_Level_Object_From_XML(
-    const CEGUI::String& xml_element, CEGUI::XMLAttributes& attributes,
-    int engine_version, cSprite_Store* sprite_manager) {
+    const CEGUI::String& xml_element,
+    CEGUI::XMLAttributes& attributes,
+    int engine_version,
+    cSprite_Store* sprite_manager) {
   // element content could change
   CEGUI::String const element = xml_element;
 
@@ -1073,79 +1097,108 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.4 and lower : change some image paths
     if (engine_version < 25) {
       // change stone8 to metal stone 2 violet
-      Relocate_Image(attributes, "game/box/stone8.png",
+      Relocate_Image(attributes,
+                     "game/box/stone8.png",
                      "blocks/metal/stone_2_violet.png");
       // move jungle_1 trees into a directory
-      Relocate_Image(attributes, "ground/jungle_1/tree_type_1.png",
+      Relocate_Image(attributes,
+                     "ground/jungle_1/tree_type_1.png",
                      "ground/jungle_1/tree/1.png");
-      Relocate_Image(attributes, "ground/jungle_1/tree_type_1_front.png",
+      Relocate_Image(attributes,
+                     "ground/jungle_1/tree_type_1_front.png",
                      "ground/jungle_1/tree/1_front.png");
-      Relocate_Image(attributes, "ground/jungle_1/tree_type_2.png",
+      Relocate_Image(attributes,
+                     "ground/jungle_1/tree_type_2.png",
                      "ground/jungle_1/tree/2.png");
       // move yoshi_1 extra to jungle_2 hedge
-      Relocate_Image(attributes, "ground/yoshi_1/extra_1_blue.png",
+      Relocate_Image(attributes,
+                     "ground/yoshi_1/extra_1_blue.png",
                      "ground/jungle_2/hedge/1_blue.png");
-      Relocate_Image(attributes, "ground/yoshi_1/extra_1_green.png",
+      Relocate_Image(attributes,
+                     "ground/yoshi_1/extra_1_green.png",
                      "ground/jungle_2/hedge/1_green.png");
-      Relocate_Image(attributes, "ground/yoshi_1/extra_1_red.png",
+      Relocate_Image(attributes,
+                     "ground/yoshi_1/extra_1_red.png",
                      "ground/jungle_2/hedge/1_red.png");
-      Relocate_Image(attributes, "ground/yoshi_1/extra_1_yellow.png",
+      Relocate_Image(attributes,
+                     "ground/yoshi_1/extra_1_yellow.png",
                      "ground/jungle_2/hedge/1_yellow.png");
       // move yoshi_1 rope to jungle_2
-      Relocate_Image(attributes, "ground/yoshi_1/rope_1_leftright.png",
+      Relocate_Image(attributes,
+                     "ground/yoshi_1/rope_1_leftright.png",
                      "ground/jungle_2/rope_1_hor.png");
     }
     // if V.1.5 and lower : change pipe connection image paths
     if (engine_version < 28) {
-      Relocate_Image(attributes, "blocks/pipe/connection_left_down.png",
+      Relocate_Image(attributes,
+                     "blocks/pipe/connection_left_down.png",
                      "blocks/pipe/connection/plastic_1/orange/right_up.png");
-      Relocate_Image(attributes, "blocks/pipe/connection_left_up.png",
+      Relocate_Image(attributes,
+                     "blocks/pipe/connection_left_up.png",
                      "blocks/pipe/connection/plastic_1/orange/right_down.png");
-      Relocate_Image(attributes, "blocks/pipe/connection_right_down.png",
+      Relocate_Image(attributes,
+                     "blocks/pipe/connection_right_down.png",
                      "blocks/pipe/connection/plastic_1/orange/left_up.png");
-      Relocate_Image(attributes, "blocks/pipe/connection_right_up.png",
+      Relocate_Image(attributes,
+                     "blocks/pipe/connection_right_up.png",
                      "blocks/pipe/connection/plastic_1/orange/left_down.png");
-      Relocate_Image(attributes, "blocks/pipe/metal_connector.png",
+      Relocate_Image(attributes,
+                     "blocks/pipe/metal_connector.png",
                      "blocks/pipe/connection/metal_1/grey/middle.png");
     }
     // if V.1.7 and lower : change yoshi_1 hill_up to jungle_1 slider image paths
     if (engine_version < 31) {
-      Relocate_Image(attributes, "ground/yoshi_1/hill_up_1.png",
+      Relocate_Image(attributes,
+                     "ground/yoshi_1/hill_up_1.png",
                      "ground/jungle_1/slider/2_green_left.png");
-      Relocate_Image(attributes, "ground/yoshi_1/hill_up_2.png",
+      Relocate_Image(attributes,
+                     "ground/yoshi_1/hill_up_2.png",
                      "ground/jungle_1/slider/2_blue_left.png");
-      Relocate_Image(attributes, "ground/yoshi_1/hill_up_3.png",
+      Relocate_Image(attributes,
+                     "ground/yoshi_1/hill_up_3.png",
                      "ground/jungle_1/slider/2_brown_left.png");
     }
     // if V.1.7 and lower : change slider grey_1 to green_1 brown slider image paths
     if (engine_version < 32) {
-      Relocate_Image(attributes, "slider/grey_1/slider_left.png",
+      Relocate_Image(attributes,
+                     "slider/grey_1/slider_left.png",
                      "ground/green_1/slider/1/brown/left.png");
-      Relocate_Image(attributes, "slider/grey_1/slider_middle.png",
+      Relocate_Image(attributes,
+                     "slider/grey_1/slider_middle.png",
                      "ground/green_1/slider/1/brown/middle.png");
-      Relocate_Image(attributes, "slider/grey_1/slider_right.png",
+      Relocate_Image(attributes,
+                     "slider/grey_1/slider_right.png",
                      "ground/green_1/slider/1/brown/right.png");
     }
     // if V.1.7 and lower : change green_1 ground to green_3 ground image paths
     if (engine_version < 34) {
       // normal
-      Relocate_Image(attributes, "ground/green_1/ground/left_up.png",
+      Relocate_Image(attributes,
+                     "ground/green_1/ground/left_up.png",
                      "ground/green_3/ground/top/left.png");
-      Relocate_Image(attributes, "ground/green_1/ground/left_down.png",
+      Relocate_Image(attributes,
+                     "ground/green_1/ground/left_down.png",
                      "ground/green_3/ground/bottom/left.png");
-      Relocate_Image(attributes, "ground/green_1/ground/right_up.png",
+      Relocate_Image(attributes,
+                     "ground/green_1/ground/right_up.png",
                      "ground/green_3/ground/top/right.png");
-      Relocate_Image(attributes, "ground/green_1/ground/right_down.png",
+      Relocate_Image(attributes,
+                     "ground/green_1/ground/right_down.png",
                      "ground/green_3/ground/bottom/right.png");
-      Relocate_Image(attributes, "ground/green_1/ground/up.png",
+      Relocate_Image(attributes,
+                     "ground/green_1/ground/up.png",
                      "ground/green_3/ground/top/1.png");
-      Relocate_Image(attributes, "ground/green_1/ground/down.png",
+      Relocate_Image(attributes,
+                     "ground/green_1/ground/down.png",
                      "ground/green_3/ground/bottom/1.png");
-      Relocate_Image(attributes, "ground/green_1/ground/right.png",
+      Relocate_Image(attributes,
+                     "ground/green_1/ground/right.png",
                      "ground/green_3/ground/middle/right.png");
-      Relocate_Image(attributes, "ground/green_1/ground/left.png",
+      Relocate_Image(attributes,
+                     "ground/green_1/ground/left.png",
                      "ground/green_3/ground/middle/left.png");
-      Relocate_Image(attributes, "ground/green_1/ground/middle.png",
+      Relocate_Image(attributes,
+                     "ground/green_1/ground/middle.png",
                      "ground/green_3/ground/middle/1.png");
 
       // hill (not available)
@@ -1164,13 +1217,17 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     }
     // if V.1.9 and lower : change fire_1 animation to particles
     if (engine_version < 37) {
-      Relocate_Image(attributes, "animation/fire_1/1.png",
+      Relocate_Image(attributes,
+                     "animation/fire_1/1.png",
                      "animation/particles/fire_1.png");
-      Relocate_Image(attributes, "animation/fire_1/2.png",
+      Relocate_Image(attributes,
+                     "animation/fire_1/2.png",
                      "animation/particles/fire_2.png");
-      Relocate_Image(attributes, "animation/fire_1/3.png",
+      Relocate_Image(attributes,
+                     "animation/fire_1/3.png",
                      "animation/particles/fire_3.png");
-      Relocate_Image(attributes, "animation/fire_1/4.png",
+      Relocate_Image(attributes,
+                     "animation/fire_1/4.png",
                      "animation/particles/fire_4.png");
     }
     // always : fix sprite with undefined massive-type
@@ -1509,13 +1566,16 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
   } else if (element == "moving_platform") {
     // if V.1.7 and lower : change slider grey_1 to green_1 brown slider image paths
     if (engine_version < 32) {
-      Relocate_Image(attributes, "slider/grey_1/slider_left.png",
+      Relocate_Image(attributes,
+                     "slider/grey_1/slider_left.png",
                      "ground/green_1/slider/1/brown/left.png",
                      "image_top_left");
-      Relocate_Image(attributes, "slider/grey_1/slider_middle.png",
+      Relocate_Image(attributes,
+                     "slider/grey_1/slider_middle.png",
                      "ground/green_1/slider/1/brown/middle.png",
                      "image_top_middle");
-      Relocate_Image(attributes, "slider/grey_1/slider_right.png",
+      Relocate_Image(attributes,
+                     "slider/grey_1/slider_right.png",
                      "ground/green_1/slider/1/brown/right.png",
                      "image_top_right");
     }
@@ -1554,9 +1614,10 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     attributes.add("speed", "0");
     // renamed time_fall to touch_time and change to the new value
     if (attributes.exists("time_fall")) {
-      attributes.add("touch_time", CEGUI::PropertyHelper::floatToString(
-                                       attributes.getValueAsFloat("time_fall") *
-                                       speedfactor_fps));
+      attributes.add(
+          "touch_time",
+          CEGUI::PropertyHelper::floatToString(
+              attributes.getValueAsFloat("time_fall") * speedfactor_fps));
       attributes.remove("time_fall");
     } else {
       attributes.add("touch_time", "48");
@@ -1566,13 +1627,16 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
 
     // if V.1.7 and lower : change slider grey_1 to green_1 brown slider image paths
     if (engine_version < 32) {
-      Relocate_Image(attributes, "slider/grey_1/slider_left.png",
+      Relocate_Image(attributes,
+                     "slider/grey_1/slider_left.png",
                      "ground/green_1/slider/1/brown/left.png",
                      "image_top_left");
-      Relocate_Image(attributes, "slider/grey_1/slider_middle.png",
+      Relocate_Image(attributes,
+                     "slider/grey_1/slider_middle.png",
                      "ground/green_1/slider/1/brown/middle.png",
                      "image_top_middle");
-      Relocate_Image(attributes, "slider/grey_1/slider_right.png",
+      Relocate_Image(attributes,
+                     "slider/grey_1/slider_right.png",
                      "ground/green_1/slider/1/brown/right.png",
                      "image_top_right");
     }
@@ -1728,14 +1792,22 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
 
     // if V.1.9 and lower : change fire_1 animation to particles
     if (engine_version < 37) {
-      Relocate_Image(attributes, "animation/fire_1/1.png",
-                     "animation/particles/fire_1.png", "file");
-      Relocate_Image(attributes, "animation/fire_1/2.png",
-                     "animation/particles/fire_2.png", "file");
-      Relocate_Image(attributes, "animation/fire_1/3.png",
-                     "animation/particles/fire_3.png", "file");
-      Relocate_Image(attributes, "animation/fire_1/4.png",
-                     "animation/particles/fire_4.png", "file");
+      Relocate_Image(attributes,
+                     "animation/fire_1/1.png",
+                     "animation/particles/fire_1.png",
+                     "file");
+      Relocate_Image(attributes,
+                     "animation/fire_1/2.png",
+                     "animation/particles/fire_2.png",
+                     "file");
+      Relocate_Image(attributes,
+                     "animation/fire_1/3.png",
+                     "animation/particles/fire_3.png",
+                     "file");
+      Relocate_Image(attributes,
+                     "animation/fire_1/4.png",
+                     "animation/particles/fire_4.png",
+                     "file");
     }
 
     // if V.1.9 and lower : change file to image
@@ -1791,14 +1863,22 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
 
     // if V.1.9 and lower : change fire_1 animation to particles
     if (engine_version < 37) {
-      Relocate_Image(attributes, "animation/fire_1/1.png",
-                     "animation/particles/fire_1.png", "image");
-      Relocate_Image(attributes, "animation/fire_1/2.png",
-                     "animation/particles/fire_2.png", "image");
-      Relocate_Image(attributes, "animation/fire_1/3.png",
-                     "animation/particles/fire_3.png", "image");
-      Relocate_Image(attributes, "animation/fire_1/4.png",
-                     "animation/particles/fire_4.png", "image");
+      Relocate_Image(attributes,
+                     "animation/fire_1/1.png",
+                     "animation/particles/fire_1.png",
+                     "image");
+      Relocate_Image(attributes,
+                     "animation/fire_1/2.png",
+                     "animation/particles/fire_2.png",
+                     "image");
+      Relocate_Image(attributes,
+                     "animation/fire_1/3.png",
+                     "animation/particles/fire_3.png",
+                     "image");
+      Relocate_Image(attributes,
+                     "animation/fire_1/4.png",
+                     "animation/particles/fire_4.png",
+                     "image");
     }
 
     // change disabled type to quota 0
@@ -1811,20 +1891,23 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     }
 
     // rename attributes
-    attributes.add("pos_x", CEGUI::PropertyHelper::intToString(
-                                attributes.getValueAsInteger("rect_x", 0)));
+    attributes.add("pos_x",
+                   CEGUI::PropertyHelper::intToString(
+                       attributes.getValueAsInteger("rect_x", 0)));
     attributes.add("pos_y",
                    CEGUI::PropertyHelper::intToString(
                        attributes.getValueAsInteger("rect_y", 0) - 600));
     attributes.add("size_x",
                    CEGUI::PropertyHelper::intToString(
                        attributes.getValueAsInteger("rect_w", game_res_w)));
-    attributes.add("size_y", CEGUI::PropertyHelper::intToString(
-                                 attributes.getValueAsInteger("rect_h", 0)));
+    attributes.add("size_y",
+                   CEGUI::PropertyHelper::intToString(
+                       attributes.getValueAsInteger("rect_h", 0)));
     attributes.add("emitter_time_to_live",
                    CEGUI::PropertyHelper::floatToString(-1.0f));
-    attributes.add("pos_z", CEGUI::PropertyHelper::floatToString(
-                                attributes.getValueAsFloat("z", 0.12f)));
+    attributes.add("pos_z",
+                   CEGUI::PropertyHelper::floatToString(
+                       attributes.getValueAsFloat("z", 0.12f)));
     attributes.add("pos_z_rand",
                    CEGUI::PropertyHelper::floatToString(
                        attributes.getValueAsFloat("z_rand", 0.0f)));
@@ -1842,8 +1925,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     attributes.add("size_scale_rand",
                    CEGUI::PropertyHelper::floatToString(
                        attributes.getValueAsFloat("scale_rand", 0.2f)));
-    attributes.add("vel", CEGUI::PropertyHelper::floatToString(
-                              attributes.getValueAsFloat("speed", 2.0f)));
+    attributes.add("vel",
+                   CEGUI::PropertyHelper::floatToString(
+                       attributes.getValueAsFloat("speed", 2.0f)));
     attributes.add("vel_rand",
                    CEGUI::PropertyHelper::floatToString(
                        attributes.getValueAsFloat("speed_rand", 8.0f)));
@@ -1866,7 +1950,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
 
     // clip to the camera
     emitter->Set_Clip_Rect(
-        GL_rect(0.0f, 0.0f, static_cast<float>(game_res_w),
+        GL_rect(0.0f,
+                0.0f,
+                static_cast<float>(game_res_w),
                 static_cast<float>(game_res_h) +
                     (attributes.getValueAsInteger("rect_y", 0) * -1)));
     emitter->Set_Based_On_Camera_Pos(true);

@@ -66,12 +66,16 @@ void cOverworld_description::Load(void) {
 // fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
 #ifdef _WIN32
   CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-      *this, (const CEGUI::utf8*)filename.c_str(),
-      DATA_DIR "/" GAME_SCHEMA_DIR "/World/Description.xsd", "");
+      *this,
+      (const CEGUI::utf8*)filename.c_str(),
+      DATA_DIR "/" GAME_SCHEMA_DIR "/World/Description.xsd",
+      "");
 #else
   CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-      *this, filename.c_str(),
-      DATA_DIR "/" GAME_SCHEMA_DIR "/World/Description.xsd", "");
+      *this,
+      filename.c_str(),
+      DATA_DIR "/" GAME_SCHEMA_DIR "/World/Description.xsd",
+      "");
 #endif
 }
 
@@ -125,7 +129,8 @@ std::string cOverworld_description::Get_Full_Path(void) const {
 }
 
 void cOverworld_description::elementStart(
-    const CEGUI::String& element, const CEGUI::XMLAttributes& attributes) {
+    const CEGUI::String& element,
+    const CEGUI::XMLAttributes& attributes) {
   if (element == "property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));
@@ -221,7 +226,8 @@ bool cOverworld::Load(void) {
       m_description.Get_Full_Path() + "/world.xml";
 
   if (!File_Exists(world_filename)) {
-    printf("Couldn't find World file : %s from %s\n", world_filename.c_str(),
+    printf("Couldn't find World file : %s from %s\n",
+           world_filename.c_str(),
            m_description.m_path.c_str());
     return false;
   }
@@ -231,17 +237,22 @@ bool cOverworld::Load(void) {
 // fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
 #ifdef _WIN32
     CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this, (const CEGUI::utf8*)world_filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/World/World.xsd", "");
+        *this,
+        (const CEGUI::utf8*)world_filename.c_str(),
+        DATA_DIR "/" GAME_SCHEMA_DIR "/World/World.xsd",
+        "");
 #else
     CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this, world_filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/World/World.xsd", "");
+        *this,
+        world_filename.c_str(),
+        DATA_DIR "/" GAME_SCHEMA_DIR "/World/World.xsd",
+        "");
 #endif
   }
   // catch CEGUI Exceptions
   catch (CEGUI::Exception& ex) {
-    printf("Loading World %s CEGUI Exception %s\n", world_filename.c_str(),
+    printf("Loading World %s CEGUI Exception %s\n",
+           world_filename.c_str(),
            ex.getMessage().c_str());
     pHud_Debug->Set_Text(_("World Loading failed : ") +
                          (const std::string)ex.getMessage().c_str());
@@ -258,7 +269,8 @@ bool cOverworld::Load(void) {
 
   if (!File_Exists(layer_filename)) {
     printf("Couldn't find World Layer file : %s from %s\n",
-           layer_filename.c_str(), m_description.m_path.c_str());
+           layer_filename.c_str(),
+           m_description.m_path.c_str());
     return false;
   }
 
@@ -327,7 +339,8 @@ void cOverworld::Save(void) {
   // begin
   stream.openTag("information");
   // game version
-  Write_Property(stream, "game_version",
+  Write_Property(stream,
+                 "game_version",
                  int_to_string(SMC_VERSION_MAJOR) + "." +
                      int_to_string(SMC_VERSION_MINOR) + "." +
                      int_to_string(SMC_VERSION_PATCH));
@@ -349,9 +362,11 @@ void cOverworld::Save(void) {
   stream.openTag("background");
   // color
   Write_Property(stream, "color_red", static_cast<int>(m_background_color.red));
-  Write_Property(stream, "color_green",
+  Write_Property(stream,
+                 "color_green",
                  static_cast<int>(m_background_color.green));
-  Write_Property(stream, "color_blue",
+  Write_Property(stream,
+                 "color_blue",
                  static_cast<int>(m_background_color.blue));
   // end background
   stream.closeTag();
@@ -361,7 +376,8 @@ void cOverworld::Save(void) {
   // start waypoint
   Write_Property(stream, "waypoint", m_player_start_waypoint);
   // moving state
-  Write_Property(stream, "moving_state",
+  Write_Property(stream,
+                 "moving_state",
                  static_cast<int>(m_player_moving_state));
   // end player
   stream.closeTag();
@@ -852,10 +868,10 @@ void cOverworld::Update_Waypoint_text(void) {
     color = green;
   }
 
-  m_hud_level_name.Set_Image(
-      pFont->Render_Text(pFont->m_font_normal, waypoint->Get_Destination(),
-                         color),
-      true);
+  m_hud_level_name.Set_Image(pFont->Render_Text(pFont->m_font_normal,
+                                                waypoint->Get_Destination(),
+                                                color),
+                             true);
 }
 
 bool cOverworld::Goto_Next_Level(void) {
@@ -903,7 +919,8 @@ bool cOverworld::Goto_Next_Level(void) {
     auto anim = std::make_unique<cParticle_Emitter>(&m_sprite_manager);
     anim->Set_Emitter_Rect(
         next_waypoint->m_rect.m_x + (next_waypoint->m_rect.m_w * 0.5f),
-        next_waypoint->m_rect.m_y + (next_waypoint->m_rect.m_h * 0.5f), 1.0f,
+        next_waypoint->m_rect.m_y + (next_waypoint->m_rect.m_h * 0.5f),
+        1.0f,
         1.0f);
     anim->Set_Emitter_Time_to_Live(1.5f);
     anim->Set_Emitter_Iteration_Interval(0.05f);
@@ -987,8 +1004,12 @@ void cOverworld::elementEnd(const CEGUI::String& element) {
         m_xml_attributes.getValueAsInteger("color_blue"));
   } else {
     // get World object
-    std::unique_ptr<cSprite> object = Create_World_Object_From_XML(
-        element, m_xml_attributes, m_engine_version, &m_sprite_manager, this);
+    std::unique_ptr<cSprite> object =
+        Create_World_Object_From_XML(element,
+                                     m_xml_attributes,
+                                     m_engine_version,
+                                     &m_sprite_manager,
+                                     this);
 
     // valid
     if (object) {
@@ -1005,8 +1026,11 @@ void cOverworld::elementEnd(const CEGUI::String& element) {
 }
 
 std::unique_ptr<cSprite> Create_World_Object_From_XML(
-    const CEGUI::String& element, CEGUI::XMLAttributes& attributes,
-    int engine_version, cSprite_Store* sprite_manager, cOverworld* overworld) {
+    const CEGUI::String& element,
+    CEGUI::XMLAttributes& attributes,
+    int engine_version,
+    cSprite_Store* sprite_manager,
+    cOverworld* overworld) {
   if (element == "sprite") {
     // old version : change file and position name
     if (engine_version < 2) {
@@ -1026,7 +1050,8 @@ std::unique_ptr<cSprite> Create_World_Object_From_XML(
     }
     // if V.1.9 and lower : change old bridge to bridge 1 vertical
     if (engine_version < 3) {
-      Relocate_Image(attributes, "world/objects/bridge/bridge_1.png",
+      Relocate_Image(attributes,
+                     "world/objects/bridge/bridge_1.png",
                      "world/objects/bridge/bridge_1_ver_start.png");
     }
 
@@ -1071,8 +1096,9 @@ std::unique_ptr<cSprite> Create_World_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 2) {
       if (attributes.exists("y")) {
-        attributes.add("y", CEGUI::PropertyHelper::floatToString(
-                                attributes.getValueAsFloat("y") - 600.0f));
+        attributes.add("y",
+                       CEGUI::PropertyHelper::floatToString(
+                           attributes.getValueAsFloat("y") - 600.0f));
       }
     }
 
@@ -1092,16 +1118,19 @@ std::unique_ptr<cSprite> Create_World_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 2) {
       if (attributes.exists("Y1")) {
-        attributes.add("Y1", CEGUI::PropertyHelper::floatToString(
-                                 attributes.getValueAsFloat("Y1") - 600.0f));
+        attributes.add("Y1",
+                       CEGUI::PropertyHelper::floatToString(
+                           attributes.getValueAsFloat("Y1") - 600.0f));
       }
       if (attributes.exists("Y2")) {
-        attributes.add("Y2", CEGUI::PropertyHelper::floatToString(
-                                 attributes.getValueAsFloat("Y2") - 600.0f));
+        attributes.add("Y2",
+                       CEGUI::PropertyHelper::floatToString(
+                           attributes.getValueAsFloat("Y2") - 600.0f));
       }
     }
 
-    return std::make_unique<cLayer_Line_Point_Start>(attributes, sprite_manager,
+    return std::make_unique<cLayer_Line_Point_Start>(attributes,
+                                                     sprite_manager,
                                                      overworld);
   }
 

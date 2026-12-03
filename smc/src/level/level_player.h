@@ -146,9 +146,13 @@ class cLevel_Player : public cAnimated_Sprite {
 	 * sound : if set the upgrade sound is played
 	 * temp_power : set the temp power item
 	*/
-  void Set_Type(Maryo_type new_type, bool animation = true, bool sound = true,
+  void Set_Type(Maryo_type new_type,
+                bool animation = true,
+                bool sound = true,
                 bool temp_power = false);
-  void Set_Type(SpriteType item_type, bool animation = true, bool sound = true,
+  void Set_Type(SpriteType item_type,
+                bool animation = true,
+                bool sound = true,
                 bool temp_power = false);
   // set the moving state
   void Set_Moving_State(Moving_state new_state);
@@ -178,7 +182,8 @@ class cLevel_Player : public cAnimated_Sprite {
 	 * and it will not be placed in the itembox
 	 * base : must be given on non-item objects ( like shell )
 	 */
-  void Get_Item(SpriteType item_type, bool force = false,
+  void Get_Item(SpriteType item_type,
+                bool force = false,
                 cMovingSprite* base = nullptr);
 
   // returns the current velocity modifier
@@ -204,7 +209,8 @@ class cLevel_Player : public cAnimated_Sprite {
 	 * Returns 1 if successful
 	*/
   bool Ball_Add(ball_effect effect_type = FIREBALL_DEFAULT,
-                float ball_start_angle = -1, unsigned int amount = 0) const;
+                float ball_start_angle = -1,
+                unsigned int amount = 0) const;
   // Destroys all Fire/Ice-balls
   void Ball_Clear(void) const;
 

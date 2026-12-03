@@ -27,9 +27,11 @@ namespace SMC {
 
 /* Replace all occurrences of the search with the format string
 */
-void string_replace_all(std::string& str, const std::string& search,
+void string_replace_all(std::string& str,
+                        const std::string& search,
                         const std::string& format);
-void cegui_string_replace_all(CEGUI::String& str, const CEGUI::String& search,
+void cegui_string_replace_all(CEGUI::String& str,
+                              const CEGUI::String& search,
                               const CEGUI::String& format);
 
 /* Remove all occurrences of the search in the string

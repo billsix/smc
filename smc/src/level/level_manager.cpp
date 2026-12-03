@@ -154,8 +154,9 @@ bool cLevel_Manager::Get_Path(std::string& filename,
     filename.insert(filename.length(), ".smclvl");
 
     // erase user level directory
-    filename.erase(0, pResource_Manager->user_data_dir.length() +
-                          strlen(USER_LEVEL_DIR "/"));
+    filename.erase(
+        0,
+        pResource_Manager->user_data_dir.length() + strlen(USER_LEVEL_DIR "/"));
 
     // game level directory
     if (filename.find(DATA_DIR "/" GAME_LEVEL_DIR "/") == std::string::npos) {
@@ -305,18 +306,21 @@ void cLevel_Manager::Finish_Level(bool win_music /* = 0 */) {
 
   Game_Action_Data_Start.add("music_fadeout", "1500");
   Game_Action_Data_Start.add(
-      "screen_fadeout", CEGUI::PropertyHelper::intToString(EFFECT_OUT_RANDOM));
+      "screen_fadeout",
+      CEGUI::PropertyHelper::intToString(EFFECT_OUT_RANDOM));
   if (win_music) {
     Game_Action_Data_Middle.add("play_music", "game/courseclear.ogg");
   }
   // delay unload level
   Game_Action_Data_Middle.add("unload_levels", "1");
   Game_Action_Data_End.add(
-      "screen_fadein", CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+      "screen_fadein",
+      CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
 }
 
 void cLevel_Manager::Goto_Sub_Level(
-    std::string str_level, const std::string& str_entry,
+    std::string str_level,
+    const std::string& str_entry,
     Camera_movement move_camera /* = CAMERA_MOVE_FLY */,
     const std::string& path_identifier /* = "" */) {
   // if empty use same level
@@ -382,7 +386,8 @@ void cLevel_Manager::Goto_Sub_Level(
             // move gradually to start point
             pActive_Camera->Move_to_Position_Gradually(
                 start_path_pos_x + path_state.m_pos_x,
-                start_path_pos_y + path_state.m_pos_y, 20);
+                start_path_pos_y + path_state.m_pos_y,
+                20);
             // reset offset
             //pActive_Camera->x_offset = 0;
             //pActive_Camera->y_offset = 0;
@@ -464,7 +469,8 @@ void cLevel_Manager::Goto_Sub_Level(
       Game_Action_Data_Middle.add("load_level", str_level.c_str());
       Game_Action_Data_Middle.add("load_level_entry", str_entry.c_str());
       Game_Action_Data_End.add(
-          "screen_fadein", CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+          "screen_fadein",
+          CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
       Game_Action_Data_End.add("screen_fadein_speed", "3");
       Game_Action_Data_End.add("activate_level_entry", str_entry.c_str());
     }

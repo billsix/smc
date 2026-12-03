@@ -142,7 +142,9 @@ class cMenuCore {
 
   // Returns a Menu with the common image filenames
   [[nodiscard]] std::unique_ptr<cMenu_Item> Auto_Menu(
-      std::string imagename, std::string imagename_menu, float ypos = 0,
+      std::string imagename,
+      std::string imagename_menu,
+      float ypos = 0,
       bool is_quit = false);
 
   /* Load the given Menu

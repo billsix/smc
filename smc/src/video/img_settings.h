@@ -82,10 +82,12 @@ class cImage_Settings_Parser : public cFile_parser {
 	 * The returned settings data should be deleted if not used anymore
 	*/
   [[nodiscard]] std::unique_ptr<cImage_Settings_Data> Get(
-      const std::string& filename, bool load_base_settings = true);
+      const std::string& filename,
+      bool load_base_settings = true);
 
   // Handle one tokenized line
-  bool HandleMessage(const std::string* parts, unsigned int count,
+  bool HandleMessage(const std::string* parts,
+                     unsigned int count,
                      unsigned int line) override;
 
   // temp settings used for loading

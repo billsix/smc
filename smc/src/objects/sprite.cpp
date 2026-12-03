@@ -63,7 +63,9 @@ void cCollidingSprite::Handle_Collisions(void) {
 }
 
 std::unique_ptr<cObjectCollision> cCollidingSprite::Create_Collision_Object(
-    const cSprite* base, cSprite* col, Col_Valid_Type valid_type) const {
+    const cSprite* base,
+    cSprite* col,
+    Col_Valid_Type valid_type) const {
   // if invalid
   if (!base || valid_type == COL_VTYPE_NOT_VALID) {
     return nullptr;
@@ -93,7 +95,8 @@ std::unique_ptr<cObjectCollision> cCollidingSprite::Create_Collision_Object(
 }
 
 bool cCollidingSprite::Add_Collision(
-    std::unique_ptr<cObjectCollision> collision, bool add_if_new /* = 0 */) {
+    std::unique_ptr<cObjectCollision> collision,
+    bool add_if_new /* = 0 */) {
   // invalid collision data
   if (!collision) {
     return false;
@@ -339,7 +342,9 @@ std::unique_ptr<cSprite> cSprite::Copy(void) const {
   basic_sprite->m_can_be_ground = m_can_be_ground;
   basic_sprite->Set_Rotation_Affects_Rect(m_rotation_affects_rect);
   basic_sprite->Set_Scale_Affects_Rect(m_scale_affects_rect);
-  basic_sprite->Set_Scale_Directions(m_scale_up, m_scale_down, m_scale_left,
+  basic_sprite->Set_Scale_Directions(m_scale_up,
+                                     m_scale_down,
+                                     m_scale_left,
                                      m_scale_right);
   basic_sprite->Set_Ignore_Camera(m_no_camera);
   basic_sprite->Set_Shadow_Pos(m_shadow_pos);
@@ -351,7 +356,8 @@ std::unique_ptr<cSprite> cSprite::Copy(void) const {
 void cSprite::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
-          static_cast<float>(attributes.getValueAsInteger("posy")), true);
+          static_cast<float>(attributes.getValueAsInteger("posy")),
+          true);
   // image
   Set_Image(pVideo->Get_Surface(attributes.getValueAsString("image").c_str()),
             true);
@@ -587,8 +593,10 @@ void cSprite::Set_Active(bool enabled) {
   Update_Valid_Update();
 }
 
-void cSprite::Set_Color_Combine(const float red_value, const float green_value,
-                                const float blue_value, const GLint com_type) {
+void cSprite::Set_Color_Combine(const float red_value,
+                                const float green_value,
+                                const float blue_value,
+                                const GLint com_type) {
   m_combine_type = com_type;
   m_combine_color[0] = Clamp(red_value, 0.000001f, 1.0f);
   m_combine_color[1] = Clamp(green_value, 0.000001f, 1.0f);
@@ -795,7 +803,9 @@ void cSprite::Draw(cSurface_Request* request /* = nullptr */) {
     // create request
     auto rect_request = std::make_unique<cRect_Request>();
     // draw
-    pVideo->Draw_Rect(&m_rect, m_pos_z + 0.000008f, &lightgrey,
+    pVideo->Draw_Rect(&m_rect,
+                      m_pos_z + 0.000008f,
+                      &lightgrey,
                       rect_request.get());
     rect_request->m_no_camera = m_no_camera;
     rect_request->m_filled = false;
@@ -835,7 +845,9 @@ void cSprite::Draw(cSurface_Request* request /* = nullptr */) {
     rect_request = std::make_unique<cRect_Request>();
     // draw
     Color const sprite_color = Get_Sprite_Color(this);
-    pVideo->Draw_Rect(&m_col_rect, m_pos_z + 0.000007f, &sprite_color,
+    pVideo->Draw_Rect(&m_col_rect,
+                      m_pos_z + 0.000007f,
+                      &sprite_color,
                       rect_request.get());
     rect_request->m_no_camera = m_no_camera;
     // blending
@@ -851,7 +863,9 @@ void cSprite::Draw(cSurface_Request* request /* = nullptr */) {
     // create request
     auto rect_request = std::make_unique<cRect_Request>();
     // draw
-    pVideo->Draw_Rect(&m_col_rect, m_pos_z + 0.000005f, &red,
+    pVideo->Draw_Rect(&m_col_rect,
+                      m_pos_z + 0.000005f,
+                      &red,
                       rect_request.get());
     rect_request->m_no_camera = false;
 
@@ -1243,7 +1257,8 @@ void cSprite::Destroy(void) {
 
 void cSprite::Editor_Add(const CEGUI::String& name,
                          const CEGUI::String& tooltip,
-                         CEGUI::Window* window_setting, float obj_width,
+                         CEGUI::Window* window_setting,
+                         float obj_width,
                          float obj_height /* = 28 */,
                          bool advance_row /* = 1 */) {
   if (obj_height < 28.0f) {
@@ -1256,8 +1271,9 @@ void cSprite::Editor_Add(const CEGUI::String& name,
   CEGUI::WindowManager& wmgr = CEGUI::WindowManager::getSingleton();
 
   // create name window
-  CEGUI::Window* window_name = wmgr.createWindow(
-      "TaharezLook/StaticText", "text_" + window_setting->getName());
+  CEGUI::Window* window_name =
+      wmgr.createWindow("TaharezLook/StaticText",
+                        "text_" + window_setting->getName());
   window_name->setText(name);
   window_name->setTooltipText(tooltip);
   // get text width
@@ -1411,7 +1427,8 @@ void cSprite::Editor_Position_Update(void) {
         CEGUI::UDim(0, object_final_pos_y * global_upscaley));
     // set setting position
     window_setting->setXPosition(CEGUI::UDim(
-        0, (window_name_width + object_final_pos_x) * global_upscalex));
+        0,
+        (window_name_width + object_final_pos_x) * global_upscalex));
     window_setting->setYPosition(
         CEGUI::UDim(0, object_final_pos_y * global_upscaley));
 

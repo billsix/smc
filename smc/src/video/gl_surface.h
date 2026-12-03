@@ -34,7 +34,9 @@ class cGL_Surface {
   /* Blit the surface on the given position
 	 * if request is NULL automatically creates the request
 	*/
-  void Blit(float x, float y, float z,
+  void Blit(float x,
+            float y,
+            float z,
             cSurface_Request* request = nullptr) const;
   // Blit only the surface data on the given request
   void Blit_Data(cSurface_Request* request) const;

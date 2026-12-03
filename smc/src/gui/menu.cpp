@@ -109,7 +109,8 @@ cMenuHandler::cMenuHandler(void)
 cMenuHandler::~cMenuHandler(void) { Reset(); }
 
 cMenu_Item* cMenuHandler::Add_Menu_Item(
-    std::unique_ptr<cMenu_Item> item, float shadow_pos /* = 0 */,
+    std::unique_ptr<cMenu_Item> item,
+    float shadow_pos /* = 0 */,
     Color shadow_color /* = static_cast<Uint8>(0) */) {
   if (!item) {
     printf("Menu item is NULL ( current Menu size : %d )\n", Get_Size());
@@ -221,7 +222,9 @@ cMenuCore::cMenuCore(void) {
   auto anim =
       std::make_unique<cParticle_Emitter>(&m_handler.m_level.m_sprite_manager);
   anim->Set_Image_Filename("clouds/default_1/1_middle.png");
-  anim->Set_Emitter_Rect(-100, static_cast<float>(-game_res_h), 0,
+  anim->Set_Emitter_Rect(-100,
+                         static_cast<float>(-game_res_h),
+                         0,
                          game_res_h * 0.5f);
   anim->Set_Emitter_Time_to_Live(-1);
   anim->Set_Emitter_Iteration_Interval(16);
@@ -241,7 +244,8 @@ cMenuCore::cMenuCore(void) {
       std::make_unique<cParticle_Emitter>(&m_handler.m_level.m_sprite_manager);
   anim->Set_Image_Filename("clouds/default_1/1_middle.png");
   anim->Set_Emitter_Rect(static_cast<float>(game_res_w) + 100,
-                         static_cast<float>(-game_res_h), 0,
+                         static_cast<float>(-game_res_h),
+                         0,
                          static_cast<float>(game_res_h) * 0.5f);
   anim->Set_Emitter_Time_to_Live(-1);
   anim->Set_Emitter_Iteration_Interval(16);
@@ -315,7 +319,8 @@ bool cMenuCore::Key_Down(SDLKey key) {
       // select a random level (only when the list is not empty)
       if (listbox_levels->getItemCount() > 0) {
         listbox_levels->setItemSelectState(
-            Random_Below(listbox_levels->getItemCount()), true);
+            Random_Below(listbox_levels->getItemCount()),
+            true);
         // get level name
         lvl_name = listbox_levels->getFirstSelectedItem()->getText().c_str();
         menu_start->Load_Level(lvl_name);
@@ -328,7 +333,8 @@ bool cMenuCore::Key_Down(SDLKey key) {
       // select a random level (only when the list is not empty)
       if (listbox_levels->getItemCount() > 0) {
         listbox_levels->setItemSelectState(
-            Random_Below(listbox_levels->getItemCount()), true);
+            Random_Below(listbox_levels->getItemCount()),
+            true);
         // get level name
         lvl_name = listbox_levels->getFirstSelectedItem()->getText().c_str();
         static_cast<cMenu_Start*>(pMenuCore->m_menu_data.get())

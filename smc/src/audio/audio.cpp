@@ -161,7 +161,9 @@ bool cAudio::Init(void) {
     if (m_debug) {
       printf(
           "Initializing Audio System - Buffer %i, Frequency %i, Speaker Channels %i\n",
-          m_audio_buffer, pPreferences->m_audio_hz, m_audio_channels);
+          m_audio_buffer,
+          pPreferences->m_audio_hz,
+          m_audio_channels);
     }
 
     /*	Initializing preferred Audio System specs with Mixer Standard format (Stereo)
@@ -173,7 +175,8 @@ bool cAudio::Init(void) {
 		*/
 
     if (Mix_OpenAudio(static_cast<int>(pPreferences->m_audio_hz),
-                      MIX_DEFAULT_FORMAT, m_audio_channels,
+                      MIX_DEFAULT_FORMAT,
+                      m_audio_channels,
                       m_audio_buffer) < 0) {
       printf("Warning : Could not init 16-bit Audio\n- Reason : %s\n",
              SDL_GetError());
@@ -189,7 +192,8 @@ bool cAudio::Init(void) {
       if (pPreferences->m_audio_hz !=
           static_cast<unsigned int>(dev_frequency)) {
         printf("Warning : different frequency got %d but requested %d\n",
-               dev_frequency, pPreferences->m_audio_hz);
+               dev_frequency,
+               pPreferences->m_audio_hz);
       }
 
       // different format
@@ -226,7 +230,8 @@ bool cAudio::Init(void) {
       // different amount of channels
       if (m_audio_channels != dev_channels) {
         printf("Warning : different channels got %d but requested %d\n",
-               dev_channels, m_audio_channels);
+               dev_channels,
+               m_audio_channels);
       }
     }
 
@@ -364,7 +369,8 @@ cSound* cAudio::Get_Sound_File(std::string filename) const {
 
     // failed loading (the unloaded sound is freed on return)
     if (!loaded->Load(filename)) {
-      printf("Could not load sound file : %s \nReason : %s\n", filename.c_str(),
+      printf("Could not load sound file : %s \nReason : %s\n",
+             filename.c_str(),
              SDL_GetError());
       return nullptr;
     }
@@ -380,8 +386,10 @@ cSound* cAudio::Get_Sound_File(std::string filename) const {
   return sound;
 }
 
-bool cAudio::Play_Sound(std::string filename, int res_id /* = -1 */,
-                        int volume /* = -1 */, int loops /* = 0 */) {
+bool cAudio::Play_Sound(std::string filename,
+                        int res_id /* = -1 */,
+                        int volume /* = -1 */,
+                        int loops /* = 0 */) {
   if (!m_initialised || !m_sound_enabled) {
     return false;
   }
@@ -448,7 +456,8 @@ bool cAudio::Play_Sound(std::string filename, int res_id /* = -1 */,
   return true;
 }
 
-bool cAudio::Play_Music(std::string filename, int loops /* = 0 */,
+bool cAudio::Play_Music(std::string filename,
+                        int loops /* = 0 */,
                         bool force /* = 1 */,
                         unsigned int fadein_ms /* = 0 */) {
   if (filename.find(DATA_DIR "/" GAME_MUSIC_DIR "/") == std::string::npos) {
@@ -633,7 +642,8 @@ void cAudio::Resume_Music(void) const {
   }
 }
 
-void cAudio::Fadeout_Sounds(unsigned int ms, std::string filename,
+void cAudio::Fadeout_Sounds(unsigned int ms,
+                            std::string filename,
                             bool overwrite_fading /* = 0 */) {
   if (!m_sound_enabled || !m_initialised) {
     return;
