@@ -7,8 +7,9 @@ ARG USE_GRAPHICS=0
 # host-runnable with no container runtime; the scripts take no options -- WHICH optional
 # groups run is decided here by the ARG if-blocks. The dnf cache mount and keepcache stay
 # in the Dockerfile (build plumbing; the scripts must not depend on them).
-COPY entrypoint/01-install-base.sh entrypoint/02-install-graphics.sh /usr/local/bin/
-RUN --mount=type=cache,target=/var/cache/libdnf5 \
+RUN --mount=type=bind,source=entrypoint/01-install-base.sh,target=/usr/local/bin/01-install-base.sh \
+    --mount=type=bind,source=entrypoint/02-install-graphics.sh,target=/usr/local/bin/02-install-graphics.sh \
+    --mount=type=cache,target=/var/cache/libdnf5 \
     --mount=type=cache,target=/var/lib/dnf \
     sed -i -e "s@tsflags=nodocs@#tsflags=nodocs@g" /etc/dnf/dnf.conf && \
     echo "keepcache=True" >> /etc/dnf/dnf.conf && \
