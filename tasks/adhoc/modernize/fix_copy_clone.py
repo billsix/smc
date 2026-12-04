@@ -23,11 +23,13 @@ EXCLUDE: set[str] = {"gl_surface.cpp", "gl_surface.h"}  # cGL_Surface is not a c
 
 # impl:  <Type>* <Cls> ::Copy(void) const {
 IMPL: re.Pattern[str] = re.compile(
-    r"^[\w:]+\s*\*\s*(\w+)\s*::Copy\(void\) const \{", re.MULTILINE,
+    r"^[\w:]+\s*\*\s*(\w+)\s*::Copy\(void\) const \{",
+    re.MULTILINE,
 )
 # header decl:  <Type>* Copy(void) const [override];
 DECL: re.Pattern[str] = re.compile(
-    r"^(\s*)[\w:]+\s*\*\s*Copy\(void\) const( override)?;", re.MULTILINE,
+    r"^(\s*)[\w:]+\s*\*\s*Copy\(void\) const( override)?;",
+    re.MULTILINE,
 )
 
 
