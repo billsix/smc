@@ -10,6 +10,7 @@ each after this runs.
 
 Idempotent: `for (auto& ...` no longer matches `for (auto NAME :`. Run from anywhere.
 """
+
 from __future__ import annotations
 
 import re

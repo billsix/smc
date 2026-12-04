@@ -7,6 +7,7 @@ EXCLUDED -- cGL_Surface is a texture, not a cSprite, and its Copy is unrelated.
 
 Idempotent: an already-`std::unique_ptr<cSprite>`-returning signature no longer matches.
 """
+
 from __future__ import annotations
 
 import re
@@ -37,9 +38,7 @@ def fix_file(path: Path) -> int:
         text, k = IMPL.subn(r"std::unique_ptr<cSprite> \1 ::Copy(void) const {", text)
         n += k
     else:
-        text, k = DECL.subn(
-            r"\1std::unique_ptr<cSprite> Copy(void) const\2;", text
-        )
+        text, k = DECL.subn(r"\1std::unique_ptr<cSprite> Copy(void) const\2;", text)
         n += k
     if n:
         path.write_text(text, encoding="utf-8", errors="surrogateescape")

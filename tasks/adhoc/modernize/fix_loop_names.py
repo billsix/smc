@@ -11,6 +11,7 @@ Idempotent: a second run finds no `for (auto ... m_x : ...)` and changes nothing
 
 Run from anywhere; paths resolve to the repo root via git.
 """
+
 from __future__ import annotations
 
 import re
@@ -77,12 +78,7 @@ def fix_file(path: Path) -> tuple[int, list[str]]:
         end: int = block_end(text, brace)
         body: str = text[brace:end]
         # collision guard: does the stripped name already appear in the body as its own token?
-        others: int = len(
-            [
-                w
-                for w in re.finditer(rf"\b{re.escape(stripped)}\b", body)
-            ]
-        )
+        others: int = len([w for w in re.finditer(rf"\b{re.escape(stripped)}\b", body)])
         if others:
             skipped.append(f"{m_name} -> {stripped}: '{stripped}' already used in body")
             search_from = match.end()
@@ -106,7 +102,9 @@ def main() -> int:
         path: Path = REPO_ROOT / rel
         fixed, skipped = fix_file(path)
         total += fixed
-        print(f"{rel}: fixed {fixed}" + (f", skipped {len(skipped)}" if skipped else ""))
+        print(
+            f"{rel}: fixed {fixed}" + (f", skipped {len(skipped)}" if skipped else "")
+        )
         all_skipped.extend(f"  {rel}: {s}" for s in skipped)
     print(f"=== total renamed: {total}")
     if all_skipped:

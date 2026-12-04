@@ -10,6 +10,7 @@ instant it returns -- no raw owning pointer escapes. `return nullptr;` is left a
 converts). Scoped to each Copy method's brace block; idempotent (an already-wrapped return does
 not match `return <ident>;`).
 """
+
 from __future__ import annotations
 
 import re
