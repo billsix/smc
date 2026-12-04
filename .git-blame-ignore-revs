@@ -17,3 +17,9 @@ cfbc1d538d30bbec4ac6b2d115de9303dd54f251
 
 # Reformat smc/src with the one-argument-per-line clang-format (2026-12-03)
 6e2a43d53d7271b326fd00947b767f871156b025
+
+# ruff format of the files that had drifted, before the trailing commas
+9993011cb95e12913a6411a2550fe46da2bfea52
+
+# ruff format after trailing commas: wrapped calls stack one argument per line
+e577055722384d9d6b2fbecd8350ad355e2c9948
