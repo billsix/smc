@@ -62,7 +62,6 @@ cVideo::cVideo(void) {
   m_rgb_size[1] = 0;
   m_rgb_size[2] = 0;
 
-  m_default_buffer = GL_BACK;
   m_max_texture_size = 512;
 
   m_audio_init_failed = false;
@@ -277,8 +276,6 @@ void cVideo::Init_SDL(void) {
 
 void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
                         bool use_preferences /* = 1 */) {
-  Render_Finish();
-
   // set the window flags
   int flags = SDL_WINDOW_OPENGL;
 
@@ -500,8 +497,6 @@ void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
     }
   }
 
-  // remember default buffer
-  glGetIntegerv(GL_DRAW_BUFFER, &m_default_buffer);
   // get maximum texture size
   glGetIntegerv(GL_MAX_TEXTURE_SIZE, &m_max_texture_size);
 
@@ -638,8 +633,6 @@ void cVideo::Init_OpenGL(void) {
 }
 
 void cVideo::Init_Geometry(void) {
-  Render_Finish();
-
   // Geometry Anti-Aliasing
   if (m_geometry_quality > 0.5f) {
     // Point
@@ -674,8 +667,6 @@ void cVideo::Init_Geometry(void) {
 }
 
 void cVideo::Init_Texture_Detail(void) {
-  Render_Finish();
-
   /* filter quality of generated mipmap images
 	 * only available if OpenGL version is 1.4 or greater
 	*/
@@ -974,13 +965,7 @@ void cVideo::Render(void) {
   pFramerate->m_perf_timer[PERF_RENDER_BUFFER].Update();
 }
 
-// No-op since the threaded renderer (boost::thread, never enabled) was removed. Kept so its
-// call sites still compile; they are dead cruft to sweep in a later cleanup.
-void cVideo::Render_Finish(void) {}
-
 void cVideo::Toggle_Fullscreen(void) {
-  Render_Finish();
-
   // toggle fullscreen
   pPreferences->m_video_fullscreen = !pPreferences->m_video_fullscreen;
 
@@ -1218,11 +1203,6 @@ std::unique_ptr<cGL_Surface> cVideo::Create_Texture(
 
   // create final image
   surface = Convert_To_Final_Software_Image(surface);
-
-  /* todo : Make this a render request because it forces an early thread render finish as opengl commands are used directly.
-	 * Reduces performance if the render thread is on. It's usually called from the text rendering in cTimeDisplay::Update.
-	*/
-  pVideo->Render_Finish();
 
   // create one texture
   GLuint image_num = 0;
@@ -1715,8 +1695,6 @@ bool cVideo::Downscale_Image(const unsigned char* const orig,
 }
 
 void cVideo::Save_Screenshot(void) {
-  Render_Finish();
-
   std::string filename;
 
   for (unsigned int i = 1; i < 1000; i++) {

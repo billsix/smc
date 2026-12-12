@@ -117,8 +117,6 @@ class cVideo {
 
   // Render game, GUI and swap the opengl buffer
   void Render(void);
-  // No-op left from the removed threaded renderer (kept so call sites still compile)
-  void Render_Finish(void);
 
   // Toggle fullscreen video mode ( new mode is set to preferences )
   void Toggle_Fullscreen(void);
@@ -286,8 +284,6 @@ class cVideo {
   // screen red, green and blue color bit size
   int m_rgb_size[3];
 
-  // default drawing buffer
-  GLint m_default_buffer;
   // max texture size
   GLint m_max_texture_size;
 

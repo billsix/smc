@@ -115,7 +115,6 @@ void cDialogBox_Text::Init(std::string title_text) {
 std::string cDialogBox_Text::Enter(std::string default_text,
                                    std::string title_text,
                                    bool auto_no_text /* = 1 */) {
-  pVideo->Render_Finish();
   Init(title_text);
 
   box_editbox->setText(
@@ -180,7 +179,6 @@ cDialogBox_Question::cDialogBox_Question(void) : cDialogBox() {
 cDialogBox_Question::~cDialogBox_Question(void) = default;
 
 void cDialogBox_Question::Init(bool with_cancel) {
-  pVideo->Render_Finish();
   cDialogBox::Init();
 
   // get window
