@@ -61,10 +61,8 @@ class cSprite_Store {
 	*/
   void Move_To_Back(cSprite* sprite);
 
-  /* Delete all objects
-	 * if delayed is set deletion will only occur if replaced
-	 */
-  void Delete_All(bool delayed = false);
+  // Delete all objects
+  void Delete_All(void);
 
   // Return the first z position object from the given type
   cSprite* Get_First(const SpriteType type) const;
