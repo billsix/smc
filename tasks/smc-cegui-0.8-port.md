@@ -1,8 +1,8 @@
 # Port smc from vendored CEGUI 0.7.9 to CEGUI 0.8.7
 
 **Status:** step 1 done 2026-12-12 (branch `overnight-2026-12-12`); the widget port is
-parked on a decision for the maintainer (question 1 below): Fedora no longer packages
-CEGUI at all, so the port's target, Fedora's `cegui-devel`, does not exist.
+in progress: the maintainer chose to vendor CEGUI 0.8.7, since Fedora no longer packages
+CEGUI at all (see "Decision on the target").
 
 **Priority:** 8
 
@@ -115,11 +115,15 @@ answers, made under that go-ahead:
   fonts) converted to 0.8's formats, about 2,500 `CEGUI::` uses in 73 files, and every
   menu and editor screen play-tested. Not started.
 
+## Decision on the target (2026-12-12)
+
+William Emerison Six <billsix@gmail.com>, 2026-12-12, answering open question 1: **(a)**
+— vendor CEGUI 0.8.7 in place of 0.7.9 and port the game to it, on branch
+`overnight-2026-12-12`, testing it however the sandbox allows. The plan's end state
+changes accordingly: smc builds against a vendored `third_party/cegui-0.8.7/`
+(re-vendored by `make update-cegui`), `third_party/cegui-0.7.9/` and its regex patch
+series are deleted, and the 0.7-format GUI data files are converted to 0.8's formats.
+
 ## Open questions
 
-1. **What should the widget port target, now that Fedora has no CEGUI?** (a) vendor
-   CEGUI 0.8.7 in place of 0.7.9 and port, as planned but without the distribution
-   package; (b) stay on the vendored 0.7.9 and close this task, step 1 having already
-   taken the game's files off CEGUI (`make update-cegui` keeps 0.7.9 reproducible); (c)
-   a new task to replace CEGUI with a maintained GUI library, a far larger rewrite.
-   Agent's recommendation: (b).
+None.
