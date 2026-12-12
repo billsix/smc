@@ -185,11 +185,11 @@ builds and the image smoke:
 | `rand()` / `srand(time())` | `<random>`: one `std::mt19937` (`Random_Engine()`), `Random_Below(n)` | `Random_Below` returns n's type and draws through `long long`, because `uniform_int_distribution` may not take `Uint8`. `Random_Below(0)` is 0 where `rand() % 0` was undefined. Codemod: `rand_to_random.py` (in commit `e8abeb9`, removed at archive). |
 | `SDL_GetTicks` / `SDL_Delay` | `Ticks_Ms()` (`steady_clock`, ms since first use) / `Sleep_Ms()` (`sleep_for`) | The `cFramerate` fields keep their `Uint32` ms counts. Counting from first use, not boot, keeps a float animation phase precise. |
 
-**Not changed, and why:** the game's XML file I/O goes through CEGUI's XML classes, and
-ISO C++ has no XML parser, so there is no `std` swap. The plan is to move it to
-pugixml/tinyxml2 as the first step of a CEGUI 0.8 port (`tasks/smc-cegui-0.8-port.md`,
-parked). `ostringstream` → `std::format` stays rejected wherever the format string comes
-from gettext.
+**Not a `std` swap, and why:** ISO C++ has no XML parser, so the game's XML file I/O
+moved off CEGUI's XML classes onto the vendored pugixml instead (`core/xml.h`, the first
+step of the CEGUI 0.8 port, `tasks/archive/2026/12/12/smc-cegui-0.8-port.md`).
+`ostringstream` → `std::format` stays rejected wherever the format string comes from
+gettext.
 
 **A gate lesson from this pass:** `make image` had been COPYing the host tree's
 generated `configure` (from before `configure.ac` gained the warning gate) and its `.o`

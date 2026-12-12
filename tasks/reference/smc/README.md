@@ -35,15 +35,16 @@ cross-cutting docs first; the per-subsystem docs are the verified detail.
 > the same method names, conversions and output bytes; the fake CEGUI system `main.cpp`
 > started for the preferences parse is gone. Seventeen unscoped enums are `enum class`
 > (`using enum` in each `.cpp`), and `cEnemy` answers `Is_Killed_By_Box` and
-> `Falls_While_Frozen` instead of two tag lists. Records: `tasks/smc-cegui-0.8-port.md`
-> ("Progress") and `tasks/archive/2026/12/12/smc-modernize-step-7-enums-dispatch.md`.
-> The game is also on **CEGUI 0.8.7** now (vendored at `third_party/cegui`, 0.7.9
-> deleted): windows are found by name through `gui/gui_window.h` (`Gui_Window`,
-> `Gui_Window_Exists`, a search of CEGUI's window registry), input and the root window
-> go through `getDefaultGUIContext()`, geometry types are `Rectf`/`Sizef`/`Vector2f`,
-> the GUI data files are in the 0.8 formats, and the Null renderer is no longer linked.
-> Where `gui.md`, `editors.md` and `video.md` list "the CEGUI 0.7 API surface", read it
-> as the surface that was ported; the port is recorded in
+> `Falls_While_Frozen` instead of two tag lists. Records:
+> `tasks/archive/2026/12/12/smc-cegui-0.8-port.md` ("Progress") and
+> `tasks/archive/2026/12/12/smc-modernize-step-7-enums-dispatch.md`. The game is also on
+> **CEGUI 0.8.7** now (vendored at `third_party/cegui`, 0.7.9 deleted): windows are
+> found by name through `gui/gui_window.h` (`Gui_Window`, `Gui_Window_Exists`, a search
+> of CEGUI's window registry), input and the root window go through
+> `getDefaultGUIContext()`, geometry types are `Rectf`/`Sizef`/`Vector2f`, the GUI data
+> files are in the 0.8 formats, and the Null renderer is no longer linked. Where
+> `gui.md`, `editors.md` and `video.md` list "the CEGUI 0.7 API surface", read it as the
+> surface that was ported; the port is recorded in
 > `tasks/archive/2026/12/12/smc-cegui-0.8-port.md`.
 
 ## Status board

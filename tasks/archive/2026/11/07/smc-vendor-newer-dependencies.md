@@ -27,6 +27,7 @@ dependencies?
 
 **(a) stay on 0.7.9.** The reproducible re-vendor stayed in
 `tasks/add-dep-update-target-cegui.md`. The port to 0.8.7 became the parked follow-up
-`tasks/smc-cegui-0.8-port.md`, which also holds the XML decision (move the game's file
-I/O to pugixml/tinyxml2 as the port's first step). `third_party/README.md`'s stale
-"compiles unpatched" claim was corrected in the same change.
+`tasks/archive/2026/12/12/smc-cegui-0.8-port.md`, which also holds the XML decision
+(move the game's file I/O to pugixml/tinyxml2 as the port's first step).
+`third_party/README.md`'s stale "compiles unpatched" claim was corrected in the same
+change.

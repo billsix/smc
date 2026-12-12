@@ -58,5 +58,5 @@ already builds with CMake.
 ## Follow-ups (unblocked by this)
 
 `tasks/smc-windows-msvc-vcpkg.md`, `tasks/smc-linux-appimage-make-target.md`,
-`tasks/smc-github-cicd.md`, and `tasks/smc-cegui-0.8-port.md` (parked) all build on the
-CMake build.
+`tasks/smc-github-cicd.md`, and `tasks/archive/2026/12/12/smc-cegui-0.8-port.md`
+(parked) all build on the CMake build.
