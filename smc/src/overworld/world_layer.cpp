@@ -20,9 +20,8 @@
 #include "../core/i18n.h"
 #include "../overworld/world_editor.h"
 // CEGUI
-#include "CEGUIXMLParser.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
-#include "CEGUIExceptions.h"
 #include "elements/CEGUIEditbox.h"
 
 namespace SMC {
@@ -121,10 +120,9 @@ cLayer_Line_Point_Start::cLayer_Line_Point_Start(cSprite_Store* sprite_manager,
   cLayer_Line_Point_Start::Init();
 }
 
-cLayer_Line_Point_Start::cLayer_Line_Point_Start(
-    CEGUI::XMLAttributes& attributes,
-    cSprite_Store* sprite_manager,
-    cOverworld* overworld)
+cLayer_Line_Point_Start::cLayer_Line_Point_Start(cXml_Attributes& attributes,
+                                                 cSprite_Store* sprite_manager,
+                                                 cOverworld* overworld)
     : cLayer_Line_Point(sprite_manager, overworld, TYPE_OW_LINE_START) {
   cLayer_Line_Point_Start::Init();
   cLayer_Line_Point_Start::Load_From_XML(attributes);
@@ -166,7 +164,7 @@ std::unique_ptr<cSprite> cLayer_Line_Point_Start::Copy(void) const {
   return layer_line;
 }
 
-void cLayer_Line_Point_Start::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cLayer_Line_Point_Start::Load_From_XML(cXml_Attributes& attributes) {
   // Start
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("X1")) - 2,
           static_cast<float>(attributes.getValueAsInteger("Y1")) - 2,
@@ -352,28 +350,13 @@ void cLayer::Load(const std::string& filename) {
 
   try {
     // parse layer
-// fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
-#ifdef _WIN32
-    CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this,
-        (const CEGUI::utf8*)filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/World/Lines.xsd",
-        "");
-#else
-    CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this,
-        filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/World/Lines.xsd",
-        "");
-#endif
+    Parse_Xml_File(*this, filename);
   }
-  // catch CEGUI Exceptions
-  catch (CEGUI::Exception& ex) {
-    printf("Loading Line Layer %s CEGUI Exception %s\n",
-           filename.c_str(),
-           ex.getMessage().c_str());
+  // catch XML errors
+  catch (const cXml_Error& ex) {
+    printf("Loading Line Layer %s XML error %s\n", filename.c_str(), ex.what());
     pHud_Debug->Set_Text(_("Line Layer Loading failed : ") +
-                         (const std::string)ex.getMessage().c_str());
+                         std::string(ex.what()));
   }
 }
 
@@ -390,7 +373,7 @@ bool cLayer::Save(const std::string& filename) {
     return false;
   }
 
-  CEGUI::XMLSerializer stream(file);
+  cXml_Serializer stream(file);
 
   // begin layer
   stream.openTag("layer");
@@ -581,15 +564,15 @@ cLine_collision cLayer::Get_Nearest_Line(
   return cLine_collision();
 }
 
-void cLayer::elementStart(const CEGUI::String& element,
-                          const CEGUI::XMLAttributes& attributes) {
+void cLayer::elementStart(const std::string& element,
+                          const cXml_Attributes& attributes) {
   if (element == "property" || element == "Property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));
   }
 }
 
-void cLayer::elementEnd(const CEGUI::String& element) {
+void cLayer::elementEnd(const std::string& element) {
   if (element == "property" || element == "Property") {
     return;
   }
@@ -600,14 +583,14 @@ void cLayer::elementEnd(const CEGUI::String& element) {
       if (m_xml_attributes.exists("Y1")) {
         m_xml_attributes.add(
             "Y1",
-            CEGUI::PropertyHelper::floatToString(
-                m_xml_attributes.getValueAsFloat("Y1") - 600.0f));
+            float_to_xml_string(m_xml_attributes.getValueAsFloat("Y1") -
+                                600.0f));
       }
       if (m_xml_attributes.exists("Y2")) {
         m_xml_attributes.add(
             "Y2",
-            CEGUI::PropertyHelper::floatToString(
-                m_xml_attributes.getValueAsFloat("Y2") - 600.0f));
+            float_to_xml_string(m_xml_attributes.getValueAsFloat("Y2") -
+                                600.0f));
       }
     }
 
@@ -623,7 +606,7 @@ void cLayer::elementEnd(const CEGUI::String& element) {
   }
 
   // clear
-  m_xml_attributes = CEGUI::XMLAttributes();
+  m_xml_attributes = cXml_Attributes();
 }
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */

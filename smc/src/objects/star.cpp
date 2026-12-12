@@ -20,7 +20,7 @@
 #include "../core/i18n.h"
 #include "../core/game_core.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 
 namespace SMC {
 
@@ -32,7 +32,7 @@ cjStar::cjStar(cSprite_Store* sprite_manager) : cPowerUp(sprite_manager) {
   cjStar::Init();
 }
 
-cjStar::cjStar(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cjStar::cjStar(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cPowerUp(sprite_manager) {
   cjStar::Init();
   cjStar::Load_From_XML(attributes);
@@ -65,14 +65,14 @@ std::unique_ptr<cSprite> cjStar::Copy(void) const {
   return star;
 }
 
-void cjStar::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cjStar::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
           true);
 }
 
-void cjStar::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cjStar::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

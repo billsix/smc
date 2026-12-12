@@ -38,7 +38,7 @@ cGoldpiece::cGoldpiece(cSprite_Store* sprite_manager)
   cGoldpiece::Init();
 }
 
-cGoldpiece::cGoldpiece(CEGUI::XMLAttributes& attributes,
+cGoldpiece::cGoldpiece(cXml_Attributes& attributes,
                        cSprite_Store* sprite_manager)
     : cAnimated_Sprite(sprite_manager, "item") {
   cGoldpiece::Init();
@@ -66,7 +66,7 @@ std::unique_ptr<cSprite> cGoldpiece::Copy(void) const {
   return goldpiece;
 }
 
-void cGoldpiece::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cGoldpiece::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -77,7 +77,7 @@ void cGoldpiece::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str()));
 }
 
-void cGoldpiece::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cGoldpiece::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

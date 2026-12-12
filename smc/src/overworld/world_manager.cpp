@@ -22,7 +22,7 @@
 #include "../input/mouse.h"
 #include "../video/animation.h"
 // CEGUI
-#include "CEGUIXMLParser.h"
+#include "../core/xml.h"
 
 namespace SMC {
 

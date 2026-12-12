@@ -46,7 +46,7 @@ cMoving_Platform::cMoving_Platform(cSprite_Store* sprite_manager)
   cMoving_Platform::Init();
 }
 
-cMoving_Platform::cMoving_Platform(CEGUI::XMLAttributes& attributes,
+cMoving_Platform::cMoving_Platform(cXml_Attributes& attributes,
                                    cSprite_Store* sprite_manager)
     : cAnimated_Sprite(sprite_manager, "moving_platform"),
       m_path_state(sprite_manager) {
@@ -125,7 +125,7 @@ std::unique_ptr<cSprite> cMoving_Platform::Copy(void) const {
   return moving_platform;
 }
 
-void cMoving_Platform::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cMoving_Platform::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -191,7 +191,7 @@ void cMoving_Platform::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str()));
 }
 
-void cMoving_Platform::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cMoving_Platform::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

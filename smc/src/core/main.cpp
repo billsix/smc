@@ -263,12 +263,10 @@ int main(int argc, char** argv) {
     Game_Action_Data_Middle.add("load_menu", int_to_string(MENU_MAIN));
   }
 
-  Game_Action_Data_Start.add(
-      "screen_fadeout",
-      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+  Game_Action_Data_Start.add("screen_fadeout",
+                             std::to_string(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
-  Game_Action_Data_End.add("screen_fadein",
-                           CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+  Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_BLACK));
   Game_Action_Data_End.add("screen_fadein_speed", "3");
 
   // game loop
@@ -314,23 +312,12 @@ void Init_Game(void) {
 	 * can get overridden later from the preferences
 	*/
   pResource_Manager->Set_User_Directory(Get_User_Directory());
-  /* Initialize the fake CEGUI renderer and system for the pPreferences XMLParser,
-	 * because CEGUI creates the system normally with the OpenGL-Renderer and OpenGL calls may 
-	 * only be made with a valid OpenGL-context, which we would get only by setting 
-	 * the videomode first. That would mean we need to init the videomode twice.
-	 *
-	 * The XMLParser can not be used without an initialized CEGUI::System because the XMLParser
-	 * uses the CEGUI::System internally. Tested with CEGUI 0.7.4.
-	*/
-  pVideo->Init_CEGUI_Fake();
   // load user data
   pPreferences->Load();
   // set game language
   I18N_Set_Language(pPreferences->m_language);
   // init translation support
   I18N_Init();
-  // delete CEGUI System fake
-  pVideo->Delete_CEGUI_Fake();
 
   // init user dir directory
   pResource_Manager->Init_User_Directory();

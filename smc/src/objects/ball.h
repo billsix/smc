@@ -28,7 +28,7 @@ class cBall : public cAnimated_Sprite {
   // constructor
   cBall(cSprite_Store* sprite_manager);
   // create from stream
-  cBall(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cBall(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cBall(void) override;
 
@@ -37,9 +37,9 @@ class cBall : public cAnimated_Sprite {
   // copy
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // load from savegame
   void Load_From_Savegame(cSave_Level_Object* save_object) override;

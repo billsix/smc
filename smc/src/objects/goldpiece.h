@@ -28,16 +28,16 @@ class cGoldpiece : public cAnimated_Sprite {
   // constructor
   cGoldpiece(cSprite_Store* sprite_manager);
   // create from stream
-  cGoldpiece(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cGoldpiece(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cGoldpiece(void) override;
 
   // init defaults
   void Init(void) override;
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // copy
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;

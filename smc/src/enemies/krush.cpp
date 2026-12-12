@@ -23,7 +23,7 @@
 #include "../core/i18n.h"
 #include "../core/sprite_manager.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUICombobox.h"
 #include "elements/CEGUIListboxTextItem.h"
@@ -39,7 +39,7 @@ cKrush::cKrush(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cKrush::Init();
 }
 
-cKrush::cKrush(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cKrush::cKrush(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cKrush::Init();
   cKrush::Load_From_XML(attributes);
@@ -77,7 +77,7 @@ std::unique_ptr<cSprite> cKrush::Copy(void) const {
   return krush;
 }
 
-void cKrush::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cKrush::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -89,7 +89,7 @@ void cKrush::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str()));
 }
 
-void cKrush::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cKrush::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

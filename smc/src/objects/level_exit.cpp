@@ -27,7 +27,7 @@
 #include "../core/i18n.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIEditbox.h"
 #include "elements/CEGUICombobox.h"
@@ -45,7 +45,7 @@ cLevel_Exit::cLevel_Exit(cSprite_Store* sprite_manager)
   cLevel_Exit::Init();
 }
 
-cLevel_Exit::cLevel_Exit(CEGUI::XMLAttributes& attributes,
+cLevel_Exit::cLevel_Exit(cXml_Attributes& attributes,
                          cSprite_Store* sprite_manager)
     : cAnimated_Sprite(sprite_manager, "levelexit") {
   cLevel_Exit::Init();
@@ -92,7 +92,7 @@ std::unique_ptr<cSprite> cLevel_Exit::Copy(void) const {
   return level_exit;
 }
 
-void cLevel_Exit::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cLevel_Exit::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -122,7 +122,7 @@ void cLevel_Exit::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   }
 }
 
-void cLevel_Exit::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cLevel_Exit::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

@@ -40,7 +40,7 @@ cBall::cBall(cSprite_Store* sprite_manager)
   cBall::Init();
 }
 
-cBall::cBall(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cBall::cBall(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cAnimated_Sprite(sprite_manager, "ball") {
   cBall::Init();
   cBall::Load_From_XML(attributes);
@@ -80,7 +80,7 @@ std::unique_ptr<cSprite> cBall::Copy(void) const {
   return ball;
 }
 
-void cBall::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cBall::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -97,7 +97,7 @@ void cBall::Load_From_XML(CEGUI::XMLAttributes& attributes) {
       static_cast<ball_effect>(attributes.getValueAsInteger("ball_type")));
 }
 
-void cBall::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cBall::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

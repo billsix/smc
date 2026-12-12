@@ -26,7 +26,7 @@
 #include "../core/i18n.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUICombobox.h"
 #include "elements/CEGUIListboxTextItem.h"
@@ -44,8 +44,7 @@ cThromp::cThromp(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cThromp::Init();
 }
 
-cThromp::cThromp(CEGUI::XMLAttributes& attributes,
-                 cSprite_Store* sprite_manager)
+cThromp::cThromp(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cThromp::Init();
   cThromp::Load_From_XML(attributes);
@@ -85,7 +84,7 @@ std::unique_ptr<cSprite> cThromp::Copy(void) const {
   return thromp;
 }
 
-void cThromp::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cThromp::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -105,7 +104,7 @@ void cThromp::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   Set_Speed(attributes.getValueAsFloat("speed", m_speed));
 }
 
-void cThromp::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cThromp::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

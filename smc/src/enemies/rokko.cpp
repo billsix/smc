@@ -23,7 +23,7 @@
 #include "../input/mouse.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIEditbox.h"
 #include "elements/CEGUICombobox.h"
@@ -40,7 +40,7 @@ cRokko::cRokko(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cRokko::Init();
 }
 
-cRokko::cRokko(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cRokko::cRokko(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cRokko::Init();
   cRokko::Load_From_XML(attributes);
@@ -86,7 +86,7 @@ std::unique_ptr<cSprite> cRokko::Copy(void) const {
   return rokko;
 }
 
-void cRokko::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cRokko::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -100,7 +100,7 @@ void cRokko::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   Set_Speed(attributes.getValueAsFloat("speed", m_speed));
 }
 
-void cRokko::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cRokko::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

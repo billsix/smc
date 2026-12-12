@@ -18,8 +18,7 @@
 
 #include "../objects/sprite.h"
 // CEGUI
-#include "CEGUIXMLHandler.h"
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 
 namespace SMC {
 
@@ -199,7 +198,7 @@ class cSavegame {
 
 /* *** *** *** *** *** *** *** cSavegame_XML_Handler *** *** *** *** *** *** *** *** *** *** */
 
-class cSavegame_XML_Handler : public CEGUI::XMLHandler {
+class cSavegame_XML_Handler : public cXml_Handler {
  public:
   cSavegame_XML_Handler(const std::string& filename);
   ~cSavegame_XML_Handler(void) override;
@@ -210,25 +209,25 @@ class cSavegame_XML_Handler : public CEGUI::XMLHandler {
   [[nodiscard]] std::unique_ptr<cSave> Acquire_Savegame(void);
 
   // XML element start
-  void elementStart(const CEGUI::String& element,
-                    const CEGUI::XMLAttributes& attributes) override;
+  void elementStart(const std::string& element,
+                    const cXml_Attributes& attributes) override;
   // XML element end
-  void elementEnd(const CEGUI::String& element) override;
+  void elementEnd(const std::string& element) override;
 
-  void Handle_Level(const CEGUI::XMLAttributes& attributes);
-  void Handle_Level_Object(const CEGUI::XMLAttributes& attributes);
-  void Handle_Level_Spawned_Object(const CEGUI::String& element,
-                                   CEGUI::XMLAttributes& attributes);
-  void Handle_Player(const CEGUI::XMLAttributes& attributes);
-  void Handle_Overworld_Data(const CEGUI::XMLAttributes& attributes);
-  void Handle_Overworld(const CEGUI::XMLAttributes& attributes);
-  void Handle_Overworld_Waypoint(const CEGUI::XMLAttributes& attributes);
+  void Handle_Level(const cXml_Attributes& attributes);
+  void Handle_Level_Object(const cXml_Attributes& attributes);
+  void Handle_Level_Spawned_Object(const std::string& element,
+                                   cXml_Attributes& attributes);
+  void Handle_Player(const cXml_Attributes& attributes);
+  void Handle_Overworld_Data(const cXml_Attributes& attributes);
+  void Handle_Overworld(const cXml_Attributes& attributes);
+  void Handle_Overworld_Waypoint(const cXml_Attributes& attributes);
 
   // if old format savegame
   bool m_old_format;
 
   // XML attributes list
-  CEGUI::XMLAttributes m_xml_attributes;
+  cXml_Attributes m_xml_attributes;
 
   // overworld waypoints for parsing
   Save_Overworld_WaypointList m_active_waypoints;

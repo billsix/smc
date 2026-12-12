@@ -24,7 +24,7 @@
 #include "../core/i18n.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIEditbox.h"
 #include "elements/CEGUICombobox.h"
@@ -41,7 +41,7 @@ cFlyon::cFlyon(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cFlyon::Init();
 }
 
-cFlyon::cFlyon(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cFlyon::cFlyon(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cFlyon::Init();
   cFlyon::Load_From_XML(attributes);
@@ -83,7 +83,7 @@ std::unique_ptr<cSprite> cFlyon::Copy(void) const {
   return jpiranha;
 }
 
-void cFlyon::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cFlyon::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -101,7 +101,7 @@ void cFlyon::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   Set_Speed(attributes.getValueAsFloat("speed", m_speed));
 }
 
-void cFlyon::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cFlyon::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

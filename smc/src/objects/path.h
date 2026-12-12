@@ -138,7 +138,7 @@ class cPath : public cSprite {
   // constructor
   cPath(cSprite_Store* sprite_manager);
   // create from stream
-  cPath(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cPath(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cPath(void) override;
 
@@ -148,9 +148,9 @@ class cPath : public cSprite {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // load from savegame
   void Load_From_Savegame(cSave_Level_Object* save_object) override;

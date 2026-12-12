@@ -56,8 +56,7 @@
 #include "../core/filesystem/resource_manager.h"
 #include "../overworld/world_editor.h"
 // CEGUI
-#include "CEGUIXMLParser.h"
-#include "CEGUIExceptions.h"
+#include "../core/xml.h"
 
 namespace SMC {
 
@@ -156,28 +155,13 @@ bool cLevel::Load(std::string filename) {
   // new level format
   if (filename.rfind(".smclvl") != std::string::npos) {
     try {
-// fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
-#ifdef _WIN32
-      CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-          *this,
-          (const CEGUI::utf8*)filename.c_str(),
-          DATA_DIR "/" GAME_SCHEMA_DIR "/Level.xsd",
-          "");
-#else
-      CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-          *this,
-          filename.c_str(),
-          DATA_DIR "/" GAME_SCHEMA_DIR "/Level.xsd",
-          "");
-#endif
+      Parse_Xml_File(*this, filename);
     }
-    // catch CEGUI Exceptions
-    catch (CEGUI::Exception& ex) {
-      printf("Loading Level %s CEGUI Exception %s\n",
-             filename.c_str(),
-             ex.getMessage().c_str());
+    // catch XML errors
+    catch (const cXml_Error& ex) {
+      printf("Loading Level %s XML error %s\n", filename.c_str(), ex.what());
       pHud_Debug->Set_Text(_("Loading Level failed : ") +
-                           (const std::string)ex.getMessage().c_str());
+                           std::string(ex.what()));
       return false;
     }
   }
@@ -269,7 +253,7 @@ void cLevel::Save(void) {
     return;
   }
 
-  CEGUI::XMLSerializer stream(file);
+  cXml_Serializer stream(file);
 
   // begin
   stream.openTag("level");
@@ -936,15 +920,15 @@ bool cLevel::Is_Loaded(void) const {
   return false;
 }
 
-void cLevel::elementStart(const CEGUI::String& element,
-                          const CEGUI::XMLAttributes& attributes) {
+void cLevel::elementStart(const std::string& element,
+                          const cXml_Attributes& attributes) {
   if (element == "property" || element == "Property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));
   }
 }
 
-void cLevel::elementEnd(const CEGUI::String& element) {
+void cLevel::elementEnd(const std::string& element) {
   if (element == "property" || element == "Property") {
     return;
   }
@@ -969,7 +953,7 @@ void cLevel::elementEnd(const CEGUI::String& element) {
       if (m_xml_attributes.exists("cam_limit_h")) {
         m_xml_attributes.add(
             "cam_limit_h",
-            CEGUI::PropertyHelper::floatToString(
+            float_to_xml_string(
                 m_xml_attributes.getValueAsFloat("cam_limit_h") - 600.0f));
       }
     }
@@ -1060,12 +1044,12 @@ void cLevel::elementEnd(const CEGUI::String& element) {
   }
 
   // clear
-  m_xml_attributes = CEGUI::XMLAttributes();
+  m_xml_attributes = cXml_Attributes();
 }
 
 std::unique_ptr<cSprite> Create_Level_Object_From_XML(
-    const CEGUI::String& xml_element,
-    CEGUI::XMLAttributes& attributes,
+    const std::string& xml_element,
+    cXml_Attributes& attributes,
     int engine_version,
     cSprite_Store* sprite_manager) {
   // element content could change
@@ -1188,9 +1172,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
     // if V.1.9 and lower : change fire_1 animation to particles
@@ -1423,9 +1407,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
 
@@ -1434,18 +1418,18 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
 
     // if V.1.9 and lower : change "motion" to "camera_motion"
     if (engine_version < 36) {
       if (attributes.exists("motion")) {
-        attributes.add("camera_motion",
-                       CEGUI::PropertyHelper::intToString(
-                           attributes.getValueAsInteger("motion") + 1));
+        attributes.add(
+            "camera_motion",
+            std::to_string(attributes.getValueAsInteger("motion") + 1));
         attributes.remove("motion");
       }
     }
@@ -1455,9 +1439,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
 
@@ -1466,9 +1450,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
 
@@ -1520,9 +1504,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
 
@@ -1561,9 +1545,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
 
@@ -1594,8 +1578,8 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     if (attributes.exists("time_fall")) {
       attributes.add(
           "touch_time",
-          CEGUI::PropertyHelper::floatToString(
-              attributes.getValueAsFloat("time_fall") * speedfactor_fps));
+          float_to_xml_string(attributes.getValueAsFloat("time_fall") *
+                              speedfactor_fps));
       attributes.remove("time_fall");
     } else {
       attributes.add("touch_time", "48");
@@ -1622,9 +1606,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
 
@@ -1696,9 +1680,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
 
@@ -1749,9 +1733,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("pos_y")) {
-        attributes.add("pos_y",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("pos_y") - 600.0f));
+        attributes.add(
+            "pos_y",
+            float_to_xml_string(attributes.getValueAsFloat("pos_y") - 600.0f));
       }
     }
 
@@ -1762,9 +1746,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("pos_y")) {
-        attributes.add("pos_y",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("pos_y") - 600.0f));
+        attributes.add(
+            "pos_y",
+            float_to_xml_string(attributes.getValueAsFloat("pos_y") - 600.0f));
       }
     }
 
@@ -1806,9 +1790,9 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 35) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
 
@@ -1821,8 +1805,8 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
       if (!attributes.exists("time_to_live")) {
         attributes.add(
             "time_to_live",
-            CEGUI::PropertyHelper::floatToString(
-                attributes.getValueAsFloat("lifetime_mod", 20) * 0.3f));
+            float_to_xml_string(attributes.getValueAsFloat("lifetime_mod", 20) *
+                                0.3f));
         attributes.remove("lifetime_mod");
       }
     }
@@ -1832,7 +1816,7 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
       if (!attributes.exists("emitter_iteration_interval")) {
         attributes.add(
             "emitter_iteration_interval",
-            CEGUI::PropertyHelper::floatToString(
+            float_to_xml_string(
                 (1.0f / attributes.getValueAsFloat("creation_speed", 0.3f)) *
                 0.032f));
         attributes.remove("creation_speed");
@@ -1870,56 +1854,51 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
 
     // rename attributes
     attributes.add("pos_x",
-                   CEGUI::PropertyHelper::intToString(
-                       attributes.getValueAsInteger("rect_x", 0)));
-    attributes.add("pos_y",
-                   CEGUI::PropertyHelper::intToString(
-                       attributes.getValueAsInteger("rect_y", 0) - 600));
-    attributes.add("size_x",
-                   CEGUI::PropertyHelper::intToString(
-                       attributes.getValueAsInteger("rect_w", game_res_w)));
+                   std::to_string(attributes.getValueAsInteger("rect_x", 0)));
+    attributes.add(
+        "pos_y",
+        std::to_string(attributes.getValueAsInteger("rect_y", 0) - 600));
+    attributes.add(
+        "size_x",
+        std::to_string(attributes.getValueAsInteger("rect_w", game_res_w)));
     attributes.add("size_y",
-                   CEGUI::PropertyHelper::intToString(
-                       attributes.getValueAsInteger("rect_h", 0)));
-    attributes.add("emitter_time_to_live",
-                   CEGUI::PropertyHelper::floatToString(-1.0f));
+                   std::to_string(attributes.getValueAsInteger("rect_h", 0)));
+    attributes.add("emitter_time_to_live", float_to_xml_string(-1.0f));
     attributes.add("pos_z",
-                   CEGUI::PropertyHelper::floatToString(
-                       attributes.getValueAsFloat("z", 0.12f)));
-    attributes.add("pos_z_rand",
-                   CEGUI::PropertyHelper::floatToString(
-                       attributes.getValueAsFloat("z_rand", 0.0f)));
+                   float_to_xml_string(attributes.getValueAsFloat("z", 0.12f)));
+    attributes.add(
+        "pos_z_rand",
+        float_to_xml_string(attributes.getValueAsFloat("z_rand", 0.0f)));
     if (!attributes.exists("time_to_live")) {
-      attributes.add("time_to_live",
-                     CEGUI::PropertyHelper::floatToString(7.0f));
+      attributes.add("time_to_live", float_to_xml_string(7.0f));
     }
     attributes.add(
         "emitter_interval",
-        CEGUI::PropertyHelper::floatToString(
+        float_to_xml_string(
             attributes.getValueAsFloat("emitter_iteration_interval", 0.3f)));
-    attributes.add("size_scale",
-                   CEGUI::PropertyHelper::floatToString(
-                       attributes.getValueAsFloat("scale", 0.2f)));
-    attributes.add("size_scale_rand",
-                   CEGUI::PropertyHelper::floatToString(
-                       attributes.getValueAsFloat("scale_rand", 0.2f)));
-    attributes.add("vel",
-                   CEGUI::PropertyHelper::floatToString(
-                       attributes.getValueAsFloat("speed", 2.0f)));
-    attributes.add("vel_rand",
-                   CEGUI::PropertyHelper::floatToString(
-                       attributes.getValueAsFloat("speed_rand", 8.0f)));
+    attributes.add(
+        "size_scale",
+        float_to_xml_string(attributes.getValueAsFloat("scale", 0.2f)));
+    attributes.add(
+        "size_scale_rand",
+        float_to_xml_string(attributes.getValueAsFloat("scale_rand", 0.2f)));
+    attributes.add(
+        "vel",
+        float_to_xml_string(attributes.getValueAsFloat("speed", 2.0f)));
+    attributes.add(
+        "vel_rand",
+        float_to_xml_string(attributes.getValueAsFloat("speed_rand", 8.0f)));
     attributes.add("angle_start",
-                   CEGUI::PropertyHelper::floatToString(
+                   float_to_xml_string(
                        attributes.getValueAsFloat("dir_range_start", 0.0f)));
     attributes.add("angle_range",
-                   CEGUI::PropertyHelper::floatToString(
+                   float_to_xml_string(
                        attributes.getValueAsFloat("dir_range_size", 90.0f)));
-    attributes.add("const_rot_z",
-                   CEGUI::PropertyHelper::floatToString(
-                       attributes.getValueAsFloat("const_rotz", -5.0f)));
+    attributes.add(
+        "const_rot_z",
+        float_to_xml_string(attributes.getValueAsFloat("const_rotz", -5.0f)));
     attributes.add("const_rot_z_rand",
-                   CEGUI::PropertyHelper::floatToString(
+                   float_to_xml_string(
                        attributes.getValueAsFloat("const_rotz_rand", 10.0f)));
 
     auto emitter =

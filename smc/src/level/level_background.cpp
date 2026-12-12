@@ -28,7 +28,7 @@ cBackground::cBackground(cSprite_Store* sprite_manager) {
   cBackground::Set_Sprite_Manager(sprite_manager);
 }
 
-cBackground::cBackground(CEGUI::XMLAttributes& attributes,
+cBackground::cBackground(cXml_Attributes& attributes,
                          cSprite_Store* sprite_manager) {
   cBackground::Init();
   cBackground::Set_Sprite_Manager(sprite_manager);
@@ -60,7 +60,7 @@ void cBackground::Init(void) {
   m_const_vel_y = 0.0f;
 }
 
-void cBackground::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cBackground::Load_From_XML(cXml_Attributes& attributes) {
   Set_Type(static_cast<BackgroundType>(attributes.getValueAsInteger("type")));
 
   if (m_type == BG_GR_HOR || m_type == BG_GR_VER) {
@@ -86,7 +86,7 @@ void cBackground::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   }
 }
 
-void cBackground::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cBackground::Save_To_XML(cXml_Serializer& stream) {
   if (m_type == BG_NONE) {
     return;
   }

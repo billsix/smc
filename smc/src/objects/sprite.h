@@ -23,7 +23,7 @@
 #include "../core/sprite_handle.h"
 #include <memory>
 // CEGUI
-#include "CEGUIXMLSerializer.h"
+#include "../core/xml.h"
 
 namespace SMC {
 
@@ -112,7 +112,7 @@ class cSprite : public cCollidingSprite {
   cSprite(cSprite_Store* sprite_manager,
           const std::string type_name = "sprite");
   // create from stream
-  cSprite(CEGUI::XMLAttributes& attributes,
+  cSprite(cXml_Attributes& attributes,
           cSprite_Store* sprite_manager,
           const std::string type_name = "sprite");
   // destructor
@@ -128,9 +128,9 @@ class cSprite : public cCollidingSprite {
   [[nodiscard]] virtual std::unique_ptr<cSprite> Copy(void) const;
 
   // load from stream
-  virtual void Load_From_XML(CEGUI::XMLAttributes& attributes);
+  virtual void Load_From_XML(cXml_Attributes& attributes);
   // save to stream
-  virtual void Save_To_XML(CEGUI::XMLSerializer& stream);
+  virtual void Save_To_XML(cXml_Serializer& stream);
 
   // load from savegame
   virtual void Load_From_Savegame(cSave_Level_Object* save_object) {};

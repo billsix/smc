@@ -708,15 +708,12 @@ void cMenu_Start::Load_Campaign(std::string name) {
     }
 
     Game_Action_Data_Start.add("music_fadeout", "1000");
-    Game_Action_Data_Start.add(
-        "screen_fadeout",
-        CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+    Game_Action_Data_Start.add("screen_fadeout",
+                               std::to_string(EFFECT_OUT_BLACK));
     Game_Action_Data_Start.add("screen_fadeout_speed", "3");
     Game_Action_Data_Middle.add("unload_menu", "1");
     Game_Action_Data_Middle.add("reset_save", "1");
-    Game_Action_Data_End.add(
-        "screen_fadein",
-        CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+    Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_RANDOM));
     Game_Action_Data_End.add("screen_fadein_speed", "3");
   }
 }
@@ -737,16 +734,13 @@ void cMenu_Start::Load_World(std::string name) {
     // enter world
     Game_Action = GA_ENTER_WORLD;
     Game_Action_Data_Start.add("music_fadeout", "1000");
-    Game_Action_Data_Start.add(
-        "screen_fadeout",
-        CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+    Game_Action_Data_Start.add("screen_fadeout",
+                               std::to_string(EFFECT_OUT_BLACK));
     Game_Action_Data_Start.add("screen_fadeout_speed", "3");
     Game_Action_Data_Middle.add("enter_world", name.c_str());
     Game_Action_Data_Middle.add("unload_menu", "1");
     Game_Action_Data_Middle.add("reset_save", "1");
-    Game_Action_Data_End.add(
-        "screen_fadein",
-        CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+    Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_RANDOM));
     Game_Action_Data_End.add("screen_fadein_speed", "3");
   }
 }
@@ -769,16 +763,13 @@ bool cMenu_Start::Load_Level(std::string level_name) {
   Game_Action = GA_ENTER_LEVEL;
   Game_Mode_Type = MODE_TYPE_LEVEL_CUSTOM;
   Game_Action_Data_Start.add("music_fadeout", "1000");
-  Game_Action_Data_Start.add(
-      "screen_fadeout",
-      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+  Game_Action_Data_Start.add("screen_fadeout",
+                             std::to_string(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_Middle.add("load_level", level_name.c_str());
   Game_Action_Data_Middle.add("unload_menu", "1");
   Game_Action_Data_Middle.add("reset_save", "1");
-  Game_Action_Data_End.add(
-      "screen_fadein",
-      CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+  Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_RANDOM));
   Game_Action_Data_End.add("screen_fadein_speed", "3");
 
   return true;
@@ -3045,14 +3036,12 @@ void cMenu_Savegames::Update_Load(void) {
     Game_Action_Data_Start.add("music_fadeout", "1000");
   }
 
-  Game_Action_Data_Start.add(
-      "screen_fadeout",
-      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+  Game_Action_Data_Start.add("screen_fadeout",
+                             std::to_string(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_Middle.add("unload_menu", "1");
   Game_Action_Data_Middle.add("load_savegame", std::to_string(save_num));
-  Game_Action_Data_End.add("screen_fadein",
-                           CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+  Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_BLACK));
   Game_Action_Data_End.add("screen_fadein_speed", "3");
 }
 

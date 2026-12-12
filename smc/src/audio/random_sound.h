@@ -28,8 +28,7 @@ class cRandom_Sound : public cSprite {
   // constructor
   cRandom_Sound(cSprite_Store* sprite_manager);
   // create from stream
-  cRandom_Sound(CEGUI::XMLAttributes& attributes,
-                cSprite_Store* sprite_manager);
+  cRandom_Sound(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cRandom_Sound(void) override;
 
@@ -39,9 +38,9 @@ class cRandom_Sound : public cSprite {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // Set filename
   void Set_Filename(const std::string& str);

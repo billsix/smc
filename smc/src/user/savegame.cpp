@@ -24,8 +24,7 @@
 #include "../core/filesystem/filesystem.h"
 #include "../core/filesystem/resource_manager.h"
 // CEGUI
-#include "CEGUIXMLParser.h"
-#include "CEGUIExceptions.h"
+#include "../core/xml.h"
 
 namespace SMC {
 
@@ -507,7 +506,7 @@ int cSavegame::Save(unsigned int save_slot, cSave* savegame) {
     return 0;
   }
 
-  CEGUI::XMLSerializer stream(file);
+  cXml_Serializer stream(file);
 
   // begin
   stream.openTag("savegame");
@@ -713,28 +712,13 @@ cSavegame_XML_Handler::cSavegame_XML_Handler(const std::string& filename) {
   }
 
   try {
-// fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
-#ifdef _WIN32
-    CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this,
-        (const CEGUI::utf8*)filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/" + xsd_name,
-        "");
-#else
-    CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this,
-        filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/" + xsd_name,
-        "");
-#endif
+    Parse_Xml_File(*this, filename);
   }
-  // catch CEGUI Exceptions
-  catch (CEGUI::Exception& ex) {
-    printf("Loading Savegame %s CEGUI Exception %s\n",
-           filename.c_str(),
-           ex.getMessage().c_str());
+  // catch XML errors
+  catch (const cXml_Error& ex) {
+    printf("Loading Savegame %s XML error %s\n", filename.c_str(), ex.what());
     pHud_Debug->Set_Text(_("Savegame Loading failed : ") +
-                         (const std::string)ex.getMessage().c_str());
+                         std::string(ex.what()));
   }
 
   // if no description is set
@@ -749,9 +733,8 @@ std::unique_ptr<cSave> cSavegame_XML_Handler::Acquire_Savegame(void) {
   return std::move(m_savegame);
 }
 
-void cSavegame_XML_Handler::elementStart(
-    const CEGUI::String& element,
-    const CEGUI::XMLAttributes& attributes) {
+void cSavegame_XML_Handler::elementStart(const std::string& element,
+                                         const cXml_Attributes& attributes) {
   if (element == "property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));
@@ -761,7 +744,7 @@ void cSavegame_XML_Handler::elementStart(
   }
 }
 
-void cSavegame_XML_Handler::elementEnd(const CEGUI::String& element) {
+void cSavegame_XML_Handler::elementEnd(const std::string& element) {
   if (element == "property" || element == "Property") {
     return;
   }
@@ -808,11 +791,10 @@ void cSavegame_XML_Handler::elementEnd(const CEGUI::String& element) {
   }
 
   // clear
-  m_xml_attributes = CEGUI::XMLAttributes();
+  m_xml_attributes = cXml_Attributes();
 }
 
-void cSavegame_XML_Handler::Handle_Level(
-    const CEGUI::XMLAttributes& attributes) {
+void cSavegame_XML_Handler::Handle_Level(const cXml_Attributes& attributes) {
   auto save_level = std::make_unique<cSave_Level>();
   save_level->m_name = m_xml_attributes.getValueAsString("level_name").c_str();
   save_level->m_level_pos_x = m_xml_attributes.getValueAsFloat("player_posx");
@@ -827,7 +809,7 @@ void cSavegame_XML_Handler::Handle_Level(
 }
 
 void cSavegame_XML_Handler::Handle_Level_Object(
-    const CEGUI::XMLAttributes& attributes) {
+    const cXml_Attributes& attributes) {
   int const type = m_xml_attributes.getValueAsInteger("type");
 
   if (type <= 0) {
@@ -870,8 +852,8 @@ void cSavegame_XML_Handler::Handle_Level_Object(
 }
 
 void cSavegame_XML_Handler::Handle_Level_Spawned_Object(
-    const CEGUI::String& element,
-    CEGUI::XMLAttributes& attributes) {
+    const std::string& element,
+    cXml_Attributes& attributes) {
   std::unique_ptr<cSprite> sprite =
       Create_Level_Object_From_XML(element,
                                    attributes,
@@ -885,8 +867,7 @@ void cSavegame_XML_Handler::Handle_Level_Spawned_Object(
   m_level_spawned_objects.push_back(std::move(sprite));
 }
 
-void cSavegame_XML_Handler::Handle_Player(
-    const CEGUI::XMLAttributes& attributes) {
+void cSavegame_XML_Handler::Handle_Player(const cXml_Attributes& attributes) {
   m_savegame->m_lives =
       static_cast<unsigned int>(m_xml_attributes.getValueAsInteger("lives"));
   m_savegame->m_points =
@@ -911,7 +892,7 @@ void cSavegame_XML_Handler::Handle_Player(
 }
 
 void cSavegame_XML_Handler::Handle_Overworld_Data(
-    const CEGUI::XMLAttributes& attributes) {
+    const cXml_Attributes& attributes) {
   // savegame format V.10 and lower
   m_savegame->m_overworld_active =
       m_xml_attributes.getValueAsString("active").c_str();
@@ -920,7 +901,7 @@ void cSavegame_XML_Handler::Handle_Overworld_Data(
 }
 
 void cSavegame_XML_Handler::Handle_Overworld(
-    const CEGUI::XMLAttributes& attributes) {
+    const cXml_Attributes& attributes) {
   std::string const name = m_xml_attributes.getValueAsString("name").c_str();
 
   // is overworld available
@@ -942,7 +923,7 @@ void cSavegame_XML_Handler::Handle_Overworld(
 }
 
 void cSavegame_XML_Handler::Handle_Overworld_Waypoint(
-    const CEGUI::XMLAttributes& attributes) {
+    const cXml_Attributes& attributes) {
   bool const access = m_xml_attributes.getValueAsBool("access");
 
   auto waypoint = std::make_unique<cSave_Overworld_Waypoint>();

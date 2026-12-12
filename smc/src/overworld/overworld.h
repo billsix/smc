@@ -24,15 +24,14 @@
 #include "../gui/hud.h"
 #include "../audio/random_sound.h"
 // CEGUI
-#include "CEGUIXMLHandler.h"
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "../video/animation.h"
 
 namespace SMC {
 
 /* *** *** *** *** *** *** *** *** cOverworld_description *** *** *** *** *** *** *** *** *** */
 
-class cOverworld_description : public CEGUI::XMLHandler {
+class cOverworld_description : public cXml_Handler {
  public:
   cOverworld_description(void);
   ~cOverworld_description(void) override;
@@ -63,15 +62,15 @@ class cOverworld_description : public CEGUI::XMLHandler {
 
  private:
   // XML element start
-  void elementStart(const CEGUI::String& element,
-                    const CEGUI::XMLAttributes& attributes) override;
+  void elementStart(const std::string& element,
+                    const cXml_Attributes& attributes) override;
   // XML element end
-  void elementEnd(const CEGUI::String& element) override;
+  void elementEnd(const std::string& element) override;
   // handle world description
-  void handle_world(const CEGUI::XMLAttributes& attributes);
+  void handle_world(const cXml_Attributes& attributes);
 
   // XML element property list
-  CEGUI::XMLAttributes m_xml_attributes;
+  cXml_Attributes m_xml_attributes;
 };
 
 /* *** *** *** *** *** *** *** *** cOverworld *** *** *** *** *** *** *** *** *** */
@@ -81,7 +80,7 @@ class cAnimation_Manager;
 
 using WaypointList = vector<cWaypoint*>;
 
-class cOverworld : public CEGUI::XMLHandler {
+class cOverworld : public cXml_Handler {
  public:
   cOverworld(void);
   ~cOverworld(void) override;
@@ -211,13 +210,13 @@ class cOverworld : public CEGUI::XMLHandler {
 
  private:
   // XML element start
-  void elementStart(const CEGUI::String& element,
-                    const CEGUI::XMLAttributes& attributes) override;
+  void elementStart(const std::string& element,
+                    const cXml_Attributes& attributes) override;
   // XML element end
-  void elementEnd(const CEGUI::String& element) override;
+  void elementEnd(const std::string& element) override;
 
   // XML element property list
-  CEGUI::XMLAttributes m_xml_attributes;
+  cXml_Attributes m_xml_attributes;
 };
 
 /* Returns a World Object if element name is available else NULL
@@ -226,8 +225,8 @@ class cOverworld : public CEGUI::XMLHandler {
  * overworld : the parent overworld
 */
 [[nodiscard]] std::unique_ptr<cSprite> Create_World_Object_From_XML(
-    const CEGUI::String& element,
-    CEGUI::XMLAttributes& attributes,
+    const std::string& element,
+    cXml_Attributes& attributes,
     int engine_version,
     cSprite_Store* sprite_manager,
     cOverworld* overworld);

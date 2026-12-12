@@ -23,7 +23,7 @@
 #include "../core/filesystem/filesystem.h"
 #include "../input/mouse.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIEditbox.h"
 #include "elements/CEGUICheckbox.h"
@@ -431,7 +431,7 @@ cParticle_Emitter::cParticle_Emitter(cSprite_Store* sprite_manager)
   cParticle_Emitter::Init();
 }
 
-cParticle_Emitter::cParticle_Emitter(CEGUI::XMLAttributes& attributes,
+cParticle_Emitter::cParticle_Emitter(cXml_Attributes& attributes,
                                      cSprite_Store* sprite_manager)
     : cAnimation(sprite_manager, "particle_emitter") {
   cParticle_Emitter::Init();
@@ -538,7 +538,7 @@ std::unique_ptr<cSprite> cParticle_Emitter::Copy(void) const {
   return particle_animation;
 }
 
-void cParticle_Emitter::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cParticle_Emitter::Load_From_XML(cXml_Attributes& attributes) {
   // filename
   Set_Image_Filename(attributes.getValueAsString("image").c_str());
   // position z
@@ -635,7 +635,7 @@ void cParticle_Emitter::Load_From_XML(CEGUI::XMLAttributes& attributes) {
                                    static_cast<int>(m_clip_mode))));
 }
 
-void cParticle_Emitter::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cParticle_Emitter::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

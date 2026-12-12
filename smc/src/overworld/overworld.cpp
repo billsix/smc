@@ -31,9 +31,7 @@
 #include "../core/filesystem/filesystem.h"
 #include "../core/filesystem/resource_manager.h"
 // CEGUI
-#include "CEGUIXMLParser.h"
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIExceptions.h"
+#include "../core/xml.h"
 
 namespace SMC {
 
@@ -67,20 +65,7 @@ void cOverworld_description::Load(void) {
   }
 
   // Load Description
-// fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
-#ifdef _WIN32
-  CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-      *this,
-      (const CEGUI::utf8*)filename.c_str(),
-      DATA_DIR "/" GAME_SCHEMA_DIR "/World/Description.xsd",
-      "");
-#else
-  CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-      *this,
-      filename.c_str(),
-      DATA_DIR "/" GAME_SCHEMA_DIR "/World/Description.xsd",
-      "");
-#endif
+  Parse_Xml_File(*this, filename);
 }
 
 void cOverworld_description::Save(void) {
@@ -101,7 +86,7 @@ void cOverworld_description::Save(void) {
     return;
   }
 
-  CEGUI::XMLSerializer stream(file);
+  cXml_Serializer stream(file);
 
   // begin
   stream.openTag("description");
@@ -132,9 +117,8 @@ std::string cOverworld_description::Get_Full_Path(void) const {
   return DATA_DIR "/" GAME_OVERWORLD_DIR "/" + m_path;
 }
 
-void cOverworld_description::elementStart(
-    const CEGUI::String& element,
-    const CEGUI::XMLAttributes& attributes) {
+void cOverworld_description::elementStart(const std::string& element,
+                                          const cXml_Attributes& attributes) {
   if (element == "property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));
@@ -144,7 +128,7 @@ void cOverworld_description::elementStart(
   }
 }
 
-void cOverworld_description::elementEnd(const CEGUI::String& element) {
+void cOverworld_description::elementEnd(const std::string& element) {
   if (element == "property" || element == "Property") {
     return;
   }
@@ -159,11 +143,10 @@ void cOverworld_description::elementEnd(const CEGUI::String& element) {
   }
 
   // clear
-  m_xml_attributes = CEGUI::XMLAttributes();
+  m_xml_attributes = cXml_Attributes();
 }
 
-void cOverworld_description::handle_world(
-    const CEGUI::XMLAttributes& attributes) {
+void cOverworld_description::handle_world(const cXml_Attributes& attributes) {
   m_name = xml_string_to_string(
       attributes.getValueAsString("name", m_name.c_str()).c_str());
   m_visible = attributes.getValueAsBool("visible", true);
@@ -238,28 +221,14 @@ bool cOverworld::Load(void) {
 
   try {
     // parse overworld
-// fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
-#ifdef _WIN32
-    CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this,
-        (const CEGUI::utf8*)world_filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/World/World.xsd",
-        "");
-#else
-    CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this,
-        world_filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/World/World.xsd",
-        "");
-#endif
+    Parse_Xml_File(*this, world_filename);
   }
-  // catch CEGUI Exceptions
-  catch (CEGUI::Exception& ex) {
-    printf("Loading World %s CEGUI Exception %s\n",
+  // catch XML errors
+  catch (const cXml_Error& ex) {
+    printf("Loading World %s XML error %s\n",
            world_filename.c_str(),
-           ex.getMessage().c_str());
-    pHud_Debug->Set_Text(_("World Loading failed : ") +
-                         (const std::string)ex.getMessage().c_str());
+           ex.what());
+    pHud_Debug->Set_Text(_("World Loading failed : ") + std::string(ex.what()));
   }
 
   // engine version entry not set
@@ -335,7 +304,7 @@ void cOverworld::Save(void) {
     return;
   }
 
-  CEGUI::XMLSerializer stream(file);
+  cXml_Serializer stream(file);
 
   // begin
   stream.openTag("overworld");
@@ -967,15 +936,15 @@ bool cOverworld::Is_Loaded(void) const {
   return false;
 }
 
-void cOverworld::elementStart(const CEGUI::String& element,
-                              const CEGUI::XMLAttributes& attributes) {
+void cOverworld::elementStart(const std::string& element,
+                              const cXml_Attributes& attributes) {
   if (element == "property" || element == "Property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));
   }
 }
 
-void cOverworld::elementEnd(const CEGUI::String& element) {
+void cOverworld::elementEnd(const std::string& element) {
   if (element == "property" || element == "Property") {
     return;
   }
@@ -1026,12 +995,12 @@ void cOverworld::elementEnd(const CEGUI::String& element) {
   }
 
   // clear
-  m_xml_attributes = CEGUI::XMLAttributes();
+  m_xml_attributes = cXml_Attributes();
 }
 
 std::unique_ptr<cSprite> Create_World_Object_From_XML(
-    const CEGUI::String& element,
-    CEGUI::XMLAttributes& attributes,
+    const std::string& element,
+    cXml_Attributes& attributes,
     int engine_version,
     cSprite_Store* sprite_manager,
     cOverworld* overworld) {
@@ -1047,9 +1016,9 @@ std::unique_ptr<cSprite> Create_World_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 2) {
       if (attributes.exists("posy")) {
-        attributes.add("posy",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("posy") - 600.0f));
+        attributes.add(
+            "posy",
+            float_to_xml_string(attributes.getValueAsFloat("posy") - 600.0f));
       }
     }
     // if V.1.9 and lower : change old bridge to bridge 1 vertical
@@ -1100,9 +1069,9 @@ std::unique_ptr<cSprite> Create_World_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 2) {
       if (attributes.exists("y")) {
-        attributes.add("y",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("y") - 600.0f));
+        attributes.add(
+            "y",
+            float_to_xml_string(attributes.getValueAsFloat("y") - 600.0f));
       }
     }
 
@@ -1111,9 +1080,9 @@ std::unique_ptr<cSprite> Create_World_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 2) {
       if (attributes.exists("pos_y")) {
-        attributes.add("pos_y",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("pos_y") - 600.0f));
+        attributes.add(
+            "pos_y",
+            float_to_xml_string(attributes.getValueAsFloat("pos_y") - 600.0f));
       }
     }
 
@@ -1122,14 +1091,14 @@ std::unique_ptr<cSprite> Create_World_Object_From_XML(
     // if V.1.9 and lower : move y coordinate bottom to 0
     if (engine_version < 2) {
       if (attributes.exists("Y1")) {
-        attributes.add("Y1",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("Y1") - 600.0f));
+        attributes.add(
+            "Y1",
+            float_to_xml_string(attributes.getValueAsFloat("Y1") - 600.0f));
       }
       if (attributes.exists("Y2")) {
-        attributes.add("Y2",
-                       CEGUI::PropertyHelper::floatToString(
-                           attributes.getValueAsFloat("Y2") - 600.0f));
+        attributes.add(
+            "Y2",
+            float_to_xml_string(attributes.getValueAsFloat("Y2") - 600.0f));
       }
     }
 

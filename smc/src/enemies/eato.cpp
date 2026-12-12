@@ -21,7 +21,7 @@
 #include "../core/i18n.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIEditbox.h"
 #include "elements/CEGUICombobox.h"
@@ -38,7 +38,7 @@ cEato::cEato(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cEato::Init();
 }
 
-cEato::cEato(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cEato::cEato(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cEato::Init();
   cEato::Load_From_XML(attributes);
@@ -72,7 +72,7 @@ std::unique_ptr<cSprite> cEato::Copy(void) const {
   return eato;
 }
 
-void cEato::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cEato::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -86,7 +86,7 @@ void cEato::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str()));
 }
 
-void cEato::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cEato::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

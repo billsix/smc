@@ -22,7 +22,7 @@
 #include "../level/level_manager.h"
 #include "../core/sprite_manager.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIEditbox.h"
 #include "elements/CEGUICombobox.h"
@@ -40,8 +40,7 @@ cFurball::cFurball(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cFurball::Init();
 }
 
-cFurball::cFurball(CEGUI::XMLAttributes& attributes,
-                   cSprite_Store* sprite_manager)
+cFurball::cFurball(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cFurball::Init();
   cFurball::Load_From_XML(attributes);
@@ -82,7 +81,7 @@ std::unique_ptr<cSprite> cFurball::Copy(void) const {
   return furball;
 }
 
-void cFurball::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cFurball::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -107,7 +106,7 @@ void cFurball::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   }
 }
 
-void cFurball::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cFurball::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

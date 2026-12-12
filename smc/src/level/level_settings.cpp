@@ -298,12 +298,10 @@ void cLevel_Settings::Init(void) {
 void cLevel_Settings::Exit(void) {
   // back to level
   Game_Action = GA_ENTER_LEVEL;
-  Game_Action_Data_Start.add(
-      "screen_fadeout",
-      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+  Game_Action_Data_Start.add("screen_fadeout",
+                             std::to_string(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
-  Game_Action_Data_End.add("screen_fadein",
-                           CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+  Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_BLACK));
   Game_Action_Data_End.add("screen_fadein_speed", "3");
 }
 

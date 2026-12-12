@@ -19,7 +19,7 @@
 #include "../core/global_basic.h"
 #include "../video/video.h"
 // CEGUI
-#include "CEGUIXMLSerializer.h"
+#include "../core/xml.h"
 
 namespace SMC {
 
@@ -41,7 +41,7 @@ class cBackground {
   // default constructor
   cBackground(cSprite_Store* sprite_manager);
   // create from stream
-  cBackground(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cBackground(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cBackground(void);
 
@@ -49,9 +49,9 @@ class cBackground {
   void Init(void);
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes);
+  void Load_From_XML(cXml_Attributes& attributes);
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream);
+  void Save_To_XML(cXml_Serializer& stream);
 
   // Set the parent sprite manager
   void Set_Sprite_Manager(cSprite_Store* sprite_manager);

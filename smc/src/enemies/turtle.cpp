@@ -25,7 +25,7 @@
 #include "../core/sprite_manager.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUICombobox.h"
 #include "elements/CEGUIListboxTextItem.h"
@@ -45,8 +45,7 @@ cTurtle::cTurtle(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cTurtle::Init();
 }
 
-cTurtle::cTurtle(CEGUI::XMLAttributes& attributes,
-                 cSprite_Store* sprite_manager)
+cTurtle::cTurtle(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cTurtle::Init();
   cTurtle::Load_From_XML(attributes);
@@ -80,7 +79,7 @@ std::unique_ptr<cSprite> cTurtle::Copy(void) const {
   return turtle;
 }
 
-void cTurtle::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cTurtle::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -98,7 +97,7 @@ void cTurtle::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str())));
 }
 
-void cTurtle::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cTurtle::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

@@ -42,8 +42,7 @@ cWaypoint::cWaypoint(cSprite_Store* sprite_manager)
   cWaypoint::Init();
 }
 
-cWaypoint::cWaypoint(CEGUI::XMLAttributes& attributes,
-                     cSprite_Store* sprite_manager)
+cWaypoint::cWaypoint(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cSprite(sprite_manager, "waypoint") {
   cWaypoint::Init();
   cWaypoint::Load_From_XML(attributes);
@@ -89,7 +88,7 @@ std::unique_ptr<cSprite> cWaypoint::Copy(void) const {
   return waypoint;
 }
 
-void cWaypoint::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cWaypoint::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("x")),
           static_cast<float>(attributes.getValueAsInteger("y")),
@@ -126,7 +125,7 @@ void cWaypoint::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   Set_Access(attributes.getValueAsBool("access", true), true);
 }
 
-void cWaypoint::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cWaypoint::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

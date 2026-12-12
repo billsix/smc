@@ -26,7 +26,7 @@
 #include "../core/sprite_manager.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUICombobox.h"
 #include "elements/CEGUIListboxTextItem.h"
@@ -41,8 +41,7 @@ cBonusBox::cBonusBox(cSprite_Store* sprite_manager) : cBaseBox(sprite_manager) {
   cBonusBox::Init();
 }
 
-cBonusBox::cBonusBox(CEGUI::XMLAttributes& attributes,
-                     cSprite_Store* sprite_manager)
+cBonusBox::cBonusBox(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cBaseBox(sprite_manager) {
   cBonusBox::Init();
   cBonusBox::Load_From_XML(attributes);
@@ -75,7 +74,7 @@ std::unique_ptr<cSprite> cBonusBox::Copy(void) const {
   return bonusbox;
 }
 
-void cBonusBox::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cBonusBox::Load_From_XML(cXml_Attributes& attributes) {
   cBaseBox::Load_From_XML(attributes);
 
   // item
@@ -90,7 +89,7 @@ void cBonusBox::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   }
 }
 
-void cBonusBox::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cBonusBox::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

@@ -39,8 +39,7 @@ cText_Box::cText_Box(cSprite_Store* sprite_manager) : cBaseBox(sprite_manager) {
   cText_Box::Init();
 }
 
-cText_Box::cText_Box(CEGUI::XMLAttributes& attributes,
-                     cSprite_Store* sprite_manager)
+cText_Box::cText_Box(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cBaseBox(sprite_manager) {
   cText_Box::Init();
   cText_Box::Load_From_XML(attributes);
@@ -72,14 +71,14 @@ std::unique_ptr<cSprite> cText_Box::Copy(void) const {
   return text_box;
 }
 
-void cText_Box::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cText_Box::Load_From_XML(cXml_Attributes& attributes) {
   cBaseBox::Load_From_XML(attributes);
 
   // text
   Set_Text(xml_string_to_string(attributes.getValueAsString("text").c_str()));
 }
 
-void cText_Box::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cText_Box::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

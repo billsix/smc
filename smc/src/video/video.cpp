@@ -92,42 +92,6 @@ cVideo::~cVideo(void) {
   }
 }
 
-void cVideo::Init_CEGUI_Fake(void) const {
-  // create fake Resource Provider
-  CEGUI::DefaultResourceProvider* rp = new CEGUI::DefaultResourceProvider();
-  // set Resource Provider directories
-  if (CEGUI::System::getDefaultXMLParserName().compare("XercesParser") == 0) {
-    // This is needed for Xerces to specify the schemas location
-    rp->setResourceGroupDirectory("schemas", DATA_DIR "/" GAME_SCHEMA_DIR "/");
-  }
-  // get a directory to dump the CEGUI log
-#ifdef _WIN32
-  // fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
-  CEGUI::String log_dump_dir =
-      (const CEGUI::utf8*)((Get_Temp_Directory() + "cegui.log").c_str());
-#else
-  CEGUI::String const log_dump_dir = "/dev/null";
-#endif
-  // create fake system and renderer
-  pGuiSystem = &CEGUI::System::create(CEGUI::NullRenderer::create(),
-                                      rp,
-                                      nullptr,
-                                      nullptr,
-                                      nullptr,
-                                      "",
-                                      log_dump_dir);
-}
-
-void cVideo::Delete_CEGUI_Fake(void) const {
-  CEGUI::ResourceProvider const* rp = pGuiSystem->getResourceProvider();
-  CEGUI::Renderer const* renderer = pGuiSystem->getRenderer();
-
-  pGuiSystem->destroy();
-  pGuiSystem = nullptr;
-  delete renderer;
-  delete rp;
-}
-
 void cVideo::Init_CEGUI(void) const {
   // create renderer
   try {
@@ -154,10 +118,6 @@ void cVideo::Init_CEGUI(void) const {
   rp->setResourceGroupDirectory("looknfeels",
                                 DATA_DIR "/" GUI_LOOKNFEEL_DIR "/");
   rp->setResourceGroupDirectory("layouts", DATA_DIR "/" GUI_LAYOUT_DIR "/");
-  if (CEGUI::System::getDefaultXMLParserName().compare("XercesParser") == 0) {
-    // Needed for Xerces to specify the schemas location
-    rp->setResourceGroupDirectory("schemas", DATA_DIR "/" GAME_SCHEMA_DIR "/");
-  }
 
   // create logger
   CEGUI::Logger* logger = new CEGUI::DefaultLogger();

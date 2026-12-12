@@ -48,9 +48,9 @@ bool game_exit = false;
 GameMode Game_Mode = MODE_NOTHING;
 GameModeType Game_Mode_Type = MODE_TYPE_DEFAULT;
 GameAction Game_Action = GA_NONE;
-CEGUI::XMLAttributes Game_Action_Data_Start;
-CEGUI::XMLAttributes Game_Action_Data_Middle;
-CEGUI::XMLAttributes Game_Action_Data_End;
+cXml_Attributes Game_Action_Data_Start;
+cXml_Attributes Game_Action_Data_Middle;
+cXml_Attributes Game_Action_Data_End;
 void* Game_Action_ptr = nullptr;
 
 bool game_debug = false;
@@ -77,18 +77,17 @@ void Handle_Game_Events(void) {
   while (Game_Action != GA_NONE) {
     // get current data
     const GameAction current_game_action = Game_Action;
-    const CEGUI::XMLAttributes current_game_action_data_start =
+    const cXml_Attributes current_game_action_data_start =
         Game_Action_Data_Start;
-    const CEGUI::XMLAttributes current_game_action_data_middle =
+    const cXml_Attributes current_game_action_data_middle =
         Game_Action_Data_Middle;
-    const CEGUI::XMLAttributes current_game_action_data_end =
-        Game_Action_Data_End;
+    const cXml_Attributes current_game_action_data_end = Game_Action_Data_End;
     void* current_game_action_ptr = Game_Action_ptr;
     // clear
     Game_Action = GA_NONE;
-    Game_Action_Data_Start = CEGUI::XMLAttributes();
-    Game_Action_Data_Middle = CEGUI::XMLAttributes();
-    Game_Action_Data_End = CEGUI::XMLAttributes();
+    Game_Action_Data_Start = cXml_Attributes();
+    Game_Action_Data_Middle = cXml_Attributes();
+    Game_Action_Data_End = cXml_Attributes();
     Game_Action_ptr = nullptr;
 
     // handle player downgrade
@@ -132,7 +131,7 @@ void Handle_Game_Events(void) {
   }
 }
 
-void Handle_Generic_Game_Events(const CEGUI::XMLAttributes& action_data) {
+void Handle_Generic_Game_Events(const cXml_Attributes& action_data) {
   if (action_data.exists("music_fadeout")) {
     pAudio->Fadeout_Music(static_cast<unsigned int>(
         action_data.getValueAsInteger("music_fadeout")));
@@ -611,11 +610,11 @@ void Preload_Sounds(bool draw_gui /* = 0 */) {
   }
 }
 
-void Write_Property(CEGUI::XMLSerializer& stream,
-                    const CEGUI::String& name,
-                    CEGUI::String val) {
-  // CEGUI doesn't handle line breaks
-  cegui_string_replace_all(val, "\n", "<br/>");
+void Write_Property(cXml_Serializer& stream,
+                    const std::string& name,
+                    std::string val) {
+  // the serializer would write a line break as the two characters \n
+  string_replace_all(val, "\n", "<br/>");
 
   stream.openTag("property")
       .attribute("name", name)
@@ -623,10 +622,10 @@ void Write_Property(CEGUI::XMLSerializer& stream,
       .closeTag();
 }
 
-void Relocate_Image(CEGUI::XMLAttributes& xml_attributes,
+void Relocate_Image(cXml_Attributes& xml_attributes,
                     const std::string& filename_old,
                     const std::string& filename_new,
-                    const CEGUI::String& attribute_name /* = "image" */) {
+                    const std::string& attribute_name /* = "image" */) {
   if (xml_attributes.getValueAsString(attribute_name).compare(filename_old) ==
           0 ||
       xml_attributes.getValueAsString(attribute_name)

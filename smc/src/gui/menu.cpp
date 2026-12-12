@@ -27,7 +27,7 @@
 #include "../user/preferences.h"
 #include "../input/keyboard.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIListbox.h"
 #include "elements/CEGUIListboxItem.h"

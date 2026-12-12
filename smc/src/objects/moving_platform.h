@@ -51,8 +51,7 @@ class cMoving_Platform : public cAnimated_Sprite {
   // constructor
   cMoving_Platform(cSprite_Store* sprite_manager);
   // create from stream
-  cMoving_Platform(CEGUI::XMLAttributes& attributes,
-                   cSprite_Store* sprite_manager);
+  cMoving_Platform(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cMoving_Platform(void) override;
 
@@ -66,9 +65,9 @@ class cMoving_Platform : public cAnimated_Sprite {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // Set the parent sprite manager
   void Set_Sprite_Manager(cSprite_Store* sprite_manager) override;

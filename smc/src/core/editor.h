@@ -21,8 +21,7 @@
 #include "../gui/hud.h"
 #include "../video/img_settings.h"
 // CEGUI
-#include "CEGUIXMLHandler.h"
-#include "CEGUIXMLAttributes.h"
+#include "xml.h"
 #include "elements/CEGUIListbox.h"
 #include "elements/CEGUIListboxTextItem.h"
 #include "CEGUIImageset.h"
@@ -111,7 +110,7 @@ class cEditor_Menu_Object : public CEGUI::ListboxTextItem {
 
 /* *** *** *** *** *** *** *** cEditor *** *** *** *** *** *** *** *** *** *** */
 
-class cEditor : public CEGUI::XMLHandler {
+class cEditor : public cXml_Handler {
  public:
   cEditor(cSprite_Store* sprite_manager);
   ~cEditor(void) override;
@@ -183,8 +182,8 @@ class cEditor : public CEGUI::XMLHandler {
   virtual void Activate_Item(cEditor_Item_Object* entry);
   // return the sprite object
   [[nodiscard]] virtual std::unique_ptr<cSprite> Get_Object(
-      const CEGUI::String& element,
-      CEGUI::XMLAttributes& attributes,
+      const std::string& element,
+      cXml_Attributes& attributes,
       int engine_version);
 
   // #### Editor Functions
@@ -262,16 +261,16 @@ class cEditor : public CEGUI::XMLHandler {
 
  private:
   // XML element start
-  void elementStart(const CEGUI::String& element,
-                    const CEGUI::XMLAttributes& attributes) override;
+  void elementStart(const std::string& element,
+                    const cXml_Attributes& attributes) override;
   // XML element end
-  void elementEnd(const CEGUI::String& element) override;
+  void elementEnd(const std::string& element) override;
 
-  void Handle_Item(const CEGUI::XMLAttributes& attributes);
-  void Handle_Menu(const CEGUI::XMLAttributes& attributes);
+  void Handle_Item(const cXml_Attributes& attributes);
+  void Handle_Menu(const cXml_Attributes& attributes);
 
   // XML element Item Tag list
-  CEGUI::XMLAttributes m_xml_attributes;
+  cXml_Attributes m_xml_attributes;
 };
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */

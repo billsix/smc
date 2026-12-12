@@ -42,7 +42,7 @@ cMovingSprite::cMovingSprite(cSprite_Store* sprite_manager,
   cMovingSprite::Init();
 }
 
-cMovingSprite::cMovingSprite(CEGUI::XMLAttributes& attributes,
+cMovingSprite::cMovingSprite(cXml_Attributes& attributes,
                              cSprite_Store* sprite_manager,
                              std::string type_name /* = "sprite" */)
     : cSprite(sprite_manager, type_name) {

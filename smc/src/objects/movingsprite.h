@@ -59,7 +59,7 @@ class cMovingSprite : public cSprite {
   cMovingSprite(cSprite_Store* sprite_manager,
                 std::string type_name = "sprite");
   // create from stream
-  cMovingSprite(CEGUI::XMLAttributes& attributes,
+  cMovingSprite(cXml_Attributes& attributes,
                 cSprite_Store* sprite_manager,
                 std::string type_name = "sprite");
   // destructor

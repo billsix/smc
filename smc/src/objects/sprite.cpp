@@ -247,7 +247,7 @@ cSprite::cSprite(cSprite_Store* sprite_manager,
   cSprite::Init();
 }
 
-cSprite::cSprite(CEGUI::XMLAttributes& attributes,
+cSprite::cSprite(cXml_Attributes& attributes,
                  cSprite_Store* sprite_manager,
                  const std::string type_name /* = "sprite" */)
     : cCollidingSprite(sprite_manager), m_type_name(type_name) {
@@ -357,7 +357,7 @@ std::unique_ptr<cSprite> cSprite::Copy(void) const {
   return basic_sprite;
 }
 
-void cSprite::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cSprite::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -370,7 +370,7 @@ void cSprite::Load_From_XML(CEGUI::XMLAttributes& attributes) {
       Get_Sprite_Type_Id(attributes.getValueAsString("type").c_str()));
 }
 
-void cSprite::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cSprite::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

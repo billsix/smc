@@ -33,7 +33,7 @@
 #include "../core/i18n.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIXMLParser.h"
+#include "xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIFrameWindow.h"
 #include "elements/CEGUIPushButton.h"
@@ -273,11 +273,7 @@ void cEditor::Init(void) {
     return;
   }
   // Parse Items
-  CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-      *this,
-      m_items_filename.c_str(),
-      DATA_DIR "/" GAME_SCHEMA_DIR "/Editor_Items.xsd",
-      "");
+  Parse_Xml_File(*this, m_items_filename);
 
   // Get all image items
   Load_Image_Items(DATA_DIR "/" GAME_PIXMAPS_DIR);
@@ -289,11 +285,7 @@ void cEditor::Init(void) {
     return;
   }
   // Parse Menu
-  CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-      *this,
-      m_menu_filename.c_str(),
-      DATA_DIR "/" GAME_SCHEMA_DIR "/Editor_Menu.xsd",
-      "");
+  Parse_Xml_File(*this, m_menu_filename);
 }
 
 void cEditor::Unload(void) {
@@ -1303,8 +1295,8 @@ void cEditor::Activate_Item(cEditor_Item_Object* entry) {
   pMouseCursor->Set_Hovered_Object(new_sprite);
 }
 
-std::unique_ptr<cSprite> cEditor::Get_Object(const CEGUI::String& element,
-                                             CEGUI::XMLAttributes& attributes,
+std::unique_ptr<cSprite> cEditor::Get_Object(const std::string& element,
+                                             cXml_Attributes& attributes,
                                              int engine_version) {
   // virtual
   return nullptr;
@@ -1575,8 +1567,8 @@ bool cEditor::Window_Help_Exit_Clicked(const CEGUI::EventArgs& event) {
   return true;
 }
 
-void cEditor::elementStart(const CEGUI::String& element,
-                           const CEGUI::XMLAttributes& attributes) {
+void cEditor::elementStart(const std::string& element,
+                           const cXml_Attributes& attributes) {
   if (element == "property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));
@@ -1586,7 +1578,7 @@ void cEditor::elementStart(const CEGUI::String& element,
   }
 }
 
-void cEditor::elementEnd(const CEGUI::String& element) {
+void cEditor::elementEnd(const std::string& element) {
   if (element == "property" || element == "Property") {
     return;
   }
@@ -1608,12 +1600,12 @@ void cEditor::elementEnd(const CEGUI::String& element) {
   }
 
   // clear
-  m_xml_attributes = CEGUI::XMLAttributes();
+  m_xml_attributes = cXml_Attributes();
 }
 
-void cEditor::Handle_Item(const CEGUI::XMLAttributes& attributes) {
+void cEditor::Handle_Item(const cXml_Attributes& attributes) {
   // element name must be given
-  CEGUI::String const name = m_xml_attributes.getValueAsString("object_name");
+  std::string const name = m_xml_attributes.getValueAsString("object_name");
   CEGUI::String const tags = m_xml_attributes.getValueAsString("object_tags");
 
   // create
@@ -1633,7 +1625,7 @@ void cEditor::Handle_Item(const CEGUI::XMLAttributes& attributes) {
   m_tagged_item_objects.push_back(std::move(object));
 }
 
-void cEditor::Handle_Menu(const CEGUI::XMLAttributes& attributes) {
+void cEditor::Handle_Menu(const cXml_Attributes& attributes) {
   std::string const name = m_xml_attributes.getValueAsString("name").c_str();
   std::string const tags = m_xml_attributes.getValueAsString("tags").c_str();
 

@@ -198,8 +198,7 @@ cMushroom::cMushroom(cSprite_Store* sprite_manager) : cPowerUp(sprite_manager) {
   cMushroom::Init();
 }
 
-cMushroom::cMushroom(CEGUI::XMLAttributes& attributes,
-                     cSprite_Store* sprite_manager)
+cMushroom::cMushroom(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cPowerUp(sprite_manager) {
   cMushroom::Init();
   cMushroom::Load_From_XML(attributes);
@@ -227,7 +226,7 @@ std::unique_ptr<cSprite> cMushroom::Copy(void) const {
   return mushroom;
 }
 
-void cMushroom::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cMushroom::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")));
@@ -236,7 +235,7 @@ void cMushroom::Load_From_XML(CEGUI::XMLAttributes& attributes) {
       attributes.getValueAsInteger("mushroom_type", TYPE_MUSHROOM_DEFAULT)));
 }
 
-void cMushroom::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cMushroom::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -462,7 +461,7 @@ cFirePlant::cFirePlant(cSprite_Store* sprite_manager)
   cFirePlant::Init();
 }
 
-cFirePlant::cFirePlant(CEGUI::XMLAttributes& attributes,
+cFirePlant::cFirePlant(cXml_Attributes& attributes,
                        cSprite_Store* sprite_manager)
     : cPowerUp(sprite_manager) {
   cFirePlant::Init();
@@ -495,14 +494,14 @@ std::unique_ptr<cSprite> cFirePlant::Copy(void) const {
   return fireplant;
 }
 
-void cFirePlant::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cFirePlant::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
           true);
 }
 
-void cFirePlant::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cFirePlant::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -605,7 +604,7 @@ cMoon::cMoon(cSprite_Store* sprite_manager) : cPowerUp(sprite_manager) {
   cMoon::Init();
 }
 
-cMoon::cMoon(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cMoon::cMoon(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cPowerUp(sprite_manager) {
   cMoon::Init();
   cMoon::Load_From_XML(attributes);
@@ -638,13 +637,13 @@ std::unique_ptr<cSprite> cMoon::Copy(void) const {
   return moon;
 }
 
-void cMoon::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cMoon::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")));
 }
 
-void cMoon::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cMoon::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

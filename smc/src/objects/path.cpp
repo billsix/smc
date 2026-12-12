@@ -399,7 +399,7 @@ cPath::cPath(cSprite_Store* sprite_manager) : cSprite(sprite_manager, "path") {
   cPath::Init();
 }
 
-cPath::cPath(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cPath::cPath(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cSprite(sprite_manager, "path") {
   cPath::Init();
   cPath::Load_From_XML(attributes);
@@ -437,7 +437,7 @@ std::unique_ptr<cSprite> cPath::Copy(void) const {
   return path;
 }
 
-void cPath::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cPath::Load_From_XML(cXml_Attributes& attributes) {
   m_segments.clear();
 
   // position
@@ -474,7 +474,7 @@ void cPath::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   }
 }
 
-void cPath::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cPath::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

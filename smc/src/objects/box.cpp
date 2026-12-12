@@ -29,7 +29,7 @@
 #include "../enemies/bosses/turtle_boss.h"
 #include "../gui/hud.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIEditbox.h"
 #include "elements/CEGUICombobox.h"
@@ -73,7 +73,7 @@ cBaseBox::~cBaseBox(void) {
   //
 }
 
-void cBaseBox::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cBaseBox::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -92,7 +92,7 @@ void cBaseBox::Load_From_XML(CEGUI::XMLAttributes& attributes) {
       true);
 }
 
-void cBaseBox::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cBaseBox::Save_To_XML(cXml_Serializer& stream) {
   // position
   Write_Property(stream, "posx", static_cast<int>(m_start_pos_x));
   Write_Property(stream, "posy", static_cast<int>(m_start_pos_y));

@@ -22,7 +22,7 @@
 #include "../core/math/utilities.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIEditbox.h"
 #include "elements/CEGUICheckbox.h"
@@ -40,7 +40,7 @@ cRandom_Sound::cRandom_Sound(cSprite_Store* sprite_manager)
   cRandom_Sound::Init();
 }
 
-cRandom_Sound::cRandom_Sound(CEGUI::XMLAttributes& attributes,
+cRandom_Sound::cRandom_Sound(cXml_Attributes& attributes,
                              cSprite_Store* sprite_manager)
     : cSprite(sprite_manager, "sound") {
   cRandom_Sound::Init();
@@ -95,7 +95,7 @@ std::unique_ptr<cSprite> cRandom_Sound::Copy(void) const {
   return random_sound;
 }
 
-void cRandom_Sound::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cRandom_Sound::Load_From_XML(cXml_Attributes& attributes) {
   // filename
   Set_Filename(attributes.getValueAsString("file").c_str());
   // position
@@ -122,7 +122,7 @@ void cRandom_Sound::Load_From_XML(CEGUI::XMLAttributes& attributes) {
                                                       m_volume_reduction_end));
 }
 
-void cRandom_Sound::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cRandom_Sound::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

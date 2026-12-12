@@ -21,7 +21,7 @@
 #include "../input/mouse.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "CEGUIWindowManager.h"
 #include "elements/CEGUIEditbox.h"
 #include "elements/CEGUICombobox.h"
@@ -40,7 +40,7 @@ cGee::cGee(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cGee::Init();
 }
 
-cGee::cGee(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cGee::cGee(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cGee::Init();
   cGee::Load_From_XML(attributes);
@@ -86,7 +86,7 @@ std::unique_ptr<cSprite> cGee::Copy(void) const {
   return gee;
 }
 
-void cGee::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cGee::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -111,7 +111,7 @@ void cGee::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str())));
 }
 
-void cGee::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cGee::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

@@ -23,15 +23,14 @@
 #include "../audio/random_sound.h"
 #include "../video/animation.h"
 // CEGUI
-#include "CEGUIXMLHandler.h"
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "../core/sprite_manager.h"
 
 namespace SMC {
 
 /* *** *** *** *** *** cLevel *** *** *** *** *** *** *** *** *** *** *** *** */
 
-class cLevel : public CEGUI::XMLHandler {
+class cLevel : public cXml_Handler {
  public:
   cLevel(void);
   ~cLevel(void) override;
@@ -126,7 +125,7 @@ class cLevel : public CEGUI::XMLHandler {
   // Return true if a level is loaded
   bool Is_Loaded(void) const;
 
-  static bool Is_Level_Object_Element(const CEGUI::String& element) {
+  static bool Is_Level_Object_Element(const std::string& element) {
     if (element == "information" || element == "settings" ||
         element == "background" || element == "music" ||
         element == "global_effect" || element == "player" ||
@@ -184,13 +183,13 @@ class cLevel : public CEGUI::XMLHandler {
 
  private:
   // XML element start
-  void elementStart(const CEGUI::String& element,
-                    const CEGUI::XMLAttributes& attributes) override;
+  void elementStart(const std::string& element,
+                    const cXml_Attributes& attributes) override;
   // XML element end
-  void elementEnd(const CEGUI::String& element) override;
+  void elementEnd(const std::string& element) override;
 
   // XML element Item Tag list
-  CEGUI::XMLAttributes m_xml_attributes;
+  cXml_Attributes m_xml_attributes;
 };
 
 /* Return the Level Object if element name is available else NULL
@@ -198,8 +197,8 @@ class cLevel : public CEGUI::XMLHandler {
  * sprite_manager : needed if the engine version is below the current version and data conversion creates multiple objects
 */
 [[nodiscard]] std::unique_ptr<cSprite> Create_Level_Object_From_XML(
-    const CEGUI::String& xml_element,
-    CEGUI::XMLAttributes& attributes,
+    const std::string& xml_element,
+    cXml_Attributes& attributes,
     int engine_version,
     cSprite_Store* sprite_manager);
 
