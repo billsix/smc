@@ -20,7 +20,7 @@
 #include "../objects/sprite.h"
 #include "../core/camera.h"
 // CEGUI
-#include "CEGUIPropertyHelper.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -35,15 +35,15 @@ extern GameModeType Game_Mode_Type;
 // next global Game Action
 extern GameAction Game_Action;
 // Game Action data
-extern CEGUI::XMLAttributes Game_Action_Data_Start;
-extern CEGUI::XMLAttributes Game_Action_Data_Middle;
-extern CEGUI::XMLAttributes Game_Action_Data_End;
+extern cXml_Attributes Game_Action_Data_Start;
+extern cXml_Attributes Game_Action_Data_Middle;
+extern cXml_Attributes Game_Action_Data_End;
 // Game Action pointer
 extern void* Game_Action_ptr;
 
 // internal game resolution and is used for global scaling
-extern int game_res_w;
-extern int game_res_h;
+inline constexpr int game_res_w = 800;
+inline constexpr int game_res_h = 600;
 
 // global debugging
 extern bool game_debug;
@@ -78,7 +78,7 @@ extern cSprite* pActive_Player;
 void Handle_Game_Events(void);
 // Handle generic game events
 void Handle_Generic_Game_Events(
-    const CEGUI::XMLAttributes& Current_Game_Action_Data);
+    const cXml_Attributes& Current_Game_Action_Data);
 /* Leave the current game mode state
  * mostly to prepare for a new game mode
 */
@@ -102,40 +102,40 @@ void Preload_Images(bool draw_gui = false);
 void Preload_Sounds(bool draw_gui = false);
 
 // Write a property line to the serializer
-void Write_Property(CEGUI::XMLSerializer& stream,
-                    const CEGUI::String& name,
-                    CEGUI::String val);
-inline void Write_Property(CEGUI::XMLSerializer& stream,
-                           const CEGUI::String& name,
+void Write_Property(cXml_Serializer& stream,
+                    const std::string& name,
+                    std::string val);
+inline void Write_Property(cXml_Serializer& stream,
+                           const std::string& name,
                            int val) {
-  Write_Property(stream, name, CEGUI::PropertyHelper::intToString(val));
+  Write_Property(stream, name, std::to_string(val));
 };
-inline void Write_Property(CEGUI::XMLSerializer& stream,
-                           const CEGUI::String& name,
+inline void Write_Property(cXml_Serializer& stream,
+                           const std::string& name,
                            unsigned int val) {
-  Write_Property(stream, name, CEGUI::PropertyHelper::uintToString(val));
+  Write_Property(stream, name, std::to_string(val));
 };
-inline void Write_Property(CEGUI::XMLSerializer& stream,
-                           const CEGUI::String& name,
+inline void Write_Property(cXml_Serializer& stream,
+                           const std::string& name,
                            Uint64 val) {
   Write_Property(stream, name, int64_to_string(val));
 };
-inline void Write_Property(CEGUI::XMLSerializer& stream,
-                           const CEGUI::String& name,
+inline void Write_Property(cXml_Serializer& stream,
+                           const std::string& name,
                            long val) {
   Write_Property(stream, name, long_to_string(val));
 };
-inline void Write_Property(CEGUI::XMLSerializer& stream,
-                           const CEGUI::String& name,
+inline void Write_Property(cXml_Serializer& stream,
+                           const std::string& name,
                            float val) {
-  Write_Property(stream, name, CEGUI::PropertyHelper::floatToString(val));
+  Write_Property(stream, name, float_to_xml_string(val));
 };
 
 // Changes the image path in the given xml attributes to the new one
-void Relocate_Image(CEGUI::XMLAttributes& xml_attributes,
+void Relocate_Image(cXml_Attributes& xml_attributes,
                     const std::string& filename_old,
                     const std::string& filename_new,
-                    const CEGUI::String& attribute_name = "image");
+                    const std::string& attribute_name = "image");
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */
 

@@ -24,13 +24,13 @@
 #include "../core/i18n.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum Col_Valid_Type;
+using enum MassiveType;
 
 /* *** *** *** *** *** *** cFlyon *** *** *** *** *** *** *** *** *** *** *** */
 
@@ -38,7 +38,7 @@ cFlyon::cFlyon(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cFlyon::Init();
 }
 
-cFlyon::cFlyon(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cFlyon::cFlyon(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cFlyon::Init();
   cFlyon::Load_From_XML(attributes);
@@ -80,7 +80,7 @@ std::unique_ptr<cSprite> cFlyon::Copy(void) const {
   return jpiranha;
 }
 
-void cFlyon::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cFlyon::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -98,7 +98,7 @@ void cFlyon::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   Set_Speed(attributes.getValueAsFloat("speed", m_speed));
 }
 
-void cFlyon::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cFlyon::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -135,7 +135,7 @@ std::unique_ptr<cSave_Level_Object> cFlyon::Save_To_Savegame(void) {
   // move_back ( only save if needed )
   if (m_move_back) {
     save_object->m_properties.emplace_back("move_back",
-                                           int_to_string(m_move_back));
+                                           std::to_string(m_move_back));
   }
 
   return save_object;
@@ -624,7 +624,7 @@ void cFlyon::Editor_Activate(void) {
              90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_max_distance)));
+  editbox->setText(std::to_string(static_cast<int>(m_max_distance)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cFlyon::Editor_Max_Distance_Text_Changed,

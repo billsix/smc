@@ -1,186 +1,185 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<GUILayout >
-    <Window Type="DefaultWindow" Name="level_settings_tab_main" >
-        <Property Name="Text" Value="Main" />
-        <Property Name="InheritsAlpha" Value="False" />
-        <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-        <Property Name="UnifiedAreaRect" Value="{{0,0},{0,0},{1,0},{1,0}}" />
-        <Window Type="TaharezLook/StaticText" Name="text_level_filename" >
-            <Property Name="Text" Value="Name" />
-            <Property Name="Tooltip" Value="If the filename is changed the file is automatically renamed." />
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.01,0},{0.01,0},{0.1,0},{0.06,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+<?xml version='1.0' encoding='UTF-8'?>
+<GUILayout version="4">
+    <Window name="level_settings_tab_main" type="DefaultWindow">
+        <Property name="Text" value="Main" />
+        <Property name="InheritsAlpha" value="False" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Window name="text_level_filename" type="TaharezLook/StaticText">
+            <Property name="Text" value="Name" />
+            <Property name="TooltipText" value="If the filename is changed the file is automatically renamed." />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.01,0},{0.01,0},{0.1,0},{0.06,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_music_filename" >
-            <Property Name="Text" Value="Music" />
-            <Property Name="Tooltip" Value="Music filename" />
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.5,0},{0.01,0},{0.61,0},{0.06,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+        <Window name="text_music_filename" type="TaharezLook/StaticText">
+            <Property name="Text" value="Music" />
+            <Property name="TooltipText" value="Music filename" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.5,0},{0.01,0},{0.61,0},{0.06,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_author" >
-            <Property Name="Text" Value="Author" />
-            <Property Name="Tooltip" Value="Level Author name(s)" />
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.01,0},{0.07,0},{0.1,0},{0.12,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+        <Window name="text_author" type="TaharezLook/StaticText">
+            <Property name="Text" value="Author" />
+            <Property name="TooltipText" value="Level Author name(s)" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.01,0},{0.07,0},{0.1,0},{0.12,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_version" >
-            <Property Name="Text" Value="Version" />
-            <Property Name="Tooltip" Value="Level version" />
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.01,0},{0.13,0},{0.1,0},{0.18,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+        <Window name="text_version" type="TaharezLook/StaticText">
+            <Property name="Text" value="Version" />
+            <Property name="TooltipText" value="Level version" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.01,0},{0.13,0},{0.1,0},{0.18,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_camera_limit_w" >
-            <Property Name="Text" Value="Limit Width" />
-            <Property Name="Tooltip" Value="Camera Limit width" />
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.01,0},{0.51,0},{0.16,0},{0.56,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+        <Window name="text_camera_limit_w" type="TaharezLook/StaticText">
+            <Property name="Text" value="Limit Width" />
+            <Property name="TooltipText" value="Camera Limit width" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.01,0},{0.51,0},{0.16,0},{0.56,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_last_saved" >
-            <Property Name="Text" Value="Last save time" />
-            <Property Name="Tooltip" Value="The last time this level was saved" />
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.01,0},{0.94,0},{0.17,0},{0.99,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+        <Window name="text_last_saved" type="TaharezLook/StaticText">
+            <Property name="Text" value="Last save time" />
+            <Property name="TooltipText" value="The last time this level was saved" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.01,0},{0.94,0},{0.17,0},{0.99,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
-        <Window Type="TaharezLook/Editbox" Name="editbox_level_filename" >
-            <Property Name="MaxTextLength" Value="1073741823" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.1,0},{0.01,0},{0.35,0},{0.06,0}}" />
+        <Window name="editbox_level_filename" type="TaharezLook/Editbox">
+            <Property name="MaxTextLength" value="1073741823" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.1,0},{0.01,0},{0.35,0},{0.06,0}}" />
         </Window>
-        <Window Type="TaharezLook/Editbox" Name="editbox_music_filename" >
-            <Property Name="MaxTextLength" Value="1073741823" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.61,0},{0.01,0},{0.98,0},{0.06,0}}" />
+        <Window name="editbox_music_filename" type="TaharezLook/Editbox">
+            <Property name="MaxTextLength" value="1073741823" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.61,0},{0.01,0},{0.98,0},{0.06,0}}" />
         </Window>
-        <Window Type="TaharezLook/Editbox" Name="editbox_author" >
-            <Property Name="MaxTextLength" Value="30" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.1,0},{0.07,0},{0.46,0},{0.12,0}}" />
+        <Window name="editbox_author" type="TaharezLook/Editbox">
+            <Property name="MaxTextLength" value="30" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.1,0},{0.07,0},{0.46,0},{0.12,0}}" />
         </Window>
-        <Window Type="TaharezLook/Editbox" Name="editbox_version" >
-            <Property Name="MaxTextLength" Value="20" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.1,0},{0.13,0},{0.35,0},{0.18,0}}" />
+        <Window name="editbox_version" type="TaharezLook/Editbox">
+            <Property name="MaxTextLength" value="20" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.1,0},{0.13,0},{0.35,0},{0.18,0}}" />
         </Window>
-        <Window Type="TaharezLook/Editbox" Name="editbox_save_time" >
-            <Property Name="ReadOnly" Value="True" />
-            <Property Name="MaxTextLength" Value="60" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.18,0},{0.94,0},{0.6,0},{0.99,0}}" />
+        <Window name="editbox_save_time" type="TaharezLook/Editbox">
+            <Property name="ReadOnly" value="True" />
+            <Property name="MaxTextLength" value="60" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.18,0},{0.94,0},{0.6,0},{0.99,0}}" />
         </Window>
-        <Window Type="TaharezLook/SMC_Spinner" Name="spinner_camera_limit_w" >
-            <Property Name="StepSize" Value="1" />
-            <Property Name="CurrentValue" Value="0" />
-            <Property Name="MaximumValue" Value="32767" />
-            <Property Name="MinimumValue" Value="0" />
-            <Property Name="TextInputMode" Value="FloatingPoint" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.16,0},{0.51,0},{0.3,0},{0.56,0}}" />
+        <Window name="spinner_camera_limit_w" type="TaharezLook/SMC_Spinner">
+            <Property name="StepSize" value="1" />
+            <Property name="CurrentValue" value="0" />
+            <Property name="MaximumValue" value="32767" />
+            <Property name="MinimumValue" value="0" />
+            <Property name="TextInputMode" value="FloatingPoint" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.16,0},{0.51,0},{0.3,0},{0.56,0}}" />
         </Window>
-        <Window Type="TaharezLook/SMC_Spinner" Name="spinner_camera_limit_h" >
-            <Property Name="StepSize" Value="1" />
-            <Property Name="CurrentValue" Value="0" />
-            <Property Name="MaximumValue" Value="0" />
-            <Property Name="MinimumValue" Value="-32767" />
-            <Property Name="TextInputMode" Value="FloatingPoint" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.4,0},{0.51,0},{0.54,0},{0.56,0}}" />
+        <Window name="spinner_camera_limit_h" type="TaharezLook/SMC_Spinner">
+            <Property name="StepSize" value="1" />
+            <Property name="CurrentValue" value="0" />
+            <Property name="MaximumValue" value="0" />
+            <Property name="MinimumValue" value="-32767" />
+            <Property name="TextInputMode" value="FloatingPoint" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.4,0},{0.51,0},{0.54,0},{0.56,0}}" />
         </Window>
-        <Window Type="TaharezLook/SMC_Spinner" Name="spinner_camera_hor_vel" >
-            <Property Name="StepSize" Value="0.5" />
-            <Property Name="CurrentValue" Value="0" />
-            <Property Name="MaximumValue" Value="100" />
-            <Property Name="MinimumValue" Value="-100" />
-            <Property Name="TextInputMode" Value="FloatingPoint" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.16,0},{0.57,0},{0.3,0},{0.62,0}}" />
+        <Window name="spinner_camera_hor_vel" type="TaharezLook/SMC_Spinner">
+            <Property name="StepSize" value="0.5" />
+            <Property name="CurrentValue" value="0" />
+            <Property name="MaximumValue" value="100" />
+            <Property name="MinimumValue" value="-100" />
+            <Property name="TextInputMode" value="FloatingPoint" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.16,0},{0.57,0},{0.3,0},{0.62,0}}" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_camera_fixed_hor_vel" >
-            <Property Name="Text" Value="Fixed Velocity" />
-            <Property Name="Tooltip" Value="Camera fixed horizontal velocity" />
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.01,0},{0.57,0},{0.16,0},{0.62,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+        <Window name="text_camera_fixed_hor_vel" type="TaharezLook/StaticText">
+            <Property name="Text" value="Fixed Velocity" />
+            <Property name="TooltipText" value="Camera fixed horizontal velocity" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.01,0},{0.57,0},{0.16,0},{0.62,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_camera" >
-            <Property Name="Text" Value="Camera" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.01,0},{0.45,0},{0.12,0},{0.5,0}}" />
+        <Window name="text_camera" type="TaharezLook/StaticText">
+            <Property name="Text" value="Camera" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.01,0},{0.45,0},{0.12,0},{0.5,0}}" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_camera_limit_h" >
-            <Property Name="Text" Value="Height" />
-            <Property Name="Tooltip" Value="Camera Limit height" />
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.31,0},{0.51,0},{0.39,0},{0.56,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+        <Window name="text_camera_limit_h" type="TaharezLook/StaticText">
+            <Property name="Text" value="Height" />
+            <Property name="TooltipText" value="Camera Limit height" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.31,0},{0.51,0},{0.39,0},{0.56,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_description" >
-            <Property Name="Text" Value="Description" />
-            <Property Name="HorzFormatting" Value="HorzCentred" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.42,0},{0.19,0},{0.56,0},{0.24,0}}" />
+        <Window name="text_description" type="TaharezLook/StaticText">
+            <Property name="Text" value="Description" />
+            <Property name="HorzFormatting" value="HorzCentred" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.42,0},{0.19,0},{0.56,0},{0.24,0}}" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_difficulty" >
-            <Property Name="Text" Value="Difficulty" />
-            <Property Name="Tooltip" Value="Difficulty of this level" />
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.5,0},{0.07,0},{0.61,0},{0.12,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+        <Window name="text_difficulty" type="TaharezLook/StaticText">
+            <Property name="Text" value="Difficulty" />
+            <Property name="TooltipText" value="Difficulty of this level" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.5,0},{0.07,0},{0.61,0},{0.12,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
-        <Window Type="TaharezLook/SMC_Spinner" Name="spinner_difficulty" >
-            <Property Name="StepSize" Value="1" />
-            <Property Name="CurrentValue" Value="0" />
-            <Property Name="MaximumValue" Value="100" />
-            <Property Name="MinimumValue" Value="0" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.61,0},{0.07,0},{0.68,0},{0.12,0}}" />
+        <Window name="spinner_difficulty" type="TaharezLook/SMC_Spinner">
+            <Property name="StepSize" value="1" />
+            <Property name="CurrentValue" value="0" />
+            <Property name="MaximumValue" value="100" />
+            <Property name="MinimumValue" value="0" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.61,0},{0.07,0},{0.68,0},{0.12,0}}" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_land_type" >
-            <Property Name="Text" Value="Land Type" />
-            <Property Name="Tooltip" Value="The mainly used type of land sprites" />
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.5,0},{0.13,0},{0.61,0},{0.18,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+        <Window name="text_land_type" type="TaharezLook/StaticText">
+            <Property name="Text" value="Land Type" />
+            <Property name="TooltipText" value="The mainly used type of land sprites" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.5,0},{0.13,0},{0.61,0},{0.18,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
-        <Window Type="TaharezLook/Combobox" Name="combo_land_type" >
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.61,0},{0.13,0},{0.86,0},{0.38,0}}" />
-            <Property Name="MaxEditTextLength" Value="1073741823" />
+        <Window name="combo_land_type" type="TaharezLook/Combobox">
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.61,0},{0.13,0},{0.86,0},{0.38,0}}" />
+            <Property name="MaxTextLength" value="1073741823" />
         </Window>
-        <Window Type="TaharezLook/MultiLineEditbox" Name="multieditbox_description" >
-            <Property Name="Text" ></Property>
-            <Property Name="MaxTextLength" Value="300" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.22,0},{0.25,0},{0.78,0},{0.4,0}}" />
+        <Window name="multieditbox_description" type="TaharezLook/MultiLineEditbox">
+            <Property name="Text" />
+            <Property name="MaxTextLength" value="300" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.22,0},{0.25,0},{0.78,0},{0.4,0}}" />
         </Window>
-        <Window Type="TaharezLook/Slider" Name="slider_difficulty" >
-            <Property Name="CurrentValue" Value="0" />
-            <Property Name="MaximumValue" Value="100" />
-            <Property Name="ClickStepSize" Value="5" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.69,0},{0.07,0},{0.84,0},{0.12,0}}" />
+        <Window name="slider_difficulty" type="TaharezLook/Slider">
+            <Property name="CurrentValue" value="0" />
+            <Property name="MaximumValue" value="100" />
+            <Property name="ClickStepSize" value="5" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.69,0},{0.07,0},{0.84,0},{0.12,0}}" />
         </Window>
-        <Window Type="TaharezLook/StaticText" Name="text_difficulty_name" >
-            <Property Name="FrameEnabled" Value="False" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="UnifiedAreaRect" Value="{{0.84,0},{0.07,0},{0.98,0},{0.12,0}}" />
-            <Property Name="BackgroundEnabled" Value="False" />
+        <Window name="text_difficulty_name" type="TaharezLook/StaticText">
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.84,0},{0.07,0},{0.98,0},{0.12,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
         </Window>
     </Window>
 </GUILayout>

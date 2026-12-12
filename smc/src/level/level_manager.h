@@ -42,8 +42,6 @@ class cLevel_Manager {
   cLevel_Manager(void);
   ~cLevel_Manager(void);
 
-  // Load level descriptions
-  void Init(void);
   // Unload
   void Unload(void);
 

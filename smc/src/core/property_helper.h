@@ -20,8 +20,9 @@
 #include "../core/global_game.h"
 #include "SDL.h"
 #include <algorithm>
+#include <type_traits>
 // CEGUI
-#include "CEGUIString.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -60,6 +61,13 @@ inline void string_trim(std::string& str, const char search) {
 
 // Return the number as a string
 std::string int_to_string(const int number);
+// An enum's integer value as a string: the Game_Action data bus carries menu ids and game
+// modes this way
+template <class Enum>
+  requires std::is_enum_v<Enum>
+std::string int_to_string(const Enum value) {
+  return int_to_string(static_cast<int>(value));
+}
 std::string int64_to_string(const Uint64 number);
 std::string long_to_string(const long number);
 /* Return the float as a string

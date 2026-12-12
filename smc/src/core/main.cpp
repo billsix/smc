@@ -46,9 +46,15 @@
 #endif
 
 // CEGUI
-#include "CEGUIDefaultLogger.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum GameModeType;
+using enum GameMode;
+using enum GameAction;
+using enum MenuID;
+
 // A singleton slot: the owning pointer plus the `extern cX* pX` alias every call site uses. The
 // alias is set when the object is created and cleared when it dies, so no alias ever dangles.
 template <class T>
@@ -257,12 +263,10 @@ int main(int argc, char** argv) {
     Game_Action_Data_Middle.add("load_menu", int_to_string(MENU_MAIN));
   }
 
-  Game_Action_Data_Start.add(
-      "screen_fadeout",
-      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+  Game_Action_Data_Start.add("screen_fadeout",
+                             std::to_string(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
-  Game_Action_Data_End.add("screen_fadein",
-                           CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+  Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_BLACK));
   Game_Action_Data_End.add("screen_fadein_speed", "3");
 
   // game loop
@@ -308,23 +312,12 @@ void Init_Game(void) {
 	 * can get overridden later from the preferences
 	*/
   pResource_Manager->Set_User_Directory(Get_User_Directory());
-  /* Initialize the fake CEGUI renderer and system for the pPreferences XMLParser,
-	 * because CEGUI creates the system normally with the OpenGL-Renderer and OpenGL calls may 
-	 * only be made with a valid OpenGL-context, which we would get only by setting 
-	 * the videomode first. That would mean we need to init the videomode twice.
-	 *
-	 * The XMLParser can not be used without an initialized CEGUI::System because the XMLParser
-	 * uses the CEGUI::System internally. Tested with CEGUI 0.7.4.
-	*/
-  pVideo->Init_CEGUI_Fake();
   // load user data
   pPreferences->Load();
   // set game language
   I18N_Set_Language(pPreferences->m_language);
   // init translation support
   I18N_Init();
-  // delete CEGUI System fake
-  pVideo->Delete_CEGUI_Fake();
 
   // init user dir directory
   pResource_Manager->Init_User_Directory();
@@ -370,7 +363,6 @@ void Init_Game(void) {
   g_app->m_mouse_cursor.Create(&pActive_Level->m_sprite_manager);
   g_app->m_keyboard.Create();
   g_app->m_joystick.Create();
-  pLevel_Manager->Init();
   // note : set any sprite manager as cOverworld_Manager::Load sets it again
   g_app->m_overworld_player.Create(&pActive_Level->m_sprite_manager, nullptr);
   g_app->m_overworld_manager.Create(&pActive_Level->m_sprite_manager);
@@ -422,8 +414,8 @@ bool Handle_Input_Global(SDL_Event* ev) {
     case SDL_WINDOWEVENT: {
       if (ev->window.event == SDL_WINDOWEVENT_SIZE_CHANGED) {
         pGuiSystem->notifyDisplaySizeChanged(
-            CEGUI::Size(static_cast<float>(ev->window.data1),
-                        static_cast<float>(ev->window.data2)));
+            CEGUI::Sizef(static_cast<float>(ev->window.data1),
+                         static_cast<float>(ev->window.data2)));
       }
       // lost focus : wait (SDL 1.2 SDL_ACTIVEEVENT with gain == 0)
       else if (ev->window.event == SDL_WINDOWEVENT_FOCUS_LOST) {
@@ -527,10 +519,6 @@ void Update_Game(void) {
   // if fps limit is set
   else if (pPreferences->m_video_fps_limit) {
     Correct_Frame_Time(pPreferences->m_video_fps_limit);
-  }
-
-  if (Game_Action != GA_NONE) {
-    pVideo->Render_Finish();
   }
 
   // ## game events

@@ -14,6 +14,7 @@
 */
 
 #include "../objects/level_exit.h"
+#include "../gui/gui_window.h"
 #include "../level/level_player.h"
 #include "../core/game_core.h"
 #include "../user/preferences.h"
@@ -27,13 +28,13 @@
 #include "../core/i18n.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum ArrayType;
+using enum MassiveType;
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */
 
@@ -42,7 +43,7 @@ cLevel_Exit::cLevel_Exit(cSprite_Store* sprite_manager)
   cLevel_Exit::Init();
 }
 
-cLevel_Exit::cLevel_Exit(CEGUI::XMLAttributes& attributes,
+cLevel_Exit::cLevel_Exit(cXml_Attributes& attributes,
                          cSprite_Store* sprite_manager)
     : cAnimated_Sprite(sprite_manager, "levelexit") {
   cLevel_Exit::Init();
@@ -89,7 +90,7 @@ std::unique_ptr<cSprite> cLevel_Exit::Copy(void) const {
   return level_exit;
 }
 
-void cLevel_Exit::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cLevel_Exit::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -119,7 +120,7 @@ void cLevel_Exit::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   }
 }
 
-void cLevel_Exit::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cLevel_Exit::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -494,17 +495,14 @@ void cLevel_Exit::Editor_Activate(void) {
 }
 
 void cLevel_Exit::Editor_State_Update(void) {
-  // get window manager
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // path identifier
-  CEGUI::Editbox* editbox_path_identifier = static_cast<CEGUI::Editbox*>(
-      wmgr.getWindow("level_exit_path_identifier"));
+  CEGUI::Editbox* editbox_path_identifier =
+      static_cast<CEGUI::Editbox*>(Gui_Window("level_exit_path_identifier"));
   // destination level
-  CEGUI::Editbox* editbox_destination_level = static_cast<CEGUI::Editbox*>(
-      wmgr.getWindow("level_exit_destination_level"));
+  CEGUI::Editbox* editbox_destination_level =
+      static_cast<CEGUI::Editbox*>(Gui_Window("level_exit_destination_level"));
   // direction
-  //CEGUI::Combobox *combobox_direction = static_cast<CEGUI::Combobox *>(wmgr.getWindow( "level_exit_direction" ));
+  //CEGUI::Combobox *combobox_direction = static_cast<CEGUI::Combobox *>(Gui_Window( "level_exit_direction" ));
 
   if (m_exit_motion == CAMERA_MOVE_ALONG_PATH ||
       m_exit_motion == CAMERA_MOVE_ALONG_PATH_BACKWARDS) {

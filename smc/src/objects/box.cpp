@@ -29,13 +29,16 @@
 #include "../enemies/bosses/turtle_boss.h"
 #include "../gui/hud.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum BlendingMode;
+using enum TurtleBoss_state;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
 
 /* *** *** *** *** *** *** *** *** cBaseBox *** *** *** *** *** *** *** *** *** */
 
@@ -67,7 +70,7 @@ cBaseBox::~cBaseBox(void) {
   //
 }
 
-void cBaseBox::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cBaseBox::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -86,7 +89,7 @@ void cBaseBox::Load_From_XML(CEGUI::XMLAttributes& attributes) {
       true);
 }
 
-void cBaseBox::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cBaseBox::Save_To_XML(cXml_Serializer& stream) {
   // position
   Write_Property(stream, "posx", static_cast<int>(m_start_pos_x));
   Write_Property(stream, "posy", static_cast<int>(m_start_pos_y));
@@ -127,14 +130,14 @@ std::unique_ptr<cSave_Level_Object> cBaseBox::Save_To_Savegame(void) {
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
       "posx",
-      int_to_string(static_cast<int>(m_start_pos_x)));
+      std::to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
       "posy",
-      int_to_string(static_cast<int>(m_start_pos_y)));
+      std::to_string(static_cast<int>(m_start_pos_y)));
 
   // Useable Count
   save_object->m_properties.emplace_back("useable_count",
-                                         int_to_string(m_useable_count));
+                                         std::to_string(m_useable_count));
 
   return save_object;
 }
@@ -399,11 +402,8 @@ void cBaseBox::Check_Collision(ObjectDirection col_direction) {
 }
 
 void cBaseBox::Col_Enemy(cSprite* obj) {
-  // todo : handle this on enemy class Handle_Collision_Box()
-  // only valid enemies
-  if (obj->m_type == TYPE_FURBALL || obj->m_type == TYPE_TURTLE ||
-      obj->m_type == TYPE_KRUSH) {
-    cEnemy* enemy = static_cast<cEnemy*>(obj);
+  cEnemy* enemy = dynamic_cast<cEnemy*>(obj);
+  if (enemy != nullptr && enemy->Is_Killed_By_Box()) {
     pAudio->Play_Sound(enemy->m_kill_sound);
     pHud_Points->Add_Points(enemy->m_kill_points,
                             enemy->m_pos_x,
@@ -722,7 +722,7 @@ void cBaseBox::Editor_Activate(void) {
                           "editor_basebox_useable_count"));
     Editor_Add(UTF8_("Useable Count"), UTF8_("Useable Count"), editbox, 80);
 
-    editbox->setText(int_to_string(m_start_useable_count));
+    editbox->setText(std::to_string(m_start_useable_count));
     editbox->subscribeEvent(
         CEGUI::Editbox::EventTextChanged,
         CEGUI::Event::Subscriber(&cBaseBox::Editor_Useable_Count_Text_Changed,

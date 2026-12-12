@@ -20,6 +20,9 @@
 
 namespace SMC {
 
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** cEnemyStopper *** *** *** *** *** *** *** *** *** *** *** *** */
 
 cEnemyStopper::cEnemyStopper(cSprite_Store* sprite_manager)
@@ -27,7 +30,7 @@ cEnemyStopper::cEnemyStopper(cSprite_Store* sprite_manager)
   cEnemyStopper::Init();
 }
 
-cEnemyStopper::cEnemyStopper(CEGUI::XMLAttributes& attributes,
+cEnemyStopper::cEnemyStopper(cXml_Attributes& attributes,
                              cSprite_Store* sprite_manager)
     : cAnimated_Sprite(sprite_manager, "enemystopper") {
   cEnemyStopper::Init();
@@ -61,13 +64,13 @@ void cEnemyStopper::Init(void) {
   m_editor_color = Color(static_cast<Uint8>(0), 0, 255, 128);
 }
 
-void cEnemyStopper::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cEnemyStopper::Load_From_XML(cXml_Attributes& attributes) {
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
           true);
 }
 
-void cEnemyStopper::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cEnemyStopper::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

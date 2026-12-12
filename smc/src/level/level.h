@@ -23,15 +23,14 @@
 #include "../audio/random_sound.h"
 #include "../video/animation.h"
 // CEGUI
-#include "CEGUIXMLHandler.h"
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 #include "../core/sprite_manager.h"
 
 namespace SMC {
 
 /* *** *** *** *** *** cLevel *** *** *** *** *** *** *** *** *** *** *** *** */
 
-class cLevel : public CEGUI::XMLHandler {
+class cLevel : public cXml_Handler {
  public:
   cLevel(void);
   ~cLevel(void) override;
@@ -42,10 +41,8 @@ class cLevel : public CEGUI::XMLHandler {
   bool New(std::string filename);
   // Load
   bool Load(std::string filename);
-  /* Unload the current Level
-	 * if delayed is given unloads the on the next update
-	*/
-  void Unload(bool delayed = false);
+  // Unload the current Level
+  void Unload(void);
   // Save the Level
   void Save(void);
   // Delete and unload
@@ -58,9 +55,9 @@ class cLevel : public CEGUI::XMLHandler {
   // Set this sprite manager active
   void Set_Sprite_Manager(void);
   // Enter
-  void Enter(const GameMode old_mode = MODE_NOTHING);
+  void Enter(const GameMode old_mode = GameMode::MODE_NOTHING);
   // Leave
-  void Leave(const GameMode next_mode = MODE_NOTHING);
+  void Leave(const GameMode next_mode = GameMode::MODE_NOTHING);
 
   // update level
   void Update(void);
@@ -70,13 +67,10 @@ class cLevel : public CEGUI::XMLHandler {
   void Update_Late(void);
 
   // Draw Layer 1 ( Backgrounds, Level objects and Animations )
-  void Draw_Layer_1(LevelDrawType type = LVL_DRAW);
+  void Draw_Layer_1(LevelDrawType type = LevelDrawType::LVL_DRAW);
   // Draw Layer 2 ( Global Effects )
-  void Draw_Layer_2(LevelDrawType type = LVL_DRAW);
+  void Draw_Layer_2(LevelDrawType type = LevelDrawType::LVL_DRAW);
 
-  // Function : Process_Input
-  // static input handler
-  void Process_Input(void);
   /* handle key down event
 	 * returns true processed
 	*/
@@ -131,7 +125,7 @@ class cLevel : public CEGUI::XMLHandler {
   // Return true if a level is loaded
   bool Is_Loaded(void) const;
 
-  static bool Is_Level_Object_Element(const CEGUI::String& element) {
+  static bool Is_Level_Object_Element(const std::string& element) {
     if (element == "information" || element == "settings" ||
         element == "background" || element == "music" ||
         element == "global_effect" || element == "player" ||
@@ -149,11 +143,6 @@ class cLevel : public CEGUI::XMLHandler {
 
   // level filename
   std::string m_level_filename;
-  // if a new level should be loaded this is the next level filename
-  std::string m_next_level_filename;
-
-  // unload the level on the next update
-  bool m_delayed_unload;
 
   // the level's managers (owned values; constructed with the level)
   cSprite_Store m_sprite_manager;
@@ -194,13 +183,13 @@ class cLevel : public CEGUI::XMLHandler {
 
  private:
   // XML element start
-  void elementStart(const CEGUI::String& element,
-                    const CEGUI::XMLAttributes& attributes) override;
+  void elementStart(const std::string& element,
+                    const cXml_Attributes& attributes) override;
   // XML element end
-  void elementEnd(const CEGUI::String& element) override;
+  void elementEnd(const std::string& element) override;
 
   // XML element Item Tag list
-  CEGUI::XMLAttributes m_xml_attributes;
+  cXml_Attributes m_xml_attributes;
 };
 
 /* Return the Level Object if element name is available else NULL
@@ -208,8 +197,8 @@ class cLevel : public CEGUI::XMLHandler {
  * sprite_manager : needed if the engine version is below the current version and data conversion creates multiple objects
 */
 [[nodiscard]] std::unique_ptr<cSprite> Create_Level_Object_From_XML(
-    const CEGUI::String& xml_element,
-    CEGUI::XMLAttributes& attributes,
+    const std::string& xml_element,
+    cXml_Attributes& attributes,
     int engine_version,
     cSprite_Store* sprite_manager);
 

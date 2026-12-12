@@ -22,12 +22,13 @@
 #include "../core/math/utilities.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICheckbox.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum ArrayType;
+using enum MassiveType;
 
 /* *** *** *** *** *** cRandom_Sound *** *** *** *** *** *** *** *** *** *** *** */
 
@@ -37,7 +38,7 @@ cRandom_Sound::cRandom_Sound(cSprite_Store* sprite_manager)
   cRandom_Sound::Init();
 }
 
-cRandom_Sound::cRandom_Sound(CEGUI::XMLAttributes& attributes,
+cRandom_Sound::cRandom_Sound(cXml_Attributes& attributes,
                              cSprite_Store* sprite_manager)
     : cSprite(sprite_manager, "sound") {
   cRandom_Sound::Init();
@@ -92,7 +93,7 @@ std::unique_ptr<cSprite> cRandom_Sound::Copy(void) const {
   return random_sound;
 }
 
-void cRandom_Sound::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cRandom_Sound::Load_From_XML(cXml_Attributes& attributes) {
   // filename
   Set_Filename(attributes.getValueAsString("file").c_str());
   // position
@@ -119,7 +120,7 @@ void cRandom_Sound::Load_From_XML(CEGUI::XMLAttributes& attributes) {
                                                       m_volume_reduction_end));
 }
 
-void cRandom_Sound::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cRandom_Sound::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -439,7 +440,7 @@ void cRandom_Sound::Editor_Activate(void) {
                                this));
 
   // continuous
-  CEGUI::Checkbox* checkbox = static_cast<CEGUI::Checkbox*>(
+  CEGUI::ToggleButton* checkbox = static_cast<CEGUI::ToggleButton*>(
       wmgr.createWindow("TaharezLook/Checkbox", "editor_sound_continuous"));
   Editor_Add(
       UTF8_("Continuous"),
@@ -450,7 +451,7 @@ void cRandom_Sound::Editor_Activate(void) {
 
   checkbox->setSelected(m_continuous);
   checkbox->subscribeEvent(
-      CEGUI::Checkbox::EventCheckStateChanged,
+      CEGUI::ToggleButton::EventSelectStateChanged,
       CEGUI::Event::Subscriber(&cRandom_Sound::Editor_Continuous_Changed,
                                this));
 
@@ -463,7 +464,7 @@ void cRandom_Sound::Editor_Activate(void) {
              90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_delay_min)));
+  editbox->setText(std::to_string(static_cast<int>(m_delay_min)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cRandom_Sound::Editor_Delay_Min_Text_Changed,
@@ -480,7 +481,7 @@ void cRandom_Sound::Editor_Activate(void) {
              false);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_delay_max)));
+  editbox->setText(std::to_string(static_cast<int>(m_delay_max)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cRandom_Sound::Editor_Delay_Max_Text_Changed,
@@ -495,7 +496,7 @@ void cRandom_Sound::Editor_Activate(void) {
              90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_volume_min)));
+  editbox->setText(std::to_string(static_cast<int>(m_volume_min)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cRandom_Sound::Editor_Volume_Min_Text_Changed,
@@ -512,7 +513,7 @@ void cRandom_Sound::Editor_Activate(void) {
              false);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_volume_max)));
+  editbox->setText(std::to_string(static_cast<int>(m_volume_max)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cRandom_Sound::Editor_Volume_Max_Text_Changed,
@@ -528,7 +529,7 @@ void cRandom_Sound::Editor_Activate(void) {
              90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_volume_reduction_begin)));
+  editbox->setText(std::to_string(static_cast<int>(m_volume_reduction_begin)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
@@ -549,7 +550,7 @@ void cRandom_Sound::Editor_Activate(void) {
       false);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_volume_reduction_end)));
+  editbox->setText(std::to_string(static_cast<int>(m_volume_reduction_end)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
@@ -574,7 +575,7 @@ bool cRandom_Sound::Editor_Continuous_Changed(const CEGUI::EventArgs& event) {
   const CEGUI::WindowEventArgs& windowEventArgs =
       static_cast<const CEGUI::WindowEventArgs&>(event);
   bool const enabled =
-      static_cast<CEGUI::Checkbox*>(windowEventArgs.window)->isSelected();
+      static_cast<CEGUI::ToggleButton*>(windowEventArgs.window)->isSelected();
 
   Set_Continuous(enabled);
 

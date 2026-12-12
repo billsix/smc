@@ -81,12 +81,6 @@ class cTexture_Cache {
   // Return the surface by path
   cGL_Surface* Get_Pointer(const std::string& path) const;
 
-  cGL_Surface* operator[](unsigned int identifier) {
-    return Borrow_At(m_objects, identifier);
-  }
-
-  cGL_Surface* operator[](const std::string& path) { return Get_Pointer(path); }
-
   /* Save hardware textures in software memory
 	 * from_file: if set don't store in software memory but load again from file
 	 * draw_gui : if set use the loading screen gui for drawing

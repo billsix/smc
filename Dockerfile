@@ -25,7 +25,7 @@ RUN echo "source ~/.extrabashrc" >> ~/.bashrc
 # The vendored dependency first (its own layer: a game edit does not rebuild CEGUI), then the
 # game. The SOURCE is baked at the same path `make shell` bind-mounts the repo at (a pulled/loaded
 # image has it; a mounted checkout shadows it with live edits); both BUILDS install into
-# /usr/local (bin/smc on PATH, share/smc, lib/libCEGUI*), outside the mount, like gltron.
+# /usr/local (bin/smc on PATH, share/smc, lib64/libCEGUI*), outside the mount, like gltron.
 COPY third_party /smc/third_party/
 RUN /usr/local/bin/build.sh cegui
 COPY smc /smc/smc/

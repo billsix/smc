@@ -78,17 +78,7 @@ class cSound_Cache {
 	 */
   cSound* Add(std::unique_ptr<cSound> item);
 
-  cSound* operator[](unsigned int identifier) const {
-    return Borrow_At(m_objects, identifier);
-  }
-
-  cSound* operator[](const std::string& path) const {
-    return Get_Pointer(path);
-  }
-
  private:
-  // sounds loaded since initialization
-  unsigned int m_load_count;
   Owning_Vector<cSound> m_objects;
   // lookup by cSound::m_filename, which is set before Add and never changes after it
   std::unordered_map<std::string, cSound*> m_by_filename;

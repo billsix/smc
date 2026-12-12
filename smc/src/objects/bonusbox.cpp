@@ -14,6 +14,7 @@
 */
 
 #include "../objects/bonusbox.h"
+#include "../gui/gui_window.h"
 #include "../objects/star.h"
 #include "../gui/hud.h"
 #include "../level/level_player.h"
@@ -26,12 +27,12 @@
 #include "../core/sprite_manager.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum DefaultColor;
 
 /* *** *** *** *** *** *** *** *** cBonusBox *** *** *** *** *** *** *** *** *** */
 
@@ -39,8 +40,7 @@ cBonusBox::cBonusBox(cSprite_Store* sprite_manager) : cBaseBox(sprite_manager) {
   cBonusBox::Init();
 }
 
-cBonusBox::cBonusBox(CEGUI::XMLAttributes& attributes,
-                     cSprite_Store* sprite_manager)
+cBonusBox::cBonusBox(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cBaseBox(sprite_manager) {
   cBonusBox::Init();
   cBonusBox::Load_From_XML(attributes);
@@ -73,7 +73,7 @@ std::unique_ptr<cSprite> cBonusBox::Copy(void) const {
   return bonusbox;
 }
 
-void cBonusBox::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cBonusBox::Load_From_XML(cXml_Attributes& attributes) {
   cBaseBox::Load_From_XML(attributes);
 
   // item
@@ -88,7 +88,7 @@ void cBonusBox::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   }
 }
 
-void cBonusBox::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cBonusBox::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -198,7 +198,8 @@ void cBonusBox::Set_Goldcolor(DefaultColor new_color) {
     m_item_image = pVideo->Get_Surface("game/items/goldpiece/red/1.png");
     m_name = _("Box Goldpiece Red");
   } else {
-    printf("Warning : Unknown Bonusbox Gold Color %d\n", m_gold_color);
+    printf("Warning : Unknown Bonusbox Gold Color %d\n",
+           static_cast<int>(m_gold_color));
   }
 }
 
@@ -509,11 +510,9 @@ void cBonusBox::Editor_Activate(void) {
 }
 
 void cBonusBox::Editor_State_Update(void) {
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // Force best item
   CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
-      wmgr.getWindow("editor_bonusbox_force_best_item"));
+      Gui_Window("editor_bonusbox_force_best_item"));
 
   if (box_type == TYPE_UNDEFINED || box_type == TYPE_POWERUP ||
       box_type == TYPE_MUSHROOM_DEFAULT || box_type == TYPE_MUSHROOM_LIVE_1 ||
@@ -525,8 +524,8 @@ void cBonusBox::Editor_State_Update(void) {
   }
 
   // gold color
-  combobox = static_cast<CEGUI::Combobox*>(
-      wmgr.getWindow("editor_bonusbox_gold_color"));
+  combobox =
+      static_cast<CEGUI::Combobox*>(Gui_Window("editor_bonusbox_gold_color"));
 
   if (box_type != TYPE_GOLDPIECE) {
     combobox->setEnabled(false);

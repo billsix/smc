@@ -25,13 +25,14 @@
 #include "../objects/path.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
 
 /* *** *** *** *** *** *** cStaticEnemy *** *** *** *** *** *** *** *** *** *** *** */
 
@@ -40,7 +41,7 @@ cStaticEnemy::cStaticEnemy(cSprite_Store* sprite_manager)
   cStaticEnemy::Init();
 }
 
-cStaticEnemy::cStaticEnemy(CEGUI::XMLAttributes& attributes,
+cStaticEnemy::cStaticEnemy(cXml_Attributes& attributes,
                            cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager), m_path_state(sprite_manager) {
   cStaticEnemy::Init();
@@ -80,7 +81,7 @@ std::unique_ptr<cSprite> cStaticEnemy::Copy(void) const {
   return static_enemy;
 }
 
-void cStaticEnemy::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cStaticEnemy::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -104,7 +105,7 @@ void cStaticEnemy::Load_From_XML(CEGUI::XMLAttributes& attributes) {
       attributes.getValueAsFloat("ice_resistance", m_ice_resistance));
 }
 
-void cStaticEnemy::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cStaticEnemy::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

@@ -22,10 +22,10 @@ Five swaps, one commit each, after the F45 `std::regex` precedent. The durable r
 5. `SDL_GetTicks`/`SDL_Delay` → `<chrono>` (`Ticks_Ms`, `Sleep_Ms` in
    `core/framerate.h`).
 
-Not done: XML (no `std` parser; moved to `tasks/smc-cegui-0.8-port.md` step 1);
-`ostringstream` → `std::format` where gettext supplies the format; the `Clamp` template
-in `utilities.h` (it tolerates `min > max`, which `std::clamp` does not, so it is not a
-drop-in).
+Not done: XML (no `std` parser; moved to
+`tasks/archive/2026/12/12/smc-cegui-0.8-port.md` step 1); `ostringstream` →
+`std::format` where gettext supplies the format; the `Clamp` template in `utilities.h`
+(it tolerates `min > max`, which `std::clamp` does not, so it is not a drop-in).
 
 ## A gate problem found and fixed on the way
 

@@ -25,7 +25,7 @@ namespace SMC {
 
 /* *** *** *** *** *** *** *** RenderType *** *** *** *** *** *** *** *** *** *** */
 
-enum RenderType {
+enum class RenderType {
   REND_NOTHING = 0,
   REND_CLEAR = 1,
   REND_RECT = 2,

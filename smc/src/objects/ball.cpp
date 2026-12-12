@@ -28,6 +28,11 @@
 
 namespace SMC {
 
+using enum BlendingMode;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** cBall *** *** *** *** *** *** *** *** *** *** *** */
 
 cBall::cBall(cSprite_Store* sprite_manager)
@@ -35,7 +40,7 @@ cBall::cBall(cSprite_Store* sprite_manager)
   cBall::Init();
 }
 
-cBall::cBall(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cBall::cBall(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cAnimated_Sprite(sprite_manager, "ball") {
   cBall::Init();
   cBall::Load_From_XML(attributes);
@@ -75,7 +80,7 @@ std::unique_ptr<cSprite> cBall::Copy(void) const {
   return ball;
 }
 
-void cBall::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cBall::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -92,7 +97,7 @@ void cBall::Load_From_XML(CEGUI::XMLAttributes& attributes) {
       static_cast<ball_effect>(attributes.getValueAsInteger("ball_type")));
 }
 
-void cBall::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cBall::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -102,7 +107,7 @@ void cBall::Save_To_XML(CEGUI::XMLSerializer& stream) {
   // direction
   Write_Property(stream, "direction", m_direction);
   // origin array and type
-  Write_Property(stream, "origin_array", m_origin_array);
+  Write_Property(stream, "origin_array", static_cast<int>(m_origin_array));
   Write_Property(stream, "origin_type", m_origin_type);
   // type
   Write_Property(stream, "ball_type", m_ball_type);
@@ -146,22 +151,22 @@ std::unique_ptr<cSave_Level_Object> cBall::Save_To_Savegame(void) {
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
       "posx",
-      int_to_string(static_cast<int>(m_start_pos_x)));
+      std::to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
       "posy",
-      int_to_string(static_cast<int>(m_start_pos_y)));
+      std::to_string(static_cast<int>(m_start_pos_y)));
 
   // new position
   save_object->m_properties.emplace_back(
       "new_posx",
-      int_to_string(static_cast<int>(m_pos_x)));
+      std::to_string(static_cast<int>(m_pos_x)));
   save_object->m_properties.emplace_back(
       "new_posy",
-      int_to_string(static_cast<int>(m_pos_y)));
+      std::to_string(static_cast<int>(m_pos_y)));
 
   // direction
   save_object->m_properties.emplace_back("direction",
-                                         int_to_string(m_direction));
+                                         std::to_string(m_direction));
 
   // velocity
   save_object->m_properties.emplace_back("velx", float_to_string(m_velx));

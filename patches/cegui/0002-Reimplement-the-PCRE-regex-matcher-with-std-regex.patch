@@ -1,0 +1,200 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: smc <smc@invalid>
+Date: Sat, 12 Dec 2026 17:26:09 +0000
+Subject: [PATCH 2/3] Reimplement the PCRE regex matcher with std::regex
+
+Fedora 45 has no PCRE1. PCRERegexMatcher keeps its class and file names, so the rest of CEGUI is unchanged, and returns MS_VALID when std::regex_match matches the whole string and MS_INVALID otherwise; std::regex has no partial matching, so MS_PARTIAL is never returned. CEGUI_HAS_PCRE_REGEX now defaults on with no library to find, and the compiler flag goes from -std=c++03 to -std=c++11, which std::regex needs.
+---
+ CMakeLists.txt                         |  5 +-
+ cegui/include/CEGUI/PCRERegexMatcher.h | 20 ++++----
+ cegui/src/CMakeLists.txt               |  4 --
+ cegui/src/PCRERegexMatcher.cpp         | 68 +++++++-------------------
+ 4 files changed, 30 insertions(+), 67 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 82d8687..5999829 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -65,7 +65,8 @@ endif()
+ 
+ if ((CMAKE_CXX_COMPILER_ID STREQUAL "GNU") OR (CMAKE_CXX_COMPILER_ID STREQUAL "Clang"))
+     set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=c99")
+-    set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++03")
++    # C++11 for std::regex (cegui/src/PCRERegexMatcher.cpp)
++    set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
+ elseif (NOT CMAKE_VERSION VERSION_LESS "3.1")
+     set (CMAKE_C_STANDARD_REQUIRED TRUE)
+     set (CMAKE_C_STANDARD "99")
+@@ -174,7 +175,7 @@ if (${CEGUI_STRING_CLASS} MATCHES 3 AND NOT CEGUI_CUSTOM_ALLOCATORS)
+ endif()
+ 
+ option( CEGUI_HAS_FREETYPE "Specifies whether to include Freetype font support" ${FREETYPE_FOUND} )
+-option( CEGUI_HAS_PCRE_REGEX "Specifies whether to include PCRE regexp matching for editbox string validation" ${PCRE_FOUND} )
++option( CEGUI_HAS_PCRE_REGEX "Specifies whether to include regexp matching for editbox string validation (std::regex; no PCRE library needed)" TRUE )
+ option( CEGUI_HAS_MINIZIP_RESOURCE_PROVIDER "Specifies whether to build the minizip based resource provider" ${MINIZIP_FOUND} )
+ option( CEGUI_HAS_DEFAULT_LOGGER "Specifies whether to build the DefaultLogger implementation" TRUE)
+ 
+diff --git a/cegui/include/CEGUI/PCRERegexMatcher.h b/cegui/include/CEGUI/PCRERegexMatcher.h
+index 68f9470..00f5ba8 100644
+--- a/cegui/include/CEGUI/PCRERegexMatcher.h
++++ b/cegui/include/CEGUI/PCRERegexMatcher.h
+@@ -29,20 +29,18 @@
+ 
+ #include "CEGUI/RegexMatcher.h"
+ #include "CEGUI/String.h"
+-#include <pcre.h>
++#include <regex>
+ 
+ // Start of CEGUI namespace section
+ namespace CEGUI
+ {
+ /*!
+ /brief
+-    Implementation of RegexMatcher using PCRE.
+-
+-    Details about the pattern syntax used by PCRE can be found on unix-like
+-    systems by way of <tt>man pcrepattern</tt> (or online at
+-    http://www.pcre.org/pcre.txt (scroll / search "PCREPATTERN(3)").
+-    Alternatively, see the perl regex documentation at
+-    http://perldoc.perl.org/perlre.html
++    Implementation of RegexMatcher using the C++ standard library's std::regex
++    (ECMAScript syntax), kept under the PCRE name so the rest of CEGUI is
++    unchanged. A string either matches the whole pattern (MS_VALID) or does not
++    (MS_INVALID); std::regex has no partial matching, so MS_PARTIAL is never
++    returned.
+ */
+ class PCRERegexMatcher : public RegexMatcher
+ {
+@@ -63,8 +61,10 @@ private:
+ 
+     //! Copy of the regex string assigned.
+     String d_string;
+-    //! Pointer to PCRE compiled RegEx.
+-    pcre* d_regex;
++    //! The compiled regex.
++    std::regex d_regex;
++    //! Whether d_regex holds a successfully compiled d_string.
++    bool d_haveRegex;
+ };
+ 
+ } // End of  CEGUI namespace section
+diff --git a/cegui/src/CMakeLists.txt b/cegui/src/CMakeLists.txt
+index ae7d9ee..7c14490 100644
+--- a/cegui/src/CMakeLists.txt
++++ b/cegui/src/CMakeLists.txt
+@@ -75,10 +75,6 @@ if (CEGUI_HAS_FREETYPE)
+     cegui_add_dependency(${CEGUI_TARGET_NAME} FREETYPE)
+ endif ()
+ 
+-if (CEGUI_HAS_PCRE_REGEX)
+-    cegui_add_dependency(${CEGUI_TARGET_NAME} PCRE)
+-endif ()
+-
+ if (CEGUI_USE_FRIBIDI)
+     cegui_add_dependency(${CEGUI_TARGET_NAME} FRIBIDI)
+ endif ()
+diff --git a/cegui/src/PCRERegexMatcher.cpp b/cegui/src/PCRERegexMatcher.cpp
+index 2d31116..d586e27 100644
+--- a/cegui/src/PCRERegexMatcher.cpp
++++ b/cegui/src/PCRERegexMatcher.cpp
+@@ -33,7 +33,7 @@ namespace CEGUI
+ {
+ //----------------------------------------------------------------------------//
+ PCRERegexMatcher::PCRERegexMatcher() :
+-    d_regex(0)
++    d_haveRegex(false)
+ {
+ }
+ 
+@@ -49,18 +49,21 @@ void PCRERegexMatcher::setRegexString(const String& regex)
+     // release old regex string.
+     release();
+     d_string.clear();
+-    // try to compile this new regex string
+-    const char* prce_error;
+-    int pcre_erroff;
+-    d_regex = pcre_compile(regex.c_str(), PCRE_UTF8,
+-                           &prce_error, &pcre_erroff, 0);
+ 
+-    // handle failure
+-    if (!d_regex)
++    // the validation strings use ECMAScript syntax (the std::regex default),
++    // which agrees with PCRE for the patterns in use.
++    try
++    {
++        d_regex.assign(regex.c_str(), std::regex::ECMAScript);
++    }
++    catch (const std::regex_error& e)
++    {
+         CEGUI_THROW(InvalidRequestException(
+             "Bad RegEx set: '" + regex + "'.  Additional Information: " +
+-            prce_error));
++            e.what()));
++    }
+ 
++    d_haveRegex = true;
+     // set this last so that upon failure object is in consistant state.
+     d_string = regex;
+ }
+@@ -76,56 +79,19 @@ RegexMatcher::MatchState PCRERegexMatcher::getMatchStateOfString(
+                                                         const String& str) const
+ {
+     // if the regex is not valid, then an exception is thrown
+-    if (!d_regex)
++    if (!d_haveRegex)
+         CEGUI_THROW(InvalidRequestException(
+             "Attempt to use invalid RegEx '" + d_string + "'."));
+ 
+-    int match[3];
+-    const char* utf8_str = str.c_str();
+-    const int len = static_cast<int>(strlen(utf8_str));
+-
+-#ifdef PCRE_PARTIAL_SOFT
+-    // we are using a new version of pcre
+-    const int result = pcre_exec(d_regex, 0, utf8_str, len, 0,
+-                                 PCRE_PARTIAL_SOFT | PCRE_ANCHORED, match, 3);
+-#else
+-    // PCRE_PARTIAL is a backwards compatible synonym for PCRE_PARTIAL_SOFT
+-    // using it is a requirement if we want to support pcre < 8.0
+-
+-    // Older versions of pcre have problems doing partial matching of
+-    // single repeated characters if using pcre_exec,
+-    // It is suggested to use pcre_dfa_exec instead.
+-    int workspace[100]; // FIXME: persist the workspace between match attempts
+-    const int result = pcre_dfa_exec(d_regex, 0, utf8_str, len, 0,
+-                                     PCRE_PARTIAL | PCRE_ANCHORED, match, 3, workspace, 100);
+-#endif
+-
+-    if (result == PCRE_ERROR_PARTIAL)
+-        return MS_PARTIAL;
+-
+-    // a match must be for the entire string
+-    if (result >= 0)
+-        return (match[1] - match[0] == len) ? MS_VALID : MS_INVALID;
+-
+-    // no match found or if test string or regex is 0
+-    if (result == PCRE_ERROR_NOMATCH || result == PCRE_ERROR_NULL)
+-        return MS_INVALID;
+-
+-    // anything else is an error
+-    CEGUI_THROW(InvalidRequestException(
+-        "PCRE Error: " + PropertyHelper<int>::toString(result) +
+-        " occurred while attempting to match the RegEx '" +
+-        d_string + "'."));
++    // std::regex_match requires the WHOLE input to match, as the anchored
++    // PCRE match with its length check did.
++    return std::regex_match(str.c_str(), d_regex) ? MS_VALID : MS_INVALID;
+ }
+ 
+ //----------------------------------------------------------------------------//
+ void PCRERegexMatcher::release()
+ {
+-    if (d_regex)
+-    {
+-        pcre_free(d_regex);
+-        d_regex = 0;
+-    }
++    d_haveRegex = false;
+ }
+ 
+ } // End of  CEGUI namespace section

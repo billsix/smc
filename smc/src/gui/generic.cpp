@@ -14,6 +14,7 @@
 */
 
 #include "../gui/generic.h"
+#include "gui_window.h"
 #include "../core/game_core.h"
 #include "../core/main.h"
 #include "../core/framerate.h"
@@ -31,12 +32,7 @@
 #endif
 
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "CEGUIFontManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUIFrameWindow.h"
-#include "elements/CEGUIPushButton.h"
-#include "elements/CEGUIMultiLineEditbox.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -52,8 +48,8 @@ cDialogBox::~cDialogBox(void) = default;
 
 void cDialogBox::Init(void) {
   // load layout
-  window = CEGUI::WindowManager::getSingleton().loadWindowLayout(layout_file);
-  pGuiSystem->getGUISheet()->addChildWindow(window);
+  window = CEGUI::WindowManager::getSingleton().loadLayoutFromFile(layout_file);
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->addChild(window);
 
   // hide mouse on exit
   if (!pMouseCursor->m_active) {
@@ -68,7 +64,7 @@ void cDialogBox::Exit(void) {
     pMouseCursor->Set_Active(false);
   }
 
-  pGuiSystem->getGUISheet()->removeChildWindow(window);
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->removeChild(window);
   CEGUI::WindowManager::getSingleton().destroyWindow(window);
 }
 
@@ -98,8 +94,8 @@ void cDialogBox_Text::Init(std::string title_text) {
   cDialogBox::Init();
 
   // get window
-  CEGUI::FrameWindow* box_window = static_cast<CEGUI::FrameWindow*>(
-      CEGUI::WindowManager::getSingleton().getWindow("box_text_window"));
+  CEGUI::FrameWindow* box_window =
+      static_cast<CEGUI::FrameWindow*>(Gui_Window("box_text_window"));
   box_window->setText(reinterpret_cast<const CEGUI::utf8*>(title_text.c_str()));
   box_window->setSizingEnabled(false);
   box_window->getCloseButton()->subscribeEvent(
@@ -108,14 +104,12 @@ void cDialogBox_Text::Init(std::string title_text) {
                                this));
 
   // get editbox
-  box_editbox = static_cast<CEGUI::Editbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("box_text_editbox"));
+  box_editbox = static_cast<CEGUI::Editbox*>(Gui_Window("box_text_editbox"));
 }
 
 std::string cDialogBox_Text::Enter(std::string default_text,
                                    std::string title_text,
                                    bool auto_no_text /* = 1 */) {
-  pVideo->Render_Finish();
   Init(title_text);
 
   box_editbox->setText(
@@ -123,7 +117,7 @@ std::string cDialogBox_Text::Enter(std::string default_text,
   box_editbox->setTooltipText(
       reinterpret_cast<const CEGUI::utf8*>(title_text.c_str()));
   box_editbox->activate();
-  box_editbox->setCaratIndex(default_text.length());
+  box_editbox->setCaretIndex(default_text.length());
 
   finished = false;
 
@@ -148,6 +142,9 @@ std::string cDialogBox_Text::Enter(std::string default_text,
         }
       } else if (input_event.type == SDL_KEYUP) {
         pKeyboard->CEGUI_Handle_Key_Up(input_event.key.keysym.sym);
+      } else if (input_event.type == SDL_TEXTINPUT) {
+        // SDL 2 sends the typed characters apart from the key presses
+        pKeyboard->Text_Input(input_event.text.text);
       } else {
         pMouseCursor->Handle_Event(&input_event);
       }
@@ -180,12 +177,11 @@ cDialogBox_Question::cDialogBox_Question(void) : cDialogBox() {
 cDialogBox_Question::~cDialogBox_Question(void) = default;
 
 void cDialogBox_Question::Init(bool with_cancel) {
-  pVideo->Render_Finish();
   cDialogBox::Init();
 
   // get window
-  box_window = static_cast<CEGUI::FrameWindow*>(
-      CEGUI::WindowManager::getSingleton().getWindow("box_question_window"));
+  box_window =
+      static_cast<CEGUI::FrameWindow*>(Gui_Window("box_question_window"));
   box_window->activate();
 
   // subscribe close button
@@ -206,8 +202,8 @@ int cDialogBox_Question::Enter(std::string text, bool with_cancel /* = 0 */) {
   Init(with_cancel);
 
   // get text
-  CEGUI::Editbox* box_text = static_cast<CEGUI::Editbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("box_question_text"));
+  CEGUI::Editbox* box_text =
+      static_cast<CEGUI::Editbox*>(Gui_Window("box_question_text"));
   box_text->setText(reinterpret_cast<const CEGUI::utf8*>(text.c_str()));
 
   // align text
@@ -224,16 +220,14 @@ int cDialogBox_Question::Enter(std::string text, bool with_cancel /* = 0 */) {
   }
 
   // Button Yes
-  CEGUI::PushButton* button_yes = static_cast<CEGUI::PushButton*>(
-      CEGUI::WindowManager::getSingleton().getWindow(
-          "box_question_button_yes"));
+  CEGUI::PushButton* button_yes =
+      static_cast<CEGUI::PushButton*>(Gui_Window("box_question_button_yes"));
   // Button No
-  CEGUI::PushButton* button_no = static_cast<CEGUI::PushButton*>(
-      CEGUI::WindowManager::getSingleton().getWindow("box_question_button_no"));
+  CEGUI::PushButton* button_no =
+      static_cast<CEGUI::PushButton*>(Gui_Window("box_question_button_no"));
   // Button Cancel
-  CEGUI::PushButton* button_cancel = static_cast<CEGUI::PushButton*>(
-      CEGUI::WindowManager::getSingleton().getWindow(
-          "box_question_button_cancel"));
+  CEGUI::PushButton* button_cancel =
+      static_cast<CEGUI::PushButton*>(Gui_Window("box_question_button_cancel"));
 
   // if without cancel
   if (!with_cancel) {
@@ -331,20 +325,22 @@ void Draw_Static_Text(const std::string& text,
 
   // Statictext window
   CEGUI::Window* window_statictext =
-      CEGUI::WindowManager::getSingleton().loadWindowLayout(
+      CEGUI::WindowManager::getSingleton().loadLayoutFromFile(
           "statictext.layout");
-  pGuiSystem->getGUISheet()->addChildWindow(window_statictext);
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->addChild(
+      window_statictext);
   // get default text
-  CEGUI::Window* text_default = static_cast<CEGUI::Window*>(
-      CEGUI::WindowManager::getSingleton().getWindow("text_default"));
+  CEGUI::Window* text_default =
+      static_cast<CEGUI::Window*>(Gui_Window("text_default"));
 
   // set text
-  text_default->setProperty("TextColours",
-                            CEGUI::PropertyHelper::colourToString(CEGUI::colour(
-                                static_cast<float>(color_text->red) / 255,
-                                static_cast<float>(color_text->green) / 255,
-                                static_cast<float>(color_text->blue) / 255,
-                                1)));
+  text_default->setProperty(
+      "TextColours",
+      CEGUI::PropertyHelper<CEGUI::Colour>::toString(
+          CEGUI::Colour(static_cast<float>(color_text->red) / 255,
+                        static_cast<float>(color_text->green) / 255,
+                        static_cast<float>(color_text->blue) / 255,
+                        1)));
   CEGUI::String const gui_text =
       reinterpret_cast<const CEGUI::utf8*>(text.c_str());
   text_default->setText(gui_text);
@@ -407,7 +403,8 @@ void Draw_Static_Text(const std::string& text,
     Clear_Input_Events();
   }
 
-  pGuiSystem->getGUISheet()->removeChildWindow(window_statictext);
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->removeChild(
+      window_statictext);
   CEGUI::WindowManager::getSingleton().destroyWindow(window_statictext);
 }
 
@@ -541,7 +538,8 @@ void Set_Clipboard_Content(std::string str) {
 }
 
 bool GUI_Copy_To_Clipboard(bool cut) {
-  CEGUI::Window* sheet = CEGUI::System::getSingleton().getGUISheet();
+  CEGUI::Window* sheet =
+      CEGUI::System::getSingleton().getDefaultGUIContext().getRootWindow();
 
   // no sheet
   if (!sheet) {
@@ -601,7 +599,8 @@ bool GUI_Copy_To_Clipboard(bool cut) {
 }
 
 bool GUI_Paste_From_Clipboard(void) {
-  CEGUI::Window* sheet = CEGUI::System::getSingleton().getGUISheet();
+  CEGUI::Window* sheet =
+      CEGUI::System::getSingleton().getDefaultGUIContext().getRootWindow();
 
   // no sheet
   if (!sheet) {
@@ -639,7 +638,7 @@ bool GUI_Paste_From_Clipboard(void) {
     // set new text
     editbox->setText(new_text.insert(beg, clipboard_text));
     // set new carat index
-    editbox->setCaratIndex(editbox->getCaratIndex() + clipboard_text.length());
+    editbox->setCaretIndex(editbox->getCaretIndex() + clipboard_text.length());
   }
   // Editbox
   else if (type.find("/Editbox") != CEGUI::String::npos) {
@@ -662,7 +661,7 @@ bool GUI_Paste_From_Clipboard(void) {
     // set new text
     editbox->setText(new_text.insert(beg, clipboard_text));
     // set new carat index
-    editbox->setCaratIndex(editbox->getCaratIndex() + clipboard_text.length());
+    editbox->setCaretIndex(editbox->getCaretIndex() + clipboard_text.length());
   } else {
     return false;
   }

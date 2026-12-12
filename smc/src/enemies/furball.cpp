@@ -22,13 +22,14 @@
 #include "../level/level_manager.h"
 #include "../core/sprite_manager.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum Col_Valid_Type;
+using enum MassiveType;
+using enum DefaultColor;
 
 /* *** *** *** *** *** *** cFurball *** *** *** *** *** *** *** *** *** *** *** */
 
@@ -36,8 +37,7 @@ cFurball::cFurball(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cFurball::Init();
 }
 
-cFurball::cFurball(CEGUI::XMLAttributes& attributes,
-                   cSprite_Store* sprite_manager)
+cFurball::cFurball(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cFurball::Init();
   cFurball::Load_From_XML(attributes);
@@ -78,7 +78,7 @@ std::unique_ptr<cSprite> cFurball::Copy(void) const {
   return furball;
 }
 
-void cFurball::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cFurball::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -103,7 +103,7 @@ void cFurball::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   }
 }
 
-void cFurball::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cFurball::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -192,7 +192,8 @@ void cFurball::Set_Color(const DefaultColor& col) {
     m_ice_resistance = 1.0f;
     m_can_be_hit_from_shell = false;
   } else {
-    printf("Error : Unknown Furball Color %d\n", m_color_type);
+    printf("Error : Unknown Furball Color %d\n",
+           static_cast<int>(m_color_type));
     return;
   }
 
@@ -798,7 +799,7 @@ void cFurball::Editor_Activate(void) {
                120);
 
     editbox->setValidationString("^[+]?\\d*$");
-    editbox->setText(int_to_string(m_max_downgrade_count));
+    editbox->setText(std::to_string(m_max_downgrade_count));
     editbox->subscribeEvent(
         CEGUI::Editbox::EventTextChanged,
         CEGUI::Event::Subscriber(

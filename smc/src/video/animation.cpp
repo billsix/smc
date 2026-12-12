@@ -23,14 +23,15 @@
 #include "../core/filesystem/filesystem.h"
 #include "../input/mouse.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICheckbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum BlendingMode;
+using enum ParticleClipMode;
+using enum ArrayType;
+using enum MassiveType;
 
 /* *** *** *** *** *** *** *** Base Animation class *** *** *** *** *** *** *** *** *** *** */
 
@@ -426,7 +427,7 @@ cParticle_Emitter::cParticle_Emitter(cSprite_Store* sprite_manager)
   cParticle_Emitter::Init();
 }
 
-cParticle_Emitter::cParticle_Emitter(CEGUI::XMLAttributes& attributes,
+cParticle_Emitter::cParticle_Emitter(cXml_Attributes& attributes,
                                      cSprite_Store* sprite_manager)
     : cAnimation(sprite_manager, "particle_emitter") {
   cParticle_Emitter::Init();
@@ -533,7 +534,7 @@ std::unique_ptr<cSprite> cParticle_Emitter::Copy(void) const {
   return particle_animation;
 }
 
-void cParticle_Emitter::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cParticle_Emitter::Load_From_XML(cXml_Attributes& attributes) {
   // filename
   Set_Image_Filename(attributes.getValueAsString("image").c_str());
   // position z
@@ -626,10 +627,11 @@ void cParticle_Emitter::Load_From_XML(CEGUI::XMLAttributes& attributes) {
                     static_cast<int>(m_clip_rect.m_h))));
   // clip mode
   Set_Clip_Mode(static_cast<ParticleClipMode>(
-      attributes.getValueAsInteger("clip_mode", m_clip_mode)));
+      attributes.getValueAsInteger("clip_mode",
+                                   static_cast<int>(m_clip_mode))));
 }
 
-void cParticle_Emitter::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cParticle_Emitter::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -697,7 +699,7 @@ void cParticle_Emitter::Save_To_XML(CEGUI::XMLSerializer& stream) {
   Write_Property(stream, "clip_w", static_cast<int>(m_clip_rect.m_w));
   Write_Property(stream, "clip_h", static_cast<int>(m_clip_rect.m_h));
   // clip mode
-  Write_Property(stream, "clip_mode", m_clip_mode);
+  Write_Property(stream, "clip_mode", static_cast<int>(m_clip_mode));
 
   // end
   stream.closeTag();
@@ -1379,7 +1381,7 @@ void cParticle_Emitter::Editor_Activate(void) {
                                this));
 
   // emitter position based on camera pos
-  CEGUI::Checkbox* checkbox = static_cast<CEGUI::Checkbox*>(
+  CEGUI::ToggleButton* checkbox = static_cast<CEGUI::ToggleButton*>(
       wmgr.createWindow("TaharezLook/Checkbox", "emitter_based_on_camera_pos"));
   Editor_Add(UTF8_("Based on camera pos."),
              UTF8_("The emitter position is based on the camera position"),
@@ -1388,7 +1390,7 @@ void cParticle_Emitter::Editor_Activate(void) {
 
   checkbox->setSelected(m_emitter_based_on_camera_pos);
   checkbox->subscribeEvent(
-      CEGUI::Checkbox::EventCheckStateChanged,
+      CEGUI::ToggleButton::EventSelectStateChanged,
       CEGUI::Event::Subscriber(
           &cParticle_Emitter::Editor_Emitter_Based_On_Camera_Pos_Changed,
           this));
@@ -1487,7 +1489,7 @@ void cParticle_Emitter::Editor_Activate(void) {
              false);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_emitter_quota)));
+  editbox->setText(std::to_string(static_cast<int>(m_emitter_quota)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cParticle_Emitter::Editor_Quota_Text_Changed,
@@ -1587,7 +1589,7 @@ void cParticle_Emitter::Editor_Activate(void) {
           this));
 
   // start direction is added to the z rotation
-  checkbox = static_cast<CEGUI::Checkbox*>(
+  checkbox = static_cast<CEGUI::ToggleButton*>(
       wmgr.createWindow("TaharezLook/Checkbox",
                         "emitter_start_rot_z_uses_direction"));
   Editor_Add(UTF8_("Add direction"),
@@ -1599,7 +1601,7 @@ void cParticle_Emitter::Editor_Activate(void) {
 
   checkbox->setSelected(m_start_rot_z_uses_direction);
   checkbox->subscribeEvent(
-      CEGUI::Checkbox::EventCheckStateChanged,
+      CEGUI::ToggleButton::EventSelectStateChanged,
       CEGUI::Event::Subscriber(
           &cParticle_Emitter::Editor_Start_Rot_Z_Uses_Direction_Changed,
           this));
@@ -1947,7 +1949,7 @@ bool cParticle_Emitter::Editor_Emitter_Based_On_Camera_Pos_Changed(
   const CEGUI::WindowEventArgs& windowEventArgs =
       static_cast<const CEGUI::WindowEventArgs&>(event);
   bool const enabled =
-      static_cast<CEGUI::Checkbox*>(windowEventArgs.window)->isSelected();
+      static_cast<CEGUI::ToggleButton*>(windowEventArgs.window)->isSelected();
 
   Set_Based_On_Camera_Pos(enabled);
   Pre_Update();
@@ -2122,7 +2124,7 @@ bool cParticle_Emitter::Editor_Start_Rot_Z_Uses_Direction_Changed(
   const CEGUI::WindowEventArgs& windowEventArgs =
       static_cast<const CEGUI::WindowEventArgs&>(event);
   bool const enabled =
-      static_cast<CEGUI::Checkbox*>(windowEventArgs.window)->isSelected();
+      static_cast<CEGUI::ToggleButton*>(windowEventArgs.window)->isSelected();
 
   Set_Start_Rot_Z_Uses_Direction(enabled);
   Pre_Update();

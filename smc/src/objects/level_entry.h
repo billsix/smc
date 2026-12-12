@@ -39,7 +39,7 @@ class cLevel_Entry : public cAnimated_Sprite {
   // constructor
   cLevel_Entry(cSprite_Store* sprite_manager);
   // create from stream
-  cLevel_Entry(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cLevel_Entry(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cLevel_Entry(void) override;
 
@@ -49,9 +49,9 @@ class cLevel_Entry : public cAnimated_Sprite {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
   // Set direction
   // clang attributes -Woverloaded-virtual to this derived decl (gcc attributes it to the base, which
   // is suppressed there); this narrowing of cMovingSprite::Set_Direction(ObjectDirection, bool=false)

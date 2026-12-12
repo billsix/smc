@@ -7,8 +7,9 @@
 # outside the bind-mounted repo).
 #
 # Dependencies come from pkg-config / CMake packages: SDL2 (+ image, mixer, ttf),
-# CEGUI 0.7 (the vendored third_party/cegui-0.7.9, built and installed first by
+# CEGUI 0.8 (the vendored third_party/cegui, built and installed first by
 # entrypoint/build.sh, found through PKG_CONFIG_PATH), OpenGL/GLU, X11, gettext.
+# pugixml is vendored (third_party/pugixml) and built here.
 # Third-party headers arrive through imported targets, so CMake passes them as
 # -isystem and their warnings never trip -Werror.
 cmake_minimum_required(VERSION 3.25)
@@ -34,8 +35,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2>=2.0.0 SDL2_image SDL2_mixer SDL2_ttf)
-pkg_check_modules(CEGUI REQUIRED IMPORTED_TARGET CEGUI-OPENGL>=0.7.2)
-find_library(CEGUI_NULL_RENDERER CEGUINullRenderer HINTS ${CEGUI_LIBRARY_DIRS} REQUIRED)
+pkg_check_modules(CEGUI REQUIRED IMPORTED_TARGET CEGUI-0-OPENGL>=0.8.7)
 find_package(OpenGL REQUIRED COMPONENTS OpenGL GLX)
 find_package(X11 REQUIRED)
 find_package(Intl REQUIRED)
@@ -60,6 +60,7 @@ add_executable(smc
   src/core/property_helper.cpp
   src/core/sprite_handle.cpp
   src/core/sprite_manager.cpp
+  src/core/xml.cpp
   src/enemies/bosses/turtle_boss.cpp
   src/enemies/eato.cpp
   src/enemies/enemy.cpp
@@ -74,6 +75,7 @@ add_executable(smc
   src/enemies/thromp.cpp
   src/enemies/turtle.cpp
   src/gui/generic.cpp
+  src/gui/gui_window.cpp
   src/gui/hud.cpp
   src/gui/menu.cpp
   src/gui/menu_data.cpp
@@ -120,10 +122,16 @@ add_executable(smc
   src/video/video.cpp
 )
 
+# pugixml (third_party/pugixml) reads and writes the game's own files.
+# Its include directory is SYSTEM and the library gets none of the warning
+# flags below, so third-party warnings never trip -Werror.
+add_library(pugixml STATIC ${CMAKE_CURRENT_SOURCE_DIR}/../third_party/pugixml/src/pugixml.cpp)
+target_include_directories(pugixml SYSTEM PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../third_party/pugixml/src)
+
 target_link_libraries(smc PRIVATE
+  pugixml
   PkgConfig::SDL2
   PkgConfig::CEGUI
-  ${CEGUI_NULL_RENDERER}
   OpenGL::GL
   OpenGL::GLU
   OpenGL::GLX

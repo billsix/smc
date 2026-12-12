@@ -25,12 +25,17 @@
 #include "../core/sprite_manager.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum BlendingMode;
+using enum ColCheckType;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+using enum DefaultColor;
 
 /* *** *** *** *** *** *** cTurtle *** *** *** *** *** *** *** *** *** *** *** */
 
@@ -38,8 +43,7 @@ cTurtle::cTurtle(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cTurtle::Init();
 }
 
-cTurtle::cTurtle(CEGUI::XMLAttributes& attributes,
-                 cSprite_Store* sprite_manager)
+cTurtle::cTurtle(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cTurtle::Init();
   cTurtle::Load_From_XML(attributes);
@@ -73,7 +77,7 @@ std::unique_ptr<cSprite> cTurtle::Copy(void) const {
   return turtle;
 }
 
-void cTurtle::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cTurtle::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -91,7 +95,7 @@ void cTurtle::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str())));
 }
 
-void cTurtle::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cTurtle::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -135,7 +139,7 @@ std::unique_ptr<cSave_Level_Object> cTurtle::Save_To_Savegame(void) {
   // turtle_state ( only save if needed )
   if (m_turtle_state != TURTLE_WALK) {
     save_object->m_properties.emplace_back("turtle_state",
-                                           int_to_string(m_turtle_state));
+                                           std::to_string(m_turtle_state));
   }
 
   return save_object;
@@ -180,7 +184,8 @@ void cTurtle::Set_Color(DefaultColor col) {
   }
   // unknown color
   else {
-    printf("Error : Unknown Turtle color : %d\n", m_color_type);
+    printf("Error : Unknown Turtle color : %d\n",
+           static_cast<int>(m_color_type));
   }
 
   Update_Velocity_Max();

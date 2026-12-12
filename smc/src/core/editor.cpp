@@ -13,6 +13,10 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+// CEGUI's OpenGL headers include GL/glew.h, which must come before any other GL header
+#include "CEGUI/RendererModules/OpenGL/GLRenderer.h"
+#include "../gui/gui_window.h"
+#include "CEGUI/RendererModules/OpenGL/Texture.h"
 #include "../core/editor.h"
 #include "../core/game_core.h"
 #include "../gui/generic.h"
@@ -33,15 +37,13 @@
 #include "../core/i18n.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIXMLParser.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIFrameWindow.h"
-#include "elements/CEGUIPushButton.h"
-#include "elements/CEGUITabControl.h"
-#include "elements/CEGUIScrollbar.h"
-#include "CEGUIGeometryBuffer.h"
+#include "xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum ArrayType;
+using enum MassiveType;
 
 /* *** *** *** *** *** *** *** cEditor_Object_Settings_Item *** *** *** *** *** *** *** *** *** *** */
 
@@ -60,24 +62,22 @@ cEditor_Object_Settings_Item::~cEditor_Object_Settings_Item(void) {
 
 /* *** *** *** *** *** *** *** *** cEditor_CEGUI_Texture *** *** *** *** *** *** *** *** *** */
 
-cEditor_CEGUI_Texture::cEditor_CEGUI_Texture(CEGUI::OpenGLRenderer& owner,
-                                             GLuint tex,
-                                             const CEGUI::Size& size)
-    : CEGUI::OpenGLTexture(owner, tex, size) {}
-
-cEditor_CEGUI_Texture::~cEditor_CEGUI_Texture(void) { cleanupOpenGLTexture(); }
-
-void cEditor_CEGUI_Texture::cleanupOpenGLTexture(void) {
-  // from cegui
-  if (d_grabBuffer) {
-    delete[] d_grabBuffer;
-    d_grabBuffer = nullptr;
-  }
-  // do not delete it
-  else {
-    d_ogltexture = 0;
-  }
-}
+/* The texture belongs to the game's image cache, so it must outlive this object.
+ * CEGUI's OpenGLTexture deletes its GL texture when destroyed; clearing the handle
+ * first makes that delete a no-op (deleting texture 0 is ignored by OpenGL). The
+ * object is created and deleted here, never through the renderer.
+ */
+class cEditor_CEGUI_Texture : public CEGUI::OpenGLTexture {
+ public:
+  cEditor_CEGUI_Texture(CEGUI::OpenGLRendererBase& owner,
+                        const CEGUI::String& name,
+                        GLuint tex,
+                        const CEGUI::Sizef& size)
+      : CEGUI::OpenGLTexture(owner, name, tex, size) {}
+  ~cEditor_CEGUI_Texture(void) override { d_ogltexture = 0; }
+  cEditor_CEGUI_Texture(const cEditor_CEGUI_Texture&) = delete;
+  cEditor_CEGUI_Texture& operator=(const cEditor_CEGUI_Texture&) = delete;
+};
 
 /* *** *** *** *** *** *** *** *** cEditor_Item_Object *** *** *** *** *** *** *** *** *** */
 
@@ -87,25 +87,17 @@ cEditor_Item_Object::cEditor_Item_Object(const std::string& text,
   m_parent = parent;
   list_text = std::make_unique<CEGUI::ListboxTextItem>(
       reinterpret_cast<const CEGUI::utf8*>(text.c_str()));
-  list_text->setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
-  list_text->setSelectionBrushImage("TaharezLook", "ListboxSelectionBrush");
+  // the text item takes its font from its owner window; it has none otherwise
+  list_text->setOwnerWindow(parent);
+  list_text->setSelectionColours(CEGUI::Colour(0.33f, 0.33f, 0.33f));
+  list_text->setSelectionBrushImage("TaharezLook/ListboxSelectionBrush");
 
-  m_image = nullptr;
   sprite_obj = nullptr;
   preview_scale = 1;
 }
 
-cEditor_Item_Object::~cEditor_Item_Object(void) {
-  if (m_image) {
-    delete m_image->getTexture();
-    CEGUI::ImagesetManager::getSingleton().destroy(*m_image);
-    m_image = nullptr;
-  }
-
-  if (false) {
-    // sprite_obj is a unique_ptr now: freed with the item
-  }
-}
+// the image refers to the texture, so it goes first
+cEditor_Item_Object::~cEditor_Item_Object(void) { m_image.reset(); }
 
 void cEditor_Item_Object::Init(std::unique_ptr<cSprite> sprite) {
   if (m_image) {
@@ -133,24 +125,27 @@ void cEditor_Item_Object::Init(std::unique_ptr<cSprite> sprite) {
       static_cast<float>(pPreferences->m_editor_item_image_size));
 
   // create CEGUI link
-  cEditor_CEGUI_Texture* texture = new cEditor_CEGUI_Texture(
+  CEGUI::String const name = "editor_item " + list_text->getText() + " " +
+                             std::to_string(m_parent->getItemCount());
+  const CEGUI::Sizef size(
+      static_cast<float>(sprite_obj->m_start_image->m_tex_w),
+      static_cast<float>(sprite_obj->m_start_image->m_tex_h));
+  m_texture = std::make_unique<cEditor_CEGUI_Texture>(
       *pGuiRenderer,
+      name,
       sprite_obj->m_start_image->m_image,
-      CEGUI::Size(sprite_obj->m_start_image->m_tex_w,
-                  sprite_obj->m_start_image->m_tex_h));
-  CEGUI::String const imageset_name =
-      "editor_item " + list_text->getText() + " " +
-      CEGUI::PropertyHelper::uintToString(m_parent->getItemCount());
-  m_image =
-      &CEGUI::ImagesetManager::getSingleton().create(imageset_name, *texture);
-  m_image->defineImage("default",
-                       CEGUI::Point(0, 0),
-                       texture->getSize(),
-                       CEGUI::Point(0, 0));
+      size);
+  m_image = std::make_unique<CEGUI::BasicImage>(
+      name,
+      m_texture.get(),
+      CEGUI::Rectf(CEGUI::Vector2f(0, 0), size),
+      CEGUI::Vector2f(0, 0),
+      CEGUI::ASM_Disabled,
+      size);
 }
 
-CEGUI::Size cEditor_Item_Object::getPixelSize(void) const {
-  CEGUI::Size tmp = list_text->getPixelSize();
+CEGUI::Sizef cEditor_Item_Object::getPixelSize(void) const {
+  CEGUI::Sizef tmp = list_text->getPixelSize();
 
   if (pPreferences->m_editor_show_item_images) {
     tmp.d_height +=
@@ -161,25 +156,22 @@ CEGUI::Size cEditor_Item_Object::getPixelSize(void) const {
 }
 
 void cEditor_Item_Object::draw(CEGUI::GeometryBuffer& buffer,
-                               const CEGUI::Rect& targetRect,
+                               const CEGUI::Rectf& targetRect,
                                float alpha,
-                               const CEGUI::Rect* clipper) const {
+                               const CEGUI::Rectf* clipper) const {
   // image
   if (m_image && pPreferences->m_editor_show_item_images) {
-    m_image->draw(
-        buffer,
-        CEGUI::Rect(CEGUI::Point(0, 0), m_image->getTexture()->getSize()),
-        CEGUI::Rect(targetRect.d_left + 15,
-                    targetRect.d_top + 22,
-                    targetRect.d_left + 15 +
-                        (sprite_obj->m_start_image->m_start_w * preview_scale *
-                         global_upscalex),
-                    targetRect.d_top + 22 +
-                        (sprite_obj->m_start_image->m_start_h * preview_scale *
-                         global_upscaley)),
-        clipper,
-        CEGUI::ColourRect(CEGUI::colour(1.0f, 1.0f, 1.0f, alpha)),
-        CEGUI::TopLeftToBottomRight);
+    m_image->render(buffer,
+                    CEGUI::Rectf(targetRect.left() + 15,
+                                 targetRect.top() + 22,
+                                 targetRect.left() + 15 +
+                                     (sprite_obj->m_start_image->m_start_w *
+                                      preview_scale * global_upscalex),
+                                 targetRect.top() + 22 +
+                                     (sprite_obj->m_start_image->m_start_h *
+                                      preview_scale * global_upscaley)),
+                    clipper,
+                    CEGUI::ColourRect(CEGUI::Colour(1.0f, 1.0f, 1.0f, alpha)));
   }
   // name text
   list_text->draw(buffer, targetRect, alpha, clipper);
@@ -196,8 +188,8 @@ cEditor_Menu_Object::cEditor_Menu_Object(const std::string& text)
 cEditor_Menu_Object::~cEditor_Menu_Object(void) = default;
 
 void cEditor_Menu_Object::Init(void) {
-  setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
-  setSelectionBrushImage("TaharezLook", "ListboxSelectionBrush");
+  setSelectionColours(CEGUI::Colour(0.33f, 0.33f, 0.33f));
+  setSelectionBrushImage("TaharezLook/ListboxSelectionBrush");
 }
 
 /* *** *** *** *** *** *** *** cEditor *** *** *** *** *** *** *** *** *** *** */
@@ -224,40 +216,38 @@ void cEditor::Init(void) {
 
   // Create Editor CEGUI Window
   m_editor_window =
-      CEGUI::WindowManager::getSingleton().loadWindowLayout("editor.layout");
-  pGuiSystem->getGUISheet()->addChildWindow(m_editor_window);
+      CEGUI::WindowManager::getSingleton().loadLayoutFromFile("editor.layout");
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->addChild(m_editor_window);
 
   // Get TabControl
-  m_tabcontrol_menu = static_cast<CEGUI::TabControl*>(
-      CEGUI::WindowManager::getSingleton().getWindow("tabcontrol_editor"));
+  m_tabcontrol_menu =
+      static_cast<CEGUI::TabControl*>(Gui_Window("tabcontrol_editor"));
   // fixme : CEGUI does not detect the mouse enter event if in the listbox or any other window in it
   // TabControl Menu Tab Events
   m_tabcontrol_menu->getTabContents("editor_tab_menu")
       ->subscribeEvent(
-          CEGUI::Window::EventMouseEnters,
+          CEGUI::Window::EventMouseEntersSurface,
           CEGUI::Event::Subscriber(&cEditor::Editor_Mouse_Enter, this));
   // TabControl Items Tab Events
   m_tabcontrol_menu->getTabContents("editor_tab_items")
       ->subscribeEvent(
-          CEGUI::Window::EventMouseEnters,
+          CEGUI::Window::EventMouseEntersSurface,
           CEGUI::Event::Subscriber(&cEditor::Editor_Mouse_Enter, this));
 
   // Get Menu Listbox
-  m_listbox_menu = static_cast<CEGUI::Listbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("editor_menu"));
+  m_listbox_menu = static_cast<CEGUI::Listbox*>(Gui_Window("editor_menu"));
   // Menu Listbox events
   m_listbox_menu->subscribeEvent(
-      CEGUI::Window::EventMouseEnters,
+      CEGUI::Window::EventMouseEntersSurface,
       CEGUI::Event::Subscriber(&cEditor::Editor_Mouse_Enter, this));
   m_listbox_menu->subscribeEvent(
       CEGUI::Listbox::EventSelectionChanged,
       CEGUI::Event::Subscriber(&cEditor::Menu_Select, this));
   // Get Items Listbox
-  m_listbox_items = static_cast<CEGUI::Listbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("editor_items"));
+  m_listbox_items = static_cast<CEGUI::Listbox*>(Gui_Window("editor_items"));
   // Items Listbox events
   m_listbox_items->subscribeEvent(
-      CEGUI::Window::EventMouseEnters,
+      CEGUI::Window::EventMouseEntersSurface,
       CEGUI::Event::Subscriber(&cEditor::Editor_Mouse_Enter, this));
   m_listbox_items->subscribeEvent(
       CEGUI::Listbox::EventSelectionChanged,
@@ -270,11 +260,7 @@ void cEditor::Init(void) {
     return;
   }
   // Parse Items
-  CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-      *this,
-      m_items_filename.c_str(),
-      DATA_DIR "/" GAME_SCHEMA_DIR "/Editor_Items.xsd",
-      "");
+  Parse_Xml_File(*this, m_items_filename);
 
   // Get all image items
   Load_Image_Items(DATA_DIR "/" GAME_PIXMAPS_DIR);
@@ -286,11 +272,7 @@ void cEditor::Init(void) {
     return;
   }
   // Parse Menu
-  CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-      *this,
-      m_menu_filename.c_str(),
-      DATA_DIR "/" GAME_SCHEMA_DIR "/Editor_Menu.xsd",
-      "");
+  Parse_Xml_File(*this, m_menu_filename);
 }
 
 void cEditor::Unload(void) {
@@ -298,14 +280,14 @@ void cEditor::Unload(void) {
   Unload_Item_Menu();
 
   // close help window
-  if (CEGUI::WindowManager::getSingleton().isWindowPresent(
-          "editor_help_window")) {
+  if (Gui_Window_Exists("editor_help_window")) {
     Window_Help_Exit_Clicked(CEGUI::EventArgs());
   }
 
   // if editor window is loaded
   if (m_editor_window) {
-    pGuiSystem->getGUISheet()->removeChildWindow(m_editor_window);
+    pGuiSystem->getDefaultGUIContext().getRootWindow()->removeChild(
+        m_editor_window);
     CEGUI::WindowManager::getSingleton().destroyWindow(m_editor_window);
     m_editor_window = nullptr;
     m_listbox_menu = nullptr;
@@ -396,7 +378,7 @@ void cEditor::Update(void) {
   }
 
   // if visible
-  if (m_listbox_menu->isVisible(true)) {
+  if (m_listbox_menu->isVisible()) {
     // if timed out
     if (m_menu_timer >= speedfactor_fps * 2) {
       // fade out
@@ -432,11 +414,14 @@ void cEditor::Update(void) {
         m_editor_window->setAlpha(new_alpha);
       }
       // inactive counter
-      else if (Is_Float_Equal(m_editor_window->getXPosition().asRelative(1),
+      else if (Is_Float_Equal(CEGUI::CoordConverter::asRelative(
+                                  m_editor_window->getXPosition(),
+                                  1),
                               0.0f)) {
         // if mouse is over the window
-        if (m_tabcontrol_menu->isHit(
-                CEGUI::MouseCursor::getSingletonPtr()->getPosition())) {
+        if (m_tabcontrol_menu->isHit(pGuiSystem->getDefaultGUIContext()
+                                         .getMouseCursor()
+                                         .getPosition())) {
           m_menu_timer = 0.0f;
         }
         // inactive
@@ -645,8 +630,7 @@ bool cEditor::Key_Down(SDLKey key) {
   }
   // help
   else if (key == SDLK_F1) {
-    if (CEGUI::WindowManager::getSingleton().isWindowPresent(
-            "editor_help_window")) {
+    if (Gui_Window_Exists("editor_help_window")) {
       Window_Help_Exit_Clicked(CEGUI::EventArgs());
     } else {
       CEGUI::FrameWindow* window_help = static_cast<CEGUI::FrameWindow*>(
@@ -656,9 +640,9 @@ bool cEditor::Key_Down(SDLKey key) {
       window_help->setPosition(CEGUI::UVector2(
           CEGUI::UDim(0, (game_res_w * 0.1f) * global_upscalex),
           CEGUI::UDim(0, (game_res_h * 0.1f) * global_upscalex)));
-      window_help->setSize(CEGUI::UVector2(
-          CEGUI::UDim(0, (game_res_w * 0.8f) * global_upscalex),
-          CEGUI::UDim(0, (game_res_h * 0.8f) * global_upscalex)));
+      window_help->setSize(
+          CEGUI::USize(CEGUI::UDim(0, (game_res_w * 0.8f) * global_upscalex),
+                       CEGUI::UDim(0, (game_res_h * 0.8f) * global_upscalex)));
       window_help->getCloseButton()->subscribeEvent(
           CEGUI::PushButton::EventClicked,
           CEGUI::Event::Subscriber(&cEditor::Window_Help_Exit_Clicked, this));
@@ -671,7 +655,7 @@ bool cEditor::Key_Down(SDLKey key) {
       text_help->setPosition(
           CEGUI::UVector2(CEGUI::UDim(0.00f, 0.0f), CEGUI::UDim(0.00f, 0.0f)));
       text_help->setSize(
-          CEGUI::UVector2(CEGUI::UDim(1, 0.0f), CEGUI::UDim(1, 0.0f)));
+          CEGUI::USize(CEGUI::UDim(1, 0.0f), CEGUI::UDim(1, 0.0f)));
       text_help->setProperty("VertScrollbar", "True");
       text_help->setProperty("FrameEnabled", "False");
       text_help->setProperty("BackgroundEnabled", "False");
@@ -725,9 +709,10 @@ bool cEditor::Key_Down(SDLKey key) {
           " Use arrow keys to move around. Press shift for faster movement\n"
           " \n");
 
-      CEGUI::Window* guisheet = pGuiSystem->getGUISheet();
-      window_help->addChildWindow(text_help);
-      guisheet->addChildWindow(window_help);
+      CEGUI::Window* guisheet =
+          pGuiSystem->getDefaultGUIContext().getRootWindow();
+      window_help->addChild(text_help);
+      guisheet->addChild(window_help);
     }
   }
   // focus level start
@@ -745,11 +730,11 @@ bool cEditor::Key_Down(SDLKey key) {
   // move camera to position
   else if (key == SDLK_g && pKeyboard->Is_Ctrl_Down()) {
     int const pos_x = string_to_int(
-        Box_Text_Input(int_to_string(static_cast<int>(pActive_Camera->m_x)),
+        Box_Text_Input(std::to_string(static_cast<int>(pActive_Camera->m_x)),
                        "Position X",
                        true));
     int const pos_y = string_to_int(
-        Box_Text_Input(int_to_string(static_cast<int>(pActive_Camera->m_y)),
+        Box_Text_Input(std::to_string(static_cast<int>(pActive_Camera->m_y)),
                        "Position Y",
                        true));
 
@@ -992,7 +977,7 @@ void cEditor::Set_Sprite_Manager(cSprite_Store* sprite_manager) {
 void cEditor::Add_Menu_Object(
     const std::string& name,
     std::string tags,
-    CEGUI::colour normal_color /* = CEGUI::colour( 1, 1, 1 ) */) {
+    CEGUI::Colour normal_color /* = CEGUI::Colour( 1, 1, 1 ) */) {
   // Create Menu Object
   cEditor_Menu_Object* new_menu = new cEditor_Menu_Object(name);
 
@@ -1012,8 +997,8 @@ void cEditor::Add_Menu_Object(
     // header color rect
     new_menu->setTextColours(normal_color,
                              normal_color,
-                             CEGUI::colour(0.5f, 0.5f, 0.5f),
-                             CEGUI::colour(0.5f, 0.5f, 0.5f));
+                             CEGUI::Colour(0.5f, 0.5f, 0.5f),
+                             CEGUI::Colour(0.5f, 0.5f, 0.5f));
     // not selectable
     new_menu->setDisabled(true);
     // set tooltip
@@ -1147,7 +1132,7 @@ bool cEditor::Load_Item_Menu(std::string item_tags) {
 
 void cEditor::Unload_Item_Menu(void) {
   // already unloaded
-  if (!CEGUI::WindowManager::getSingleton().isWindowPresent("editor_items")) {
+  if (!Gui_Window_Exists("editor_items")) {
     return;
   }
 
@@ -1300,8 +1285,8 @@ void cEditor::Activate_Item(cEditor_Item_Object* entry) {
   pMouseCursor->Set_Hovered_Object(new_sprite);
 }
 
-std::unique_ptr<cSprite> cEditor::Get_Object(const CEGUI::String& element,
-                                             CEGUI::XMLAttributes& attributes,
+std::unique_ptr<cSprite> cEditor::Get_Object(const std::string& element,
+                                             cXml_Attributes& attributes,
                                              int engine_version) {
   // virtual
   return nullptr;
@@ -1451,7 +1436,7 @@ bool cEditor::Editor_Mouse_Enter(const CEGUI::EventArgs& event) {
   }
 
   // if not visible
-  if (!m_listbox_items->isVisible(true)) {
+  if (!m_listbox_items->isVisible()) {
     // fade in
     m_editor_window->setXPosition(CEGUI::UDim(0, 0));
     m_editor_window->setAlpha(0.0f);
@@ -1564,16 +1549,15 @@ bool cEditor::Is_Tag_Available(const std::string& str,
 }
 
 bool cEditor::Window_Help_Exit_Clicked(const CEGUI::EventArgs& event) {
-  CEGUI::Window* window_help =
-      CEGUI::WindowManager::getSingleton().getWindow("editor_help_window");
-  pGuiSystem->getGUISheet()->removeChildWindow(window_help);
+  CEGUI::Window* window_help = Gui_Window("editor_help_window");
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->removeChild(window_help);
   CEGUI::WindowManager::getSingleton().destroyWindow(window_help);
 
   return true;
 }
 
-void cEditor::elementStart(const CEGUI::String& element,
-                           const CEGUI::XMLAttributes& attributes) {
+void cEditor::elementStart(const std::string& element,
+                           const cXml_Attributes& attributes) {
   if (element == "property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));
@@ -1583,7 +1567,7 @@ void cEditor::elementStart(const CEGUI::String& element,
   }
 }
 
-void cEditor::elementEnd(const CEGUI::String& element) {
+void cEditor::elementEnd(const std::string& element) {
   if (element == "property" || element == "Property") {
     return;
   }
@@ -1605,12 +1589,12 @@ void cEditor::elementEnd(const CEGUI::String& element) {
   }
 
   // clear
-  m_xml_attributes = CEGUI::XMLAttributes();
+  m_xml_attributes = cXml_Attributes();
 }
 
-void cEditor::Handle_Item(const CEGUI::XMLAttributes& attributes) {
+void cEditor::Handle_Item(const cXml_Attributes& attributes) {
   // element name must be given
-  CEGUI::String const name = m_xml_attributes.getValueAsString("object_name");
+  std::string const name = m_xml_attributes.getValueAsString("object_name");
   CEGUI::String const tags = m_xml_attributes.getValueAsString("object_tags");
 
   // create
@@ -1630,13 +1614,13 @@ void cEditor::Handle_Item(const CEGUI::XMLAttributes& attributes) {
   m_tagged_item_objects.push_back(std::move(object));
 }
 
-void cEditor::Handle_Menu(const CEGUI::XMLAttributes& attributes) {
+void cEditor::Handle_Menu(const cXml_Attributes& attributes) {
   std::string const name = m_xml_attributes.getValueAsString("name").c_str();
   std::string const tags = m_xml_attributes.getValueAsString("tags").c_str();
 
   Add_Menu_Object(name,
                   tags,
-                  CEGUI::PropertyHelper::stringToColour(
+                  CEGUI::PropertyHelper<CEGUI::Colour>::fromString(
                       m_xml_attributes.getValueAsString("color", "FFFFFFFF")));
 }
 

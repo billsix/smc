@@ -13,7 +13,7 @@ Building and running (2026, containerized)
 ------------------------------------------
 
 This checkout builds and runs on a current Fedora via Podman; the game is
-ported to SDL 2 and the CEGUI 0.7.9 it needs is vendored under `third_party/`.
+ported to SDL 2 and the CEGUI 0.8.7 it needs is vendored under `third_party/`.
 
     [HOST]  make image      # Fedora 45 image; compiles CEGUI + the game into /usr/local
     [HOST]  make run        # runs /usr/local/bin/smc on your display (XWayland on Wayland);

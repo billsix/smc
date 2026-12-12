@@ -86,7 +86,7 @@ enum ObjectDirection {
 
 /* *** *** *** *** *** *** *** Default Color *** *** *** *** *** *** *** *** *** *** */
 
-enum DefaultColor {
+enum class DefaultColor {
   COL_DEFAULT = -1,
   COL_WHITE = 0,
   COL_BLACK = 1,
@@ -101,7 +101,7 @@ enum DefaultColor {
 
 /* *** *** *** *** *** *** *** Game Mode *** *** *** *** *** *** *** *** *** *** */
 
-enum GameMode {
+enum class GameMode {
   MODE_NOTHING = 0,
   MODE_LEVEL = 1,
   MODE_OVERWORLD = 2,
@@ -109,11 +109,11 @@ enum GameMode {
   MODE_LEVEL_SETTINGS = 4
 };
 
-enum GameModeType { MODE_TYPE_DEFAULT = 0, MODE_TYPE_LEVEL_CUSTOM = 1 };
+enum class GameModeType { MODE_TYPE_DEFAULT = 0, MODE_TYPE_LEVEL_CUSTOM = 1 };
 
 /* *** *** *** *** *** *** *** Game Action *** *** *** *** *** *** *** *** *** *** */
 
-enum GameAction {
+enum class GameAction {
   GA_NONE = 0,
   GA_ENTER_MENU = 1,
   GA_ENTER_WORLD = 2,
@@ -125,7 +125,7 @@ enum GameAction {
 
 /* *** *** *** *** *** Level draw type *** *** *** *** *** *** *** *** *** *** *** *** */
 
-enum LevelDrawType {
+enum class LevelDrawType {
   LVL_DRAW = 0,        // only draw
   LVL_DRAW_NO_BG = 1,  // only draws and without background gradient and image
   LVL_DRAW_BG = 2      // only draws the background gradient and image
@@ -133,7 +133,7 @@ enum LevelDrawType {
 
 /* *** *** *** *** *** Level land type *** *** *** *** *** *** *** *** *** *** *** *** */
 
-enum LevelLandType {
+enum class LevelLandType {
   LLT_UNDEFINED = 0,
   LLT_GREEN = 1,
   LLT_JUNGLE = 2,
@@ -278,7 +278,7 @@ enum SpriteType {
 
 /* *** Massive Types *** */
 
-enum MassiveType {
+enum class MassiveType {
   MASS_PASSIVE = 0,
   MASS_MASSIVE = 1,
   MASS_HALFMASSIVE = 2,
@@ -287,7 +287,7 @@ enum MassiveType {
 
 /* *** Ground Types *** */
 
-enum GroundType {
+enum class GroundType {
   GROUND_NORMAL = 0,
   GROUND_EARTH = 1,
   GROUND_ICE = 2,
@@ -298,7 +298,7 @@ enum GroundType {
 
 /* *** Array Types *** */
 
-enum ArrayType {
+enum class ArrayType {
   ARRAY_UNDEFINED = 0,
   // normal blocking object (level default)
   ARRAY_MASSIVE = 1,
@@ -318,7 +318,7 @@ enum ArrayType {
 
 /* *** collision validation types *** */
 
-enum Col_Valid_Type {
+enum class Col_Valid_Type {
   // not valid
   COL_VTYPE_NOT_VALID = 0,
   // internal
@@ -331,7 +331,7 @@ enum Col_Valid_Type {
 
 /* *** Input identifier *** */
 
-enum input_identifier {
+enum class input_identifier {
   INP_UNKNOWN = 0,
   INP_UP = 1,
   INP_DOWN = 2,
@@ -348,7 +348,7 @@ enum input_identifier {
 
 /* *** Menu Types *** */
 
-enum MenuID {
+enum class MenuID {
   MENU_NOTHING = 0,
   MENU_MAIN = 1,
   MENU_START = 5,
@@ -430,7 +430,6 @@ class cPath_State;
 class cRect_Request;
 class cSave_Level_Object;
 class cSaved_Texture;
-class cSize_Float;
 class cSize_Int;
 class cSprite_Store;
 class cSurface_Request;

@@ -20,8 +20,7 @@
 #include "../core/global_game.h"
 #include "../core/owning_vector.h"
 // CEGUI
-#include "CEGUIXMLHandler.h"
-#include "CEGUIXMLAttributes.h"
+#include "xml.h"
 
 namespace SMC {
 
@@ -78,19 +77,19 @@ class cCampaign_Manager {
 
 /* *** *** *** *** *** *** *** cCampaign_XML_Handler *** *** *** *** *** *** *** *** *** *** */
 
-class cCampaign_XML_Handler : public CEGUI::XMLHandler {
+class cCampaign_XML_Handler : public cXml_Handler {
  public:
-  cCampaign_XML_Handler(const CEGUI::String& filename);
+  cCampaign_XML_Handler(const std::string& filename);
   ~cCampaign_XML_Handler(void) override;
 
   // XML element start
-  void elementStart(const CEGUI::String& element,
-                    const CEGUI::XMLAttributes& attributes) override;
+  void elementStart(const std::string& element,
+                    const cXml_Attributes& attributes) override;
   // XML element end
-  void elementEnd(const CEGUI::String& element) override;
+  void elementEnd(const std::string& element) override;
 
   // XML attributes list
-  CEGUI::XMLAttributes m_xml_attributes;
+  cXml_Attributes m_xml_attributes;
 
   // object we are constructing (owned until Load_Campaign takes it)
   std::unique_ptr<cCampaign> m_campaign;

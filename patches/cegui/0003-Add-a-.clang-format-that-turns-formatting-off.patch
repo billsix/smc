@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: smc <smc@invalid>
+Date: Sat, 12 Dec 2026 17:26:09 +0000
+Subject: [PATCH 3/3] Add a .clang-format that turns formatting off
+
+smc never reformats third-party code, so the tree stays diffable against upstream.
+---
+ .clang-format | 5 +++++
+ 1 file changed, 5 insertions(+)
+ create mode 100644 .clang-format
+
+diff --git a/.clang-format b/.clang-format
+new file mode 100644
+index 0000000..8af8251
+--- /dev/null
++++ b/.clang-format
+@@ -0,0 +1,5 @@
++# Third-party code (CEGUI, github.com/cegui/cegui): never reformat it, so it stays diffable
++# against upstream. clang-format reads the nearest .clang-format, so this
++# also covers an editor or a by-hand run.
++DisableFormat: true
++SortIncludes: Never

@@ -26,13 +26,13 @@
 #include "../core/i18n.h"
 #include "../core/sprite_manager.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum ArrayType;
+using enum MassiveType;
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */
 
@@ -41,7 +41,7 @@ cLevel_Entry::cLevel_Entry(cSprite_Store* sprite_manager)
   cLevel_Entry::Init();
 }
 
-cLevel_Entry::cLevel_Entry(CEGUI::XMLAttributes& attributes,
+cLevel_Entry::cLevel_Entry(cXml_Attributes& attributes,
                            cSprite_Store* sprite_manager)
     : cAnimated_Sprite(sprite_manager, "level_entry") {
   cLevel_Entry::Init();
@@ -83,7 +83,7 @@ std::unique_ptr<cSprite> cLevel_Entry::Copy(void) const {
   return level_entry;
 }
 
-void cLevel_Entry::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cLevel_Entry::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -100,7 +100,7 @@ void cLevel_Entry::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str()));
 }
 
-void cLevel_Entry::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cLevel_Entry::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

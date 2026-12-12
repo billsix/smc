@@ -27,6 +27,8 @@
 
 namespace SMC {
 
+using enum GameMode;
+
 /* *** *** *** *** *** *** *** cCamera *** *** *** *** *** *** *** *** *** *** */
 
 const GL_rect cCamera::m_default_limits = GL_rect(0, 0, 20000, -4000);
@@ -229,13 +231,6 @@ float cCamera::Get_Center_Pos_X(void) const {
 float cCamera::Get_Center_Pos_Y(void) const {
   return pActive_Player->m_col_rect.m_y + pActive_Player->m_col_rect.m_h -
          5.0f - (game_res_h * 0.5f);
-}
-
-GL_rect cCamera::Get_Rect(void) const {
-  return GL_rect(m_x,
-                 m_y,
-                 static_cast<float>(game_res_w),
-                 static_cast<float>(game_res_h));
 }
 
 void cCamera::Set_Limits(const GL_rect& rect) {

@@ -20,8 +20,7 @@
 #include "../objects/movingsprite.h"
 #include "../overworld/world_waypoint.h"
 // CEGUI
-#include "CEGUIXMLHandler.h"
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 
 namespace SMC {
 
@@ -39,7 +38,7 @@ class cLayer_Line_Point : public cSprite {
   ~cLayer_Line_Point(void) override;
 
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override {};
+  void Save_To_XML(cXml_Serializer& stream) override {};
 
   // draw
   void Draw(cSurface_Request* request = nullptr) override;
@@ -68,7 +67,7 @@ class cLayer_Line_Point_Start : public cLayer_Line_Point {
   // destructor
   ~cLayer_Line_Point_Start(void) override;
   // create from stream
-  cLayer_Line_Point_Start(CEGUI::XMLAttributes& attributes,
+  cLayer_Line_Point_Start(cXml_Attributes& attributes,
                           cSprite_Store* sprite_manager,
                           cOverworld* overworld);
 
@@ -79,7 +78,7 @@ class cLayer_Line_Point_Start : public cLayer_Line_Point {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
 
   // Set the parent sprite manager
   void Set_Sprite_Manager(cSprite_Store* sprite_manager) override;
@@ -133,7 +132,7 @@ using LayerLineList = vector<cLayer_Line_Point_Start*>;
 // A cLayer does NOT own its line points: they are owned (and freed) by the overworld's
 // cSprite_Store, whose on-add hook (set by cOverworld) registers each start point here.
 // The layer holds borrowed pointers, so it is a plain non-owning list.
-class cLayer : public CEGUI::XMLHandler {
+class cLayer : public cXml_Handler {
  public:
   cLayer(cOverworld* origin);
   ~cLayer(void) override;
@@ -199,13 +198,13 @@ class cLayer : public CEGUI::XMLHandler {
 
  private:
   // XML element start
-  void elementStart(const CEGUI::String& element,
-                    const CEGUI::XMLAttributes& attributes) override;
+  void elementStart(const std::string& element,
+                    const cXml_Attributes& attributes) override;
   // XML element end
-  void elementEnd(const CEGUI::String& element) override;
+  void elementEnd(const std::string& element) override;
 
   // XML element property list
-  CEGUI::XMLAttributes m_xml_attributes;
+  cXml_Attributes m_xml_attributes;
 };
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */

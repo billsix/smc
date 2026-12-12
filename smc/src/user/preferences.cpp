@@ -24,8 +24,7 @@
 #include "../core/filesystem/resource_manager.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIXMLParser.h"
-#include "CEGUIExceptions.h"
+#include "../core/xml.h"
 
 namespace SMC {
 
@@ -129,26 +128,13 @@ bool cPreferences::Load(const std::string& filename /* = "" */) {
   }
 
   try {
-// fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
-#ifdef _WIN32
-    CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this,
-        (const CEGUI::utf8*)m_config_filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR "/Config.xsd",
-        "");
-#else
-    CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this,
-        m_config_filename,
-        DATA_DIR "/" GAME_SCHEMA_DIR "/Config.xsd",
-        "");
-#endif
+    Parse_Xml_File(*this, m_config_filename);
   }
-  // catch CEGUI Exceptions
-  catch (CEGUI::Exception& ex) {
-    printf("Preferences Loading CEGUI Exception %s\n", ex.getMessage().c_str());
+  // catch XML errors
+  catch (const cXml_Error& ex) {
+    printf("Preferences Loading XML error %s\n", ex.what());
     pHud_Debug->Set_Text(_("Preferences Loading failed : ") +
-                         (const std::string)ex.getMessage().c_str());
+                         std::string(ex.what()));
   }
 
   // if user data dir is set
@@ -176,16 +162,16 @@ void cPreferences::Save(void) {
     return;
   }
 
-  CEGUI::XMLSerializer stream(file);
+  cXml_Serializer stream(file);
 
   // begin
   stream.openTag("config");
   // Game
   Write_Property(stream,
                  "game_version",
-                 int_to_string(SMC_VERSION_MAJOR) + "." +
-                     int_to_string(SMC_VERSION_MINOR) + "." +
-                     int_to_string(SMC_VERSION_PATCH));
+                 std::to_string(SMC_VERSION_MAJOR) + "." +
+                     std::to_string(SMC_VERSION_MINOR) + "." +
+                     std::to_string(SMC_VERSION_PATCH));
   Write_Property(stream, "game_language", m_language);
   Write_Property(stream, "game_always_run", m_always_run);
   Write_Property(stream, "game_menu_level", m_menu_level);
@@ -444,16 +430,16 @@ void cPreferences::Apply_Video(Uint16 screen_w,
   }
 }
 
-void cPreferences::elementStart(const CEGUI::String& element,
-                                const CEGUI::XMLAttributes& attributes) {
+void cPreferences::elementStart(const std::string& element,
+                                const cXml_Attributes& attributes) {
   if (element == "property" || element == "Item") {
     handle_item(attributes);
   }
 }
 
-void cPreferences::elementEnd(const CEGUI::String& element) {}
+void cPreferences::elementEnd(const std::string& element) {}
 
-void cPreferences::handle_item(CEGUI::XMLAttributes attributes) {
+void cPreferences::handle_item(cXml_Attributes attributes) {
   std::string name;
 
   if (attributes.exists("name")) {

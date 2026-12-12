@@ -22,10 +22,11 @@ reuse for each, with a recommendation and a scaffolded follow-on for the chosen 
 
 - The rendering is immediate-mode throughout `video/renderer.cpp` (`cRender_Request`
   subclasses each `glBegin`…`glEnd`) and uses `glTranslatef`/`glScalef`/`glRotatef` +
-  the GL matrix stack; CEGUI 0.7.9 also uses the legacy `CEGUIOpenGLRenderer` (GLEW/GLX)
-  — a core-profile rewrite must address CEGUI's renderer too (0.8+ has a modern GL3
-  renderer, but that is the incompatible API the game avoided). This interacts with the
-  vendored-CEGUI constraint.
+  the GL matrix stack; the vendored CEGUI 0.8.7 is built with only its legacy
+  fixed-function `OpenGLRenderer` (GLEW/GLX) — a core-profile rewrite must address
+  CEGUI's renderer too. Since the 2026-12-12 port the game is on the 0.8 API, so 0.8.7's
+  own GL3 renderer (`CEGUI_BUILD_RENDERER_OPENGL3`, off in `entrypoint/build.sh`) is a
+  build-flag and renderer-creation change, not another API port (unverified).
 - Option A (Godot): the assets (pixmaps, levels in the SMC XML format, music/sounds)
   could be reused; the C++ gameplay would be reimplemented (GDScript/C#), and the
   level/save XML parsed or converted. This is effectively a rewrite of the game logic on

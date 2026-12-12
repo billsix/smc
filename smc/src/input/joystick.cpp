@@ -26,6 +26,8 @@
 
 namespace SMC {
 
+using enum GameMode;
+
 /* *** *** *** *** *** *** cJoystick *** *** *** *** *** *** *** *** *** *** *** */
 
 cJoystick::cJoystick(void) {

@@ -32,9 +32,9 @@ class cMenu_Base {
   virtual void Init(void);
   virtual void Init_GUI(void);
   // Enter mode
-  virtual void Enter(const GameMode old_mode = MODE_NOTHING);
+  virtual void Enter(const GameMode old_mode = GameMode::MODE_NOTHING);
   // Leave mode
-  virtual void Leave(const GameMode next_mode = MODE_NOTHING);
+  virtual void Leave(const GameMode next_mode = GameMode::MODE_NOTHING);
   // Exit menu
   virtual void Exit(void);
   virtual void Update(void);
@@ -94,7 +94,7 @@ class cMenu_Start : public cMenu_Base {
   void Draw(void) override;
 
   // Get all levels from the given directory
-  void Get_Levels(std::string dir, CEGUI::colour color);
+  void Get_Levels(std::string dir, CEGUI::Colour color);
 
   /* Highlight the given level
 	 * and activates level tab if needed
@@ -137,8 +137,6 @@ class cMenu_Start : public cMenu_Base {
   // world selected for entering event
   bool World_Select_final_list(const CEGUI::EventArgs& event);
 
-  // level selected event
-  bool Level_Select(const CEGUI::EventArgs& event);
   // level selected for entering event
   bool Level_Select_Final_List(const CEGUI::EventArgs& event);
 
@@ -176,12 +174,6 @@ class cMenu_Options : public cMenu_Base {
   void Init_GUI_Editor(void);
   void Exit(void) override;
   void Update(void) override;
-  void Change_Game_Setting(int setting);
-  void Change_Video_Setting(int setting);
-  void Change_Audio_Setting(int setting);
-  void Change_Keyboard_Setting(int setting);
-  void Change_Joystick_Setting(int setting);
-  void Change_Editor_Setting(int setting);
   void Draw(void) override;
 
   /* Build the shortcut list
@@ -333,8 +325,8 @@ class cMenu_Credits : public cMenu_Base {
 
   void Init(void) override;
   void Init_GUI(void) override;
-  void Enter(const GameMode old_mode = MODE_NOTHING) override;
-  void Leave(const GameMode next_mode = MODE_NOTHING) override;
+  void Enter(const GameMode old_mode = GameMode::MODE_NOTHING) override;
+  void Leave(const GameMode next_mode = GameMode::MODE_NOTHING) override;
   void Exit(void) override;
   void Update(void) override;
   void Draw(void) override;

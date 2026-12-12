@@ -61,10 +61,8 @@ class cSprite_Store {
 	*/
   void Move_To_Back(cSprite* sprite);
 
-  /* Delete all objects
-	 * if delayed is set deletion will only occur if replaced
-	 */
-  void Delete_All(bool delayed = false);
+  // Delete all objects
+  void Delete_All(void);
 
   // Return the first z position object from the given type
   cSprite* Get_First(const SpriteType type) const;
@@ -128,11 +126,6 @@ class cSprite_Store {
 	 * of the specified sprite array
 	 */
   unsigned int Get_Size_Array(const ArrayType sprite_array);
-
-  // Return object pointer if found
-  cSprite* operator[](unsigned int identifier) {
-    return Get_Pointer(identifier);
-  }
 
   // Called with every sprite Add adopts, after it is stored (the overworld registers its waypoints
   // and layer lines this way); empty for level and menu managers

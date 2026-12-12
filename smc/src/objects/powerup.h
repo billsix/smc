@@ -63,7 +63,7 @@ class cMushroom : public cPowerUp {
   // constructor
   cMushroom(cSprite_Store* sprite_manager);
   // create from stream
-  cMushroom(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cMushroom(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cMushroom(void) override;
 
@@ -73,9 +73,9 @@ class cMushroom : public cPowerUp {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // Set the Mushroom Type
   void Set_Type(SpriteType new_type);
@@ -104,7 +104,7 @@ class cFirePlant : public cPowerUp {
   // constructor
   cFirePlant(cSprite_Store* sprite_manager);
   // create from stream
-  cFirePlant(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cFirePlant(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cFirePlant(void) override;
 
@@ -114,9 +114,9 @@ class cFirePlant : public cPowerUp {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // Activates the item
   virtual void Activate(void);
@@ -137,7 +137,7 @@ class cMoon : public cPowerUp {
   // constructor
   cMoon(cSprite_Store* sprite_manager);
   // create from stream
-  cMoon(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cMoon(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cMoon(void) override;
 
@@ -147,9 +147,9 @@ class cMoon : public cPowerUp {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // Activates the item
   virtual void Activate(void);

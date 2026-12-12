@@ -29,7 +29,7 @@ class cStaticEnemy : public cEnemy {
   // constructor
   cStaticEnemy(cSprite_Store* sprite_manager);
   // create from stream
-  cStaticEnemy(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cStaticEnemy(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cStaticEnemy(void) override;
 
@@ -43,9 +43,9 @@ class cStaticEnemy : public cEnemy {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // Set the parent sprite manager
   void Set_Sprite_Manager(cSprite_Store* sprite_manager) override;

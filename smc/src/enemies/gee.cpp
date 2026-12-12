@@ -21,13 +21,15 @@
 #include "../input/mouse.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum BlendingMode;
+using enum Col_Valid_Type;
+using enum MassiveType;
+using enum DefaultColor;
 
 /* *** *** *** *** *** *** cGee *** *** *** *** *** *** *** *** *** *** *** */
 
@@ -35,7 +37,7 @@ cGee::cGee(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cGee::Init();
 }
 
-cGee::cGee(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager)
+cGee::cGee(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cGee::Init();
   cGee::Load_From_XML(attributes);
@@ -81,7 +83,7 @@ std::unique_ptr<cSprite> cGee::Copy(void) const {
   return gee;
 }
 
-void cGee::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cGee::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -106,7 +108,7 @@ void cGee::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str())));
 }
 
-void cGee::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cGee::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -607,7 +609,7 @@ void cGee::Editor_Activate(void) {
   Editor_Add(UTF8_("Distance"), UTF8_("Movable distance"), editbox, 90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(m_max_distance));
+  editbox->setText(std::to_string(m_max_distance));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cGee::Editor_Max_Distance_Text_Changed, this));
@@ -657,7 +659,7 @@ void cGee::Editor_Activate(void) {
              90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(m_fly_distance));
+  editbox->setText(std::to_string(m_fly_distance));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cGee::Editor_Fly_Distance_Text_Changed, this));

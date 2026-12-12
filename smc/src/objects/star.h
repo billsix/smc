@@ -28,7 +28,7 @@ class cjStar : public cPowerUp {
   // constructor
   cjStar(cSprite_Store* sprite_manager);
   // create from stream
-  cjStar(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cjStar(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cjStar(void) override;
 
@@ -38,9 +38,9 @@ class cjStar : public cPowerUp {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // Activate the star
   void Activate(void);

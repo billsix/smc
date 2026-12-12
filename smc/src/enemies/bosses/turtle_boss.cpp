@@ -24,13 +24,18 @@
 #include "../../core/sprite_manager.h"
 #include "../../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
-#include "elements/CEGUIEditbox.h"
+#include "../../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum BlendingMode;
+using enum ColCheckType;
+using enum TurtleBoss_state;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+using enum DefaultColor;
 
 /* *** *** *** *** *** *** cTurtleBoss *** *** *** *** *** *** *** *** *** *** *** */
 
@@ -39,7 +44,7 @@ cTurtleBoss::cTurtleBoss(cSprite_Store* sprite_manager)
   cTurtleBoss::Init();
 }
 
-cTurtleBoss::cTurtleBoss(CEGUI::XMLAttributes& attributes,
+cTurtleBoss::cTurtleBoss(cXml_Attributes& attributes,
                          cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cTurtleBoss::Init();
@@ -91,7 +96,7 @@ std::unique_ptr<cSprite> cTurtleBoss::Copy(void) const {
   return turtle;
 }
 
-void cTurtleBoss::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cTurtleBoss::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -119,7 +124,7 @@ void cTurtleBoss::Load_From_XML(CEGUI::XMLAttributes& attributes) {
                                                      m_level_ends_if_killed));
 }
 
-void cTurtleBoss::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cTurtleBoss::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -217,7 +222,8 @@ void cTurtleBoss::Set_Color(DefaultColor col) {
   }
   // unknown color
   else {
-    printf("Error : Unknown TurtleBoss color : %d\n", m_color_type);
+    printf("Error : Unknown TurtleBoss color : %d\n",
+           static_cast<int>(m_color_type));
   }
 
   Set_Image_Num(0, true);
@@ -1046,7 +1052,7 @@ void cTurtleBoss::Editor_Activate(void) {
   Editor_Add(UTF8_("Hits"), UTF8_("Hits until a downgrade"), editbox, 120);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(m_max_hits));
+  editbox->setText(std::to_string(m_max_hits));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cTurtleBoss::Editor_Max_Hits_Text_Changed,
@@ -1062,7 +1068,7 @@ void cTurtleBoss::Editor_Activate(void) {
              120);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(m_max_downgrade_count));
+  editbox->setText(std::to_string(m_max_downgrade_count));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(

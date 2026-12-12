@@ -24,6 +24,9 @@
 
 namespace SMC {
 
+using enum GameMode;
+using enum GameAction;
+
 /* *** *** *** *** *** *** *** cEditor_World *** *** *** *** *** *** *** *** *** *** */
 
 cEditor_World::cEditor_World(cSprite_Store* sprite_manager,
@@ -141,10 +144,9 @@ void cEditor_World::Activate_Menu_Item(cEditor_Menu_Object* entry) {
   }
 }
 
-std::unique_ptr<cSprite> cEditor_World::Get_Object(
-    const CEGUI::String& element,
-    CEGUI::XMLAttributes& attributes,
-    int engine_version) {
+std::unique_ptr<cSprite> cEditor_World::Get_Object(const std::string& element,
+                                                   cXml_Attributes& attributes,
+                                                   int engine_version) {
   return Create_World_Object_From_XML(element,
                                       attributes,
                                       engine_version,
@@ -163,14 +165,11 @@ bool cEditor_World::Function_New(void) {
 
   if (pOverworld_Manager->New(world_name)) {
     Game_Action = GA_ENTER_WORLD;
-    Game_Action_Data_Start.add(
-        "screen_fadeout",
-        CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK_TILED_RECTS));
+    Game_Action_Data_Start.add("screen_fadeout",
+                               std::to_string(EFFECT_OUT_BLACK_TILED_RECTS));
     Game_Action_Data_Start.add("screen_fadeout_speed", "3");
     Game_Action_Data_Middle.add("enter_world", world_name.c_str());
-    Game_Action_Data_End.add(
-        "screen_fadein",
-        CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+    Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_BLACK));
     Game_Action_Data_End.add("screen_fadein_speed", "3");
 
     pHud_Debug->Set_Text(_("Created ") + world_name);
@@ -200,14 +199,12 @@ void cEditor_World::Function_Load(void) {
     // success
     if (pOverworld_Manager->Get(world_name)) {
       Game_Action = GA_ENTER_WORLD;
-      Game_Action_Data_Start.add(
-          "screen_fadeout",
-          CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK_TILED_RECTS));
+      Game_Action_Data_Start.add("screen_fadeout",
+                                 std::to_string(EFFECT_OUT_BLACK_TILED_RECTS));
       Game_Action_Data_Start.add("screen_fadeout_speed", "3");
       Game_Action_Data_Middle.add("enter_world", world_name.c_str());
-      Game_Action_Data_End.add(
-          "screen_fadein",
-          CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+      Game_Action_Data_End.add("screen_fadein",
+                               std::to_string(EFFECT_IN_BLACK));
       Game_Action_Data_End.add("screen_fadein_speed", "3");
 
       pHud_Debug->Set_Text(_("Loaded ") + world_name);

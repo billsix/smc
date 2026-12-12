@@ -1,61 +1,60 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<GUILayout >
-	<Window Type="DefaultWindow" Name="tab_editor" >
-		<Property Name="Text" Value="Editor" />
-		<Property Name="Visible" Value="False" />
-		<Property Name="InheritsAlpha" Value="False" />
-		<Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-		<Property Name="UnifiedAreaRect" Value="{{0,0},{0,0},{1,0},{1,0}}" />
-		<Window Type="TaharezLook/StaticText" Name="editor_text_show_item_images" >
-			<Property Name="Text" Value="_Show images" />
-			<Property Name="FrameEnabled" Value="False" />
-			<Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-			<Property Name="UnifiedAreaRect" Value="{{0.01,0},{0.05,0},{0.3,0},{0.12,0}}" />
-			<Property Name="BackgroundEnabled" Value="False" />
-		</Window>
-		<Window Type="TaharezLook/StaticText" Name="editor_text_item_image_size" >
-			<Property Name="Text" Value="_Item image size" />
-			<Property Name="FrameEnabled" Value="False" />
-			<Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-			<Property Name="UnifiedAreaRect" Value="{{0.01,0},{0.13,0},{0.3,0},{0.2,0}}" />
-			<Property Name="BackgroundEnabled" Value="False" />
-		</Window>
-		<Window Type="TaharezLook/SMC_Spinner" Name="editor_spinner_item_image_size" >
-			<Property Name="Tooltip" Value="Item image size. The default is 50." />
-			<Property Name="StepSize" Value="5" />
-			<Property Name="CurrentValue" Value="5" />
-			<Property Name="MaximumValue" Value="60" />
-			<Property Name="MinimumValue" Value="5" />
-			<Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-			<Property Name="UnifiedAreaRect" Value="{{0.3,0},{0.13,0},{0.42,0},{0.2,0}}" />
-		</Window>
-		<Window Type="TaharezLook/Combobox" Name="editor_combo_show_item_images" >
-			<Property Name="Tooltip" Value="Enable this to show the item images." />
-			<Property Name="ReadOnly" Value="True" />
-			<Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-			<Property Name="ClippedByParent" Value="False" />
-			<Property Name="UnifiedAreaRect" Value="{{0.3,0},{0.05,0},{0.42,0},{0.29,0}}" />
-			<Property Name="MaxEditTextLength" Value="1073741823" />
-		</Window>
-		<Window Type="TaharezLook/Button" Name="editor_button_reset" >
-			<Property Name="Text" Value="_Reset" />
-			<Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-			<Property Name="UnifiedAreaRect" Value="{{0.02,0},{0.9,0},{0.16,0},{0.98,0}}" />
-		</Window>
-		<Window Type="TaharezLook/StaticText" Name="editor_text_mouse_auto_hide" >
-			<Property Name="Text" Value="_Auto-Hide Mouse" />
-			<Property Name="FrameEnabled" Value="False" />
-			<Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-			<Property Name="UnifiedAreaRect" Value="{{0.01,0},{0.21,0},{0.3,0},{0.28,0}}" />
-			<Property Name="BackgroundEnabled" Value="False" />
-		</Window>
-		<Window Type="TaharezLook/Combobox" Name="editor_combo_mouse_auto_hide" >
-			<Property Name="ReadOnly" Value="True" />
-			<Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-			<Property Name="ClippedByParent" Value="False" />
-			<Property Name="UnifiedAreaRect" Value="{{0.3,0},{0.21,0},{0.42,0},{0.45,0}}" />
-			<Property Name="MaxEditTextLength" Value="1073741823" />
-		</Window>
+<?xml version='1.0' encoding='UTF-8'?>
+<GUILayout version="4">
+    <Window name="tab_editor" type="DefaultWindow">
+        <Property name="Text" value="Editor" />
+        <Property name="Visible" value="False" />
+        <Property name="InheritsAlpha" value="False" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Window name="editor_text_show_item_images" type="TaharezLook/StaticText">
+            <Property name="Text" value="_Show images" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.01,0},{0.05,0},{0.3,0},{0.12,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
+        </Window>
+        <Window name="editor_text_item_image_size" type="TaharezLook/StaticText">
+            <Property name="Text" value="_Item image size" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.01,0},{0.13,0},{0.3,0},{0.2,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
+        </Window>
+        <Window name="editor_spinner_item_image_size" type="TaharezLook/SMC_Spinner">
+            <Property name="TooltipText" value="Item image size. The default is 50." />
+            <Property name="StepSize" value="5" />
+            <Property name="CurrentValue" value="5" />
+            <Property name="MaximumValue" value="60" />
+            <Property name="MinimumValue" value="5" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.3,0},{0.13,0},{0.42,0},{0.2,0}}" />
+        </Window>
+        <Window name="editor_combo_show_item_images" type="TaharezLook/Combobox">
+            <Property name="TooltipText" value="Enable this to show the item images." />
+            <Property name="ReadOnly" value="True" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="ClippedByParent" value="False" />
+            <Property name="Area" value="{{0.3,0},{0.05,0},{0.42,0},{0.29,0}}" />
+            <Property name="MaxTextLength" value="1073741823" />
+        </Window>
+        <Window name="editor_button_reset" type="TaharezLook/Button">
+            <Property name="Text" value="_Reset" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.02,0},{0.9,0},{0.16,0},{0.98,0}}" />
+        </Window>
+        <Window name="editor_text_mouse_auto_hide" type="TaharezLook/StaticText">
+            <Property name="Text" value="_Auto-Hide Mouse" />
+            <Property name="FrameEnabled" value="False" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Area" value="{{0.01,0},{0.21,0},{0.3,0},{0.28,0}}" />
+            <Property name="BackgroundEnabled" value="False" />
+        </Window>
+        <Window name="editor_combo_mouse_auto_hide" type="TaharezLook/Combobox">
+            <Property name="ReadOnly" value="True" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="ClippedByParent" value="False" />
+            <Property name="Area" value="{{0.3,0},{0.21,0},{0.42,0},{0.45,0}}" />
+            <Property name="MaxTextLength" value="1073741823" />
+        </Window>
     </Window>
 </GUILayout>

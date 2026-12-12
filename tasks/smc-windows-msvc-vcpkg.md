@@ -22,9 +22,10 @@ running `smc.exe` on Windows, with the Windows-specific code paths (the `#ifdef 
   mirror its vcpkg manifest + CMake toolchain wiring and its CI shape. (Confirm imps's
   exact vcpkg/CMake setup from that repo before starting.)
 - Dependencies to source from vcpkg: SDL2, sdl2-image, sdl2-mixer, sdl2-ttf, freetype,
-  pcre, expat, freeimage, glew, gettext/libintl, and OpenGL. **CEGUI 0.7.9 is vendored**
-  (not in vcpkg — vcpkg has 0.8+, incompatible), so it must build as part of the CMake
-  project on MSVC too — expect this to be the hard part (a 2011 CEGUI on a modern MSVC).
+  pcre, expat, freeimage, glew, gettext/libintl, and OpenGL. **CEGUI 0.8.7 is vendored**
+  (`third_party/cegui`, with `patches/cegui/`; its build is CMake), so it must build on
+  MSVC too — expect this to be the hard part (a 2016 CEGUI on a modern MSVC). pcre is no
+  longer needed: the patched regex matcher uses `std::regex`.
 - The SDL 1.2→2 port is already applied
   (`tasks/reference/building-2010-era-smc-today.md`); the Windows build inherits it.
 - Grounded on the CMake build from the prerequisite task.
@@ -38,5 +39,5 @@ documented in the README with `[WINDOWS]`-labelled steps, matching the imps patt
 
 1. Which SMC data/assets ship with the Windows build, and where does it look for them
    (the `runinplace` vs installed layout on Windows)?
-2. How much work is vendored CEGUI 0.7.9 on modern MSVC — is a patch set needed (like
+2. How much work is vendored CEGUI 0.8.7 on modern MSVC — is a patch set needed (like
    the game's own SDL2 patches)?

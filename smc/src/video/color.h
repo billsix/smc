@@ -19,7 +19,7 @@
 // SDL
 #include "SDL.h"
 // CEGUI
-#include "CEGUIcolour.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -77,8 +77,8 @@ class Color {
     return color;
   }
 
-  inline CEGUI::colour Get_cegui_Color(void) const {
-    return CEGUI::colour(static_cast<float>(red) / 255,
+  inline CEGUI::Colour Get_cegui_Color(void) const {
+    return CEGUI::Colour(static_cast<float>(red) / 255,
                          static_cast<float>(green) / 255,
                          static_cast<float>(blue) / 255,
                          static_cast<float>(alpha) / 255);

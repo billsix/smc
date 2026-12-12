@@ -36,7 +36,7 @@ class cWaypoint : public cSprite {
   // constructor
   cWaypoint(cSprite_Store* sprite_manager);
   // create from stream
-  cWaypoint(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cWaypoint(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cWaypoint(void) override;
 
@@ -47,9 +47,9 @@ class cWaypoint : public cSprite {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // Update
   void Update(void) override;

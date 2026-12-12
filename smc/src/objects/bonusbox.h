@@ -29,7 +29,7 @@ class cBonusBox : public cBaseBox {
   // constructor
   cBonusBox(cSprite_Store* sprite_manager);
   // create from stream
-  cBonusBox(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cBonusBox(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cBonusBox(void) override;
 
@@ -40,9 +40,9 @@ class cBonusBox : public cBaseBox {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // sets the count this object can be activated
   void Set_Useable_Count(int count, bool new_startcount = false) override;

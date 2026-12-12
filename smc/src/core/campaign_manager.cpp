@@ -20,8 +20,7 @@
 #include "../core/filesystem/resource_manager.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIXMLParser.h"
-#include "CEGUIExceptions.h"
+#include "xml.h"
 
 namespace SMC {
 
@@ -122,51 +121,31 @@ cCampaign* cCampaign_Manager::Get_from_Name(const std::string& name) {
 
 /* *** *** *** *** *** *** *** cCampaign_XML_Handler *** *** *** *** *** *** *** *** *** *** */
 
-cCampaign_XML_Handler::cCampaign_XML_Handler(const CEGUI::String& filename) {
+cCampaign_XML_Handler::cCampaign_XML_Handler(const std::string& filename) {
   m_campaign = std::make_unique<cCampaign>();
 
   try {
-// fixme : Workaround for std::string to CEGUI::String utf8 conversion. Check again if CEGUI 0.8 works with std::string utf8
-#ifdef _WIN32
-    CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this,
-        (const CEGUI::utf8*)filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR
-                 "/"
-                 "Campaign.xsd",
-        "");
-#else
-    CEGUI::System::getSingleton().getXMLParser()->parseXMLFile(
-        *this,
-        filename.c_str(),
-        DATA_DIR "/" GAME_SCHEMA_DIR
-                 "/"
-                 "Campaign.xsd",
-        "");
-#endif
+    Parse_Xml_File(*this, filename);
   }
-  // catch CEGUI Exceptions
-  catch (CEGUI::Exception& ex) {
-    printf("Loading Campaign %s CEGUI Exception %s\n",
-           filename.c_str(),
-           ex.getMessage().c_str());
+  // catch XML errors
+  catch (const cXml_Error& ex) {
+    printf("Loading Campaign %s XML error %s\n", filename.c_str(), ex.what());
     pHud_Debug->Set_Text(_("Campaign Loading failed : ") +
-                         (const std::string)ex.getMessage().c_str());
+                         std::string(ex.what()));
   }
 }
 
 cCampaign_XML_Handler::~cCampaign_XML_Handler(void) = default;
 
-void cCampaign_XML_Handler::elementStart(
-    const CEGUI::String& element,
-    const CEGUI::XMLAttributes& attributes) {
+void cCampaign_XML_Handler::elementStart(const std::string& element,
+                                         const cXml_Attributes& attributes) {
   if (element == "property") {
     m_xml_attributes.add(attributes.getValueAsString("name"),
                          attributes.getValueAsString("value"));
   }
 }
 
-void cCampaign_XML_Handler::elementEnd(const CEGUI::String& element) {
+void cCampaign_XML_Handler::elementEnd(const std::string& element) {
   if (element == "property") {
     return;
   }
@@ -187,7 +166,7 @@ void cCampaign_XML_Handler::elementEnd(const CEGUI::String& element) {
   }
 
   // clear
-  m_xml_attributes = CEGUI::XMLAttributes();
+  m_xml_attributes = cXml_Attributes();
 }
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */

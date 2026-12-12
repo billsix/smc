@@ -19,14 +19,17 @@
 
 namespace SMC {
 
+using enum ColCheckType;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** *** cSpinBox *** *** *** *** *** *** *** *** *** */
 
 cSpinBox::cSpinBox(cSprite_Store* sprite_manager) : cBaseBox(sprite_manager) {
   cSpinBox::Init();
 }
 
-cSpinBox::cSpinBox(CEGUI::XMLAttributes& attributes,
-                   cSprite_Store* sprite_manager)
+cSpinBox::cSpinBox(cXml_Attributes& attributes, cSprite_Store* sprite_manager)
     : cBaseBox(sprite_manager) {
   cSpinBox::Init();
   cSpinBox::Load_From_XML(attributes);
@@ -62,11 +65,11 @@ std::unique_ptr<cSprite> cSpinBox::Copy(void) const {
   return spinbox;
 }
 
-void cSpinBox::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cSpinBox::Load_From_XML(cXml_Attributes& attributes) {
   cBaseBox::Load_From_XML(attributes);
 }
 
-void cSpinBox::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cSpinBox::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 

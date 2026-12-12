@@ -15,7 +15,10 @@ Fedora 44 (GCC 16, Boost 1.90, SDL 2.32 via `sdl2-compat`) took three things:
 SDL 1.2 to SDL 2** (16 files, ~260 lines each way, applied by one exact-match script so
 the port is reproducible and reviewable); and **one Boost include** (the umbrella header
 replaces the removed `filesystem/convenience.hpp`). The game's own C++ compiled under
-GCC 16 with no other change. CEGUI 0.7.9 compiled unpatched.
+GCC 16 with no other change. CEGUI 0.7.9 compiled unpatched. On 2026-12-12 the game
+moved to **CEGUI 0.8.7** (vendored the same way, with three patches; Fedora retired its
+`cegui` package after Fedora 37, so there is nothing to depend on instead): the section
+below describes that build.
 
 ## The dependencies, and where each comes from
 
@@ -25,33 +28,41 @@ GCC 16 with no other change. CEGUI 0.7.9 compiled unpatched.
 | SDL2_image / SDL2_mixer / SDL2_ttf | `SDL2_image-devel`, `SDL2_mixer-devel`, `SDL2_ttf-devel` | same call names as the 1.2 libs |
 | libpng, GL/GLU, X11 | `libpng-devel`, `mesa-libGL-devel`, `mesa-libGLU-devel` |  |
 | Boost filesystem/thread/system | `boost-devel` (1.90) | one include renamed, below |
-| `CEGUI-OPENGL >= 0.7.2` **and** `CEGUINullRenderer` | **vendored** `third_party/cegui-0.7.9/` | built at image-build into `/usr/local` |
-| CEGUI's own deps | `freetype-devel`, `pcre-devel` (pcre 8), `expat-devel`, `freeimage-devel`, `glew-devel` | only the modules the game uses are built |
+| `CEGUI-0-OPENGL >= 0.8.7` | **vendored** `third_party/cegui/` | built at image-build into `/usr/local` (libraries in `lib64`) |
+| CEGUI's own deps | `freetype-devel`, `expat-devel`, `freeimage-devel`, `glew-devel`, `glm-devel` | only the modules the game uses are built |
 | gettext (`AM_GNU_GETTEXT`) | `gettext-devel` |  |
 
 The full list, host-runnable, is `entrypoint/01-install-base.sh`; X11/Mesa client
 libraries for on-screen runs are `entrypoint/02-install-graphics.sh` (`USE_GRAPHICS`,
 default on from `make`).
 
-## CEGUI 0.7.9 — vendored, built once per image
+## CEGUI 0.8.7 — vendored, built once per image
 
-- Source: github.com/cegui/cegui at tag `v0-7-9`, MIT
-  (`third_party/cegui-0.7.9/COPYING`), provenance in `third_party/README.md`. No local
-  patches were needed: it compiles under GCC 16 as tagged (231 warnings, 0 errors,
-  2026-09-23).
-- `Samples/` must stay in the tree even though nothing builds it: `configure.ac` names
-  the sample Makefiles, so `./bootstrap` fails without them (`--disable-samples` keeps
-  them unbuilt).
-- Configured by `entrypoint/build.sh cegui` with exactly the modules the game needs: the
-  OpenGL renderer (external GLEW), the **Null renderer** (the game's build links
-  `CEGUINullRenderer` too — without `--enable-null-renderer` the game's configure stops
-  with "CEGUINullRenderer library not found"), the expat XML parser, the FreeImage
-  codec. Lua/Python, Ogre/Irrlicht/DirectFB, bidi text and minizip are off.
-- Gotcha for anyone rebuilding by hand: libtool bakes the `--prefix` into the `.la`
-  files, so a `make install prefix=<other>` after a prefix-less configure is refused
-  ("cannot install … to a directory not ending in /usr/local/lib"), and reconfiguring
-  with a new prefix needs a `make clean` first or stale `.la` files keep the old one.
-  `build.sh` always configures with the final prefix, so the image never hits this.
+- Source: github.com/cegui/cegui at tag `v0-8-7`, MIT (`third_party/cegui/COPYING`),
+  re-vendored by `make update-cegui CEGUI_REF=v0-8-7` (`tools/update-cegui.sh`), which
+  applies the series in `patches/cegui/`: CMake 3.5 or newer (CMake 4 refuses older
+  minimums and the old `get_target_property` existence probes), the regex matcher
+  reimplemented on `std::regex` (PCRE1 is gone from Fedora 45; it validates the same
+  way, `MS_VALID` or `MS_INVALID`, which is all the game's editboxes ask), and a
+  `.clang-format` that turns formatting off. Provenance in `third_party/README.md`.
+- Configured by `entrypoint/build.sh cegui` (CMake + Ninja) with exactly the modules the
+  game needs: the old fixed-function OpenGL renderer (it calls `glewInit`, hence GLX and
+  X11 only, see the `Makefile`), the expat XML parser, the FreeImage codec and the core
+  window renderers. Every other renderer, parser and codec, Lua/Python, samples, tests,
+  minizip and fribidi are named OFF so a dependency the image happens to have cannot
+  switch a module on.
+- CEGUI's CMake installs into `$PREFIX/lib64` whenever that directory exists (it does on
+  Fedora), whatever `CMAKE_INSTALL_LIBDIR` says; `build.sh` registers both
+  `/usr/local/lib` and `/usr/local/lib64` with `ld.so`, and its skip check looks for
+  `lib64/pkgconfig/CEGUI-0-OPENGL.pc`.
+- The game no longer links a Null renderer: it was only there for a fake CEGUI system
+  that parsed the preferences file, and the game's XML now goes through pugixml
+  (`core/xml.h`).
+- The GUI data under `smc/data/gui` is in the 0.8 formats (layout 4, imageset 2, font 3,
+  scheme 5, looknfeel 7), converted mechanically by CEGUI's own upgrade rules (CEED's
+  compatibility layers) plus one rename they miss, `MaxEditTextLength` ->
+  `MaxTextLength`. The 0.7 XSD schemas that sat beside the files are gone; expat does
+  not validate.
 
 ## The SDL 1.2 → SDL 2 port
 
@@ -110,11 +121,12 @@ deadline, nothing left behind. The game's reference frame (main menu, sandbox bu
   required, but no authorization protocol specified" and SDL reports "x11 not
   available". The `Makefile` therefore mounts `$XAUTHORITY` (or `~/.Xauthority`)
   read-only at `/root/.Xauthority`. **Do not switch SDL to Wayland**
-  (`SDL_VIDEODRIVER=wayland`): SDL then opens a window, but CEGUI 0.7.9's OpenGL
-  renderer calls `glewInit()`, which needs a GLX display, and under Wayland/EGL the game
-  dies at "OpenGLRenderer failed to initialise the GLEW library" (proven 2026-09-23 from
-  the sandbox). On a Wayland desktop the game runs on XWayland. Fallback if X11 still
-  refuses: `xhost +SI:localuser:root` on the host.
+  (`SDL_VIDEODRIVER=wayland`): SDL then opens a window, but CEGUI's OpenGL renderer
+  calls `glewInit()`, which needs a GLX display, and under Wayland/EGL the game dies at
+  "OpenGLRenderer failed to initialise the GLEW library" (proven with CEGUI 0.7.9 on
+  2026-09-23 from the sandbox; 0.8.7's `RendererBase.cpp` calls `glewInit` the same
+  way). On a Wayland desktop the game runs on XWayland. Fallback if X11 still refuses:
+  `xhost +SI:localuser:root` on the host.
 - **Gamepads:** `make run`/`make shell` bind-mount `/dev/input` with
   `--group-add keep-groups` (the runClaudeInContainer recipe), so SDL sees the host's
   evdev/js nodes; the game's `cJoystick` enumerates at startup, so plug in before

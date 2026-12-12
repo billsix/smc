@@ -30,7 +30,7 @@ class cSpika : public cEnemy {
   // constructor
   cSpika(cSprite_Store* sprite_manager);
   // create from stream
-  cSpika(CEGUI::XMLAttributes& attributes, cSprite_Store* sprite_manager);
+  cSpika(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cSpika(void) override;
 
@@ -40,9 +40,9 @@ class cSpika : public cEnemy {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // set color
   void Set_Color(DefaultColor col);
@@ -51,6 +51,7 @@ class cSpika : public cEnemy {
 	 * force : usually dies or a complete downgrade
 	*/
   void DownGrade(bool force = false) override;
+  bool Falls_While_Frozen(void) const override { return true; }
   // dying animation update
   void Update_Dying(void) override;
 

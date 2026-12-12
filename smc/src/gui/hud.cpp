@@ -14,6 +14,7 @@
 */
 
 #include "../gui/hud.h"
+#include "gui_window.h"
 #include "../core/game_core.h"
 #include "../level/level_player.h"
 #include "../audio/audio.h"
@@ -26,10 +27,14 @@
 #include "../core/i18n.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "CEGUIFontManager.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum GameMode;
+using enum ColCheckType;
+using enum ArrayType;
+using enum MassiveType;
 
 /* *** *** *** *** *** *** *** cHudSprite *** *** *** *** *** *** *** *** *** *** */
 
@@ -406,7 +411,7 @@ void cPlayerPoints::Add_Points(
 
   // if empty set the points as text
   if (strtext.empty()) {
-    strtext = int_to_string(static_cast<int>(points));
+    strtext = std::to_string(static_cast<int>(points));
   }
 
   auto new_obj = std::make_unique<PointsText>(m_sprite_manager);
@@ -468,7 +473,7 @@ void cGoldDisplay::Set_Gold(int gold) {
 
   pLevel_Player->m_goldpieces = static_cast<unsigned int>(gold);
   std::string const text =
-      int_to_string(static_cast<int>(pLevel_Player->m_goldpieces));
+      std::to_string(static_cast<int>(pLevel_Player->m_goldpieces));
 
   Color const color = Color(static_cast<Uint8>(255), 255, 255 - (gold * 2));
 
@@ -515,9 +520,9 @@ void cLiveDisplay::Set_Lives(int lives) {
 
   // if not in Overworld
   if (Game_Mode != MODE_OVERWORLD) {
-    text = int_to_string(pLevel_Player->m_lives) + "x";
+    text = std::to_string(pLevel_Player->m_lives) + "x";
   } else {
-    text = _("Lives : ") + int_to_string(pLevel_Player->m_lives);
+    text = _("Lives : ") + std::to_string(pLevel_Player->m_lives);
   }
 
   Set_Image(pFont->Render_Text(pFont->m_font_normal, text, green), false);
@@ -770,12 +775,13 @@ cDebugDisplay::cDebugDisplay(cSprite_Store* sprite_manager)
   m_active_counter = -1;
 
   // debug text window
-  m_window_debug_text =
-      CEGUI::WindowManager::getSingleton().loadWindowLayout("debugtext.layout");
-  pGuiSystem->getGUISheet()->addChildWindow(m_window_debug_text);
+  m_window_debug_text = CEGUI::WindowManager::getSingleton().loadLayoutFromFile(
+      "debugtext.layout");
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->addChild(
+      m_window_debug_text);
   // debug text
-  m_text_debug_text = static_cast<CEGUI::Window*>(
-      CEGUI::WindowManager::getSingleton().getWindow("text_debugmessage"));
+  m_text_debug_text =
+      static_cast<CEGUI::Window*>(Gui_Window("text_debugmessage"));
   // hide
   m_text_debug_text->setVisible(false);
 
@@ -820,7 +826,8 @@ cDebugDisplay::cDebugDisplay(cSprite_Store* sprite_manager)
 }
 
 cDebugDisplay::~cDebugDisplay(void) {
-  pGuiSystem->getGUISheet()->removeChildWindow(m_window_debug_text);
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->removeChild(
+      m_window_debug_text);
   CEGUI::WindowManager::getSingleton().destroyWindow(m_window_debug_text);
 
   m_sprites.clear();
@@ -871,8 +878,8 @@ void cDebugDisplay::Update(void) {
     text_height *= 1 + std::count(m_text.begin(), m_text.end(), '\n');
 
     m_text_debug_text->setSize(
-        CEGUI::UVector2(CEGUI::UDim(0, (text_width + 15) * global_upscalex),
-                        CEGUI::UDim(0, (text_height + 15) * global_upscaley)));
+        CEGUI::USize(CEGUI::UDim(0, (text_width + 15) * global_upscalex),
+                     CEGUI::UDim(0, (text_height + 15) * global_upscaley)));
     m_text_debug_text->setXPosition(CEGUI::UDim(
         0,
         ((game_res_w * 0.5f) - text_width * 0.5f) * global_upscalex));
@@ -907,17 +914,17 @@ void cDebugDisplay::Draw_fps(void) {
       pFont->Render_Text(
           pFont->m_font_very_small,
           _("FPS : best ") +
-              int_to_string(static_cast<int>(pFramerate->m_fps_best)) +
+              std::to_string(static_cast<int>(pFramerate->m_fps_best)) +
               _(", worst ") +
-              int_to_string(static_cast<int>(pFramerate->m_fps_worst)) +
+              std::to_string(static_cast<int>(pFramerate->m_fps_worst)) +
               _(", current ") +
-              int_to_string(static_cast<int>(pFramerate->m_fps)),
+              std::to_string(static_cast<int>(pFramerate->m_fps)),
           white),
       false);
   // average
   m_sprites[1]->Set_Image(
       pFont->Render_Text(pFont->m_font_very_small,
-                         _("average ") + int_to_string(static_cast<int>(
+                         _("average ") + std::to_string(static_cast<int>(
                                              pFramerate->m_fps_average)),
                          white),
       false);
@@ -968,8 +975,8 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
 
   // Camera position
   temp_text = _("Camera : X ") +
-              int_to_string(static_cast<int>(pActive_Camera->m_x)) + ", Y " +
-              int_to_string(static_cast<int>(pActive_Camera->m_y));
+              std::to_string(static_cast<int>(pActive_Camera->m_x)) + ", Y " +
+              std::to_string(static_cast<int>(pActive_Camera->m_y));
   m_sprites[3]->Set_Image(
       pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
       false);
@@ -990,7 +997,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
   if (m_obj_counter != static_cast<int>(m_sprite_manager->size())) {
     m_obj_counter = m_sprite_manager->size();
 
-    temp_text = _("Objects : ") + int_to_string(m_obj_counter);
+    temp_text = _("Objects : ") + std::to_string(m_obj_counter);
     m_sprites[6]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
         false);
@@ -1001,7 +1008,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     m_pass_counter =
         static_cast<int>(m_sprite_manager->Get_Size_Array(ARRAY_PASSIVE));
 
-    temp_text = _("Passive : ") + int_to_string(m_pass_counter);
+    temp_text = _("Passive : ") + std::to_string(m_pass_counter);
     m_sprites[7]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
         false);
@@ -1012,7 +1019,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     m_mass_counter =
         static_cast<int>(m_sprite_manager->Get_Size_Array(ARRAY_MASSIVE));
 
-    temp_text = _("Massive : ") + int_to_string(m_mass_counter);
+    temp_text = _("Massive : ") + std::to_string(m_mass_counter);
     m_sprites[8]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
         false);
@@ -1023,7 +1030,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     m_enemy_counter =
         static_cast<int>(m_sprite_manager->Get_Size_Array(ARRAY_ENEMY));
 
-    temp_text = _("Enemy : ") + int_to_string(m_enemy_counter);
+    temp_text = _("Enemy : ") + std::to_string(m_enemy_counter);
     m_sprites[9]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
         false);
@@ -1034,7 +1041,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     m_active_counter =
         static_cast<int>(m_sprite_manager->Get_Size_Array(ARRAY_ACTIVE));
 
-    temp_text = _("Active : ") + int_to_string(m_active_counter);
+    temp_text = _("Active : ") + std::to_string(m_active_counter);
     m_sprites[10]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
         false);
@@ -1050,7 +1057,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     }
 
     temp_text =
-        _("Halfmassive : ") + int_to_string(static_cast<int>(halfmassive));
+        _("Halfmassive : ") + std::to_string(static_cast<int>(halfmassive));
     m_sprites[11]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
         false);
@@ -1066,7 +1073,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     }
 
     temp_text = _("Moving Platform : ") +
-                int_to_string(static_cast<int>(moving_platform));
+                std::to_string(static_cast<int>(moving_platform));
     m_sprites[12]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
         false);
@@ -1085,7 +1092,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
       }
     }
 
-    temp_text = _("Goldbox : ") + int_to_string(static_cast<int>(goldbox));
+    temp_text = _("Goldbox : ") + std::to_string(static_cast<int>(goldbox));
     m_sprites[13]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
         false);
@@ -1105,7 +1112,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
     }
 
     temp_text =
-        _("Bonusbox : ") + int_to_string(static_cast<int>(bonusbox_count));
+        _("Bonusbox : ") + std::to_string(static_cast<int>(bonusbox_count));
     m_sprites[14]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
         false);
@@ -1115,7 +1122,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
         static_cast<unsigned int>(m_active_counter) - halfmassive -
         moving_platform - goldbox - bonusbox_count;
 
-    temp_text = _("Other : ") + int_to_string(static_cast<int>(active_other));
+    temp_text = _("Other : ") + std::to_string(static_cast<int>(active_other));
     m_sprites[15]->Set_Image(
         pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
         false);
@@ -1146,7 +1153,7 @@ void cDebugDisplay::Draw_Debug_Mode(void) {
       false);
   // moving state
   temp_text = _("Moving State ") +
-              int_to_string(static_cast<int>(pLevel_Player->m_state));
+              std::to_string(static_cast<int>(pLevel_Player->m_state));
   m_sprites[20]->Set_Image(
       pFont->Render_Text(pFont->m_font_very_small, temp_text, white),
       false);
@@ -1204,7 +1211,7 @@ void cDebugDisplay::Draw_Performance_Debug_Mode(void) {
   // overworld
   if (Game_Mode == MODE_OVERWORLD) {
     text_strings.push_back(
-        _("World : ") + int_to_string(static_cast<int>(
+        _("World : ") + std::to_string(static_cast<int>(
                             pFramerate->m_perf_timer[PERF_DRAW_OVERWORLD].ms)));
     text_strings.emplace_back("- ");
     text_strings.emplace_back("- ");
@@ -1214,7 +1221,7 @@ void cDebugDisplay::Draw_Performance_Debug_Mode(void) {
   // menu
   else if (Game_Mode == MODE_MENU) {
     text_strings.push_back(_("Menu : ") +
-                           int_to_string(static_cast<int>(
+                           std::to_string(static_cast<int>(
                                pFramerate->m_perf_timer[PERF_DRAW_MENU].ms)));
     text_strings.emplace_back("- ");
     text_strings.emplace_back("- ");
@@ -1225,7 +1232,7 @@ void cDebugDisplay::Draw_Performance_Debug_Mode(void) {
   else if (Game_Mode == MODE_LEVEL_SETTINGS) {
     text_strings.push_back(
         _("Level Settings : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_DRAW_LEVEL_SETTINGS].ms)));
     text_strings.emplace_back("- ");
     text_strings.emplace_back("- ");
@@ -1236,27 +1243,27 @@ void cDebugDisplay::Draw_Performance_Debug_Mode(void) {
   else {
     text_strings.push_back(
         _("Level Layer 1 : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_DRAW_LEVEL_LAYER1].ms)));
     text_strings.push_back(
         _("Level Player : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_DRAW_LEVEL_PLAYER].ms)));
     text_strings.push_back(
         _("Level Layer 2 : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_DRAW_LEVEL_LAYER2].ms)));
     text_strings.push_back(
         _("Level Hud : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_DRAW_LEVEL_HUD].ms)));
     text_strings.push_back(
         _("Level Editor : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_DRAW_LEVEL_EDITOR].ms)));
   }
   text_strings.push_back(_("Mouse : ") +
-                         int_to_string(static_cast<int>(
+                         std::to_string(static_cast<int>(
                              pFramerate->m_perf_timer[PERF_DRAW_MOUSE].ms)));
   // update
   text_strings.emplace_back(_("Update"));
@@ -1264,7 +1271,7 @@ void cDebugDisplay::Draw_Performance_Debug_Mode(void) {
   if (Game_Mode == MODE_OVERWORLD) {
     text_strings.push_back(
         _("World : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_UPDATE_OVERWORLD].ms)));
     text_strings.emplace_back("- ");
     text_strings.emplace_back("- ");
@@ -1278,7 +1285,7 @@ void cDebugDisplay::Draw_Performance_Debug_Mode(void) {
   // menu
   else if (Game_Mode == MODE_MENU) {
     text_strings.push_back(_("Menu : ") +
-                           int_to_string(static_cast<int>(
+                           std::to_string(static_cast<int>(
                                pFramerate->m_perf_timer[PERF_UPDATE_MENU].ms)));
     text_strings.emplace_back("- ");
     text_strings.emplace_back("- ");
@@ -1293,7 +1300,7 @@ void cDebugDisplay::Draw_Performance_Debug_Mode(void) {
   else if (Game_Mode == MODE_LEVEL_SETTINGS) {
     text_strings.push_back(
         _("Level Settings : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_UPDATE_LEVEL_SETTINGS].ms)));
     text_strings.emplace_back("- ");
     text_strings.emplace_back("- ");
@@ -1308,48 +1315,48 @@ void cDebugDisplay::Draw_Performance_Debug_Mode(void) {
   else {
     text_strings.push_back(
         _("process input : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_UPDATE_PROCESS_INPUT].ms)));
     text_strings.push_back(
-        _("level : ") + int_to_string(static_cast<int>(
+        _("level : ") + std::to_string(static_cast<int>(
                             pFramerate->m_perf_timer[PERF_UPDATE_LEVEL].ms)));
     text_strings.push_back(
         _("level editor : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_UPDATE_LEVEL_EDITOR].ms)));
     text_strings.push_back(_("hud : ") +
-                           int_to_string(static_cast<int>(
+                           std::to_string(static_cast<int>(
                                pFramerate->m_perf_timer[PERF_UPDATE_HUD].ms)));
     text_strings.push_back(
-        _("player : ") + int_to_string(static_cast<int>(
+        _("player : ") + std::to_string(static_cast<int>(
                              pFramerate->m_perf_timer[PERF_UPDATE_PLAYER].ms)));
     text_strings.push_back(
         _("player collisions : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_UPDATE_PLAYER_COLLISIONS].ms)));
     text_strings.push_back(
         _("level late : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_UPDATE_LATE_LEVEL].ms)));
     text_strings.push_back(
         _("level collisions : ") +
-        int_to_string(static_cast<int>(
+        std::to_string(static_cast<int>(
             pFramerate->m_perf_timer[PERF_UPDATE_LEVEL_COLLISIONS].ms)));
     text_strings.push_back(
-        _("camera : ") + int_to_string(static_cast<int>(
+        _("camera : ") + std::to_string(static_cast<int>(
                              pFramerate->m_perf_timer[PERF_UPDATE_CAMERA].ms)));
   }
 
   // render
   text_strings.emplace_back(_("Render"));
   text_strings.push_back(_("Game : ") +
-                         int_to_string(static_cast<int>(
+                         std::to_string(static_cast<int>(
                              pFramerate->m_perf_timer[PERF_RENDER_GAME].ms)));
   text_strings.push_back(_("Gui : ") +
-                         int_to_string(static_cast<int>(
+                         std::to_string(static_cast<int>(
                              pFramerate->m_perf_timer[PERF_RENDER_GUI].ms)));
   text_strings.push_back(_("Buffer : ") +
-                         int_to_string(static_cast<int>(
+                         std::to_string(static_cast<int>(
                              pFramerate->m_perf_timer[PERF_RENDER_BUFFER].ms)));
 
   unsigned int pos = 0;

@@ -158,31 +158,21 @@ void cSprite_Store::Move_To_Back(cSprite* sprite) {
   sprite->m_pos_z = Get_Last(sprite->m_type)->m_pos_z + 0.000001f;
 }
 
-void cSprite_Store::Delete_All(bool delayed /* = 0 */) {
-  // delayed
-  if (delayed) {
-    for (const auto& sprite : m_objects) {
-      // get sprite pointer
-      sprite->Destroy();
+void cSprite_Store::Delete_All(void) {
+  // remove objects that can not be auto-deleted (the player etc. are owned elsewhere:
+  // release before erasing so they are not freed here)
+  for (auto itr = m_objects.begin(); itr != m_objects.end();) {
+    if ((*itr)->m_disallow_managed_delete) {
+      itr->release();
+      itr = m_objects.erase(itr);
+    }
+    // increment
+    else {
+      ++itr;
     }
   }
-  // instant
-  else {
-    // remove objects that can not be auto-deleted (the player etc. are owned elsewhere:
-    // release before erasing so they are not freed here)
-    for (auto itr = m_objects.begin(); itr != m_objects.end();) {
-      if ((*itr)->m_disallow_managed_delete) {
-        itr->release();
-        itr = m_objects.erase(itr);
-      }
-      // increment
-      else {
-        ++itr;
-      }
-    }
 
-    m_objects.clear();
-  }
+  m_objects.clear();
 
   // clear z position data
   std::fill(m_z_pos_data.begin(), m_z_pos_data.end(), 0.0f);

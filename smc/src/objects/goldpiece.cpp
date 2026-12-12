@@ -26,6 +26,11 @@
 
 namespace SMC {
 
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+using enum DefaultColor;
+
 /* *** *** *** *** *** *** cGoldpiece *** *** *** *** *** *** *** *** *** *** *** */
 
 cGoldpiece::cGoldpiece(cSprite_Store* sprite_manager)
@@ -33,7 +38,7 @@ cGoldpiece::cGoldpiece(cSprite_Store* sprite_manager)
   cGoldpiece::Init();
 }
 
-cGoldpiece::cGoldpiece(CEGUI::XMLAttributes& attributes,
+cGoldpiece::cGoldpiece(cXml_Attributes& attributes,
                        cSprite_Store* sprite_manager)
     : cAnimated_Sprite(sprite_manager, "item") {
   cGoldpiece::Init();
@@ -61,7 +66,7 @@ std::unique_ptr<cSprite> cGoldpiece::Copy(void) const {
   return goldpiece;
 }
 
-void cGoldpiece::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cGoldpiece::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -72,7 +77,7 @@ void cGoldpiece::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str()));
 }
 
-void cGoldpiece::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cGoldpiece::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -112,25 +117,25 @@ std::unique_ptr<cSave_Level_Object> cGoldpiece::Save_To_Savegame(void) {
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
       "posx",
-      int_to_string(static_cast<int>(m_start_pos_x)));
+      std::to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
       "posy",
-      int_to_string(static_cast<int>(m_start_pos_y)));
+      std::to_string(static_cast<int>(m_start_pos_y)));
 
   // new position ( only save if needed )
   if (!Is_Float_Equal(m_start_pos_x, m_pos_x) ||
       !Is_Float_Equal(m_start_pos_y, m_pos_y)) {
     save_object->m_properties.emplace_back(
         "new_posx",
-        int_to_string(static_cast<int>(m_pos_x)));
+        std::to_string(static_cast<int>(m_pos_x)));
     save_object->m_properties.emplace_back(
         "new_posy",
-        int_to_string(static_cast<int>(m_pos_y)));
+        std::to_string(static_cast<int>(m_pos_y)));
   }
 
   // active
   if (!m_active) {
-    save_object->m_properties.emplace_back("active", int_to_string(m_active));
+    save_object->m_properties.emplace_back("active", std::to_string(m_active));
   }
 
   return save_object;

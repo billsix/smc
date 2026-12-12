@@ -23,7 +23,7 @@ namespace SMC {
 
 /* *** *** *** *** *** *** *** Particle blending definitions *** *** *** *** *** *** *** *** *** *** */
 
-enum BlendingMode {
+enum class BlendingMode {
   BLEND_NONE,
   BLEND_ADD,
   BLEND_DRIVE
@@ -152,7 +152,7 @@ class cParticle : public cMovingSprite {
 
 /* *** *** *** *** *** *** *** Particle Emitter *** *** *** *** *** *** *** *** *** *** */
 
-enum ParticleClipMode {
+enum class ParticleClipMode {
   // move to the other side
   PCM_MOVE = 0,
   // reverse the velocity
@@ -165,8 +165,7 @@ class cParticle_Emitter : public cAnimation {
   // constructor
   cParticle_Emitter(cSprite_Store* sprite_manager);
   // create from stream
-  cParticle_Emitter(CEGUI::XMLAttributes& attributes,
-                    cSprite_Store* sprite_manager);
+  cParticle_Emitter(cXml_Attributes& attributes, cSprite_Store* sprite_manager);
   // destructor
   ~cParticle_Emitter(void) override;
 
@@ -176,9 +175,9 @@ class cParticle_Emitter : public cAnimation {
   [[nodiscard]] std::unique_ptr<cSprite> Copy(void) const override;
 
   // load from stream
-  void Load_From_XML(CEGUI::XMLAttributes& attributes) override;
+  void Load_From_XML(cXml_Attributes& attributes) override;
   // save to stream
-  void Save_To_XML(CEGUI::XMLSerializer& stream) override;
+  void Save_To_XML(cXml_Serializer& stream) override;
 
   // pre-update animation
   void Pre_Update(void);
@@ -199,8 +198,9 @@ class cParticle_Emitter : public cAnimation {
   void Draw(cSurface_Request* request = nullptr) override;
 
   // keep particles in the given rectangle
-  void Keep_Particles_In_Rect(const GL_rect& clip_rect,
-                              ParticleClipMode mode = PCM_MOVE);
+  void Keep_Particles_In_Rect(
+      const GL_rect& clip_rect,
+      ParticleClipMode mode = ParticleClipMode::PCM_MOVE);
 
   // if update is valid for the current state
   bool Is_Update_Valid(void) override;

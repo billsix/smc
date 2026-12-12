@@ -131,24 +131,41 @@ follow-up, because teardown is smoke-invisible (the smoke SIGKILLs).
 
 Modernization is also knowing which "obvious" changes cost more than they return:
 
-- **`enum class`** for the 36 unscoped enums: ~860 enumerator-qualification edits for
-  modest safety value (the enums work; `enum class` mainly prevents accidental
-  cross-enum compares, not a bug here), and ~17 enums have their int values *serialized*
-  in the level/save file formats, so they'd need a serialization boundary. Parked —
-  `tasks/smc-modernize-step-7-enums-dispatch.md`.
-- **Type-tag `switch` → virtual dispatch**: high value (the real "modern OO" showcase)
-  but a high-risk gameplay rewrite that is smoke-invisible; wants small, individually
-  play-tested commits.
-- **Enemy dedup** (`cWalkingEnemy` / folding `cTurtleBoss` onto `cTurtle`): the "shared"
-  methods differ by state enum, sound file, and logic (the boss scales speed by hits),
-  so it is a real behavioral refactor, not a mechanical fold — not worth regressing
-  verified-working gameplay for cleanliness. Parked —
-  `tasks/smc-modernize-step-9-dedup-cegui.md`.
-- **CEGUI event lambdas** (~216 fire-and-forget `subscribeEvent`): high churn, modest
-  value (nothing dangles today). Parked with the dedup.
-- **Rewriting the ~277 `int_to_string` call sites to `std::to_string`/`std::format`**:
-  low-value churn, plus the gettext printf issue above. (The helper *bodies* did move to
-  `<charconv>`; see "Library code → the standard library".)
+- **`enum class`, done for 17 enums on 2026-12-12, without the ~860 qualification
+  edits** the recon counted: each `.cpp` that uses an enum's values gets `using enum E;`
+  after `namespace SMC {` (the house standard's form), headers qualify (`E::VALUE`), and
+  the compiler lists every implicit int conversion left (12, now `static_cast`s; two
+  were file writes the recon had classed as safe: `ArrayType` in savegames,
+  `ParticleClipMode` in levels). An `int_to_string(Enum)` overload covers the
+  `Game_Action` data bus. **Still unscoped, on purpose:** `performance_timer_type`,
+  `AudioChannel` and `Maryo_imgpos`, which the code uses as integers (subscripts, SDL
+  channel numbers, slot arithmetic; scoping would add a cast at every use), and the
+  enums whose values are the level and save file format. Record:
+  `tasks/archive/2026/12/12/smc-modernize-step-7-enums-dispatch.md`.
+- **Type-tag `switch` → virtual dispatch, begun 2026-12-12:** two closed sets became
+  virtual questions on `cEnemy` (`Is_Killed_By_Box`, `Falls_While_Frozen`). The trap
+  they showed: a tag is not always the C++ type (`cFurball` re-tags itself
+  `TYPE_FURBALL_BOSS`), so an override may need to answer from the tag it replaces. The
+  rest (the `cLevel_Player` collision switches, the spika-versus-enemy rules) is a
+  high-risk, smoke-invisible gameplay rewrite:
+  `tasks/smc-type-tag-dispatch-remaining.md`.
+- **Enemy dedup and CEGUI event lambdas, measured 2026-12-12, not done.** Of the 22
+  methods `cTurtle` and `cTurtleBoss` share, one is identical after normalising names,
+  and they share no base below `cEnemy`. Stored CEGUI connections would protect nothing:
+  every subscribed window is owned by its subscriber (editor widgets in
+  `cSprite::m_editor_windows`, menu widgets under the layout root), so lambdas would be
+  215 sites of unverifiable churn for boilerplate alone. Record:
+  `tasks/archive/2026/12/12/smc-modernize-step-9-dedup-cegui.md`.
+- **`int_to_string` → `std::to_string`, done 2026-12-12 for 168 calls** — not the
+  gettext `%`-format or `ostringstream` sites. The safety check is reusable: a deleted
+  catch-all `template <class T> f(T)` beside the `int` overload makes the compiler name
+  every call whose argument is not already an `int`, which matters because a `float`
+  silently truncated by an `int` parameter prints with decimals through `std::to_string`
+  (`-Wconversion` is off). Record:
+  `tasks/archive/2026/12/12/smc-modernize-step-8-strings-input.md`.
+- **A once-per-frame input struct for the player**: not timing-neutral (some reads run
+  in key-up handlers), so only the `keyboard || joystick` tests were named
+  (`cLevel_Player::Is_*_Held`).
 - **`#define` constants → `constexpr`**: most are `GAME_*_DIR`/`DATA_DIR` string macros
   used in compile-time literal concatenation (`DATA_DIR "/" GAME_LEVEL_DIR`), which only
   works with macros — they must stay. Only a few int constants are safely convertible;
@@ -168,11 +185,11 @@ builds and the image smoke:
 | `rand()` / `srand(time())` | `<random>`: one `std::mt19937` (`Random_Engine()`), `Random_Below(n)` | `Random_Below` returns n's type and draws through `long long`, because `uniform_int_distribution` may not take `Uint8`. `Random_Below(0)` is 0 where `rand() % 0` was undefined. Codemod: `rand_to_random.py` (in commit `e8abeb9`, removed at archive). |
 | `SDL_GetTicks` / `SDL_Delay` | `Ticks_Ms()` (`steady_clock`, ms since first use) / `Sleep_Ms()` (`sleep_for`) | The `cFramerate` fields keep their `Uint32` ms counts. Counting from first use, not boot, keeps a float animation phase precise. |
 
-**Not changed, and why:** the game's XML file I/O goes through CEGUI's XML classes, and
-ISO C++ has no XML parser, so there is no `std` swap. The plan is to move it to
-pugixml/tinyxml2 as the first step of a CEGUI 0.8 port (`tasks/smc-cegui-0.8-port.md`,
-parked). `ostringstream` → `std::format` stays rejected wherever the format string comes
-from gettext.
+**Not a `std` swap, and why:** ISO C++ has no XML parser, so the game's XML file I/O
+moved off CEGUI's XML classes onto the vendored pugixml instead (`core/xml.h`, the first
+step of the CEGUI 0.8 port, `tasks/archive/2026/12/12/smc-cegui-0.8-port.md`).
+`ostringstream` → `std::format` stays rejected wherever the format string comes from
+gettext.
 
 **A gate lesson from this pass:** `make image` had been COPYing the host tree's
 generated `configure` (from before `configure.ac` gained the warning gate) and its `.o`

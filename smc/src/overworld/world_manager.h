@@ -20,8 +20,7 @@
 #include "../core/owning_vector.h"
 #include "../core/camera.h"
 // CEGUI
-#include "CEGUIXMLHandler.h"
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 
 namespace SMC {
 

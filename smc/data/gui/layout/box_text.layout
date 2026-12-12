@@ -1,21 +1,20 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<GUILayout >
-    <Window Type="DefaultWindow" Name="box_text" >
-        <Property Name="AlwaysOnTop" Value="True" />
-        <Property Name="InheritsAlpha" Value="False" />
-        <Property Name="MousePassThroughEnabled" Value="False" />
-        <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-        <Property Name="UnifiedAreaRect" Value="{{0,0},{0,0},{1,0},{1,0}}" />
-        <Window Type="TaharezLook/FrameWindow" Name="box_text_window" >
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="TitlebarEnabled" Value="True" />
-            <Property Name="UnifiedAreaRect" Value="{{0.275,0},{0.4,0},{0.7,0},{0.5,0}}" />
-            <Window Type="TaharezLook/Editbox" Name="box_text_editbox" >
-                <Property Name="AlwaysOnTop" Value="True" />
-                <Property Name="MaxTextLength" Value="1073741823" />
-                <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-                <Property Name="UnifiedAreaRect" Value="{{0.05,0},{0.45,0},{0.95,0},{0.95,0}}" />
+<?xml version='1.0' encoding='UTF-8'?>
+<GUILayout version="4">
+    <Window name="box_text" type="DefaultWindow">
+        <Property name="AlwaysOnTop" value="True" />
+        <Property name="InheritsAlpha" value="False" />
+        <Property name="MousePassThroughEnabled" value="False" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Window name="box_text_window" type="TaharezLook/FrameWindow">
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="TitlebarEnabled" value="True" />
+            <Property name="Area" value="{{0.275,0},{0.4,0},{0.7,0},{0.5,0}}" />
+            <Window name="box_text_editbox" type="TaharezLook/Editbox">
+                <Property name="AlwaysOnTop" value="True" />
+                <Property name="MaxTextLength" value="1073741823" />
+                <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                <Property name="Area" value="{{0.05,0},{0.45,0},{0.95,0},{0.95,0}}" />
             </Window>
         </Window>
     </Window>

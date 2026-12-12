@@ -21,12 +21,14 @@
 #include "../video/animation.h"
 #include "../core/sprite_manager.h"
 // CEGUI
-#include "CEGUIXMLAttributes.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "../core/xml.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
+
+using enum Col_Valid_Type;
+using enum MassiveType;
+using enum DefaultColor;
 
 /* *** *** *** *** *** *** cSpikeball *** *** *** *** *** *** *** *** *** *** *** */
 
@@ -34,7 +36,7 @@ cSpikeball::cSpikeball(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
   cSpikeball::Init();
 }
 
-cSpikeball::cSpikeball(CEGUI::XMLAttributes& attributes,
+cSpikeball::cSpikeball(cXml_Attributes& attributes,
                        cSprite_Store* sprite_manager)
     : cEnemy(sprite_manager) {
   cSpikeball::Init();
@@ -70,7 +72,7 @@ std::unique_ptr<cSprite> cSpikeball::Copy(void) const {
   return spikeball;
 }
 
-void cSpikeball::Load_From_XML(CEGUI::XMLAttributes& attributes) {
+void cSpikeball::Load_From_XML(cXml_Attributes& attributes) {
   // position
   Set_Pos(static_cast<float>(attributes.getValueAsInteger("posx")),
           static_cast<float>(attributes.getValueAsInteger("posy")),
@@ -86,7 +88,7 @@ void cSpikeball::Load_From_XML(CEGUI::XMLAttributes& attributes) {
           .c_str()));
 }
 
-void cSpikeball::Save_To_XML(CEGUI::XMLSerializer& stream) {
+void cSpikeball::Save_To_XML(cXml_Serializer& stream) {
   // begin
   stream.openTag(m_type_name);
 
@@ -142,7 +144,8 @@ void cSpikeball::Set_Color(const DefaultColor& col) {
     m_ice_resistance = 1.0f;
     m_can_be_hit_from_shell = false;
   } else {
-    printf("Error : Unknown Spikeball Color %d\n", m_color_type);
+    printf("Error : Unknown Spikeball Color %d\n",
+           static_cast<int>(m_color_type));
     return;
   }
 

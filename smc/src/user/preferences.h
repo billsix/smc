@@ -20,14 +20,13 @@
 // SDL
 #include "SDL.h"
 // CEGUI
-#include "CEGUIXMLHandler.h"
-#include "CEGUIXMLAttributes.h"
+#include "../core/xml.h"
 
 namespace SMC {
 
 /* *** *** *** *** *** cPreferences *** *** *** *** *** *** *** *** *** *** *** *** */
 
-class cPreferences : public CEGUI::XMLHandler {
+class cPreferences : public cXml_Handler {
  public:
   cPreferences(void);
   ~cPreferences(void) override;
@@ -204,12 +203,12 @@ class cPreferences : public CEGUI::XMLHandler {
 
  private:
   // XML element start
-  void elementStart(const CEGUI::String& element,
-                    const CEGUI::XMLAttributes& attributes) override;
+  void elementStart(const std::string& element,
+                    const cXml_Attributes& attributes) override;
   // XML element end
-  void elementEnd(const CEGUI::String& element) override;
+  void elementEnd(const std::string& element) override;
   // handles an item
-  void handle_item(CEGUI::XMLAttributes attributes);
+  void handle_item(cXml_Attributes attributes);
 };
 
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */

@@ -14,6 +14,7 @@
 */
 
 #include "../core/global_basic.h"
+#include "gui_window.h"
 #include "../gui/menu_data.h"
 #include "../audio/audio.h"
 #include "../core/game_core.h"
@@ -36,22 +37,19 @@
 #include "../core/filesystem/filesystem.h"
 #include "../core/filesystem/resource_manager.h"
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "CEGUIFontManager.h"
-#include "elements/CEGUITabControl.h"
-#include "elements/CEGUIPushButton.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUISpinner.h"
-#include "elements/CEGUIMultiLineEditbox.h"
-#include "elements/CEGUISlider.h"
+#include "CEGUI/CEGUI.h"
 // unix hackfix : undef None from SDL_syswm.h
 #ifdef None
 #undef None
 #endif
-#include "elements/CEGUIMultiColumnList.h"
 
 namespace SMC {
+
+using enum GameModeType;
+using enum GameMode;
+using enum GameAction;
+using enum MenuID;
+using enum BlendingMode;
 
 /* *** *** *** *** *** *** *** *** cMenu_Base *** *** *** *** *** *** *** *** *** */
 
@@ -67,7 +65,8 @@ cMenu_Base::cMenu_Base(void) {
 
 cMenu_Base::~cMenu_Base(void) {
   if (m_gui_window) {
-    pGuiSystem->getGUISheet()->removeChildWindow(m_gui_window);
+    pGuiSystem->getDefaultGUIContext().getRootWindow()->removeChild(
+        m_gui_window);
     CEGUI::WindowManager::getSingleton().destroyWindow(m_gui_window);
   }
 
@@ -81,9 +80,9 @@ void cMenu_Base::Init_GUI(void) {
     return;
   }
 
-  m_gui_window = CEGUI::WindowManager::getSingleton().loadWindowLayout(
+  m_gui_window = CEGUI::WindowManager::getSingleton().loadLayoutFromFile(
       m_layout_file.c_str());
-  pGuiSystem->getGUISheet()->addChildWindow(m_gui_window);
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->addChild(m_gui_window);
 }
 
 void cMenu_Base::Enter(const GameMode old_mode /* = MODE_NOTHING */) {
@@ -194,7 +193,7 @@ void cMenu_Main::Init(void) {
   pMenuCore->m_handler.Add_Menu_Item(std::move(temp_item));
   // Quit
   m_menu_pos_y += 60;
-  temp_item = pMenuCore->Auto_Menu("quit.png", "", m_menu_pos_y, true);
+  temp_item = pMenuCore->Auto_Menu("quit.png", "", m_menu_pos_y);
   temp_item->m_image_menu.Set_Pos(
       temp_item->m_pos_x + temp_item->m_col_rect.m_w + 16,
       temp_item->m_pos_y);
@@ -231,19 +230,17 @@ void cMenu_Main::Init(void) {
 void cMenu_Main::Init_GUI(void) {
   cMenu_Base::Init_GUI();
 
-  CEGUI::Window* text_version =
-      CEGUI::WindowManager::getSingleton().getWindow("text_version");
+  CEGUI::Window* text_version = Gui_Window("text_version");
   text_version->setProperty(
       "Text",
       UTF8_("Version ") +
-          CEGUI::PropertyHelper::intToString(SMC_VERSION_MAJOR) + "." +
-          CEGUI::PropertyHelper::intToString(SMC_VERSION_MINOR) + "." +
-          CEGUI::PropertyHelper::intToString(SMC_VERSION_PATCH));
+          CEGUI::PropertyHelper<int>::toString(SMC_VERSION_MAJOR) + "." +
+          CEGUI::PropertyHelper<int>::toString(SMC_VERSION_MINOR) + "." +
+          CEGUI::PropertyHelper<int>::toString(SMC_VERSION_PATCH));
 
   // if in a level/world
   if (m_exit_to_gamemode != MODE_NOTHING) {
-    CEGUI::Window* text_website =
-        CEGUI::WindowManager::getSingleton().getWindow("text_website");
+    CEGUI::Window* text_website = Gui_Window("text_website");
     text_website->hide();
   }
 }
@@ -340,8 +337,8 @@ void cMenu_Start::Init_GUI(void) {
   cMenu_Base::Init_GUI();
 
   // Tab Control
-  CEGUI::TabControl* tabcontrol = static_cast<CEGUI::TabControl*>(
-      CEGUI::WindowManager::getSingleton().getWindow("tabcontrol_main"));
+  CEGUI::TabControl* tabcontrol =
+      static_cast<CEGUI::TabControl*>(Gui_Window("tabcontrol_main"));
   tabcontrol->activate();
 
   // events
@@ -354,8 +351,8 @@ void cMenu_Start::Init_GUI(void) {
       CEGUI::Event::Subscriber(&cMenu_Start::TabControl_Keydown, this));
 
   // ### Campaign ###
-  CEGUI::Listbox* listbox_campaigns = static_cast<CEGUI::Listbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("listbox_campaigns"));
+  CEGUI::Listbox* listbox_campaigns =
+      static_cast<CEGUI::Listbox*>(Gui_Window("listbox_campaigns"));
 
   // campaign names
   for (auto* campaign : pCampaign_Manager->Objects()) {
@@ -363,23 +360,23 @@ void cMenu_Start::Init_GUI(void) {
         reinterpret_cast<const CEGUI::utf8*>(campaign->m_name.c_str()));
     // is in game dir
     if (campaign->m_user == 0) {
-      item->setTextColours(CEGUI::colour(1, 0.8f, 0.6f));
+      item->setTextColours(CEGUI::Colour(1, 0.8f, 0.6f));
     }
     // is in user dir
     else if (campaign->m_user == 1) {
-      item->setTextColours(CEGUI::colour(0.8f, 1, 0.6f));
+      item->setTextColours(CEGUI::Colour(0.8f, 1, 0.6f));
     }
     // is in both
     else if (campaign->m_user == 2) {
       // mix colors
-      item->setTextColours(CEGUI::colour(0.8f, 1, 0.6f),
-                           CEGUI::colour(0.8f, 1, 0.6f),
-                           CEGUI::colour(1, 0.8f, 0.6f),
-                           CEGUI::colour(1, 0.8f, 0.6f));
+      item->setTextColours(CEGUI::Colour(0.8f, 1, 0.6f),
+                           CEGUI::Colour(0.8f, 1, 0.6f),
+                           CEGUI::Colour(1, 0.8f, 0.6f),
+                           CEGUI::Colour(1, 0.8f, 0.6f));
     }
 
-    item->setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
-    item->setSelectionBrushImage("TaharezLook", "ListboxSelectionBrush");
+    item->setSelectionColours(CEGUI::Colour(0.33f, 0.33f, 0.33f));
+    item->setSelectionBrushImage("TaharezLook/ListboxSelectionBrush");
     listbox_campaigns->addItem(item);
   }
 
@@ -403,8 +400,8 @@ void cMenu_Start::Init_GUI(void) {
   }
 
   // ### World ###
-  CEGUI::Listbox* listbox_worlds = static_cast<CEGUI::Listbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("listbox_worlds"));
+  CEGUI::Listbox* listbox_worlds =
+      static_cast<CEGUI::Listbox*>(Gui_Window("listbox_worlds"));
 
   // overworld names
   for (auto* overworld : pOverworld_Manager->Objects()) {
@@ -421,23 +418,23 @@ void cMenu_Start::Init_GUI(void) {
         reinterpret_cast<const CEGUI::utf8*>(world->m_name.c_str()));
     // is in game dir
     if (world->m_user == 0) {
-      item->setTextColours(CEGUI::colour(1, 0.8f, 0.6f));
+      item->setTextColours(CEGUI::Colour(1, 0.8f, 0.6f));
     }
     // is in user dir
     else if (world->m_user == 1) {
-      item->setTextColours(CEGUI::colour(0.8f, 1, 0.6f));
+      item->setTextColours(CEGUI::Colour(0.8f, 1, 0.6f));
     }
     // is in both
     else if (world->m_user == 2) {
       // mix colors
-      item->setTextColours(CEGUI::colour(0.8f, 1, 0.6f),
-                           CEGUI::colour(0.8f, 1, 0.6f),
-                           CEGUI::colour(1, 0.8f, 0.6f),
-                           CEGUI::colour(1, 0.8f, 0.6f));
+      item->setTextColours(CEGUI::Colour(0.8f, 1, 0.6f),
+                           CEGUI::Colour(0.8f, 1, 0.6f),
+                           CEGUI::Colour(1, 0.8f, 0.6f),
+                           CEGUI::Colour(1, 0.8f, 0.6f));
     }
 
-    item->setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
-    item->setSelectionBrushImage("TaharezLook", "ListboxSelectionBrush");
+    item->setSelectionColours(CEGUI::Colour(0.33f, 0.33f, 0.33f));
+    item->setSelectionBrushImage("TaharezLook/ListboxSelectionBrush");
     listbox_worlds->addItem(item);
   }
 
@@ -461,20 +458,17 @@ void cMenu_Start::Init_GUI(void) {
   }
 
   // ### Level ###
-  CEGUI::Listbox* listbox_levels = static_cast<CEGUI::Listbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("listbox_levels"));
+  CEGUI::Listbox* listbox_levels =
+      static_cast<CEGUI::Listbox*>(Gui_Window("listbox_levels"));
   listbox_levels->setSortingEnabled(true);
 
   // get game level
-  Get_Levels(DATA_DIR "/" GAME_LEVEL_DIR, CEGUI::colour(1, 0.8f, 0.6f));
+  Get_Levels(DATA_DIR "/" GAME_LEVEL_DIR, CEGUI::Colour(1, 0.8f, 0.6f));
   // get user level
   Get_Levels(pResource_Manager->user_data_dir + USER_LEVEL_DIR,
-             CEGUI::colour(0.8f, 1, 0.6f));
+             CEGUI::Colour(0.8f, 1, 0.6f));
 
   // events
-  listbox_levels->subscribeEvent(
-      CEGUI::Listbox::EventSelectionChanged,
-      CEGUI::Event::Subscriber(&cMenu_Start::Level_Select, this));
   listbox_levels->subscribeEvent(
       CEGUI::Listbox::EventMouseDoubleClick,
       CEGUI::Event::Subscriber(&cMenu_Start::Level_Select_Final_List, this));
@@ -486,29 +480,29 @@ void cMenu_Start::Init_GUI(void) {
       CEGUI::Event::Subscriber(&cMenu_Start::Listbox_Character_Key, this));
 
   // Level Buttons
-  CEGUI::PushButton* button_new = static_cast<CEGUI::PushButton*>(
-      CEGUI::WindowManager::getSingleton().getWindow("button_level_new"));
+  CEGUI::PushButton* button_new =
+      static_cast<CEGUI::PushButton*>(Gui_Window("button_level_new"));
   button_new->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Start::Button_Level_New_Clicked, this));
-  CEGUI::PushButton* button_edit = static_cast<CEGUI::PushButton*>(
-      CEGUI::WindowManager::getSingleton().getWindow("button_level_edit"));
+  CEGUI::PushButton* button_edit =
+      static_cast<CEGUI::PushButton*>(Gui_Window("button_level_edit"));
   button_edit->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Start::Button_Level_Edit_Clicked, this));
-  CEGUI::PushButton* button_delete = static_cast<CEGUI::PushButton*>(
-      CEGUI::WindowManager::getSingleton().getWindow("button_level_delete"));
+  CEGUI::PushButton* button_delete =
+      static_cast<CEGUI::PushButton*>(Gui_Window("button_level_delete"));
   button_delete->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Start::Button_Level_Delete_Clicked,
                                this));
 
   // Button Enter
-  CEGUI::PushButton* button_enter = static_cast<CEGUI::PushButton*>(
-      CEGUI::WindowManager::getSingleton().getWindow("button_enter"));
+  CEGUI::PushButton* button_enter =
+      static_cast<CEGUI::PushButton*>(Gui_Window("button_enter"));
   // Button back
-  CEGUI::PushButton* button_back = static_cast<CEGUI::PushButton*>(
-      CEGUI::WindowManager::getSingleton().getWindow("button_back"));
+  CEGUI::PushButton* button_back =
+      static_cast<CEGUI::PushButton*>(Gui_Window("button_back"));
 
   // events
   button_enter->subscribeEvent(
@@ -560,10 +554,10 @@ void cMenu_Start::Draw(void) {
   Draw_End();
 }
 
-void cMenu_Start::Get_Levels(std::string dir, CEGUI::colour color) {
+void cMenu_Start::Get_Levels(std::string dir, CEGUI::Colour color) {
   // Level Listbox
-  CEGUI::Listbox* listbox_levels = static_cast<CEGUI::Listbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("listbox_levels"));
+  CEGUI::Listbox* listbox_levels =
+      static_cast<CEGUI::Listbox*>(Gui_Window("listbox_levels"));
 
   // get directory length for erasing
   int const dir_length = dir.length() + 1;
@@ -603,8 +597,8 @@ void cMenu_Start::Get_Levels(std::string dir, CEGUI::colour color) {
       listbox_levels->removeItem(item_old);
     }
 
-    item->setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
-    item->setSelectionBrushImage("TaharezLook", "ListboxSelectionBrush");
+    item->setSelectionColours(CEGUI::Colour(0.33f, 0.33f, 0.33f));
+    item->setSelectionBrushImage("TaharezLook/ListboxSelectionBrush");
     listbox_levels->addItem(item);
   }
 }
@@ -615,14 +609,14 @@ bool cMenu_Start::Highlight_Level(std::string lvl_name) {
   }
 
   // get tab control
-  CEGUI::TabControl* tabcontrol = static_cast<CEGUI::TabControl*>(
-      CEGUI::WindowManager::getSingleton().getWindow("tabcontrol_main"));
+  CEGUI::TabControl* tabcontrol =
+      static_cast<CEGUI::TabControl*>(Gui_Window("tabcontrol_main"));
   // select level tab
   tabcontrol->setSelectedTab("tab_level");
 
   // get levels listbox
-  CEGUI::Listbox* listbox_levels = static_cast<CEGUI::Listbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("listbox_levels"));
+  CEGUI::Listbox* listbox_levels =
+      static_cast<CEGUI::Listbox*>(Gui_Window("listbox_levels"));
   // get item
   CEGUI::ListboxItem* list_item =
       listbox_levels->findItemWithText(lvl_name, nullptr);
@@ -639,15 +633,13 @@ bool cMenu_Start::Highlight_Level(std::string lvl_name) {
 
 void cMenu_Start::Load_Selected(void) {
   // Get Tab Control
-  CEGUI::TabControl const* tabcontrol = static_cast<CEGUI::TabControl*>(
-      CEGUI::WindowManager::getSingleton().getWindow("tabcontrol_main"));
+  CEGUI::TabControl const* tabcontrol =
+      static_cast<CEGUI::TabControl*>(Gui_Window("tabcontrol_main"));
 
   // Campaign
   if (tabcontrol->getSelectedTabIndex() == 0) {
     CEGUI::ListboxItem const* item =
-        (static_cast<CEGUI::Listbox*>(
-             CEGUI::WindowManager::getSingleton().getWindow(
-                 "listbox_campaigns")))
+        (static_cast<CEGUI::Listbox*>(Gui_Window("listbox_campaigns")))
             ->getFirstSelectedItem();
 
     if (item) {
@@ -657,8 +649,7 @@ void cMenu_Start::Load_Selected(void) {
   // World
   else if (tabcontrol->getSelectedTabIndex() == 1) {
     CEGUI::ListboxItem const* item =
-        (static_cast<CEGUI::Listbox*>(
-             CEGUI::WindowManager::getSingleton().getWindow("listbox_worlds")))
+        (static_cast<CEGUI::Listbox*>(Gui_Window("listbox_worlds")))
             ->getFirstSelectedItem();
 
     if (item) {
@@ -668,8 +659,7 @@ void cMenu_Start::Load_Selected(void) {
   // Level
   else {
     CEGUI::ListboxItem const* item =
-        (static_cast<CEGUI::Listbox*>(
-             CEGUI::WindowManager::getSingleton().getWindow("listbox_levels")))
+        (static_cast<CEGUI::Listbox*>(Gui_Window("listbox_levels")))
             ->getFirstSelectedItem();
 
     if (item) {
@@ -705,15 +695,12 @@ void cMenu_Start::Load_Campaign(std::string name) {
     }
 
     Game_Action_Data_Start.add("music_fadeout", "1000");
-    Game_Action_Data_Start.add(
-        "screen_fadeout",
-        CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+    Game_Action_Data_Start.add("screen_fadeout",
+                               std::to_string(EFFECT_OUT_BLACK));
     Game_Action_Data_Start.add("screen_fadeout_speed", "3");
     Game_Action_Data_Middle.add("unload_menu", "1");
     Game_Action_Data_Middle.add("reset_save", "1");
-    Game_Action_Data_End.add(
-        "screen_fadein",
-        CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+    Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_RANDOM));
     Game_Action_Data_End.add("screen_fadein_speed", "3");
   }
 }
@@ -734,16 +721,13 @@ void cMenu_Start::Load_World(std::string name) {
     // enter world
     Game_Action = GA_ENTER_WORLD;
     Game_Action_Data_Start.add("music_fadeout", "1000");
-    Game_Action_Data_Start.add(
-        "screen_fadeout",
-        CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+    Game_Action_Data_Start.add("screen_fadeout",
+                               std::to_string(EFFECT_OUT_BLACK));
     Game_Action_Data_Start.add("screen_fadeout_speed", "3");
     Game_Action_Data_Middle.add("enter_world", name.c_str());
     Game_Action_Data_Middle.add("unload_menu", "1");
     Game_Action_Data_Middle.add("reset_save", "1");
-    Game_Action_Data_End.add(
-        "screen_fadein",
-        CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+    Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_RANDOM));
     Game_Action_Data_End.add("screen_fadein_speed", "3");
   }
 }
@@ -766,16 +750,13 @@ bool cMenu_Start::Load_Level(std::string level_name) {
   Game_Action = GA_ENTER_LEVEL;
   Game_Mode_Type = MODE_TYPE_LEVEL_CUSTOM;
   Game_Action_Data_Start.add("music_fadeout", "1000");
-  Game_Action_Data_Start.add(
-      "screen_fadeout",
-      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+  Game_Action_Data_Start.add("screen_fadeout",
+                             std::to_string(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_Middle.add("load_level", level_name.c_str());
   Game_Action_Data_Middle.add("unload_menu", "1");
   Game_Action_Data_Middle.add("reset_save", "1");
-  Game_Action_Data_End.add(
-      "screen_fadein",
-      CEGUI::PropertyHelper::intToString(EFFECT_IN_RANDOM));
+  Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_RANDOM));
   Game_Action_Data_End.add("screen_fadein_speed", "3");
 
   return true;
@@ -788,17 +769,11 @@ bool cMenu_Start::TabControl_Selection_Changed(const CEGUI::EventArgs& e) {
       static_cast<CEGUI::TabControl*>(windowEventArgs.window);
 
   if (tabcontrol->getSelectedTabIndex() == 0) {
-    static_cast<CEGUI::Listbox*>(
-        CEGUI::WindowManager::getSingleton().getWindow("listbox_campaigns"))
-        ->activate();
+    static_cast<CEGUI::Listbox*>(Gui_Window("listbox_campaigns"))->activate();
   } else if (tabcontrol->getSelectedTabIndex() == 1) {
-    static_cast<CEGUI::Listbox*>(
-        CEGUI::WindowManager::getSingleton().getWindow("listbox_worlds"))
-        ->activate();
+    static_cast<CEGUI::Listbox*>(Gui_Window("listbox_worlds"))->activate();
   } else if (tabcontrol->getSelectedTabIndex() == 2) {
-    static_cast<CEGUI::Listbox*>(
-        CEGUI::WindowManager::getSingleton().getWindow("listbox_levels"))
-        ->activate();
+    static_cast<CEGUI::Listbox*>(Gui_Window("listbox_levels"))->activate();
   }
 
   return true;
@@ -817,8 +792,8 @@ bool cMenu_Start::TabControl_Keydown(const CEGUI::EventArgs& e) {
   else if (ke.scancode ==
            pKeyboard->SDLKey_to_CEGUIKey(pPreferences->m_key_left)) {
     // Get Tab Control
-    CEGUI::TabControl* tabcontrol = static_cast<CEGUI::TabControl*>(
-        CEGUI::WindowManager::getSingleton().getWindow("tabcontrol_main"));
+    CEGUI::TabControl* tabcontrol =
+        static_cast<CEGUI::TabControl*>(Gui_Window("tabcontrol_main"));
 
     // if not first tab
     if (tabcontrol->getSelectedTabIndex() != 0) {
@@ -831,8 +806,8 @@ bool cMenu_Start::TabControl_Keydown(const CEGUI::EventArgs& e) {
   else if (ke.scancode ==
            pKeyboard->SDLKey_to_CEGUIKey(pPreferences->m_key_right)) {
     // Get Tab Control
-    CEGUI::TabControl* tabcontrol = static_cast<CEGUI::TabControl*>(
-        CEGUI::WindowManager::getSingleton().getWindow("tabcontrol_main"));
+    CEGUI::TabControl* tabcontrol =
+        static_cast<CEGUI::TabControl*>(Gui_Window("tabcontrol_main"));
 
     // if not last tab
     if (tabcontrol->getSelectedTabIndex() + 1 != tabcontrol->getTabCount()) {
@@ -844,8 +819,8 @@ bool cMenu_Start::TabControl_Keydown(const CEGUI::EventArgs& e) {
   // Shift Tab
   else if (pKeyboard->Is_Shift_Down() && ke.scancode == CEGUI::Key::Tab) {
     // Get Tab Control
-    CEGUI::TabControl* tabcontrol = static_cast<CEGUI::TabControl*>(
-        CEGUI::WindowManager::getSingleton().getWindow("tabcontrol_main"));
+    CEGUI::TabControl* tabcontrol =
+        static_cast<CEGUI::TabControl*>(Gui_Window("tabcontrol_main"));
 
     // if last tab
     if (tabcontrol->getSelectedTabIndex() + 1 == tabcontrol->getTabCount()) {
@@ -1003,9 +978,8 @@ bool cMenu_Start::Campaign_Select(const CEGUI::EventArgs& event) {
           ->getFirstSelectedItem();
 
   // description
-  CEGUI::Editbox* editbox_campaign_description = static_cast<CEGUI::Editbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow(
-          "editbox_campaign_description"));
+  CEGUI::Editbox* editbox_campaign_description =
+      static_cast<CEGUI::Editbox*>(Gui_Window("editbox_campaign_description"));
 
   // set description
   if (item) {
@@ -1045,9 +1019,8 @@ bool cMenu_Start::World_Select(const CEGUI::EventArgs& event) {
           ->getFirstSelectedItem();
 
   // description
-  CEGUI::Editbox* editbox_world_description = static_cast<CEGUI::Editbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow(
-          "editbox_world_description"));
+  CEGUI::Editbox* editbox_world_description =
+      static_cast<CEGUI::Editbox*>(Gui_Window("editbox_world_description"));
 
   // set description
   if (item) {
@@ -1074,25 +1047,6 @@ bool cMenu_Start::World_Select_final_list(const CEGUI::EventArgs& event) {
   // load world
   if (item) {
     Load_World(item->getText().c_str());
-  }
-
-  return true;
-}
-
-bool cMenu_Start::Level_Select(const CEGUI::EventArgs& event) {
-  const CEGUI::WindowEventArgs& windowEventArgs =
-      static_cast<const CEGUI::WindowEventArgs&>(event);
-  CEGUI::ListboxItem const* item =
-      static_cast<CEGUI::Listbox*>(windowEventArgs.window)
-          ->getFirstSelectedItem();
-
-  // set level something
-  if (item) {
-    // todo : needs level manager
-  }
-  // clear
-  else {
-    // todo : needs level manager
   }
 
   return true;
@@ -1129,8 +1083,8 @@ bool cMenu_Start::Button_Level_New_Clicked(const CEGUI::EventArgs& event) {
 
 bool cMenu_Start::Button_Level_Edit_Clicked(const CEGUI::EventArgs& event) {
   // Get Selected Level
-  CEGUI::Listbox const* listbox_levels = static_cast<CEGUI::Listbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("listbox_levels"));
+  CEGUI::Listbox const* listbox_levels =
+      static_cast<CEGUI::Listbox*>(Gui_Window("listbox_levels"));
   CEGUI::ListboxItem const* item = listbox_levels->getFirstSelectedItem();
 
   // load level
@@ -1143,8 +1097,8 @@ bool cMenu_Start::Button_Level_Edit_Clicked(const CEGUI::EventArgs& event) {
 
 bool cMenu_Start::Button_Level_Delete_Clicked(const CEGUI::EventArgs& event) {
   // Get Selected Level
-  CEGUI::Listbox* listbox_levels = static_cast<CEGUI::Listbox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("listbox_levels"));
+  CEGUI::Listbox* listbox_levels =
+      static_cast<CEGUI::Listbox*>(Gui_Window("listbox_levels"));
   CEGUI::ListboxItem const* item = listbox_levels->getFirstSelectedItem();
 
   // load level
@@ -1215,32 +1169,31 @@ void cMenu_Options::Init_GUI(void) {
 
   // back button
   CEGUI::PushButton* button_back =
-      static_cast<CEGUI::PushButton*>(wmgr.getWindow("button_back"));
+      static_cast<CEGUI::PushButton*>(Gui_Window("button_back"));
   button_back->setText(UTF8_("Back"));
   button_back->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Options::Button_Back_Click, this));
 
   // Tab Control
-  m_tabcontrol =
-      static_cast<CEGUI::TabControl*>(wmgr.getWindow("tabcontrol_main"));
+  m_tabcontrol = static_cast<CEGUI::TabControl*>(Gui_Window("tabcontrol_main"));
   // tab game
-  CEGUI::Window* tabwindow = wmgr.loadWindowLayout("menu/tab_game.layout");
+  CEGUI::Window* tabwindow = wmgr.loadLayoutFromFile("menu/tab_game.layout");
   m_tabcontrol->addTab(tabwindow);
   // tab video
-  tabwindow = wmgr.loadWindowLayout("menu/tab_video.layout");
+  tabwindow = wmgr.loadLayoutFromFile("menu/tab_video.layout");
   m_tabcontrol->addTab(tabwindow);
   // tab audio
-  tabwindow = wmgr.loadWindowLayout("menu/tab_audio.layout");
+  tabwindow = wmgr.loadLayoutFromFile("menu/tab_audio.layout");
   m_tabcontrol->addTab(tabwindow);
   // tab keyboard
-  tabwindow = wmgr.loadWindowLayout("menu/tab_keyboard.layout");
+  tabwindow = wmgr.loadLayoutFromFile("menu/tab_keyboard.layout");
   m_tabcontrol->addTab(tabwindow);
   // tab joystick
-  tabwindow = wmgr.loadWindowLayout("menu/tab_joystick.layout");
+  tabwindow = wmgr.loadLayoutFromFile("menu/tab_joystick.layout");
   m_tabcontrol->addTab(tabwindow);
   // tab editor
-  tabwindow = wmgr.loadWindowLayout("menu/tab_editor.layout");
+  tabwindow = wmgr.loadLayoutFromFile("menu/tab_editor.layout");
   m_tabcontrol->addTab(tabwindow);
 
   Init_GUI_Game();
@@ -1252,22 +1205,19 @@ void cMenu_Options::Init_GUI(void) {
 }
 
 void cMenu_Options::Init_GUI_Game(void) {
-  // get the CEGUI window manager
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // always run
-  CEGUI::Window* text_always_run = static_cast<CEGUI::Window*>(
-      CEGUI::WindowManager::getSingleton().getWindow("game_text_always_run"));
+  CEGUI::Window* text_always_run =
+      static_cast<CEGUI::Window*>(Gui_Window("game_text_always_run"));
   text_always_run->setText(UTF8_("Always Run"));
 
   m_game_combo_always_run =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("game_combo_always_run"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("game_combo_always_run"));
 
   CEGUI::ListboxTextItem* item = new CEGUI::ListboxTextItem(UTF8_("On"));
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   m_game_combo_always_run->addItem(item);
   item = new CEGUI::ListboxTextItem(UTF8_("Off"));
-  item->setTextColours(CEGUI::colour(0, 0, 1));
+  item->setTextColours(CEGUI::Colour(0, 0, 1));
   m_game_combo_always_run->addItem(item);
 
   if (pPreferences->m_always_run) {
@@ -1281,13 +1231,12 @@ void cMenu_Options::Init_GUI_Game(void) {
       CEGUI::Event::Subscriber(&cMenu_Options::Game_Always_Run_Select, this));
 
   // Camera Horizontal Speed
-  CEGUI::Window* text_camera_hor_speed = static_cast<CEGUI::Window*>(
-      CEGUI::WindowManager::getSingleton().getWindow(
-          "game_text_camera_hor_speed"));
+  CEGUI::Window* text_camera_hor_speed =
+      static_cast<CEGUI::Window*>(Gui_Window("game_text_camera_hor_speed"));
   text_camera_hor_speed->setText(UTF8_("Camera Hor Speed"));
 
-  m_game_spinner_camera_hor_speed = static_cast<CEGUI::Spinner*>(
-      wmgr.getWindow("game_spinner_camera_hor_speed"));
+  m_game_spinner_camera_hor_speed =
+      static_cast<CEGUI::Spinner*>(Gui_Window("game_spinner_camera_hor_speed"));
   m_game_spinner_camera_hor_speed->setCurrentValue(
       pLevel_Manager->m_camera.m_hor_offset_speed);
 
@@ -1296,13 +1245,12 @@ void cMenu_Options::Init_GUI_Game(void) {
       CEGUI::Event::Subscriber(&cMenu_Options::Game_Camera_Hor_Select, this));
 
   // Camera Vertical Speed
-  CEGUI::Window* text_camera_ver_speed = static_cast<CEGUI::Window*>(
-      CEGUI::WindowManager::getSingleton().getWindow(
-          "game_text_camera_ver_speed"));
+  CEGUI::Window* text_camera_ver_speed =
+      static_cast<CEGUI::Window*>(Gui_Window("game_text_camera_ver_speed"));
   text_camera_ver_speed->setText(UTF8_("Camera Ver Speed"));
 
-  m_game_spinner_camera_ver_speed = static_cast<CEGUI::Spinner*>(
-      wmgr.getWindow("game_spinner_camera_ver_speed"));
+  m_game_spinner_camera_ver_speed =
+      static_cast<CEGUI::Spinner*>(Gui_Window("game_spinner_camera_ver_speed"));
   m_game_spinner_camera_ver_speed->setCurrentValue(
       pLevel_Manager->m_camera.m_ver_offset_speed);
 
@@ -1311,15 +1259,15 @@ void cMenu_Options::Init_GUI_Game(void) {
       CEGUI::Event::Subscriber(&cMenu_Options::Game_Camera_Ver_Select, this));
 
   // language
-  CEGUI::Window* text_language = static_cast<CEGUI::Window*>(
-      CEGUI::WindowManager::getSingleton().getWindow("game_text_language"));
+  CEGUI::Window* text_language =
+      static_cast<CEGUI::Window*>(Gui_Window("game_text_language"));
   text_language->setText(UTF8_("Language"));
 
   m_game_combo_language =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("game_combo_language"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("game_combo_language"));
 
   item = new CEGUI::ListboxTextItem(UTF8_("default"));
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   m_game_combo_language->addItem(item);
 
   // get available languages
@@ -1346,7 +1294,7 @@ void cMenu_Options::Init_GUI_Game(void) {
     filename.erase(0, strlen(DATA_DIR "/" GAME_TRANSLATION_DIR "/"));
 
     item = new CEGUI::ListboxTextItem(filename);
-    item->setTextColours(CEGUI::colour(0, 0, 1));
+    item->setTextColours(CEGUI::Colour(0, 0, 1));
     m_game_combo_language->addItem(item);
   }
 
@@ -1361,12 +1309,12 @@ void cMenu_Options::Init_GUI_Game(void) {
       CEGUI::Event::Subscriber(&cMenu_Options::Game_Language_Select, this));
 
   // menu level
-  CEGUI::Window* text_menu_level = static_cast<CEGUI::Window*>(
-      CEGUI::WindowManager::getSingleton().getWindow("game_text_menu_level"));
+  CEGUI::Window* text_menu_level =
+      static_cast<CEGUI::Window*>(Gui_Window("game_text_menu_level"));
   text_menu_level->setText(UTF8_("Menu Level"));
 
   m_game_combo_menu_level =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("game_combo_menu_level"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("game_combo_menu_level"));
 
   m_game_combo_menu_level->addItem(new CEGUI::ListboxTextItem("menu_green_1"));
   m_game_combo_menu_level->addItem(new CEGUI::ListboxTextItem("menu_blue_1"));
@@ -1382,8 +1330,8 @@ void cMenu_Options::Init_GUI_Game(void) {
                                this));
 
   // Reset Game
-  CEGUI::PushButton* button_reset_game = static_cast<CEGUI::PushButton*>(
-      CEGUI::WindowManager::getSingleton().getWindow("game_button_reset"));
+  CEGUI::PushButton* button_reset_game =
+      static_cast<CEGUI::PushButton*>(Gui_Window("game_button_reset"));
   button_reset_game->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Options::Game_Button_Reset_Game_Clicked,
@@ -1392,16 +1340,13 @@ void cMenu_Options::Init_GUI_Game(void) {
 }
 
 void cMenu_Options::Init_GUI_Video(void) {
-  // get the CEGUI window manager
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // Resolution
   CEGUI::Window* text_resolution =
-      static_cast<CEGUI::Window*>(wmgr.getWindow("video_text_resolution"));
+      static_cast<CEGUI::Window*>(Gui_Window("video_text_resolution"));
   text_resolution->setText(UTF8_("Resolution"));
 
   m_video_combo_resolution =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("video_combo_resolution"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("video_combo_resolution"));
 
   vector<cSize_Int> const valid_resolutions =
       pVideo->Get_Supported_Resolutions();
@@ -1420,9 +1365,9 @@ void cMenu_Options::Init_GUI_Video(void) {
     float const ar =
         static_cast<float>(res.m_width) / static_cast<float>(res.m_height);
 
-    item = new CEGUI::ListboxTextItem(int_to_string(res.m_width) + "x" +
-                                      int_to_string(res.m_height));
-    CEGUI::colour color(0, 0, 0);
+    item = new CEGUI::ListboxTextItem(std::to_string(res.m_width) + "x" +
+                                      std::to_string(res.m_height));
+    CEGUI::Colour color(0, 0, 0);
     // if a badly stretched resolution, display it in red
     if (ar < 1.1f || ar > 1.5f) {
       color.setGreen(0);
@@ -1446,8 +1391,8 @@ void cMenu_Options::Init_GUI_Video(void) {
     m_video_combo_resolution->addItem(item);
   }
 
-  std::string const temp = int_to_string(pPreferences->m_video_screen_w) + "x" +
-                           int_to_string(pPreferences->m_video_screen_h);
+  std::string const temp = std::to_string(pPreferences->m_video_screen_w) +
+                           "x" + std::to_string(pPreferences->m_video_screen_h);
   m_video_combo_resolution->setText(temp.c_str());
 
   m_video_combo_resolution->subscribeEvent(
@@ -1456,20 +1401,20 @@ void cMenu_Options::Init_GUI_Video(void) {
 
   // Bpp
   CEGUI::Window* text_bpp =
-      static_cast<CEGUI::Window*>(wmgr.getWindow("video_text_bpp"));
+      static_cast<CEGUI::Window*>(Gui_Window("video_text_bpp"));
   text_bpp->setText(UTF8_("Bpp"));
 
   m_video_combo_bpp =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("video_combo_bpp"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("video_combo_bpp"));
 
   item = new CEGUI::ListboxTextItem("16");
-  item->setTextColours(CEGUI::colour(1, 0.6f, 0.3f));
+  item->setTextColours(CEGUI::Colour(1, 0.6f, 0.3f));
   m_video_combo_bpp->addItem(item);
   item = new CEGUI::ListboxTextItem("32");
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   m_video_combo_bpp->addItem(item);
 
-  m_video_combo_bpp->setText(int_to_string(pPreferences->m_video_screen_bpp));
+  m_video_combo_bpp->setText(std::to_string(pPreferences->m_video_screen_bpp));
 
   m_video_combo_bpp->subscribeEvent(
       CEGUI::Combobox::EventListSelectionAccepted,
@@ -1477,17 +1422,17 @@ void cMenu_Options::Init_GUI_Video(void) {
 
   // Fullscreen
   CEGUI::Window* text_fullscreen =
-      static_cast<CEGUI::Window*>(wmgr.getWindow("video_text_fullscreen"));
+      static_cast<CEGUI::Window*>(Gui_Window("video_text_fullscreen"));
   text_fullscreen->setText(UTF8_("Fullscreen"));
 
   m_video_combo_fullscreen =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("video_combo_fullscreen"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("video_combo_fullscreen"));
 
   item = new CEGUI::ListboxTextItem(UTF8_("On"));
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   m_video_combo_fullscreen->addItem(item);
   item = new CEGUI::ListboxTextItem(UTF8_("Off"));
-  item->setTextColours(CEGUI::colour(0, 0, 1));
+  item->setTextColours(CEGUI::Colour(0, 0, 1));
   m_video_combo_fullscreen->addItem(item);
 
   if (pPreferences->m_video_fullscreen) {
@@ -1502,17 +1447,17 @@ void cMenu_Options::Init_GUI_Video(void) {
 
   // VSync
   CEGUI::Window* text_vsync =
-      static_cast<CEGUI::Window*>(wmgr.getWindow("video_text_vsync"));
+      static_cast<CEGUI::Window*>(Gui_Window("video_text_vsync"));
   text_vsync->setText(UTF8_("VSync"));
 
   m_video_combo_vsync =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("video_combo_vsync"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("video_combo_vsync"));
 
   item = new CEGUI::ListboxTextItem(UTF8_("On"));
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   m_video_combo_vsync->addItem(item);
   item = new CEGUI::ListboxTextItem(UTF8_("Off"));
-  item->setTextColours(CEGUI::colour(0, 0, 1));
+  item->setTextColours(CEGUI::Colour(0, 0, 1));
   m_video_combo_vsync->addItem(item);
 
   if (pPreferences->m_video_vsync) {
@@ -1527,11 +1472,11 @@ void cMenu_Options::Init_GUI_Video(void) {
 
   // FPS Limit
   CEGUI::Window* text_fps_limit =
-      static_cast<CEGUI::Window*>(wmgr.getWindow("video_text_fps_limit"));
+      static_cast<CEGUI::Window*>(Gui_Window("video_text_fps_limit"));
   text_fps_limit->setText(UTF8_("FPS Limit"));
 
   m_video_spinner_fps_limit =
-      static_cast<CEGUI::Spinner*>(wmgr.getWindow("video_spinner_fps_limit"));
+      static_cast<CEGUI::Spinner*>(Gui_Window("video_spinner_fps_limit"));
   m_video_spinner_fps_limit->setCurrentValue(pPreferences->m_video_fps_limit);
 
   m_video_spinner_fps_limit->subscribeEvent(
@@ -1539,12 +1484,12 @@ void cMenu_Options::Init_GUI_Video(void) {
       CEGUI::Event::Subscriber(&cMenu_Options::Video_FPS_Limit_Select, this));
 
   // Geometry quality
-  CEGUI::Window* text_geometry_quality = static_cast<CEGUI::Window*>(
-      wmgr.getWindow("video_text_geometry_quality"));
+  CEGUI::Window* text_geometry_quality =
+      static_cast<CEGUI::Window*>(Gui_Window("video_text_geometry_quality"));
   text_geometry_quality->setText(UTF8_("Geometry Quality"));
 
-  m_video_slider_geometry_quality = static_cast<CEGUI::Slider*>(
-      wmgr.getWindow("video_slider_geometry_quality"));
+  m_video_slider_geometry_quality =
+      static_cast<CEGUI::Slider*>(Gui_Window("video_slider_geometry_quality"));
   m_video_slider_geometry_quality->setCurrentValue(pVideo->m_geometry_quality);
   m_video_slider_geometry_quality->subscribeEvent(
       CEGUI::Slider::EventValueChanged,
@@ -1554,11 +1499,11 @@ void cMenu_Options::Init_GUI_Video(void) {
 
   // Texture quality
   CEGUI::Window* text_texture_quality =
-      static_cast<CEGUI::Window*>(wmgr.getWindow("video_text_texture_quality"));
+      static_cast<CEGUI::Window*>(Gui_Window("video_text_texture_quality"));
   text_texture_quality->setText(UTF8_("Texture Quality"));
 
-  m_video_slider_texture_quality = static_cast<CEGUI::Slider*>(
-      wmgr.getWindow("video_slider_texture_quality"));
+  m_video_slider_texture_quality =
+      static_cast<CEGUI::Slider*>(Gui_Window("video_slider_texture_quality"));
   m_video_slider_texture_quality->setCurrentValue(pVideo->m_texture_quality);
   m_video_slider_texture_quality->subscribeEvent(
       CEGUI::Slider::EventValueChanged,
@@ -1568,7 +1513,7 @@ void cMenu_Options::Init_GUI_Video(void) {
 
   // Reset
   CEGUI::PushButton* button_reset =
-      static_cast<CEGUI::PushButton*>(wmgr.getWindow("video_button_reset"));
+      static_cast<CEGUI::PushButton*>(Gui_Window("video_button_reset"));
   button_reset->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Options::Video_Button_Reset_Clicked,
@@ -1577,7 +1522,7 @@ void cMenu_Options::Init_GUI_Video(void) {
 
   // Apply
   CEGUI::PushButton* button_apply =
-      static_cast<CEGUI::PushButton*>(wmgr.getWindow("video_button_apply"));
+      static_cast<CEGUI::PushButton*>(Gui_Window("video_button_apply"));
   button_apply->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Options::Video_Button_Apply_Clicked,
@@ -1586,7 +1531,7 @@ void cMenu_Options::Init_GUI_Video(void) {
 
   // Recreate Cache
   CEGUI::PushButton* button_recreate_cache = static_cast<CEGUI::PushButton*>(
-      wmgr.getWindow("video_button_recreate_cache"));
+      Gui_Window("video_button_recreate_cache"));
   button_recreate_cache->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(
@@ -1596,32 +1541,29 @@ void cMenu_Options::Init_GUI_Video(void) {
 }
 
 void cMenu_Options::Init_GUI_Audio(void) {
-  // get the CEGUI window manager
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // Audio Hz
   CEGUI::Window* text_hz =
-      static_cast<CEGUI::Window*>(wmgr.getWindow("audio_text_hz"));
+      static_cast<CEGUI::Window*>(Gui_Window("audio_text_hz"));
   text_hz->setText(UTF8_("Hertz (Hz)"));
   text_hz->setTooltipText(
       UTF8_("You should only change the value if the audio is scratchy."));
 
   m_audio_combo_hz =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("audio_combo_hz"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("audio_combo_hz"));
 
   CEGUI::ListboxTextItem* item = new CEGUI::ListboxTextItem("22050");
-  item->setTextColours(CEGUI::colour(1, 0, 0));
+  item->setTextColours(CEGUI::Colour(1, 0, 0));
   m_audio_combo_hz->addItem(item);
   item = new CEGUI::ListboxTextItem("44100");
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   m_audio_combo_hz->addItem(item);
   item = new CEGUI::ListboxTextItem("48000");
-  item->setTextColours(CEGUI::colour(0, 0, 1));
+  item->setTextColours(CEGUI::Colour(0, 0, 1));
   m_audio_combo_hz->addItem(item);
 
   // Set current value
   m_audio_combo_hz->setText(
-      int_to_string(static_cast<int>(pPreferences->m_audio_hz)));
+      std::to_string(static_cast<int>(pPreferences->m_audio_hz)));
 
   m_audio_combo_hz->subscribeEvent(
       CEGUI::Combobox::EventListSelectionAccepted,
@@ -1629,19 +1571,19 @@ void cMenu_Options::Init_GUI_Audio(void) {
 
   // Music
   CEGUI::Window* text_music =
-      static_cast<CEGUI::Window*>(wmgr.getWindow("audio_text_music"));
+      static_cast<CEGUI::Window*>(Gui_Window("audio_text_music"));
   text_music->setText(UTF8_("Music"));
   text_music->setTooltipText(UTF8_(
       "Enable to play music. You need to have the Music Addon installed."));
 
   m_audio_combo_music =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("audio_combo_music"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("audio_combo_music"));
 
   item = new CEGUI::ListboxTextItem(UTF8_("On"));
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   m_audio_combo_music->addItem(item);
   item = new CEGUI::ListboxTextItem(UTF8_("Off"));
-  item->setTextColours(CEGUI::colour(0, 0, 1));
+  item->setTextColours(CEGUI::Colour(0, 0, 1));
   m_audio_combo_music->addItem(item);
 
   if (pAudio->m_music_enabled) {
@@ -1656,7 +1598,7 @@ void cMenu_Options::Init_GUI_Audio(void) {
 
   // music volume slider
   m_audio_slider_music =
-      static_cast<CEGUI::Slider*>(wmgr.getWindow("audio_slider_music_volume"));
+      static_cast<CEGUI::Slider*>(Gui_Window("audio_slider_music_volume"));
   m_audio_slider_music->setTooltipText(UTF8_("Set the Music Volume."));
 
   m_audio_slider_music->setCurrentValue(
@@ -1668,18 +1610,18 @@ void cMenu_Options::Init_GUI_Audio(void) {
 
   // Sounds
   CEGUI::Window* text_sound =
-      static_cast<CEGUI::Window*>(wmgr.getWindow("audio_text_sound"));
+      static_cast<CEGUI::Window*>(Gui_Window("audio_text_sound"));
   text_sound->setText(UTF8_("Sound"));
   text_sound->setTooltipText(UTF8_("Enable to play Sounds."));
 
   m_audio_combo_sounds =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("audio_combo_sounds"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("audio_combo_sounds"));
 
   item = new CEGUI::ListboxTextItem(UTF8_("On"));
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   m_audio_combo_sounds->addItem(item);
   item = new CEGUI::ListboxTextItem(UTF8_("Off"));
-  item->setTextColours(CEGUI::colour(1, 0.6f, 0.3f));
+  item->setTextColours(CEGUI::Colour(1, 0.6f, 0.3f));
   m_audio_combo_sounds->addItem(item);
 
   if (pAudio->m_sound_enabled) {
@@ -1694,7 +1636,7 @@ void cMenu_Options::Init_GUI_Audio(void) {
 
   // sound volume slider
   m_audio_slider_sound =
-      static_cast<CEGUI::Slider*>(wmgr.getWindow("audio_slider_sound_volume"));
+      static_cast<CEGUI::Slider*>(Gui_Window("audio_slider_sound_volume"));
   m_audio_slider_sound->setTooltipText(UTF8_("Set the Sound Volume."));
 
   m_audio_slider_sound->setCurrentValue(
@@ -1706,7 +1648,7 @@ void cMenu_Options::Init_GUI_Audio(void) {
 
   // Reset
   CEGUI::PushButton* button_reset =
-      static_cast<CEGUI::PushButton*>(wmgr.getWindow("audio_button_reset"));
+      static_cast<CEGUI::PushButton*>(Gui_Window("audio_button_reset"));
   button_reset->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Options::Audio_Button_Reset_Clicked,
@@ -1715,16 +1657,13 @@ void cMenu_Options::Init_GUI_Audio(void) {
 }
 
 void cMenu_Options::Init_GUI_Keyboard(void) {
-  // get the CEGUI window manager
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // Keyboard listbox
   CEGUI::Window* text_keyboard_shortcuts =
-      wmgr.getWindow("keyboard_text_shortcuts");
+      Gui_Window("keyboard_text_shortcuts");
   text_keyboard_shortcuts->setText(UTF8_("Shortcuts"));
 
   CEGUI::MultiColumnList* listbox_keyboard =
-      static_cast<CEGUI::MultiColumnList*>(wmgr.getWindow("keyboard_listbox"));
+      static_cast<CEGUI::MultiColumnList*>(Gui_Window("keyboard_listbox"));
 
   listbox_keyboard->addColumn(UTF8_("Name"), 0, CEGUI::UDim(0.47f, 0));
   listbox_keyboard->addColumn(UTF8_("Key"), 1, CEGUI::UDim(0.47f, 0));
@@ -1737,11 +1676,11 @@ void cMenu_Options::Init_GUI_Keyboard(void) {
 
   // Keyboard scroll speed
   CEGUI::Window* text_keyboard_scroll_speed =
-      wmgr.getWindow("keyboard_text_scroll_speed");
+      Gui_Window("keyboard_text_scroll_speed");
   text_keyboard_scroll_speed->setText(UTF8_("Scroll Speed"));
 
-  CEGUI::Slider* slider_scoll_speed = static_cast<CEGUI::Slider*>(
-      wmgr.getWindow("keyboard_slider_scroll_speed"));
+  CEGUI::Slider* slider_scoll_speed =
+      static_cast<CEGUI::Slider*>(Gui_Window("keyboard_slider_scroll_speed"));
   slider_scoll_speed->setCurrentValue(pPreferences->m_scroll_speed);
   slider_scoll_speed->subscribeEvent(
       CEGUI::Slider::EventValueChanged,
@@ -1751,7 +1690,7 @@ void cMenu_Options::Init_GUI_Keyboard(void) {
 
   // Reset Keyboard
   CEGUI::PushButton* button_reset_keyboard =
-      static_cast<CEGUI::PushButton*>(wmgr.getWindow("keyboard_button_reset"));
+      static_cast<CEGUI::PushButton*>(Gui_Window("keyboard_button_reset"));
   button_reset_keyboard->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Options::Keyboard_Button_Reset_Clicked,
@@ -1760,21 +1699,18 @@ void cMenu_Options::Init_GUI_Keyboard(void) {
 }
 
 void cMenu_Options::Init_GUI_Joystick(void) {
-  // get the CEGUI window manager
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // Joystick sensitivity text
   CEGUI::Window* text_joystick_sensitivity =
-      wmgr.getWindow("joystick_text_sensitivity");
+      Gui_Window("joystick_text_sensitivity");
   text_joystick_sensitivity->setText(UTF8_("Sensitivity"));
 
   // Joystick analog jump text
   CEGUI::Window* text_joystick_analog_jump =
-      wmgr.getWindow("joystick_text_analog_jump");
+      Gui_Window("joystick_text_analog_jump");
   text_joystick_analog_jump->setText(UTF8_("Analog Jump"));
 
   // Joystick name
-  CEGUI::Window* text_joystick_name = wmgr.getWindow("joystick_text_name");
+  CEGUI::Window* text_joystick_name = Gui_Window("joystick_text_name");
   text_joystick_name->setText(UTF8_("Joystick"));
 
   text_joystick_name->subscribeEvent(
@@ -1782,11 +1718,11 @@ void cMenu_Options::Init_GUI_Joystick(void) {
       CEGUI::Event::Subscriber(&cMenu_Options::Joystick_Name_Click, this));
 
   CEGUI::Combobox* combo_joy =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("joystick_combo"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("joystick_combo"));
 
   // Add None
   CEGUI::ListboxTextItem* item = new CEGUI::ListboxTextItem(UTF8_("None"));
-  item->setTextColours(CEGUI::colour(0, 0, 1));
+  item->setTextColours(CEGUI::Colour(0, 0, 1));
   combo_joy->addItem(item);
 
   // Add all Joy names
@@ -1794,7 +1730,7 @@ void cMenu_Options::Init_GUI_Joystick(void) {
 
   for (const auto& joy_name : joy_names) {
     item = new CEGUI::ListboxTextItem(joy_name);
-    item->setTextColours(CEGUI::colour(0.3f, 1, 0.3f));
+    item->setTextColours(CEGUI::Colour(0.3f, 1, 0.3f));
     combo_joy->addItem(item);
   }
 
@@ -1819,8 +1755,8 @@ void cMenu_Options::Init_GUI_Joystick(void) {
       CEGUI::Event::Subscriber(&cMenu_Options::Joystick_Name_Select, this));
 
   // Joystick Sensitivity
-  CEGUI::Slider* slider_joy_sensitivity = static_cast<CEGUI::Slider*>(
-      wmgr.getWindow("joystick_slider_sensitivity"));
+  CEGUI::Slider* slider_joy_sensitivity =
+      static_cast<CEGUI::Slider*>(Gui_Window("joystick_slider_sensitivity"));
   slider_joy_sensitivity->setCurrentValue(pPreferences->m_joy_axis_threshold);
   slider_joy_sensitivity->subscribeEvent(
       CEGUI::Slider::EventValueChanged,
@@ -1828,14 +1764,14 @@ void cMenu_Options::Init_GUI_Joystick(void) {
                                this));
 
   // Joystick analog jump
-  CEGUI::Combobox* combo_joy_analog_jump = static_cast<CEGUI::Combobox*>(
-      wmgr.getWindow("joystick_combo_analog_jump"));
+  CEGUI::Combobox* combo_joy_analog_jump =
+      static_cast<CEGUI::Combobox*>(Gui_Window("joystick_combo_analog_jump"));
 
   item = new CEGUI::ListboxTextItem(UTF8_("On"));
-  item->setTextColours(CEGUI::colour(0, 0, 1));
+  item->setTextColours(CEGUI::Colour(0, 0, 1));
   combo_joy_analog_jump->addItem(item);
   item = new CEGUI::ListboxTextItem(UTF8_("Off"));
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   combo_joy_analog_jump->addItem(item);
 
   if (pPreferences->m_joy_analog_jump) {
@@ -1850,12 +1786,11 @@ void cMenu_Options::Init_GUI_Joystick(void) {
                                this));
 
   // Joystick axis horizontal
-  CEGUI::Window* text_joystick_axis_hor =
-      wmgr.getWindow("joystick_text_axis_hor");
+  CEGUI::Window* text_joystick_axis_hor = Gui_Window("joystick_text_axis_hor");
   text_joystick_axis_hor->setText(UTF8_("Axis Hor"));
 
   CEGUI::Spinner* spinner_joystick_axis_hor =
-      static_cast<CEGUI::Spinner*>(wmgr.getWindow("joystick_spinner_axis_hor"));
+      static_cast<CEGUI::Spinner*>(Gui_Window("joystick_spinner_axis_hor"));
   spinner_joystick_axis_hor->setCurrentValue(
       static_cast<float>(pPreferences->m_joy_axis_hor));
   spinner_joystick_axis_hor->subscribeEvent(
@@ -1865,12 +1800,11 @@ void cMenu_Options::Init_GUI_Joystick(void) {
           this));
 
   // Joystick axis vertical
-  CEGUI::Window* text_joystick_axis_ver =
-      wmgr.getWindow("joystick_text_axis_ver");
+  CEGUI::Window* text_joystick_axis_ver = Gui_Window("joystick_text_axis_ver");
   text_joystick_axis_ver->setText(UTF8_("Ver"));
 
   CEGUI::Spinner* spinner_joystick_axis_ver =
-      static_cast<CEGUI::Spinner*>(wmgr.getWindow("joystick_spinner_axis_ver"));
+      static_cast<CEGUI::Spinner*>(Gui_Window("joystick_spinner_axis_ver"));
   spinner_joystick_axis_ver->setCurrentValue(
       static_cast<float>(pPreferences->m_joy_axis_ver));
   spinner_joystick_axis_ver->subscribeEvent(
@@ -1881,11 +1815,11 @@ void cMenu_Options::Init_GUI_Joystick(void) {
 
   // Joystick shortcut listbox
   CEGUI::Window* text_joystick_shortcuts =
-      wmgr.getWindow("joystick_text_shortcuts");
+      Gui_Window("joystick_text_shortcuts");
   text_joystick_shortcuts->setText(UTF8_("Shortcuts"));
 
   CEGUI::MultiColumnList* listbox_joystick =
-      static_cast<CEGUI::MultiColumnList*>(wmgr.getWindow("joystick_listbox"));
+      static_cast<CEGUI::MultiColumnList*>(Gui_Window("joystick_listbox"));
 
   listbox_joystick->addColumn(UTF8_("Name"), 0, CEGUI::UDim(0.47f, 0));
   listbox_joystick->addColumn(UTF8_("Button"), 1, CEGUI::UDim(0.47f, 0));
@@ -1898,7 +1832,7 @@ void cMenu_Options::Init_GUI_Joystick(void) {
 
   // Reset Joystick
   CEGUI::PushButton* button_reset_joystick =
-      static_cast<CEGUI::PushButton*>(wmgr.getWindow("joystick_button_reset"));
+      static_cast<CEGUI::PushButton*>(Gui_Window("joystick_button_reset"));
   button_reset_joystick->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Options::Joystick_Button_Reset_Clicked,
@@ -1907,22 +1841,19 @@ void cMenu_Options::Init_GUI_Joystick(void) {
 }
 
 void cMenu_Options::Init_GUI_Editor(void) {
-  // get the CEGUI window manager
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // show item images
-  CEGUI::Window* text_editor_show_item_images = static_cast<CEGUI::Window*>(
-      wmgr.getWindow("editor_text_show_item_images"));
+  CEGUI::Window* text_editor_show_item_images =
+      static_cast<CEGUI::Window*>(Gui_Window("editor_text_show_item_images"));
   text_editor_show_item_images->setText(UTF8_("Show images"));
 
   m_game_combo_editor_show_item_images = static_cast<CEGUI::Combobox*>(
-      wmgr.getWindow("editor_combo_show_item_images"));
+      Gui_Window("editor_combo_show_item_images"));
 
   CEGUI::ListboxTextItem* item = new CEGUI::ListboxTextItem(UTF8_("On"));
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   m_game_combo_editor_show_item_images->addItem(item);
   item = new CEGUI::ListboxTextItem(UTF8_("Off"));
-  item->setTextColours(CEGUI::colour(0, 0, 1));
+  item->setTextColours(CEGUI::Colour(0, 0, 1));
   m_game_combo_editor_show_item_images->addItem(item);
 
   if (pPreferences->m_editor_show_item_images) {
@@ -1938,12 +1869,12 @@ void cMenu_Options::Init_GUI_Editor(void) {
           this));
 
   // item image size
-  CEGUI::Window* text_editor_item_image_size = static_cast<CEGUI::Window*>(
-      wmgr.getWindow("editor_text_item_image_size"));
+  CEGUI::Window* text_editor_item_image_size =
+      static_cast<CEGUI::Window*>(Gui_Window("editor_text_item_image_size"));
   text_editor_item_image_size->setText(UTF8_("Item image size"));
 
   m_game_spinner_editor_item_image_size = static_cast<CEGUI::Spinner*>(
-      wmgr.getWindow("editor_spinner_item_image_size"));
+      Gui_Window("editor_spinner_item_image_size"));
   m_game_spinner_editor_item_image_size->setCurrentValue(
       static_cast<float>(pPreferences->m_editor_item_image_size));
 
@@ -1954,18 +1885,18 @@ void cMenu_Options::Init_GUI_Editor(void) {
           this));
 
   // editor mouse auto hide
-  CEGUI::Window* text_editor_mouse_auto_hide = static_cast<CEGUI::Window*>(
-      wmgr.getWindow("editor_text_mouse_auto_hide"));
+  CEGUI::Window* text_editor_mouse_auto_hide =
+      static_cast<CEGUI::Window*>(Gui_Window("editor_text_mouse_auto_hide"));
   text_editor_mouse_auto_hide->setText(UTF8_("Auto-Hide Mouse"));
 
-  m_game_combo_editor_mouse_auto_hide = static_cast<CEGUI::Combobox*>(
-      wmgr.getWindow("editor_combo_mouse_auto_hide"));
+  m_game_combo_editor_mouse_auto_hide =
+      static_cast<CEGUI::Combobox*>(Gui_Window("editor_combo_mouse_auto_hide"));
 
   item = new CEGUI::ListboxTextItem(UTF8_("On"));
-  item->setTextColours(CEGUI::colour(0, 1, 0));
+  item->setTextColours(CEGUI::Colour(0, 1, 0));
   m_game_combo_editor_mouse_auto_hide->addItem(item);
   item = new CEGUI::ListboxTextItem(UTF8_("Off"));
-  item->setTextColours(CEGUI::colour(0, 0, 1));
+  item->setTextColours(CEGUI::Colour(0, 0, 1));
   m_game_combo_editor_mouse_auto_hide->addItem(item);
 
   if (pPreferences->m_editor_mouse_auto_hide) {
@@ -1982,7 +1913,7 @@ void cMenu_Options::Init_GUI_Editor(void) {
 
   // Reset Editor
   CEGUI::PushButton* button_reset_editor =
-      static_cast<CEGUI::PushButton*>(wmgr.getWindow("editor_button_reset"));
+      static_cast<CEGUI::PushButton*>(Gui_Window("editor_button_reset"));
   button_reset_editor->subscribeEvent(
       CEGUI::PushButton::EventClicked,
       CEGUI::Event::Subscriber(&cMenu_Options::Game_Button_Reset_Editor_Clicked,
@@ -2013,224 +1944,6 @@ void cMenu_Options::Update(void) {
   if (pMenuCore->m_handler.m_active > 0) {
     return;
   }
-
-  // todo : use this functionality again
-  Change_Game_Setting(pMenuCore->m_handler.m_active);
-  Change_Video_Setting(pMenuCore->m_handler.m_active);
-  Change_Audio_Setting(pMenuCore->m_handler.m_active);
-  Change_Keyboard_Setting(pMenuCore->m_handler.m_active);
-  Change_Joystick_Setting(pMenuCore->m_handler.m_active);
-  Change_Editor_Setting(pMenuCore->m_handler.m_active);
-}
-
-void cMenu_Options::Change_Game_Setting(int setting) {
-  // always run
-  if (pMenuCore->m_handler.m_active == 5) {
-    pPreferences->m_always_run = !pPreferences->m_always_run;
-
-    if (pPreferences->m_always_run) {
-      m_game_combo_always_run->setText(UTF8_("On"));
-    } else {
-      m_game_combo_always_run->setText(UTF8_("Off"));
-    }
-  }
-  // Camera Horizontal
-  else if (pMenuCore->m_handler.m_active == 6) {
-    // nothing
-  }
-  // Camera Vertical
-  else if (pMenuCore->m_handler.m_active == 7) {
-    // nothing
-  }
-  // language
-  else if (pMenuCore->m_handler.m_active == 8) {
-    unsigned int const selected = m_game_combo_language->getItemIndex(
-        m_game_combo_language->findItemWithText(
-            m_game_combo_language->getText(),
-            nullptr));
-
-    CEGUI::ListboxItem* new_selected = nullptr;
-
-    // last item selected
-    if (selected == m_game_combo_language->getItemCount() - 1) {
-      new_selected = m_game_combo_language->getListboxItemFromIndex(0);
-    }
-    // select next item
-    else {
-      new_selected =
-          m_game_combo_language->getListboxItemFromIndex(selected + 1);
-    }
-
-    m_game_combo_language->setText(new_selected->getText());
-    m_game_combo_language->setItemSelectState(new_selected, true);
-    Game_Language_Select(CEGUI::WindowEventArgs(m_game_combo_language));
-  }
-  // menu level
-  else if (pMenuCore->m_handler.m_active == 9) {
-    unsigned int const selected = m_game_combo_menu_level->getItemIndex(
-        m_game_combo_menu_level->findItemWithText(
-            m_game_combo_menu_level->getText(),
-            nullptr));
-
-    CEGUI::ListboxItem* new_selected = nullptr;
-
-    // last item selected
-    if (selected == m_game_combo_menu_level->getItemCount() - 1) {
-      new_selected = m_game_combo_menu_level->getListboxItemFromIndex(0);
-    }
-    // select next item
-    else {
-      new_selected =
-          m_game_combo_menu_level->getListboxItemFromIndex(selected + 1);
-    }
-
-    m_game_combo_menu_level->setText(new_selected->getText());
-    m_game_combo_menu_level->setItemSelectState(new_selected, true);
-    Game_Menu_Level_Select(CEGUI::WindowEventArgs(m_game_combo_menu_level));
-  }
-}
-
-void cMenu_Options::Change_Video_Setting(int setting) {
-  // Resolution
-  if (pMenuCore->m_handler.m_active == 5) {
-    // Resolution
-    unsigned int const selected = m_video_combo_resolution->getItemIndex(
-        m_video_combo_resolution->findItemWithText(
-            m_video_combo_resolution->getText(),
-            nullptr));
-
-    CEGUI::ListboxItem* new_selected = nullptr;
-
-    // last item selected
-    if (selected == m_video_combo_resolution->getItemCount() - 1) {
-      new_selected = m_video_combo_resolution->getListboxItemFromIndex(0);
-    }
-    // select next item
-    else {
-      new_selected =
-          m_video_combo_resolution->getListboxItemFromIndex(selected + 1);
-    }
-
-    m_video_combo_resolution->setText(new_selected->getText());
-    m_video_combo_resolution->setItemSelectState(new_selected, true);
-    Video_Resolution_Select(CEGUI::WindowEventArgs(m_video_combo_resolution));
-  }
-  // BPP
-  else if (pMenuCore->m_handler.m_active == 6) {
-    if (m_vid_bpp == 16) {
-      m_vid_bpp = 32;
-    } else if (m_vid_bpp == 32) {
-      m_vid_bpp = 16;
-    }
-
-    m_video_combo_bpp->setText(
-        int_to_string(static_cast<int>(m_vid_bpp)).c_str());
-  }
-  // Fullscreen
-  else if (pMenuCore->m_handler.m_active == 7) {
-    m_vid_fullscreen = !m_vid_fullscreen;
-
-    if (m_vid_fullscreen) {
-      m_video_combo_fullscreen->setText(UTF8_("On"));
-    } else {
-      m_video_combo_fullscreen->setText(UTF8_("Off"));
-    }
-  }
-  // VSync
-  else if (pMenuCore->m_handler.m_active == 8) {
-    m_vid_vsync = !m_vid_vsync;
-
-    if (m_vid_vsync) {
-      m_video_combo_vsync->setText(UTF8_("On"));
-    } else {
-      m_video_combo_vsync->setText(UTF8_("Off"));
-    }
-  }
-  // FPS Limit
-  else if (pMenuCore->m_handler.m_active == 8) {
-    // nothing
-  }
-}
-
-void cMenu_Options::Change_Audio_Setting(int setting) {
-  // Hz
-  if (pMenuCore->m_handler.m_active == 5) {
-    unsigned int const selected = m_audio_combo_hz->getItemIndex(
-        m_audio_combo_hz->findItemWithText(m_audio_combo_hz->getText(),
-                                           nullptr));
-
-    CEGUI::ListboxItem* new_selected = nullptr;
-
-    // last item selected
-    if (selected == m_audio_combo_hz->getItemCount() - 1) {
-      new_selected = m_audio_combo_hz->getListboxItemFromIndex(0);
-    }
-    // select next item
-    else {
-      new_selected = m_audio_combo_hz->getListboxItemFromIndex(selected + 1);
-    }
-
-    m_audio_combo_hz->setText(new_selected->getText());
-    m_audio_combo_hz->setItemSelectState(new_selected, true);
-    Audio_Hz_Select(CEGUI::WindowEventArgs(m_audio_combo_hz));
-  }
-  // Music
-  else if (pMenuCore->m_handler.m_active == 6) {
-    pAudio->Toggle_Music();
-
-    if (pAudio->m_music_enabled) {
-      m_audio_combo_music->setText(UTF8_("On"));
-    } else {
-      m_audio_combo_music->setText(UTF8_("Off"));
-    }
-  }
-  // Sounds
-  else if (pMenuCore->m_handler.m_active == 7) {
-    pAudio->Toggle_Sounds();
-
-    if (pAudio->m_sound_enabled) {
-      m_audio_combo_sounds->setText(UTF8_("On"));
-    } else {
-      m_audio_combo_sounds->setText(UTF8_("Off"));
-    }
-  }
-}
-
-void cMenu_Options::Change_Keyboard_Setting(int setting) {
-  // todo
-}
-
-void cMenu_Options::Change_Joystick_Setting(int setting) {
-  // todo
-}
-
-void cMenu_Options::Change_Editor_Setting(int setting) {
-  // editor show item images
-  if (pMenuCore->m_handler.m_active == 10) {
-    pPreferences->m_editor_show_item_images =
-        !pPreferences->m_editor_show_item_images;
-
-    if (pPreferences->m_editor_show_item_images) {
-      m_game_combo_editor_show_item_images->setText(UTF8_("On"));
-    } else {
-      m_game_combo_editor_show_item_images->setText(UTF8_("Off"));
-    }
-  }
-  // editor item image size
-  else if (pMenuCore->m_handler.m_active == 11) {
-    // nothing
-  }
-  // editor auto mouse hide
-  else if (pMenuCore->m_handler.m_active == 12) {
-    pPreferences->m_editor_mouse_auto_hide =
-        !pPreferences->m_editor_mouse_auto_hide;
-
-    if (pPreferences->m_editor_mouse_auto_hide) {
-      m_game_combo_editor_show_item_images->setText(UTF8_("On"));
-    } else {
-      m_game_combo_editor_show_item_images->setText(UTF8_("Off"));
-    }
-  }
 }
 
 void cMenu_Options::Draw(void) {
@@ -2244,13 +1957,13 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
 
   // Keyboard
   if (!joystick) {
-    listbox = static_cast<CEGUI::MultiColumnList*>(
-        CEGUI::WindowManager::getSingleton().getWindow("keyboard_listbox"));
+    listbox =
+        static_cast<CEGUI::MultiColumnList*>(Gui_Window("keyboard_listbox"));
   }
   // Joystick
   else {
-    listbox = static_cast<CEGUI::MultiColumnList*>(
-        CEGUI::WindowManager::getSingleton().getWindow("joystick_listbox"));
+    listbox =
+        static_cast<CEGUI::MultiColumnList*>(Gui_Window("joystick_listbox"));
   }
 
   listbox->resetList();
@@ -2340,8 +2053,8 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
         new CEGUI::ListboxTextItem(shortcut_item.m_name,
                                    0,
                                    shortcut_item.m_key);
-    item->setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
-    item->setSelectionBrushImage("TaharezLook", "ListboxSelectionBrush");
+    item->setSelectionColours(CEGUI::Colour(0.33f, 0.33f, 0.33f));
+    item->setSelectionBrushImage("TaharezLook/ListboxSelectionBrush");
     unsigned int const row_id = listbox->addRow(item, 0);
 
     // Get shortcut key name
@@ -2364,7 +2077,7 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
       Uint8 const* button = static_cast<Uint8*>(shortcut_item.m_key);
       const Uint8* button_default =
           static_cast<const Uint8*>(shortcut_item.m_key_default);
-      shortcut_key = int_to_string(*button);
+      shortcut_key = std::to_string(*button);
 
       if (*button != *button_default) {
         shortcut_not_the_default = true;
@@ -2377,10 +2090,10 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
     item = new CEGUI::ListboxTextItem(shortcut_key);
     // if not default
     if (shortcut_not_the_default) {
-      item->setTextColours(CEGUI::colour(0.9f, 0.6f, 0.0f));
+      item->setTextColours(CEGUI::Colour(0.9f, 0.6f, 0.0f));
     }
-    item->setSelectionColours(CEGUI::colour(0.33f, 0.33f, 0.33f));
-    item->setSelectionBrushImage("TaharezLook", "ListboxSelectionBrush");
+    item->setSelectionColours(CEGUI::Colour(0.33f, 0.33f, 0.33f));
+    item->setSelectionBrushImage("TaharezLook/ListboxSelectionBrush");
     listbox->setItem(item, 1, row_id);
   }
 }
@@ -2680,8 +2393,8 @@ bool cMenu_Options::Video_Slider_Texture_Quality_Changed(
 
 bool cMenu_Options::Video_Button_Reset_Clicked(const CEGUI::EventArgs& event) {
   CEGUI::ListboxItem* list_item = m_video_combo_resolution->findItemWithText(
-      int_to_string(cPreferences::m_video_screen_w_default) + "x" +
-          int_to_string(cPreferences::m_video_screen_h_default),
+      std::to_string(cPreferences::m_video_screen_w_default) + "x" +
+          std::to_string(cPreferences::m_video_screen_h_default),
       nullptr);
   if (list_item) {
     m_video_combo_resolution->setItemSelectState(list_item, true);
@@ -2691,7 +2404,7 @@ bool cMenu_Options::Video_Button_Reset_Clicked(const CEGUI::EventArgs& event) {
   }
 
   list_item = m_video_combo_bpp->findItemWithText(
-      int_to_string(cPreferences::m_video_screen_bpp_default),
+      std::to_string(cPreferences::m_video_screen_bpp_default),
       nullptr);
   if (list_item) {
     m_video_combo_bpp->setItemSelectState(list_item, true);
@@ -2731,7 +2444,7 @@ bool cMenu_Options::Video_Button_Apply_Clicked(const CEGUI::EventArgs& event) {
   // draw reinitialization text
   Draw_Static_Text(_("Reinitialization"), &green, nullptr, false);
 
-  pGuiSystem->renderGUI();
+  pGuiSystem->renderAllGUIContexts();
   pRenderer->Render();
   SDL_GL_SwapWindow(screen);
 
@@ -2927,8 +2640,8 @@ bool cMenu_Options::Keyboard_Button_Reset_Clicked(
 bool cMenu_Options::Joystick_Name_Click(const CEGUI::EventArgs& event) {
   // Get Joystick Combo (the layout names it "joystick_combo"; "combo_joy" was a
   // typo that made getWindow throw UnknownObjectException -> terminate on click)
-  CEGUI::Combobox* combo_joy = static_cast<CEGUI::Combobox*>(
-      CEGUI::WindowManager::getSingleton().getWindow("joystick_combo"));
+  CEGUI::Combobox* combo_joy =
+      static_cast<CEGUI::Combobox*>(Gui_Window("joystick_combo"));
 
   // selected item id
   int selected_item = 0;
@@ -3177,7 +2890,6 @@ void cMenu_Savegames::Init(void) {
       &pMenuCore->m_handler.m_level.m_sprite_manager);
   temp_item->m_image_default.Set_Image(back1.get());
   temp_item->Set_Pos(static_cast<float>(game_res_w) / 18, 450);
-  temp_item->m_is_quit = true;
   pMenuCore->m_handler.Add_Menu_Item(std::move(temp_item), 1.5f, grey);
 
   if (m_type_save) {
@@ -3280,14 +2992,12 @@ void cMenu_Savegames::Update_Load(void) {
     Game_Action_Data_Start.add("music_fadeout", "1000");
   }
 
-  Game_Action_Data_Start.add(
-      "screen_fadeout",
-      CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
+  Game_Action_Data_Start.add("screen_fadeout",
+                             std::to_string(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_Middle.add("unload_menu", "1");
-  Game_Action_Data_Middle.add("load_savegame", int_to_string(save_num));
-  Game_Action_Data_End.add("screen_fadein",
-                           CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
+  Game_Action_Data_Middle.add("load_savegame", std::to_string(save_num));
+  Game_Action_Data_End.add("screen_fadein", std::to_string(EFFECT_IN_BLACK));
   Game_Action_Data_End.add("screen_fadein_speed", "3");
 }
 
@@ -3567,7 +3277,6 @@ void cMenu_Credits::Init(void) {
       &pMenuCore->m_handler.m_level.m_sprite_manager);
   temp_item->m_image_default.Set_Image(back1.get());
   temp_item->Set_Pos(static_cast<float>(game_res_w) / 18, 250);
-  temp_item->m_is_quit = true;
   pMenuCore->m_handler.Add_Menu_Item(std::move(temp_item), 2, grey);
 
   auto hud_sprite = std::make_unique<cHudSprite>(
