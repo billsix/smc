@@ -25,6 +25,9 @@
 
 namespace SMC {
 
+using enum Col_Valid_Type;
+using enum ArrayType;
+
 /* *** *** *** *** *** *** *** cObjectCollisionType *** *** *** *** *** *** *** *** *** *** */
 
 cObjectCollisionType::cObjectCollisionType(void) {}

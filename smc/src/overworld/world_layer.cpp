@@ -27,6 +27,9 @@
 
 namespace SMC {
 
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** *** cLayer_Line_Point *** *** *** *** *** *** *** *** *** */
 
 cLayer_Line_Point::cLayer_Line_Point(cSprite_Store* sprite_manager,

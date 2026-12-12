@@ -37,6 +37,11 @@
 
 namespace SMC {
 
+using enum GameModeType;
+using enum GameMode;
+using enum GameAction;
+using enum MenuID;
+
 /* *** *** *** *** *** *** *** *** Variables *** *** *** *** *** *** *** *** *** */
 
 bool game_exit = false;

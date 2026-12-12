@@ -37,6 +37,10 @@
 
 namespace SMC {
 
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** *** cCollidingSprite *** *** *** *** *** *** *** *** *** */
 
 cCollidingSprite::cCollidingSprite(cSprite_Store* sprite_manager) {
@@ -531,7 +535,8 @@ std::string cSprite::Get_Sprite_Type_String(void) const {
   } else if (m_sprite_array == ARRAY_ANIM) {
     return "animation";
   } else {
-    printf("Warning : Sprite unknown array %d\n", m_sprite_array);
+    printf("Warning : Sprite unknown array %d\n",
+           static_cast<int>(m_sprite_array));
   }
 
   return "";

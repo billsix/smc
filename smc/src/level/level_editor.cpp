@@ -29,6 +29,13 @@
 
 namespace SMC {
 
+using enum GameModeType;
+using enum GameMode;
+using enum GameAction;
+using enum MenuID;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** cEditor_Level *** *** *** *** *** *** *** *** *** *** */
 
 cEditor_Level::cEditor_Level(cSprite_Store* sprite_manager, cLevel* level)

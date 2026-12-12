@@ -29,6 +29,9 @@
 
 namespace SMC {
 
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** cRandom_Sound *** *** *** *** *** *** *** *** *** *** *** */
 
 cRandom_Sound::cRandom_Sound(cSprite_Store* sprite_manager)

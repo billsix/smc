@@ -32,9 +32,9 @@ class cMenu_Base {
   virtual void Init(void);
   virtual void Init_GUI(void);
   // Enter mode
-  virtual void Enter(const GameMode old_mode = MODE_NOTHING);
+  virtual void Enter(const GameMode old_mode = GameMode::MODE_NOTHING);
   // Leave mode
-  virtual void Leave(const GameMode next_mode = MODE_NOTHING);
+  virtual void Leave(const GameMode next_mode = GameMode::MODE_NOTHING);
   // Exit menu
   virtual void Exit(void);
   virtual void Update(void);
@@ -325,8 +325,8 @@ class cMenu_Credits : public cMenu_Base {
 
   void Init(void) override;
   void Init_GUI(void) override;
-  void Enter(const GameMode old_mode = MODE_NOTHING) override;
-  void Leave(const GameMode next_mode = MODE_NOTHING) override;
+  void Enter(const GameMode old_mode = GameMode::MODE_NOTHING) override;
+  void Leave(const GameMode next_mode = GameMode::MODE_NOTHING) override;
   void Exit(void) override;
   void Update(void) override;
   void Draw(void) override;

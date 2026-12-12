@@ -32,6 +32,9 @@
 
 namespace SMC {
 
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** *** cWaypoint *** *** *** *** *** *** *** *** *** */
 
 cWaypoint::cWaypoint(cSprite_Store* sprite_manager)

@@ -25,6 +25,13 @@
 
 namespace SMC {
 
+using enum GameMode;
+using enum GameAction;
+using enum MenuID;
+using enum input_identifier;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** *** cOverworld_Player *** *** *** *** *** *** *** *** *** */
 
 cOverworld_Player::cOverworld_Player(cSprite_Store* sprite_manager,

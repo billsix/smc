@@ -36,6 +36,11 @@
 
 namespace SMC {
 
+using enum GameMode;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** cSelectedObject *** *** *** *** *** *** *** *** *** *** *** *** */
 
 cSelectedObject::cSelectedObject(void) {
@@ -1092,7 +1097,7 @@ cSprite* cMouseCursor::Copy(const cSprite* copy_object,
   // if invalid
   if (!copy_object->Is_Sprite_Managed()) {
     printf("Warning : cMouseCursor copy : invalid object array : %d\n",
-           copy_object->m_sprite_array);
+           static_cast<int>(copy_object->m_sprite_array));
     return nullptr;
   }
 

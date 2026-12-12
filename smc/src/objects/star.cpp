@@ -24,6 +24,8 @@
 
 namespace SMC {
 
+using enum BlendingMode;
+
 /* *** *** *** *** *** *** cjStar *** *** *** *** *** *** *** *** *** *** *** */
 
 cjStar::cjStar(cSprite_Store* sprite_manager) : cPowerUp(sprite_manager) {

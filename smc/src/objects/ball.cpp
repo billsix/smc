@@ -28,6 +28,11 @@
 
 namespace SMC {
 
+using enum BlendingMode;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** cBall *** *** *** *** *** *** *** *** *** *** *** */
 
 cBall::cBall(cSprite_Store* sprite_manager)
@@ -102,7 +107,7 @@ void cBall::Save_To_XML(CEGUI::XMLSerializer& stream) {
   // direction
   Write_Property(stream, "direction", m_direction);
   // origin array and type
-  Write_Property(stream, "origin_array", m_origin_array);
+  Write_Property(stream, "origin_array", static_cast<int>(m_origin_array));
   Write_Property(stream, "origin_type", m_origin_type);
   // type
   Write_Property(stream, "ball_type", m_ball_type);

@@ -32,6 +32,11 @@
 
 namespace SMC {
 
+using enum BlendingMode;
+using enum ParticleClipMode;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** Base Animation class *** *** *** *** *** *** *** *** *** *** */
 
 cAnimation::cAnimation(cSprite_Store* sprite_manager,
@@ -626,7 +631,8 @@ void cParticle_Emitter::Load_From_XML(CEGUI::XMLAttributes& attributes) {
                     static_cast<int>(m_clip_rect.m_h))));
   // clip mode
   Set_Clip_Mode(static_cast<ParticleClipMode>(
-      attributes.getValueAsInteger("clip_mode", m_clip_mode)));
+      attributes.getValueAsInteger("clip_mode",
+                                   static_cast<int>(m_clip_mode))));
 }
 
 void cParticle_Emitter::Save_To_XML(CEGUI::XMLSerializer& stream) {
@@ -697,7 +703,7 @@ void cParticle_Emitter::Save_To_XML(CEGUI::XMLSerializer& stream) {
   Write_Property(stream, "clip_w", static_cast<int>(m_clip_rect.m_w));
   Write_Property(stream, "clip_h", static_cast<int>(m_clip_rect.m_h));
   // clip mode
-  Write_Property(stream, "clip_mode", m_clip_mode);
+  Write_Property(stream, "clip_mode", static_cast<int>(m_clip_mode));
 
   // end
   stream.closeTag();

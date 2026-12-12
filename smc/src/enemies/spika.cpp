@@ -27,6 +27,11 @@
 
 namespace SMC {
 
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+using enum DefaultColor;
+
 /* *** *** *** *** *** *** cSpika *** *** *** *** *** *** *** *** *** *** *** */
 
 cSpika::cSpika(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
@@ -129,7 +134,7 @@ void cSpika::Set_Color(DefaultColor col) {
     m_fire_resistant = true;
     m_ice_resistance = 0.5f;
   } else {
-    printf("Error : Unknown Spika Color %d\n", m_color_type);
+    printf("Error : Unknown Spika Color %d\n", static_cast<int>(m_color_type));
   }
 
   Set_Image_Num(0, true);

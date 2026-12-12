@@ -42,6 +42,18 @@
 
 namespace SMC {
 
+using enum GameModeType;
+using enum GameMode;
+using enum GameAction;
+using enum MenuID;
+using enum GroundType;
+using enum input_identifier;
+using enum BlendingMode;
+using enum ColCheckType;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+
 // Milliseconds to enable power jump when ducking
 const int power_jump_delta = 1000;
 

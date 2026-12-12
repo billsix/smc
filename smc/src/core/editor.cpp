@@ -43,6 +43,9 @@
 
 namespace SMC {
 
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** cEditor_Object_Settings_Item *** *** *** *** *** *** *** *** *** *** */
 
 cEditor_Object_Settings_Item::cEditor_Object_Settings_Item(void) {

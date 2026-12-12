@@ -30,6 +30,10 @@
 
 namespace SMC {
 
+using enum Col_Valid_Type;
+using enum MassiveType;
+using enum DefaultColor;
+
 /* *** *** *** *** *** *** cFurball *** *** *** *** *** *** *** *** *** *** *** */
 
 cFurball::cFurball(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
@@ -192,7 +196,8 @@ void cFurball::Set_Color(const DefaultColor& col) {
     m_ice_resistance = 1.0f;
     m_can_be_hit_from_shell = false;
   } else {
-    printf("Error : Unknown Furball Color %d\n", m_color_type);
+    printf("Error : Unknown Furball Color %d\n",
+           static_cast<int>(m_color_type));
     return;
   }
 

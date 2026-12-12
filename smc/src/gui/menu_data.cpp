@@ -53,6 +53,12 @@
 
 namespace SMC {
 
+using enum GameModeType;
+using enum GameMode;
+using enum GameAction;
+using enum MenuID;
+using enum BlendingMode;
+
 /* *** *** *** *** *** *** *** *** cMenu_Base *** *** *** *** *** *** *** *** *** */
 
 cMenu_Base::cMenu_Base(void) {

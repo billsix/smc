@@ -20,6 +20,9 @@
 
 namespace SMC {
 
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** cEnemyStopper *** *** *** *** *** *** *** *** *** *** *** *** */
 
 cEnemyStopper::cEnemyStopper(cSprite_Store* sprite_manager)

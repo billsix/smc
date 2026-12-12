@@ -21,6 +21,8 @@
 
 namespace SMC {
 
+using enum GroundType;
+
 /* *** *** *** *** *** *** cImage_Settings_Data *** *** *** *** *** *** *** *** *** *** *** */
 
 cImage_Settings_Data::cImage_Settings_Data(void) {

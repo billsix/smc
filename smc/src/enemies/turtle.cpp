@@ -32,6 +32,13 @@
 
 namespace SMC {
 
+using enum BlendingMode;
+using enum ColCheckType;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+using enum DefaultColor;
+
 /* *** *** *** *** *** *** cTurtle *** *** *** *** *** *** *** *** *** *** *** */
 
 cTurtle::cTurtle(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {
@@ -180,7 +187,8 @@ void cTurtle::Set_Color(DefaultColor col) {
   }
   // unknown color
   else {
-    printf("Error : Unknown Turtle color : %d\n", m_color_type);
+    printf("Error : Unknown Turtle color : %d\n",
+           static_cast<int>(m_color_type));
   }
 
   Update_Velocity_Max();

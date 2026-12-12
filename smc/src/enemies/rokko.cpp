@@ -31,6 +31,9 @@
 
 namespace SMC {
 
+using enum Col_Valid_Type;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** cRokko *** *** *** *** *** *** *** *** *** *** *** */
 
 cRokko::cRokko(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {

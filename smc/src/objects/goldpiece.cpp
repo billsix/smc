@@ -26,6 +26,11 @@
 
 namespace SMC {
 
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+using enum DefaultColor;
+
 /* *** *** *** *** *** *** cGoldpiece *** *** *** *** *** *** *** *** *** *** *** */
 
 cGoldpiece::cGoldpiece(cSprite_Store* sprite_manager)

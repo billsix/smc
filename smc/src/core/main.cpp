@@ -49,6 +49,12 @@
 #include "CEGUIDefaultLogger.h"
 
 namespace SMC {
+
+using enum GameModeType;
+using enum GameMode;
+using enum GameAction;
+using enum MenuID;
+
 // A singleton slot: the owning pointer plus the `extern cX* pX` alias every call site uses. The
 // alias is set when the object is created and cleared when it dies, so no alias ever dangles.
 template <class T>

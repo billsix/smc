@@ -27,6 +27,11 @@
 
 namespace SMC {
 
+using enum GameModeType;
+using enum GameMode;
+using enum GameAction;
+using enum MenuID;
+
 /* *** *** *** *** *** cLevel_Manager *** *** *** *** *** *** *** *** *** *** *** *** */
 
 cLevel_Manager::cLevel_Manager(void) : m_camera(nullptr) {

@@ -21,6 +21,8 @@
 
 namespace SMC {
 
+using enum GroundType;
+
 /* *** *** *** *** *** *** *** *** cGL_Surface *** *** *** *** *** *** *** *** *** */
 
 cGL_Surface::cGL_Surface(void) {

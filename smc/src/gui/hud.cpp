@@ -31,6 +31,11 @@
 
 namespace SMC {
 
+using enum GameMode;
+using enum ColCheckType;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** cHudSprite *** *** *** *** *** *** *** *** *** *** */
 
 cHudSprite::cHudSprite(cSprite_Store* sprite_manager)

@@ -33,6 +33,8 @@
 
 namespace SMC {
 
+using enum DefaultColor;
+
 /* *** *** *** *** *** *** *** *** cBonusBox *** *** *** *** *** *** *** *** *** */
 
 cBonusBox::cBonusBox(cSprite_Store* sprite_manager) : cBaseBox(sprite_manager) {
@@ -198,7 +200,8 @@ void cBonusBox::Set_Goldcolor(DefaultColor new_color) {
     m_item_image = pVideo->Get_Surface("game/items/goldpiece/red/1.png");
     m_name = _("Box Goldpiece Red");
   } else {
-    printf("Warning : Unknown Bonusbox Gold Color %d\n", m_gold_color);
+    printf("Warning : Unknown Bonusbox Gold Color %d\n",
+           static_cast<int>(m_gold_color));
   }
 }
 

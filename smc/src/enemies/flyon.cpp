@@ -32,6 +32,9 @@
 
 namespace SMC {
 
+using enum Col_Valid_Type;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** cFlyon *** *** *** *** *** *** *** *** *** *** *** */
 
 cFlyon::cFlyon(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {

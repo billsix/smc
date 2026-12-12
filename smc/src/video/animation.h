@@ -23,7 +23,7 @@ namespace SMC {
 
 /* *** *** *** *** *** *** *** Particle blending definitions *** *** *** *** *** *** *** *** *** *** */
 
-enum BlendingMode {
+enum class BlendingMode {
   BLEND_NONE,
   BLEND_ADD,
   BLEND_DRIVE
@@ -152,7 +152,7 @@ class cParticle : public cMovingSprite {
 
 /* *** *** *** *** *** *** *** Particle Emitter *** *** *** *** *** *** *** *** *** *** */
 
-enum ParticleClipMode {
+enum class ParticleClipMode {
   // move to the other side
   PCM_MOVE = 0,
   // reverse the velocity
@@ -199,8 +199,9 @@ class cParticle_Emitter : public cAnimation {
   void Draw(cSurface_Request* request = nullptr) override;
 
   // keep particles in the given rectangle
-  void Keep_Particles_In_Rect(const GL_rect& clip_rect,
-                              ParticleClipMode mode = PCM_MOVE);
+  void Keep_Particles_In_Rect(
+      const GL_rect& clip_rect,
+      ParticleClipMode mode = ParticleClipMode::PCM_MOVE);
 
   // if update is valid for the current state
   bool Is_Update_Valid(void) override;

@@ -39,6 +39,9 @@
 
 namespace SMC {
 
+using enum GameAction;
+using enum LevelLandType;
+
 /* *** *** *** *** *** cLevel_Settings *** *** *** *** *** *** *** *** *** *** *** *** */
 
 cLevel_Settings::cLevel_Settings(cSprite_Store* sprite_manager, cLevel* level)
@@ -119,7 +122,7 @@ void cLevel_Settings::Init(void) {
   CEGUI::Combobox* combo_land_type =
       static_cast<CEGUI::Combobox*>(wmgr.getWindow("combo_land_type"));
   // add all types
-  for (unsigned int i = 0; i < LLT_LAST; i++) {
+  for (unsigned int i = 0; i < static_cast<unsigned int>(LLT_LAST); i++) {
     combo_land_type->addItem(new CEGUI::ListboxTextItem(
         Get_Level_Land_Type_Name(static_cast<LevelLandType>(i)),
         i));

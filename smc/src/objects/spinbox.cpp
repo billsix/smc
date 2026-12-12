@@ -19,6 +19,10 @@
 
 namespace SMC {
 
+using enum ColCheckType;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** *** cSpinBox *** *** *** *** *** *** *** *** *** */
 
 cSpinBox::cSpinBox(cSprite_Store* sprite_manager) : cBaseBox(sprite_manager) {

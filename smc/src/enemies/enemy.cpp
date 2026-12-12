@@ -23,6 +23,10 @@
 
 namespace SMC {
 
+using enum BlendingMode;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** cEnemy *** *** *** *** *** *** *** *** *** *** *** */
 
 cEnemy::cEnemy(cSprite_Store* sprite_manager)

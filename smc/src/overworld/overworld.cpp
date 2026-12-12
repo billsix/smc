@@ -37,6 +37,10 @@
 
 namespace SMC {
 
+using enum GameModeType;
+using enum GameMode;
+using enum input_identifier;
+
 /* *** *** *** *** *** *** *** *** cOverworld_description *** *** *** *** *** *** *** *** *** */
 
 cOverworld_description::cOverworld_description(void) {

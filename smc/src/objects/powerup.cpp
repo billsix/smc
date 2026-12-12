@@ -26,6 +26,11 @@
 
 namespace SMC {
 
+using enum BlendingMode;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** cPowerUp *** *** *** *** *** *** *** *** *** *** *** */
 
 cPowerUp::cPowerUp(cSprite_Store* sprite_manager)

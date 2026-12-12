@@ -34,6 +34,9 @@
 
 namespace SMC {
 
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */
 
 cLevel_Entry::cLevel_Entry(cSprite_Store* sprite_manager)

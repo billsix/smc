@@ -56,9 +56,9 @@ class cLevel : public CEGUI::XMLHandler {
   // Set this sprite manager active
   void Set_Sprite_Manager(void);
   // Enter
-  void Enter(const GameMode old_mode = MODE_NOTHING);
+  void Enter(const GameMode old_mode = GameMode::MODE_NOTHING);
   // Leave
-  void Leave(const GameMode next_mode = MODE_NOTHING);
+  void Leave(const GameMode next_mode = GameMode::MODE_NOTHING);
 
   // update level
   void Update(void);
@@ -68,9 +68,9 @@ class cLevel : public CEGUI::XMLHandler {
   void Update_Late(void);
 
   // Draw Layer 1 ( Backgrounds, Level objects and Animations )
-  void Draw_Layer_1(LevelDrawType type = LVL_DRAW);
+  void Draw_Layer_1(LevelDrawType type = LevelDrawType::LVL_DRAW);
   // Draw Layer 2 ( Global Effects )
-  void Draw_Layer_2(LevelDrawType type = LVL_DRAW);
+  void Draw_Layer_2(LevelDrawType type = LevelDrawType::LVL_DRAW);
 
   /* handle key down event
 	 * returns true processed

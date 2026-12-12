@@ -32,6 +32,14 @@
 
 namespace SMC {
 
+using enum BlendingMode;
+using enum ColCheckType;
+using enum TurtleBoss_state;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+using enum DefaultColor;
+
 /* *** *** *** *** *** *** cTurtleBoss *** *** *** *** *** *** *** *** *** *** *** */
 
 cTurtleBoss::cTurtleBoss(cSprite_Store* sprite_manager)
@@ -217,7 +225,8 @@ void cTurtleBoss::Set_Color(DefaultColor col) {
   }
   // unknown color
   else {
-    printf("Error : Unknown TurtleBoss color : %d\n", m_color_type);
+    printf("Error : Unknown TurtleBoss color : %d\n",
+           static_cast<int>(m_color_type));
   }
 
   Set_Image_Num(0, true);

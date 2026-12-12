@@ -30,6 +30,9 @@
 
 namespace SMC {
 
+using enum Col_Valid_Type;
+using enum MassiveType;
+
 /* *** *** *** *** *** cKrush *** *** *** *** *** *** *** *** *** *** *** *** */
 
 cKrush::cKrush(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {

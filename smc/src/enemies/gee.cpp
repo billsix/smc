@@ -29,6 +29,11 @@
 
 namespace SMC {
 
+using enum BlendingMode;
+using enum Col_Valid_Type;
+using enum MassiveType;
+using enum DefaultColor;
+
 /* *** *** *** *** *** *** cGee *** *** *** *** *** *** *** *** *** *** *** */
 
 cGee::cGee(cSprite_Store* sprite_manager) : cEnemy(sprite_manager) {

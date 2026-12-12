@@ -22,7 +22,7 @@ namespace SMC {
 
 /* *** *** *** *** *** *** *** *** Turtle Boss state *** *** *** *** *** *** *** *** *** */
 
-enum TurtleBoss_state {
+enum class TurtleBoss_state {
   TURTLEBOSS_DEAD = 0,
   TURTLEBOSS_WALK = 1,
   TURTLEBOSS_SHELL_STAND = 2,

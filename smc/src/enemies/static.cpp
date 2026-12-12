@@ -33,6 +33,10 @@
 
 namespace SMC {
 
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** cStaticEnemy *** *** *** *** *** *** *** *** *** *** *** */
 
 cStaticEnemy::cStaticEnemy(cSprite_Store* sprite_manager)

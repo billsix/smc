@@ -24,6 +24,9 @@
 
 namespace SMC {
 
+using enum GameMode;
+using enum GameAction;
+
 /* *** *** *** *** *** *** *** cEditor_World *** *** *** *** *** *** *** *** *** *** */
 
 cEditor_World::cEditor_World(cSprite_Store* sprite_manager,

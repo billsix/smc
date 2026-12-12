@@ -32,6 +32,9 @@
 
 namespace SMC {
 
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** Path state class *** *** *** *** *** *** *** *** *** *** */
 
 cPath_State::cPath_State(cSprite_Store* sprite_manager) {

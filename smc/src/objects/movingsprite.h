@@ -42,7 +42,7 @@ enum Moving_state {
 
 /* *** *** *** *** *** *** *** collision check type *** *** *** *** *** *** *** *** *** *** */
 
-enum ColCheckType {
+enum class ColCheckType {
   // Only allow internal (not blocking) collisions
   COLLIDE_ONLY_INTERNAL = 1,
   // Only allow blocking collisions
@@ -213,7 +213,7 @@ class cMovingSprite : public cSprite {
       const float y,
       const float w = 0.0f,
       const float h = 0.0f,
-      const ColCheckType check_type = COLLIDE_COMPLETE,
+      const ColCheckType check_type = ColCheckType::COLLIDE_COMPLETE,
       cSprite_List* objects = nullptr) {
     return Collision_Check_Absolute(m_col_rect.m_x + x,
                                     m_col_rect.m_y + y,
@@ -233,7 +233,7 @@ class cMovingSprite : public cSprite {
       const float y,
       const float w = 0.0f,
       const float h = 0.0f,
-      const ColCheckType check_type = COLLIDE_COMPLETE,
+      const ColCheckType check_type = ColCheckType::COLLIDE_COMPLETE,
       cSprite_List* objects = nullptr);
   /* Check if the given position is valid
 	 * new_rect : this is the source collision rect
@@ -243,7 +243,7 @@ class cMovingSprite : public cSprite {
 	*/
   [[nodiscard]] std::unique_ptr<cObjectCollisionType> Collision_Check(
       const GL_rect& new_rect,
-      const ColCheckType check_type = COLLIDE_COMPLETE,
+      const ColCheckType check_type = ColCheckType::COLLIDE_COMPLETE,
       cSprite_List* objects = nullptr);
 
   // Check if the given movement goes out of the level rect and handle possible out of level events

@@ -61,6 +61,11 @@
 
 namespace SMC {
 
+using enum GameMode;
+using enum LevelDrawType;
+using enum input_identifier;
+using enum LevelLandType;
+
 /* *** *** *** *** *** cLevel *** *** *** *** *** *** *** *** *** *** *** *** */
 
 cLevel::cLevel(void) {

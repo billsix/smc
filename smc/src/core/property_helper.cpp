@@ -27,6 +27,12 @@
 
 namespace SMC {
 
+using enum GroundType;
+using enum ArrayType;
+using enum MassiveType;
+using enum DefaultColor;
+using enum LevelLandType;
+
 void string_replace_all(std::string& str,
                         const std::string& search,
                         const std::string& format) {

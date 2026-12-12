@@ -29,6 +29,11 @@
 
 namespace SMC {
 
+using enum ColCheckType;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** cMovingSprite *** *** *** *** *** *** *** *** *** *** */
 
 cMovingSprite::cMovingSprite(cSprite_Store* sprite_manager,

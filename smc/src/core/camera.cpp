@@ -27,6 +27,8 @@
 
 namespace SMC {
 
+using enum GameMode;
+
 /* *** *** *** *** *** *** *** cCamera *** *** *** *** *** *** *** *** *** *** */
 
 const GL_rect cCamera::m_default_limits = GL_rect(0, 0, 20000, -4000);

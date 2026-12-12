@@ -144,15 +144,15 @@ class cMenuCore {
   /* Load the given Menu
 	 * exit_gamemode : return to this game mode on exit
 	*/
-  void Load(const MenuID menu = MENU_MAIN,
-            const GameMode exit_gamemode = MODE_NOTHING);
+  void Load(const MenuID menu = MenuID::MENU_MAIN,
+            const GameMode exit_gamemode = GameMode::MODE_NOTHING);
   // Unload
   void Unload(void);
 
   // Enter game mode
-  void Enter(const GameMode old_mode = MODE_NOTHING);
+  void Enter(const GameMode old_mode = GameMode::MODE_NOTHING);
   // Leave game mode
-  void Leave(const GameMode next_mode = MODE_NOTHING);
+  void Leave(const GameMode next_mode = GameMode::MODE_NOTHING);
 
   // Update current Menu
   void Update(void);

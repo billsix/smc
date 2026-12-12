@@ -30,6 +30,8 @@
 
 namespace SMC {
 
+using enum GameMode;
+
 /* *** *** *** *** *** *** *** *** cKeyboard *** *** *** *** *** *** *** *** *** */
 
 cKeyboard::cKeyboard(void) { Reset_Keys(); }

@@ -95,9 +95,9 @@ class cOverworld : public CEGUI::XMLHandler {
   // Save
   void Save(void);
   // Enter
-  void Enter(const GameMode old_mode = MODE_NOTHING);
+  void Enter(const GameMode old_mode = GameMode::MODE_NOTHING);
   // Leave
-  void Leave(const GameMode next_mode = MODE_NOTHING);
+  void Leave(const GameMode next_mode = GameMode::MODE_NOTHING);
 
   // Draw
   void Draw(void);

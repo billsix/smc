@@ -29,6 +29,8 @@
 
 namespace SMC {
 
+using enum GameModeType;
+
 /* *** *** *** *** *** *** *** cSave_Overworld_Waypoint *** *** *** *** *** *** *** *** *** *** */
 
 cSave_Overworld_Waypoint::cSave_Overworld_Waypoint(void) { m_access = false; }

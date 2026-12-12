@@ -382,8 +382,10 @@ class cSprite : public cCollidingSprite {
   };
   // returns true if this is a sprite that is in the sprite manager
   inline bool Is_Sprite_Managed(void) const {
-    if (m_sprite_array == ARRAY_MASSIVE || m_sprite_array == ARRAY_PASSIVE ||
-        m_sprite_array == ARRAY_ENEMY || m_sprite_array == ARRAY_ACTIVE) {
+    if (m_sprite_array == ArrayType::ARRAY_MASSIVE ||
+        m_sprite_array == ArrayType::ARRAY_PASSIVE ||
+        m_sprite_array == ArrayType::ARRAY_ENEMY ||
+        m_sprite_array == ArrayType::ARRAY_ACTIVE) {
       return true;
     }
 

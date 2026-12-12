@@ -34,6 +34,10 @@
 
 namespace SMC {
 
+using enum GameMode;
+using enum MenuID;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */
 
 cMenu_Item::cMenu_Item(cSprite_Store* sprite_manager)

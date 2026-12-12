@@ -37,6 +37,12 @@
 
 namespace SMC {
 
+using enum BlendingMode;
+using enum TurtleBoss_state;
+using enum Col_Valid_Type;
+using enum ArrayType;
+using enum MassiveType;
+
 /* *** *** *** *** *** *** *** *** cBaseBox *** *** *** *** *** *** *** *** *** */
 
 cBaseBox::cBaseBox(cSprite_Store* sprite_manager)
