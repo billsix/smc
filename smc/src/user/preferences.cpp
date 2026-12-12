@@ -183,9 +183,9 @@ void cPreferences::Save(void) {
   // Game
   Write_Property(stream,
                  "game_version",
-                 int_to_string(SMC_VERSION_MAJOR) + "." +
-                     int_to_string(SMC_VERSION_MINOR) + "." +
-                     int_to_string(SMC_VERSION_PATCH));
+                 std::to_string(SMC_VERSION_MAJOR) + "." +
+                     std::to_string(SMC_VERSION_MINOR) + "." +
+                     std::to_string(SMC_VERSION_PATCH));
   Write_Property(stream, "game_language", m_language);
   Write_Property(stream, "game_always_run", m_always_run);
   Write_Property(stream, "game_menu_level", m_menu_level);

@@ -205,7 +205,7 @@ void cOverworld_Player::Draw_Debug_Text(void) {
     m_debug_lines.Set_Image(
         pFont->Render_Text(
             pFont->m_font_small,
-            "Lines : " + int_to_string(m_overworld->m_layer.size()),
+            "Lines : " + std::to_string(m_overworld->m_layer.size()),
             blue),
         true);
   }
@@ -213,7 +213,7 @@ void cOverworld_Player::Draw_Debug_Text(void) {
   if (m_current_line != m_debug_current_line_last) {
     m_debug_current_line.Set_Image(
         pFont->Render_Text(pFont->m_font_small,
-                           "Curr Line : " + int_to_string(m_current_line),
+                           "Curr Line : " + std::to_string(m_current_line),
                            green),
         true);
   }
@@ -222,7 +222,7 @@ void cOverworld_Player::Draw_Debug_Text(void) {
     m_debug_current_waypoint.Set_Image(
         pFont->Render_Text(
             pFont->m_font_small,
-            "Curr Waypoint : " + int_to_string(m_current_waypoint),
+            "Curr Waypoint : " + std::to_string(m_current_waypoint),
             green),
         true);
   }

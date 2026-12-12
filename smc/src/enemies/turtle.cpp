@@ -142,7 +142,7 @@ std::unique_ptr<cSave_Level_Object> cTurtle::Save_To_Savegame(void) {
   // turtle_state ( only save if needed )
   if (m_turtle_state != TURTLE_WALK) {
     save_object->m_properties.emplace_back("turtle_state",
-                                           int_to_string(m_turtle_state));
+                                           std::to_string(m_turtle_state));
   }
 
   return save_object;

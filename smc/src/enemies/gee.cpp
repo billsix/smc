@@ -612,7 +612,7 @@ void cGee::Editor_Activate(void) {
   Editor_Add(UTF8_("Distance"), UTF8_("Movable distance"), editbox, 90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(m_max_distance));
+  editbox->setText(std::to_string(m_max_distance));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cGee::Editor_Max_Distance_Text_Changed, this));
@@ -662,7 +662,7 @@ void cGee::Editor_Activate(void) {
              90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(m_fly_distance));
+  editbox->setText(std::to_string(m_fly_distance));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cGee::Editor_Fly_Distance_Text_Changed, this));

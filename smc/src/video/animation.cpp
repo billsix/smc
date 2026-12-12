@@ -1493,7 +1493,7 @@ void cParticle_Emitter::Editor_Activate(void) {
              false);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_emitter_quota)));
+  editbox->setText(std::to_string(static_cast<int>(m_emitter_quota)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cParticle_Emitter::Editor_Quota_Text_Changed,

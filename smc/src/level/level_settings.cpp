@@ -257,38 +257,38 @@ void cLevel_Settings::Init(void) {
   editbox->subscribeEvent(
       CEGUI::Editbox::EventKeyUp,
       CEGUI::Event::Subscriber(&cLevel_Settings::Update_BG_Colors, this));
-  editbox->setText(int_to_string(m_bg_color_1.red).c_str());
+  editbox->setText(std::to_string(m_bg_color_1.red).c_str());
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.getWindow("editbox_bg_color_start_green"));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventKeyUp,
       CEGUI::Event::Subscriber(&cLevel_Settings::Update_BG_Colors, this));
-  editbox->setText(int_to_string(m_bg_color_1.green).c_str());
+  editbox->setText(std::to_string(m_bg_color_1.green).c_str());
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.getWindow("editbox_bg_color_start_blue"));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventKeyUp,
       CEGUI::Event::Subscriber(&cLevel_Settings::Update_BG_Colors, this));
-  editbox->setText(int_to_string(m_bg_color_1.blue).c_str());
+  editbox->setText(std::to_string(m_bg_color_1.blue).c_str());
   // color 2
   editbox =
       static_cast<CEGUI::Editbox*>(wmgr.getWindow("editbox_bg_color_end_red"));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventKeyUp,
       CEGUI::Event::Subscriber(&cLevel_Settings::Update_BG_Colors, this));
-  editbox->setText(int_to_string(m_bg_color_2.red).c_str());
+  editbox->setText(std::to_string(m_bg_color_2.red).c_str());
   editbox = static_cast<CEGUI::Editbox*>(
       wmgr.getWindow("editbox_bg_color_end_green"));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventKeyUp,
       CEGUI::Event::Subscriber(&cLevel_Settings::Update_BG_Colors, this));
-  editbox->setText(int_to_string(m_bg_color_2.green).c_str());
+  editbox->setText(std::to_string(m_bg_color_2.green).c_str());
   editbox =
       static_cast<CEGUI::Editbox*>(wmgr.getWindow("editbox_bg_color_end_blue"));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventKeyUp,
       CEGUI::Event::Subscriber(&cLevel_Settings::Update_BG_Colors, this));
-  editbox->setText(int_to_string(m_bg_color_2.blue).c_str());
+  editbox->setText(std::to_string(m_bg_color_2.blue).c_str());
 
   Update_BG_Colors(CEGUI::EventArgs());
   Clear_Layer_Field();

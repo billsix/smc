@@ -147,7 +147,7 @@ std::unique_ptr<cSave_Level_Object> cThromp::Save_To_Savegame(void) {
   // move_back ( only save if needed )
   if (m_move_back) {
     save_object->m_properties.emplace_back("move_back",
-                                           int_to_string(m_move_back));
+                                           std::to_string(m_move_back));
   }
 
   return save_object;
@@ -715,7 +715,7 @@ void cThromp::Editor_Activate(void) {
              90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_max_distance)));
+  editbox->setText(std::to_string(static_cast<int>(m_max_distance)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cThromp::Editor_Max_Distance_Text_Changed,

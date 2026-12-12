@@ -331,7 +331,7 @@ int cSavegame::Load_Game(unsigned int save_slot) {
   pHud_Itembox->Set_Item(static_cast<SpriteType>(savegame->m_itembox_item),
                          false);
   pHud_Debug->Set_Text(_("Savegame ") +
-                       int_to_string(static_cast<int>(save_slot)) +
+                       std::to_string(static_cast<int>(save_slot)) +
                        _(" loaded"));
   pHud_Manager->Update();
 
@@ -456,7 +456,7 @@ bool cSavegame::Save_Game(unsigned int save_slot, std::string description) {
 
   if (pHud_Debug) {
     pHud_Debug->Set_Text(_("Saved to Slot ") +
-                         int_to_string(static_cast<int>(save_slot)));
+                         std::to_string(static_cast<int>(save_slot)));
   }
 
   return true;
@@ -464,12 +464,13 @@ bool cSavegame::Save_Game(unsigned int save_slot, std::string description) {
 
 std::unique_ptr<cSave> cSavegame::Load(unsigned int save_slot) {
   std::string filename = m_savegame_dir + "/" +
-                         int_to_string(static_cast<int>(save_slot)) + ".smcsav";
+                         std::to_string(static_cast<int>(save_slot)) +
+                         ".smcsav";
 
   // if not new format try the old
   if (!File_Exists(filename)) {
     filename = m_savegame_dir + "/" +
-               int_to_string(static_cast<int>(save_slot)) + ".save";
+               std::to_string(static_cast<int>(save_slot)) + ".save";
   }
 
   if (!File_Exists(filename)) {
@@ -485,11 +486,11 @@ std::unique_ptr<cSave> cSavegame::Load(unsigned int save_slot) {
 
 int cSavegame::Save(unsigned int save_slot, cSave* savegame) {
   const std::string filename = m_savegame_dir + "/" +
-                               int_to_string(static_cast<int>(save_slot)) +
+                               std::to_string(static_cast<int>(save_slot)) +
                                ".smcsav";
   // remove old format savegame
   Delete_File(m_savegame_dir + "/" +
-              int_to_string(static_cast<int>(save_slot)) + ".save");
+              std::to_string(static_cast<int>(save_slot)) + ".save");
 
 // fixme : Check if there is a more portable way f.e. with imbue()
 #ifdef _WIN32
@@ -638,7 +639,7 @@ std::string cSavegame::Get_Description(unsigned int save_slot,
 
   if (!Is_Valid(save_slot)) {
     str_description =
-        int_to_string(static_cast<int>(save_slot)) + ". Free Save";
+        std::to_string(static_cast<int>(save_slot)) + ". Free Save";
     return str_description;
   }
 
@@ -650,7 +651,7 @@ std::string cSavegame::Get_Description(unsigned int save_slot,
 
   // complete description
   if (!only_description) {
-    str_description = int_to_string(static_cast<int>(save_slot)) + ". " +
+    str_description = std::to_string(static_cast<int>(save_slot)) + ". " +
                       savegame->m_description;
 
     if (savegame->m_levels.empty()) {
@@ -686,9 +687,10 @@ std::string cSavegame::Get_Description(unsigned int save_slot,
 
 bool cSavegame::Is_Valid(unsigned int save_slot) const {
   return (File_Exists(m_savegame_dir + "/" +
-                      int_to_string(static_cast<int>(save_slot)) + ".smcsav") ||
+                      std::to_string(static_cast<int>(save_slot)) +
+                      ".smcsav") ||
           File_Exists(m_savegame_dir + "/" +
-                      int_to_string(static_cast<int>(save_slot)) + ".save"));
+                      std::to_string(static_cast<int>(save_slot)) + ".save"));
 }
 
 /* *** *** *** *** *** *** *** cSavegame_XML_Handler *** *** *** *** *** *** *** *** *** *** */

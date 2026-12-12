@@ -345,9 +345,9 @@ void cOverworld::Save(void) {
   // game version
   Write_Property(stream,
                  "game_version",
-                 int_to_string(SMC_VERSION_MAJOR) + "." +
-                     int_to_string(SMC_VERSION_MINOR) + "." +
-                     int_to_string(SMC_VERSION_PATCH));
+                 std::to_string(SMC_VERSION_MAJOR) + "." +
+                     std::to_string(SMC_VERSION_MINOR) + "." +
+                     std::to_string(SMC_VERSION_PATCH));
   // engine version
   Write_Property(stream, "engine_version", world_engine_version);
   // time ( seconds since 1970 )

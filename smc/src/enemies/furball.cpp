@@ -803,7 +803,7 @@ void cFurball::Editor_Activate(void) {
                120);
 
     editbox->setValidationString("^[+]?\\d*$");
-    editbox->setText(int_to_string(m_max_downgrade_count));
+    editbox->setText(std::to_string(m_max_downgrade_count));
     editbox->subscribeEvent(
         CEGUI::Editbox::EventTextChanged,
         CEGUI::Event::Subscriber(

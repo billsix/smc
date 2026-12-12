@@ -1404,8 +1404,8 @@ void cMenu_Options::Init_GUI_Video(void) {
     float const ar =
         static_cast<float>(res.m_width) / static_cast<float>(res.m_height);
 
-    item = new CEGUI::ListboxTextItem(int_to_string(res.m_width) + "x" +
-                                      int_to_string(res.m_height));
+    item = new CEGUI::ListboxTextItem(std::to_string(res.m_width) + "x" +
+                                      std::to_string(res.m_height));
     CEGUI::colour color(0, 0, 0);
     // if a badly stretched resolution, display it in red
     if (ar < 1.1f || ar > 1.5f) {
@@ -1430,8 +1430,8 @@ void cMenu_Options::Init_GUI_Video(void) {
     m_video_combo_resolution->addItem(item);
   }
 
-  std::string const temp = int_to_string(pPreferences->m_video_screen_w) + "x" +
-                           int_to_string(pPreferences->m_video_screen_h);
+  std::string const temp = std::to_string(pPreferences->m_video_screen_w) +
+                           "x" + std::to_string(pPreferences->m_video_screen_h);
   m_video_combo_resolution->setText(temp.c_str());
 
   m_video_combo_resolution->subscribeEvent(
@@ -1453,7 +1453,7 @@ void cMenu_Options::Init_GUI_Video(void) {
   item->setTextColours(CEGUI::colour(0, 1, 0));
   m_video_combo_bpp->addItem(item);
 
-  m_video_combo_bpp->setText(int_to_string(pPreferences->m_video_screen_bpp));
+  m_video_combo_bpp->setText(std::to_string(pPreferences->m_video_screen_bpp));
 
   m_video_combo_bpp->subscribeEvent(
       CEGUI::Combobox::EventListSelectionAccepted,
@@ -1605,7 +1605,7 @@ void cMenu_Options::Init_GUI_Audio(void) {
 
   // Set current value
   m_audio_combo_hz->setText(
-      int_to_string(static_cast<int>(pPreferences->m_audio_hz)));
+      std::to_string(static_cast<int>(pPreferences->m_audio_hz)));
 
   m_audio_combo_hz->subscribeEvent(
       CEGUI::Combobox::EventListSelectionAccepted,
@@ -2130,7 +2130,7 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
       Uint8 const* button = static_cast<Uint8*>(shortcut_item.m_key);
       const Uint8* button_default =
           static_cast<const Uint8*>(shortcut_item.m_key_default);
-      shortcut_key = int_to_string(*button);
+      shortcut_key = std::to_string(*button);
 
       if (*button != *button_default) {
         shortcut_not_the_default = true;
@@ -2446,8 +2446,8 @@ bool cMenu_Options::Video_Slider_Texture_Quality_Changed(
 
 bool cMenu_Options::Video_Button_Reset_Clicked(const CEGUI::EventArgs& event) {
   CEGUI::ListboxItem* list_item = m_video_combo_resolution->findItemWithText(
-      int_to_string(cPreferences::m_video_screen_w_default) + "x" +
-          int_to_string(cPreferences::m_video_screen_h_default),
+      std::to_string(cPreferences::m_video_screen_w_default) + "x" +
+          std::to_string(cPreferences::m_video_screen_h_default),
       nullptr);
   if (list_item) {
     m_video_combo_resolution->setItemSelectState(list_item, true);
@@ -2457,7 +2457,7 @@ bool cMenu_Options::Video_Button_Reset_Clicked(const CEGUI::EventArgs& event) {
   }
 
   list_item = m_video_combo_bpp->findItemWithText(
-      int_to_string(cPreferences::m_video_screen_bpp_default),
+      std::to_string(cPreferences::m_video_screen_bpp_default),
       nullptr);
   if (list_item) {
     m_video_combo_bpp->setItemSelectState(list_item, true);
@@ -3050,7 +3050,7 @@ void cMenu_Savegames::Update_Load(void) {
       CEGUI::PropertyHelper::intToString(EFFECT_OUT_BLACK));
   Game_Action_Data_Start.add("screen_fadeout_speed", "3");
   Game_Action_Data_Middle.add("unload_menu", "1");
-  Game_Action_Data_Middle.add("load_savegame", int_to_string(save_num));
+  Game_Action_Data_Middle.add("load_savegame", std::to_string(save_num));
   Game_Action_Data_End.add("screen_fadein",
                            CEGUI::PropertyHelper::intToString(EFFECT_IN_BLACK));
   Game_Action_Data_End.add("screen_fadein_speed", "3");

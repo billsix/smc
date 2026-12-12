@@ -748,11 +748,11 @@ bool cEditor::Key_Down(SDLKey key) {
   // move camera to position
   else if (key == SDLK_g && pKeyboard->Is_Ctrl_Down()) {
     int const pos_x = string_to_int(
-        Box_Text_Input(int_to_string(static_cast<int>(pActive_Camera->m_x)),
+        Box_Text_Input(std::to_string(static_cast<int>(pActive_Camera->m_x)),
                        "Position X",
                        true));
     int const pos_y = string_to_int(
-        Box_Text_Input(int_to_string(static_cast<int>(pActive_Camera->m_y)),
+        Box_Text_Input(std::to_string(static_cast<int>(pActive_Camera->m_y)),
                        "Position Y",
                        true));
 

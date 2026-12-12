@@ -1055,7 +1055,7 @@ void cTurtleBoss::Editor_Activate(void) {
   Editor_Add(UTF8_("Hits"), UTF8_("Hits until a downgrade"), editbox, 120);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(m_max_hits));
+  editbox->setText(std::to_string(m_max_hits));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cTurtleBoss::Editor_Max_Hits_Text_Changed,
@@ -1071,7 +1071,7 @@ void cTurtleBoss::Editor_Activate(void) {
              120);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(m_max_downgrade_count));
+  editbox->setText(std::to_string(m_max_downgrade_count));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(

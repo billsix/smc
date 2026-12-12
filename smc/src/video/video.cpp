@@ -696,8 +696,8 @@ void cVideo::Init_Image_Cache(bool recreate /* = 0 */,
                               bool draw_gui /* = 0 */) {
   m_imgcache_dir = pResource_Manager->user_data_dir + USER_IMGCACHE_DIR;
   std::string const imgcache_dir_active =
-      m_imgcache_dir + "/" + int_to_string(pPreferences->m_video_screen_w) +
-      "x" + int_to_string(pPreferences->m_video_screen_h);
+      m_imgcache_dir + "/" + std::to_string(pPreferences->m_video_screen_w) +
+      "x" + std::to_string(pPreferences->m_video_screen_h);
 
   // if cache is disabled
   if (!pPreferences->m_image_cache_enabled) {
@@ -1699,7 +1699,7 @@ void cVideo::Save_Screenshot(void) {
 
   for (unsigned int i = 1; i < 1000; i++) {
     filename = pResource_Manager->user_data_dir + USER_SCREENSHOT_DIR "/" +
-               int_to_string(static_cast<int>(i)) + ".png";
+               std::to_string(static_cast<int>(i)) + ".png";
 
     if (!File_Exists(filename)) {
       // create image data
@@ -1723,7 +1723,7 @@ void cVideo::Save_Screenshot(void) {
 
       // show info
       pHud_Debug->Set_Text(
-          "Screenshot " + int_to_string(static_cast<int>(i)) + _(" saved"),
+          "Screenshot " + std::to_string(static_cast<int>(i)) + _(" saved"),
           speedfactor_fps * 2.5f);
 
       // finished

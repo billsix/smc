@@ -95,7 +95,7 @@ bool cLevel::New(std::string filename) {
     while (true) {
       // set name
       filename = pResource_Manager->user_data_dir + USER_LEVEL_DIR + "/new_" +
-                 int_to_string(static_cast<int>(i)) + ".smclvl";
+                 std::to_string(static_cast<int>(i)) + ".smclvl";
       // try to open the file
       ifs.open(filename.c_str(), ios::in);
 
@@ -279,9 +279,9 @@ void cLevel::Save(void) {
   // game version
   Write_Property(stream,
                  "game_version",
-                 int_to_string(SMC_VERSION_MAJOR) + "." +
-                     int_to_string(SMC_VERSION_MINOR) + "." +
-                     int_to_string(SMC_VERSION_PATCH));
+                 std::to_string(SMC_VERSION_MAJOR) + "." +
+                     std::to_string(SMC_VERSION_MINOR) + "." +
+                     std::to_string(SMC_VERSION_PATCH));
   // engine version
   Write_Property(stream, "engine_version", level_engine_version);
   // time ( seconds since 1970 )
@@ -1482,7 +1482,7 @@ std::unique_ptr<cSprite> Create_Level_Object_From_XML(
       // update old values
       attributes.add("type", "bonus");
       attributes.add("animation", "Default");
-      attributes.add("item", int_to_string(TYPE_GOLDPIECE));
+      attributes.add("item", std::to_string(TYPE_GOLDPIECE));
       // renamed color to gold_color
       if (attributes.exists("color")) {
         attributes.add("gold_color", attributes.getValue("color"));

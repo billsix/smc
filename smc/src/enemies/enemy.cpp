@@ -105,28 +105,28 @@ std::unique_ptr<cSave_Level_Object> cEnemy::Save_To_Savegame(void) {
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
       "posx",
-      int_to_string(static_cast<int>(m_start_pos_x)));
+      std::to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
       "posy",
-      int_to_string(static_cast<int>(m_start_pos_y)));
+      std::to_string(static_cast<int>(m_start_pos_y)));
 
   // state
-  save_object->m_properties.emplace_back("state", int_to_string(m_state));
+  save_object->m_properties.emplace_back("state", std::to_string(m_state));
 
   // new position ( only save if needed )
   if (!Is_Float_Equal(m_start_pos_x, m_pos_x) ||
       !Is_Float_Equal(m_start_pos_y, m_pos_y)) {
     save_object->m_properties.emplace_back(
         "new_posx",
-        int_to_string(static_cast<int>(m_pos_x)));
+        std::to_string(static_cast<int>(m_pos_x)));
     save_object->m_properties.emplace_back(
         "new_posy",
-        int_to_string(static_cast<int>(m_pos_y)));
+        std::to_string(static_cast<int>(m_pos_y)));
   }
 
   // direction
   save_object->m_properties.emplace_back("direction",
-                                         int_to_string(m_direction));
+                                         std::to_string(m_direction));
 
   // velocity
   save_object->m_properties.emplace_back("velx", float_to_string(m_velx));
@@ -134,12 +134,12 @@ std::unique_ptr<cSave_Level_Object> cEnemy::Save_To_Savegame(void) {
 
   // active ( only save if needed )
   if (!m_active) {
-    save_object->m_properties.emplace_back("active", int_to_string(m_active));
+    save_object->m_properties.emplace_back("active", std::to_string(m_active));
   }
 
   // dead ( only save if needed )
   if (m_dead) {
-    save_object->m_properties.emplace_back("dead", int_to_string(m_dead));
+    save_object->m_properties.emplace_back("dead", std::to_string(m_dead));
   }
 
   return save_object;

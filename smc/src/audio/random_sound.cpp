@@ -466,7 +466,7 @@ void cRandom_Sound::Editor_Activate(void) {
              90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_delay_min)));
+  editbox->setText(std::to_string(static_cast<int>(m_delay_min)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cRandom_Sound::Editor_Delay_Min_Text_Changed,
@@ -483,7 +483,7 @@ void cRandom_Sound::Editor_Activate(void) {
              false);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_delay_max)));
+  editbox->setText(std::to_string(static_cast<int>(m_delay_max)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cRandom_Sound::Editor_Delay_Max_Text_Changed,
@@ -498,7 +498,7 @@ void cRandom_Sound::Editor_Activate(void) {
              90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_volume_min)));
+  editbox->setText(std::to_string(static_cast<int>(m_volume_min)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cRandom_Sound::Editor_Volume_Min_Text_Changed,
@@ -515,7 +515,7 @@ void cRandom_Sound::Editor_Activate(void) {
              false);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_volume_max)));
+  editbox->setText(std::to_string(static_cast<int>(m_volume_max)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(&cRandom_Sound::Editor_Volume_Max_Text_Changed,
@@ -531,7 +531,7 @@ void cRandom_Sound::Editor_Activate(void) {
              90);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_volume_reduction_begin)));
+  editbox->setText(std::to_string(static_cast<int>(m_volume_reduction_begin)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(
@@ -552,7 +552,7 @@ void cRandom_Sound::Editor_Activate(void) {
       false);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_volume_reduction_end)));
+  editbox->setText(std::to_string(static_cast<int>(m_volume_reduction_end)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(

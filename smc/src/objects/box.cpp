@@ -133,14 +133,14 @@ std::unique_ptr<cSave_Level_Object> cBaseBox::Save_To_Savegame(void) {
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
       "posx",
-      int_to_string(static_cast<int>(m_start_pos_x)));
+      std::to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
       "posy",
-      int_to_string(static_cast<int>(m_start_pos_y)));
+      std::to_string(static_cast<int>(m_start_pos_y)));
 
   // Useable Count
   save_object->m_properties.emplace_back("useable_count",
-                                         int_to_string(m_useable_count));
+                                         std::to_string(m_useable_count));
 
   return save_object;
 }
@@ -725,7 +725,7 @@ void cBaseBox::Editor_Activate(void) {
                           "editor_basebox_useable_count"));
     Editor_Add(UTF8_("Useable Count"), UTF8_("Useable Count"), editbox, 80);
 
-    editbox->setText(int_to_string(m_start_useable_count));
+    editbox->setText(std::to_string(m_start_useable_count));
     editbox->subscribeEvent(
         CEGUI::Editbox::EventTextChanged,
         CEGUI::Event::Subscriber(&cBaseBox::Editor_Useable_Count_Text_Changed,

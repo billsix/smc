@@ -1503,10 +1503,11 @@ void cMouseCursor::Editor_Update(void) {
     // position text
     std::string info =
         "X : " +
-        int_to_string(
+        std::to_string(
             static_cast<int>(m_hovering_object.m_obj->m_start_pos_x)) +
         "  Y : " +
-        int_to_string(static_cast<int>(m_hovering_object.m_obj->m_start_pos_y));
+        std::to_string(
+            static_cast<int>(m_hovering_object.m_obj->m_start_pos_y));
 
     if (game_debug) {
       info.insert(0, "Start ");
@@ -1536,11 +1537,12 @@ void cMouseCursor::Editor_Update(void) {
 
     // if in debug mode draw current position X, Y, Z and if available editor Z
     if (game_debug) {
-      info = "Curr.  X : " +
-             int_to_string(static_cast<int>(m_hovering_object.m_obj->m_pos_x)) +
-             "  Y : " +
-             int_to_string(static_cast<int>(m_hovering_object.m_obj->m_pos_y)) +
-             "  Z : " + float_to_string(m_hovering_object.m_obj->m_pos_z, 6);
+      info =
+          "Curr.  X : " +
+          std::to_string(static_cast<int>(m_hovering_object.m_obj->m_pos_x)) +
+          "  Y : " +
+          std::to_string(static_cast<int>(m_hovering_object.m_obj->m_pos_y)) +
+          "  Z : " + float_to_string(m_hovering_object.m_obj->m_pos_z, 6);
 
       // if also got editor z position
       if (!Is_Float_Equal(m_hovering_object.m_obj->m_editor_pos_z, 0.0f)) {

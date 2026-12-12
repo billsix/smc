@@ -265,7 +265,7 @@ void cLayer_Line_Point_Start::Editor_Activate(void) {
   Editor_Add(UTF8_("Waypoint origin"), UTF8_("Waypoint origin"), editbox, 100);
 
   editbox->setValidationString("^[+]?\\d*$");
-  editbox->setText(int_to_string(static_cast<int>(m_origin)));
+  editbox->setText(std::to_string(static_cast<int>(m_origin)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
       CEGUI::Event::Subscriber(

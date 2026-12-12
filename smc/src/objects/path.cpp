@@ -85,7 +85,7 @@ void cPath_State::Save_To_Savegame(cSave_Level_Object* save_object) {
   // current segment
   save_object->m_properties.emplace_back(
       "current_segment",
-      int_to_string(static_cast<int>(m_current_segment)));
+      std::to_string(static_cast<int>(m_current_segment)));
 
   // current segment position
   save_object->m_properties.emplace_back(
@@ -95,7 +95,7 @@ void cPath_State::Save_To_Savegame(cSave_Level_Object* save_object) {
   // forward
   save_object->m_properties.emplace_back(
       "forward",
-      int_to_string(static_cast<int>(m_forward)));
+      std::to_string(static_cast<int>(m_forward)));
 }
 
 void cPath_State::Set_Sprite_Manager(cSprite_Store* sprite_manager) {
@@ -454,7 +454,7 @@ void cPath::Load_From_XML(CEGUI::XMLAttributes& attributes) {
   unsigned int count = 0;
   // load segments
   while (true) {
-    std::string const str_pos = int_to_string(static_cast<int>(count));
+    std::string const str_pos = std::to_string(static_cast<int>(count));
 
     // next line not available
     if (!attributes.exists("segment_" + str_pos + "_x1")) {
@@ -492,7 +492,7 @@ void cPath::Save_To_XML(CEGUI::XMLSerializer& stream) {
   unsigned int const count = m_segments.size();
 
   for (unsigned int pos = 0; pos < count; pos++) {
-    std::string const str_pos = int_to_string(static_cast<int>(pos));
+    std::string const str_pos = std::to_string(static_cast<int>(pos));
 
     Write_Property(stream, "segment_" + str_pos + "_x1", m_segments[pos].m_x1);
     Write_Property(stream, "segment_" + str_pos + "_y1", m_segments[pos].m_y1);
@@ -513,10 +513,10 @@ std::unique_ptr<cSave_Level_Object> cPath::Save_To_Savegame(void) {
   save_object->m_type = m_type;
   save_object->m_properties.emplace_back(
       "posx",
-      int_to_string(static_cast<int>(m_start_pos_x)));
+      std::to_string(static_cast<int>(m_start_pos_x)));
   save_object->m_properties.emplace_back(
       "posy",
-      int_to_string(static_cast<int>(m_start_pos_y)));
+      std::to_string(static_cast<int>(m_start_pos_y)));
 
   return save_object;
 }
@@ -753,10 +753,11 @@ void cPath::Editor_Activate(void) {
 
   for (unsigned int count = 0; count < m_segments.size(); count++) {
     combobox->addItem(
-        new CEGUI::ListboxTextItem(int_to_string(static_cast<int>(count))));
+        new CEGUI::ListboxTextItem(std::to_string(static_cast<int>(count))));
   }
 
-  combobox->setText(int_to_string(static_cast<int>(m_editor_selected_segment)));
+  combobox->setText(
+      std::to_string(static_cast<int>(m_editor_selected_segment)));
 
   combobox->subscribeEvent(
       CEGUI::Combobox::EventListSelectionAccepted,
@@ -800,7 +801,7 @@ void cPath::Editor_Activate(void) {
   Editor_Add(UTF8_("Pos X1"), UTF8_("Line position X1"), editbox, 150);
 
   editbox->setValidationString("[-+]?[0-9]*\\.?[0-9]*");
-  editbox->setText(int_to_string(
+  editbox->setText(std::to_string(
       static_cast<int>(m_segments[m_editor_selected_segment].m_x1)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
@@ -812,7 +813,7 @@ void cPath::Editor_Activate(void) {
   Editor_Add(UTF8_("Y1"), UTF8_("Line position Y1"), editbox, 150, 28, false);
 
   editbox->setValidationString("[-+]?[0-9]*\\.?[0-9]*");
-  editbox->setText(int_to_string(
+  editbox->setText(std::to_string(
       static_cast<int>(m_segments[m_editor_selected_segment].m_y1)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
@@ -824,7 +825,7 @@ void cPath::Editor_Activate(void) {
   Editor_Add(UTF8_("Pos X2"), UTF8_("Line position X2"), editbox, 150);
 
   editbox->setValidationString("[-+]?[0-9]*\\.?[0-9]*");
-  editbox->setText(int_to_string(
+  editbox->setText(std::to_string(
       static_cast<int>(m_segments[m_editor_selected_segment].m_x2)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
@@ -836,7 +837,7 @@ void cPath::Editor_Activate(void) {
   Editor_Add(UTF8_("Y2"), UTF8_("Line position Y2"), editbox, 150, 28, false);
 
   editbox->setValidationString("[-+]?[0-9]*\\.?[0-9]*");
-  editbox->setText(int_to_string(
+  editbox->setText(std::to_string(
       static_cast<int>(m_segments[m_editor_selected_segment].m_y2)));
   editbox->subscribeEvent(
       CEGUI::Editbox::EventTextChanged,
@@ -856,10 +857,11 @@ void cPath::Editor_State_Update(void) {
 
   for (unsigned int count = 0; count < m_segments.size(); count++) {
     combobox->addItem(
-        new CEGUI::ListboxTextItem(int_to_string(static_cast<int>(count))));
+        new CEGUI::ListboxTextItem(std::to_string(static_cast<int>(count))));
   }
 
-  combobox->setText(int_to_string(static_cast<int>(m_editor_selected_segment)));
+  combobox->setText(
+      std::to_string(static_cast<int>(m_editor_selected_segment)));
 
   // Set selected segment values
   // x1
