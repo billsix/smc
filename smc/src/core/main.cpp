@@ -370,7 +370,6 @@ void Init_Game(void) {
   g_app->m_mouse_cursor.Create(&pActive_Level->m_sprite_manager);
   g_app->m_keyboard.Create();
   g_app->m_joystick.Create();
-  pLevel_Manager->Init();
   // note : set any sprite manager as cOverworld_Manager::Load sets it again
   g_app->m_overworld_player.Create(&pActive_Level->m_sprite_manager, nullptr);
   g_app->m_overworld_manager.Create(&pActive_Level->m_sprite_manager);

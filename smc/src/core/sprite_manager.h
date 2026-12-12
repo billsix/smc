@@ -129,11 +129,6 @@ class cSprite_Store {
 	 */
   unsigned int Get_Size_Array(const ArrayType sprite_array);
 
-  // Return object pointer if found
-  cSprite* operator[](unsigned int identifier) {
-    return Get_Pointer(identifier);
-  }
-
   // Called with every sprite Add adopts, after it is stored (the overworld registers its waypoints
   // and layer lines this way); empty for level and menu managers
   std::function<void(cSprite*)> m_on_add;

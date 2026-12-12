@@ -49,8 +49,6 @@ cLevel* cLevel_Manager::Add(std::unique_ptr<cLevel> obj) {
 
 void cLevel_Manager::Delete_All(void) { m_objects.clear(); }
 
-void cLevel_Manager::Init(void) {}
-
 void cLevel_Manager::Unload(void) {
   // disable fixed camera velocity
   pLevel_Manager->m_camera.m_fixed_hor_vel = 0.0f;
