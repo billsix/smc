@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 #
-# 01-install-base.sh -- the toolchain and every third-party library Secret Maryo Chronicles
-# (2010-era C++: SDL 1.2, CEGUI 0.7, Boost) needs to build on Fedora 44, plus the dev tools the
-# shell target expects. Host-runnable (a bare Fedora host or guest works the same way); the
-# Dockerfile runs it. Which optional groups run is decided in the Dockerfile (ARG if-blocks) --
-# this script takes no options. Add packages alphabetically within each group.
+# 01-install-base.sh -- the toolchain and the distribution libraries Secret Maryo Chronicles
+# (2010-era C++, ported to SDL 2) and its vendored CEGUI 0.8.7 need to build on Fedora 45,
+# plus the dev tools the shell target expects. Host-runnable (a bare Fedora host or guest
+# works the same way); the Dockerfile runs it. Which optional groups run is decided in the
+# Dockerfile (ARG if-blocks) -- this script takes no options. Add packages alphabetically
+# within each group.
 #
 # Single dnf call after the guard, so its own exit status is this script's exit status.
 set -uo pipefail

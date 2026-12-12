@@ -28,7 +28,7 @@ cross-cutting docs first; the per-subsystem docs are the verified detail.
 > gone, except what the ledger below keeps for a reason; "Removed 2026-12-12" there
 > names each item.
 >
-> **Changed since this snapshot (2026-12-12, branch `overnight-2026-12-12`):** the
+> **Changed since this snapshot (2026-12-12, merged into `master` at `cf5b371`):** the
 > game's own files no longer go through CEGUI's XML classes. `CEGUI::XMLAttributes`,
 > `XMLHandler` and `XMLSerializer` became `cXml_Attributes`, `cXml_Handler` (with
 > `Parse_Xml_File`) and `cXml_Serializer` in `core/xml.h`, on the vendored pugixml, with
@@ -153,7 +153,7 @@ Enable/Disable; their reader branches are live. Verify, don't trust the ledger.)
 `Fadeout_Sounds(channel)`/`Set_Music_Position`/`Is_Music_Paused`/`Halt_Sounds`,
 `cSound_Manager::Delete_Sounds`.
 
-**Removed 2026-12-12** (branch `overnight-2026-12-12`,
+**Removed 2026-12-12** (merged at `cf5b371`,
 `tasks/archive/2026/12/12/smc-remove-dead-code.md`; each re-grepped first): the no-op
 `cVideo::Render_Finish` and its 11 calls, `m_default_buffer`, the commented-out
 `SMC_RENDER_THREAD_TEST` switch; `GL_rect::Get_Rect`/`Get_Rect_pos`,
