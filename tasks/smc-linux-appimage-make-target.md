@@ -26,7 +26,7 @@ dependencies.
 - SMC installs to a prefix and loads `data/` (see `smc/data/Makefile.am` install + the
   `DATA_DIR` handling); the AppDir must lay the data out so the bundled binary finds it
   (the `runinplace` / relative-path story matters here).
-- CEGUI 0.7.9 is vendored + dynamically linked — its `.so` (and its data:
+- CEGUI 0.8.7 is vendored + dynamically linked — its `.so` (and its data:
   schemes/imagesets/fonts) must be bundled too.
 - Container-per-project convention: the target is a `.PHONY`, `##`-documented Makefile
   target that runs in the image (uses `$(CONTAINER_CMD)`, threads `PODMAN_RUN_FLAGS`),

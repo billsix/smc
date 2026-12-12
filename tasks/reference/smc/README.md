@@ -2,8 +2,8 @@
 
 > **Provenance:** the game's own source, `smc/src` at commit `d438165` (2026-09-23: the
 > SDL 2 port applied; upstream's last commit is 2014, tag `import/github-fluxy-master`).
-> Third-party code (CEGUI under `third_party/`, SDL 2, Boost) is out of scope and appears
-> only as the seams the game calls. Built by
+> Third-party code (CEGUI under `third_party/`, SDL 2, Boost) is out of scope and
+> appears only as the seams the game calls. Built by
 > `tasks/archive/2026/09/23/smc-source-analysis-reference-set.md` (ten parallel readers,
 > then synthesis; every durable claim verified against the source). Companions outside
 > this set: `../building-2010-era-smc-today.md` (how it builds/runs today, the SDL 2
@@ -39,12 +39,12 @@ cross-cutting docs first; the per-subsystem docs are the verified detail.
 > ("Progress") and `tasks/archive/2026/12/12/smc-modernize-step-7-enums-dispatch.md`.
 > The game is also on **CEGUI 0.8.7** now (vendored at `third_party/cegui`, 0.7.9
 > deleted): windows are found by name through `gui/gui_window.h` (`Gui_Window`,
-> `Gui_Window_Exists`, a search of CEGUI's window registry), input and the root window go
-> through `getDefaultGUIContext()`, geometry types are `Rectf`/`Sizef`/`Vector2f`, the GUI
-> data files are in the 0.8 formats, and the Null renderer is no longer linked. Where
-> `gui.md`, `editors.md` and `video.md` list "the CEGUI 0.7 API surface", read it as the
-> surface that was ported; the port and its 0.7 -> 0.8 mapping are recorded in the
-> archived `smc-cegui-0.8-port.md` task.
+> `Gui_Window_Exists`, a search of CEGUI's window registry), input and the root window
+> go through `getDefaultGUIContext()`, geometry types are `Rectf`/`Sizef`/`Vector2f`,
+> the GUI data files are in the 0.8 formats, and the Null renderer is no longer linked.
+> Where `gui.md`, `editors.md` and `video.md` list "the CEGUI 0.7 API surface", read it
+> as the surface that was ported; the port is recorded in
+> `tasks/archive/2026/12/12/smc-cegui-0.8-port.md`.
 
 ## Status board
 

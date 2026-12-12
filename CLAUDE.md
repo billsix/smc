@@ -17,12 +17,12 @@ github.com/FluXy/SMC grafted onto `v1.9` (pristine SHAs at tag
   vendored CEGUI 0.8.7 (`third_party/cegui`, patched by `patches/cegui/`) and the game
   into `/usr/local` at image-build time; `make run` runs `/usr/local/bin/smc` on the
   host display; `make shell` bind-mounts the checkout over `/smc` (`build.sh game`
-  rebuilds from the mount, `run.sh` runs it). The game is **ported to SDL 2** (the 1.2 → 2 mapping and every
-  other change a 2026 toolchain forced: `tasks/reference/building-2010-era-smc-today.md`
-  — read it before touching `video/`, `input/` or the build). Verification is the nested
-  `make image` plus the headless smoke run `tools/smoke_headless.sh`
-  (`make shell-exec SCRIPT=tools/smoke_headless.sh`; hard-kill + `ps` audit — never
-  leave a GUI process behind).
+  rebuilds from the mount, `run.sh` runs it). The game is **ported to SDL 2** (the 1.2 →
+  2 mapping and every other change a 2026 toolchain forced:
+  `tasks/reference/building-2010-era-smc-today.md` — read it before touching `video/`,
+  `input/` or the build). Verification is the nested `make image` plus the headless
+  smoke run `tools/smoke_headless.sh` (`make shell-exec SCRIPT=tools/smoke_headless.sh`;
+  hard-kill + `ps` audit — never leave a GUI process behind).
 - **Understanding the code:** the verified source reference set is
   `tasks/reference/smc/` (`README.md` is the map — a live/dead ledger plus six
   cross-cutting docs and ten subsystem docs). Read it before working on a subsystem; it
@@ -35,9 +35,9 @@ github.com/FluXy/SMC grafted onto `v1.9` (pristine SHAs at tag
   and added `override` throughout — see `tasks/reference/refactoring-to-modern-cpp.md`.)
 - **`smc/src` is clang-format google style**, one argument per line when a call or
   declaration does not fit (`smc/.clang-format`; `make format` maintains it).
-  `third_party/` is never formatted (each vendored tree, `cegui/` and `pugixml/`,
-  has a `.clang-format` holding `DisableFormat: true`; `make update-cegui CEGUI_REF=`
-  and `make update-pugixml PUGIXML_REF=` re-vendor them, `third_party/README.md`). The
+  `third_party/` is never formatted (each vendored tree, `cegui/` and `pugixml/`, has a
+  `.clang-format` holding `DisableFormat: true`; `make update-cegui CEGUI_REF=` and
+  `make update-pugixml PUGIXML_REF=` re-vendor them, `third_party/README.md`). The
   whole-tree reformat commit is listed in `.git-blame-ignore-revs`, so run
   `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone and
   `git blame` skips it to the real author (GitHub does this automatically). The C++

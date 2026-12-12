@@ -1,172 +1,118 @@
 # Port smc from vendored CEGUI 0.7.9 to CEGUI 0.8.7
 
-**Status:** step 1 done 2026-12-12 (branch `overnight-2026-12-12`); the widget port is
-in progress: the maintainer chose to vendor CEGUI 0.8.7, since Fedora no longer packages
-CEGUI at all (see "Decision on the target").
+**Status:** done 2026-12-12 on branch `overnight-2026-12-12`: the game runs on a
+vendored CEGUI 0.8.7 and the vendored 0.7.9 is gone. Play-tests on a real display are
+owed (end of this record).
 
-**Priority:** 8
+## What was done
 
-**Difficulty:** 8
+The game moved from the CEGUI 0.7.9 it was written against to CEGUI 0.8.7, the last
+upstream release (2016). It took two steps: first the game's own file I/O came off
+CEGUI's XML classes, then the GUI code and data were ported.
 
-## BLUF
+**Step 1, the XML I/O (`7a6c70d`, `a47b038`).** The game had read and written its own
+files (levels, worlds, savegames, preferences, campaigns, editor item lists) through
+CEGUI's `XMLParser`/`XMLHandler`/`XMLAttributes`/`XMLSerializer`. Following the
+maintainer's 2026-11-07 decision (option (b): move it to pugixml or tinyxml2, as the
+port's first step), pugixml 1.16 was vendored at `third_party/pugixml/` and
+`smc/src/core/xml.{h,cpp}` reproduce the three classes as `cXml_Attributes`,
+`cXml_Handler` + `Parse_Xml_File` and `cXml_Serializer`, with CEGUI's method names,
+conversions and output bytes. pugixml won over tinyxml2 because its DOM maps onto the
+attribute reads. The fake CEGUI system `main.cpp` started only to parse the preferences
+went with it.
 
-If smc ever leaves the vendored CEGUI 0.7.9, the only released target is **CEGUI 0.8.7**
-(2016-04-28, the last upstream release; Fedora packaged it as `cegui-devel` up to Fedora
-37 and has since retired it, see "Progress"). 0.8 breaks the 0.7 API, so this is a port:
-headers, renderer bootstrap, imagesets, widgets, the editor, and the XML classes the
-game uses for its own files. Done = smc builds against Fedora's `cegui-devel` 0.8.7,
-`third_party/cegui-0.7.9/` and its `std::regex` patch are deleted (0.8 ships a native
-`StdRegexMatcher`), menus and editor are play-tested, and the smoke run is green.
+- Proof: a parity harness built against both layers ran over all 144 shipped levels,
+  worlds, campaigns and editor lists (550,111 elements, 889,796 attributes) and found
+  identical element events, identical integer, float (bit for bit) and bool conversions,
+  byte-identical serializer output and a clean round trip.
+- A bug fixed on the way: 0.7.9's `String(const std::string&)` read each byte as a
+  Latin-1 code point, so every save double-encoded non-ASCII values (a level's author,
+  for one). `cXml_Serializer` writes the UTF-8 bytes unchanged.
 
-## Context
+**The target.** Fedora retired its `cegui` package after Fedora 37 (rawhide holds a
+`dead.package`; `dnf repoquery 'cegui*'` in the Fedora 45 image finds nothing), so the
+first plan, building against Fedora's `cegui-devel`, could not happen. The maintainer
+chose (William Emerison Six <billsix@gmail.com>, 2026-12-12, option (a)) to vendor 0.8.7
+in place of 0.7.9 and port the game to it on this branch.
 
-- Decision record: `tasks/archive/2026/11/07/smc-vendor-newer-dependencies.md` (the
-  options and research). The 0.7.9 path being kept: `make update-cegui` (reproducible
-  re-vendor + `patches/cegui/`; record
-  `tasks/archive/2026/12/12/add-dep-update-target-cegui.md`).
-- Scale: about 350 `CEGUI::Editbox`, 200 `Combobox`, 176 `WindowManager`, 210
-  `XMLAttributes`, and 78 `XMLSerializer` references in `smc/src`.
-  `tasks/reference/smc/editors.md` lists 0.7-only calls.
-- Precedents to mine: RPM Fusion's `smc-1.9-cegui-0.8.patch` (2014) and **TSC** (The
-  Secret Chronicles of Dr. M, SMC's GPLv3 successor), which runs on CEGUI 0.8 with a
-  CMake build. The CMake port (`tasks/archive/2026/11/07/smc-port-build-to-cmake.md`,
-  done 2026-11-07) landed first, so this port changes only one build system.
+**Step 2, the port (`6b68b86`, `a8d7652`).**
 
-## Step 1 — the game's XML I/O (decided here, 2026-11-07)
+- Vendoring: `third_party/cegui/` is a `git archive` of tag `v0-8-7` plus
+  `patches/cegui/`. The patches raise the CMake minimum to 3.5 and replace the old
+  target probes, reimplement the regex matcher on `std::regex` (PCRE1 is gone from
+  Fedora 45, and 0.8.7 has no native std matcher), and add a formatting-off
+  `.clang-format`. `make update-cegui CEGUI_REF=v0-8-7` re-vendors it.
+- Build: `entrypoint/build.sh cegui` is a CMake build that names every module the game
+  does not use OFF. `glm-devel` joined the image. The game links `CEGUI-0-OPENGL` and no
+  Null renderer.
+- Code, three passes: `port_includes.py` (the 0.8 headers; the OpenGL renderer header
+  first, and only in `video.cpp` and `editor.cpp`, because it includes `GL/glew.h`),
+  `port_api.py` (renames needing no judgment), then about 40 sites by hand from the
+  compiler's list.
+- Window lookup: 0.7's `getWindow(name)` found any window by its globally unique name;
+  0.8 resolves paths below a parent. The game's layouts use flat unique names and look
+  windows up before they are attached, so `gui/gui_window.h` (`Gui_Window`,
+  `Gui_Window_Exists`) searches CEGUI's window registry by name. That kept 214 call
+  sites as they were instead of threading parent paths through them.
+- Editor thumbnails: a `CEGUI::BasicImage` over an `OpenGLTexture` subclass. The
+  subclass clears its handle before the base destructor deletes it, since the GL texture
+  belongs to the game's image cache.
+- Data: `convert_gui_data.py` converted the 25 GUI files (layouts, imageset, fonts,
+  scheme, looknfeel) by CEGUI's own upgrade rules. Those are CEED's compatibility layers
+  (github.com/kdavison/ceed-mirror commit 1949842), written out in the script rather
+  than run, because CEED is Python 2 and third-party code. One rename CEED misses was
+  added: `MaxEditTextLength` -> `MaxTextLength`. The 0.7 XSDs were deleted.
+- Proof of the mechanical part: re-running the three scripts on a clean checkout of
+  `6b68b86` reproduced the committed GUI data byte for byte. In `smc/src`, 790 changed
+  lines separate the scripts' output from the commit: the hand fixes plus clang-format's
+  reflow.
 
-The game reads and writes its own files (levels, worlds, savegames, preferences,
-campaigns, powerups) through **CEGUI's XML classes** (`XMLParser`, `XMLHandler`,
-`XMLAttributes`, `XMLSerializer`), which also change in 0.8. ISO C++ has no XML parser,
-so no `std::` swap is possible. The options weighed (originally in
-`tasks/archive/2026/11/07/smc-replace-libraries-with-std.md`):
+**Found by driving the game, and fixed.**
 
-- (a) leave it on CEGUI's XML layer (expat underneath) and port it along with everything
-  else;
-- (b) **move the game's file I/O off CEGUI onto pugixml or tinyxml2** (small,
-  permissively licensed, easy to vendor), so level/save parsing stops depending on the
-  GUI library;
-- (c) only switch CEGUI's own parser module to the bundled RapidXML (removes the
-  `expat-devel` build dependency; changes no game code).
+- 0.8's `ListboxTextItem` has no font without an owner window (0.7 fell back to the
+  default font), so the editor's item names did not draw. The inner text item now gets
+  the listbox as owner (`a8d7652`).
+- `e44461f`: the text dialog's event loop (`Box_Text_Input`: load a level, a savegame's
+  description, the editor's camera goto and image filename) handed SDL 2's
+  `SDL_TEXTINPUT` events to the mouse handler. Nothing typed reached the editbox. This
+  predates the CEGUI port and dates from the SDL 2 port.
 
-**Decision (William Emerison Six <billsix@gmail.com>, 2026-11-07): hold off. When this
-port goes ahead, do (b) as its first step.** That separates the file-format work, which
-needs save/load round-trip checks, from the widget port. It also shrinks the 0.8 diff to
-GUI code only.
+**Verification (2026-12-12).**
 
-## Plan (when un-parked)
+- Gates: the image built fresh without the layer cache, and the gcc and clang `-Werror`
+  builds have zero warnings. The format gate is clean, and the headless smoke passes at
+  the menu and in `cave_1`.
+- Driving: the game was driven under Xvfb with xdotool and screenshotted. The tools were
+  installed only in the throwaway dev container.
+- Screens checked:
+  - the loading screen, the main menu, and all six Options tabs;
+  - the Start menu's Campaign, World and Level tabs, and the Load and Save menus;
+  - a level with the HUD and the debug overlay, and the in-game text box;
+  - the level editor: its menu, item thumbnails and names, object settings (combobox,
+    multi-line editbox, typing, an open dropdown), F1 help, the save question, and
+    Ctrl+L load-level typing;
+  - level settings (three tabs and Apply);
+  - the overworld and its editor.
+- Errors: the game's output had no CEGUI exception after the property rename.
 
-1. XML I/O → pugixml (or tinyxml2; pick by API fit), with a save/load round-trip test
-   over the shipped levels and worlds.
-2. Build a 0.7→0.8 API map from TSC's history + the RPM Fusion patch.
-3. Scaffold step-tasks: headers/bootstrap → imagesets/ImageManager → widgets/menus →
-   editor → delete `third_party/` and the regex patch, and switch the build to
-   `cegui-devel`.
+**Left as they were.**
 
-## Decisions (2026-12-12)
+- The level-settings "Preview" area stays empty, as it was under 0.7: no code draws it.
+- Editbox text wraps a little differently under 0.8's renderer.
+- Leaving the editor asks "Save <level>?" even with no edits. Not investigated; it is
+  game logic, not CEGUI.
 
-William Emerison Six <billsix@gmail.com>, 2026-12-12: work on these six tasks on branch
-`overnight-2026-12-12`, "use your discretion for all open questions". The agent's
-answers, made under that go-ahead:
+**Durable knowledge** went to `tasks/reference/building-2010-era-smc-today.md` (the
+CEGUI 0.8.7 section) and a "Changed since this snapshot" note in
+`tasks/reference/smc/README.md`. `third_party/README.md`, `CLAUDE.md`, `README.md`, the
+`Makefile` comments and three open tasks were updated for 0.8.7.
 
-- **Un-parked** by the go-ahead above. Step 1 is the 2026-11-07 decision: the game's XML
-  file I/O moves to **pugixml** (chosen for its DOM API, which maps onto the current
-  attribute reads), vendored under `third_party/` with its licence and a save/load
-  round-trip test over every shipped level, world and campaign.
-- The widget port follows against Fedora's `cegui-devel` 0.8.7. If it cannot be finished
-  and verified in this run, only the completed steps are committed,
-  `third_party/cegui-0.7.9/` stays, and the stopping point is written here.
+## Play-tests owed (maintainer, real display)
 
-## Progress (2026-12-12)
-
-- **Step 1, done:** the game's XML file I/O is off CEGUI. pugixml 1.16 is vendored in
-  `third_party/pugixml/` (`7a6c70d`, then named `pugixml-1.16/`), and
-  `smc/src/core/xml.{h,cpp}` reproduce the three CEGUI classes the game used
-  (`cXml_Attributes`, `cXml_Handler` + `Parse_Xml_File`, `cXml_Serializer`) with CEGUI's
-  method names, conversions and output bytes; the game moved over in `a47b038`. pugixml
-  won over tinyxml2 for the reason recorded on 2026-11-07 (its DOM maps onto the
-  attribute reads). The fake CEGUI system that `main.cpp` started only so the
-  preferences could be parsed, and the Xerces schema directory, are gone. The schema
-  `.xsd` files stay in `data/schema/` as documentation; nothing ever validated against
-  them (CEGUI's expat parser ignores schemas).
-- **Proof:** `tasks/adhoc/smc-cegui-0.8-port/run_xml_parity.sh` (builds `xml_parity.cpp`
-  against both layers in the smc container) over all 144 shipped levels, worlds,
-  campaigns and editor lists: 550,111 elements and 889,796 attributes, identical element
-  events, identical integer, float (bit for bit) and bool conversions, identical float
-  text, byte-identical serializer output, and a clean write-then-read round trip. No
-  shipped file has a newline in an attribute (both serializers write one as the two
-  characters `\n`, a lossy round trip kept as it was).
-- **A bug fixed on the way:** CEGUI 0.7.9's `String(const std::string&)` takes each byte
-  as a Latin-1 code point, so the old `Write_Property` double-encoded every non-ASCII
-  `std::string` value it saved (a level's author, for one), one more layer of mojibake
-  per save. `cXml_Serializer` writes the UTF-8 bytes unchanged. One shipped value is
-  non-ASCII (`data/levels/space.smclvl`, `lvl_author`); the parity harness feeds CEGUI
-  correctly decoded text, so the byte comparison is of like with like.
-- **Play-test owed (maintainer):** save and reload a level in the editor (one with a
-  non-ASCII author or description shows the fix), a savegame, the preferences (change
-  one, quit, restart), a campaign.
-- **Stopped before step 2, on a finding:** Fedora retired its `cegui` package. The last
-  branch on src.fedoraproject.org/rpms/cegui is `f37` (0.8.7); rawhide holds only a
-  `dead.package` ("CEGUI is no longer maintained upstream and there are no packages left
-  in Fedora using it"); `dnf repoquery 'cegui*'` in the Fedora 45 image finds nothing
-  (rawhide has only `cegui06` 0.6.2). The plan's end state ("builds against Fedora's
-  `cegui-devel`, `third_party/cegui-0.7.9/` deleted") cannot happen. Porting would mean
-  vendoring 0.8.7 in place of 0.7.9: the same maintenance burden for a library that is
-  just as dead upstream, plus the GUI data files (layouts, imageset, looknfeel, scheme,
-  fonts) converted to 0.8's formats, about 2,500 `CEGUI::` uses in 73 files, and every
-  menu and editor screen play-tested. Not started.
-
-- **Step 2, the port (after decision (a), below):** CEGUI 0.8.7 vendored at
-  `third_party/cegui/` (`6b68b86`; `patches/cegui/`: CMake 3.5 minimum and target probes,
-  the regex matcher on `std::regex` since 0.8.7 has no `StdRegexMatcher` either, a
-  `.clang-format`). `entrypoint/build.sh cegui` is a CMake build with every module the
-  game does not use named OFF; CEGUI's CMake puts the libraries in `/usr/local/lib64`
-  whenever that directory exists (it ignores `CMAKE_INSTALL_LIBDIR`), so `build.sh`
-  registers `lib64` with `ld.so`. `glm-devel` joined the image (the OpenGL renderer
-  needs GLM). The game links `CEGUI-0-OPENGL`; no Null renderer.
-  - **Code**, in three passes: `port_includes.py` (every 0.7 CEGUI include becomes
-    `CEGUI/CEGUI.h`; the OpenGL renderer header is included first, only in `video.cpp`
-    and `editor.cpp`, because it pulls in `GL/glew.h`), then `port_api.py` (the renames
-    with no judgment: `Rectf`/`Sizef`/`Vector2f`, `Colour`, `ToggleButton`,
-    `PropertyHelper<T>`, input and the root window through `getDefaultGUIContext()`,
-    "Set/Image" image names, `Caret`, and every window lookup through the new
-    `gui/gui_window.h`), then the compiler's list by hand (about 40 sites).
-  - **Window lookup:** 0.7 found any window by its globally unique name; 0.8 only
-    resolves paths below a parent. The game's layouts use flat unique names and look
-    windows up before they are attached, so `Gui_Window(name)` and
-    `Gui_Window_Exists(name)` search CEGUI's window registry by name, the 0.7
-    behaviour, rather than threading parent paths through 214 call sites.
-  - **Editor thumbnails:** 0.7's `Imageset` over a borrowed GL texture became a
-    `CEGUI::BasicImage` over an `OpenGLTexture` subclass that clears its handle before
-    the base destructor deletes it (the texture belongs to the game's image cache), both
-    owned by the list item.
-  - **Data:** `convert_gui_data.py` converts the 25 files (layouts, imageset, fonts,
-    scheme, looknfeel) by the rules of CEGUI's own upgrade path (CEED's compatibility
-    layers, written out rather than run: the CEED checkout is Python 2 and third-party
-    code) plus `MaxEditTextLength` -> `MaxTextLength`, which CEED misses and the first
-    run showed. Every property name the game sets, in layouts and code, was then checked
-    against the names 0.8 registers. The 0.7 XSD schemas are deleted.
-  - **Found by driving the game:** 0.8's `ListboxTextItem` has no font without an owner
-    window (0.7 fell back to the default font), so the editor's item names did not draw;
-    the inner text item now gets the listbox as owner.
-- **Verification (sandbox, 2026-12-12):** gcc and clang `-Werror` builds with zero
-  warnings, format gate clean, and the game driven under Xvfb with xdotool and
-  screenshotted (the tools installed in the throwaway dev container only): loading
-  screen, main menu, all six Options tabs (lists, sliders, spinners, comboboxes), the
-  Start menu's Campaign, World and Level tabs, Load and Save, a level with the HUD and
-  the debug overlay, the in-game text box, the level editor (menu, item thumbnails,
-  object settings with a combobox and multi-line editbox, typing, an open dropdown,
-  F1 help, the save question), level settings (three tabs and Apply), and the overworld
-  with its editor. No CEGUI exception in the game's output after the rename fix.
-
-## Decision on the target (2026-12-12)
-
-William Emerison Six <billsix@gmail.com>, 2026-12-12, answering open question 1: **(a)**
-— vendor CEGUI 0.8.7 in place of 0.7.9 and port the game to it, on branch
-`overnight-2026-12-12`, testing it however the sandbox allows. The plan's end state
-changes accordingly: smc builds against a vendored `third_party/cegui-0.8.7/`
-(re-vendored by `make update-cegui`), `third_party/cegui-0.7.9/` and its regex patch
-series are deleted, and the 0.7-format GUI data files are converted to 0.8's formats.
-
-## Open questions
-
-None.
+- Every menu screen listed above, with a mouse and the keyboard.
+- The editor: place, move, copy and delete objects; double-click settings; level
+  settings Apply; save and reload a level. A level with a non-ASCII author or
+  description also shows the step 1 encoding fix.
+- Typing in the Load-a-Level, savegame-description and camera-goto dialogs.
+- A savegame, the preferences (change one, quit, restart) and a campaign.
+- Joystick menu navigation, which the sandbox has no device for.
