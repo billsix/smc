@@ -127,9 +127,10 @@ never-written/dead — that was WRONG. Both are set in the level/world editors'
 Enable/Disable; their reader branches are live. Verify, don't trust the ledger.)
 
 **Removed 2026-09-23** (branch `pre-modernization-fixes`,
-`tasks/smc-remove-dead-code.md`): `cObject_Manager::Delete(size_t)`/`Switch_Array_Num`,
-`string_to_double`, `Get_Ground_Type_Name`, `Delete_Dir`, `Get_File_Size`,
-`cPreferences::Apply_Audio`, `cCampaign::Save`, `cAudio::Resume_Sound`/
+`tasks/archive/2026/12/12/smc-remove-dead-code.md`):
+`cObject_Manager::Delete(size_t)`/`Switch_Array_Num`, `string_to_double`,
+`Get_Ground_Type_Name`, `Delete_Dir`, `Get_File_Size`, `cPreferences::Apply_Audio`,
+`cCampaign::Save`, `cAudio::Resume_Sound`/
 `Fadeout_Sounds(channel)`/`Set_Music_Position`/`Is_Music_Paused`/`Halt_Sounds`,
 `cSound_Manager::Delete_Sounds`.
 
