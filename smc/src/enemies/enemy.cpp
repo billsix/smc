@@ -162,9 +162,7 @@ void cEnemy::Update(void) {
   // frozen
   if (m_freeze_counter) {
     // update gravity
-    if (m_type == TYPE_FURBALL || m_type == TYPE_TURTLE ||
-        m_type == TYPE_KRUSH || m_type == TYPE_SPIKA ||
-        m_type == TYPE_SPIKEBALL) {
+    if (Falls_While_Frozen()) {
       Update_Gravity();
 
       Col_Move(m_velx, m_vely);

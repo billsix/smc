@@ -67,6 +67,7 @@ class cSpikeball : public cEnemy {
 	 * force : usually dies or a complete downgrade
 	*/
   void DownGrade(bool force = false) override;
+  bool Falls_While_Frozen(void) const override { return true; }
   // dying animation update
   void Update_Dying(void) override;
 

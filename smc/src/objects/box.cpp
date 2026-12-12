@@ -405,11 +405,8 @@ void cBaseBox::Check_Collision(ObjectDirection col_direction) {
 }
 
 void cBaseBox::Col_Enemy(cSprite* obj) {
-  // todo : handle this on enemy class Handle_Collision_Box()
-  // only valid enemies
-  if (obj->m_type == TYPE_FURBALL || obj->m_type == TYPE_TURTLE ||
-      obj->m_type == TYPE_KRUSH) {
-    cEnemy* enemy = static_cast<cEnemy*>(obj);
+  cEnemy* enemy = dynamic_cast<cEnemy*>(obj);
+  if (enemy != nullptr && enemy->Is_Killed_By_Box()) {
     pAudio->Play_Sound(enemy->m_kill_sound);
     pHud_Points->Add_Points(enemy->m_kill_points,
                             enemy->m_pos_x,

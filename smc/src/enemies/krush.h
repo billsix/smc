@@ -65,6 +65,8 @@ class cKrush : public cEnemy {
 	 * force : usually dies or a complete downgrade
 	*/
   void DownGrade(bool force = false) override;
+  bool Is_Killed_By_Box(void) const override { return true; }
+  bool Falls_While_Frozen(void) const override { return true; }
   // dying animation update
   void Update_Dying(void) override;
 

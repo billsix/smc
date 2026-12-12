@@ -74,6 +74,11 @@ class cFurball : public cEnemy {
 	 * force : usually dies or a complete downgrade
 	*/
   void DownGrade(bool force = false) override;
+  // the furball boss is a cFurball too, but neither applies to it
+  bool Is_Killed_By_Box(void) const override { return m_type == TYPE_FURBALL; }
+  bool Falls_While_Frozen(void) const override {
+    return m_type == TYPE_FURBALL;
+  }
   // dying animation update
   void Update_Dying(void) override;
 

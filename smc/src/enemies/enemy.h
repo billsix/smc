@@ -52,6 +52,10 @@ class cEnemy : public cAnimated_Sprite {
   void Update_Velocity(void);
   // update gravity velocity
   virtual void Update_Gravity(void);
+  // whether a box hit from below kills this enemy
+  virtual bool Is_Killed_By_Box(void) const { return false; }
+  // whether gravity still moves this enemy while it is frozen
+  virtual bool Falls_While_Frozen(void) const { return false; }
 
   // Generates the default Hit Animation Particles
   void Generate_Hit_Animation(cParticle_Emitter* anim = nullptr) const;
