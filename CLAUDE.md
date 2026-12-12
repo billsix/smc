@@ -42,9 +42,9 @@ github.com/FluXy/SMC grafted onto `v1.9` (pristine SHAs at tag
   `git blame` skips it to the real author (GitHub does this automatically). The C++
   modernization is DONE on the `modernize-cpp-3` branch (umbrella archived at
   `tasks/archive/2026/09/24/smc-modernize-cpp.md`; worked example in
-  `tasks/reference/refactoring-to-modern-cpp.md`); its deferred pieces live in
-  `tasks/smc-modernize-step-9-dedup-cegui.md` (steps 7 and 8 are done:
-  `tasks/archive/2026/12/12/smc-modernize-step-{7-enums-dispatch,8-strings-input}.md`).
+  `tasks/reference/refactoring-to-modern-cpp.md`); its deferred pieces (steps 7 to 9)
+  were done or measured and closed on 2026-12-12:
+  `tasks/archive/2026/12/12/smc-modernize-step-{7-enums-dispatch,8-strings-input,9-dedup-cegui}.md`.
 - **The build is a `-Werror` warning gate (2026-10-18), green under gcc AND clang.**
   `smc/CMakeLists.txt` sets the raised fleet set on the `smc` target
   (`-Wall -Wextra -Wpedantic -Wshadow -Wvla -Wformat=2 -Wsign-conversion`,
