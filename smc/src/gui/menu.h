@@ -43,9 +43,6 @@ class cMenu_Item : public cHudSprite {
   // The additional Menu Graphic
   cHudSprite m_image_menu;
 
-  // if this item quits the menu
-  bool m_is_quit;
-
  private:
   // Is this Item active
   bool m_active;
@@ -141,11 +138,8 @@ class cMenuCore {
   bool Joy_Button_Up(Uint8 button);
 
   // Returns a Menu with the common image filenames
-  [[nodiscard]] std::unique_ptr<cMenu_Item> Auto_Menu(
-      std::string imagename,
-      std::string imagename_menu,
-      float ypos = 0,
-      bool is_quit = false);
+  [[nodiscard]] std::unique_ptr<cMenu_Item>
+  Auto_Menu(std::string imagename, std::string imagename_menu, float ypos = 0);
 
   /* Load the given Menu
 	 * exit_gamemode : return to this game mode on exit

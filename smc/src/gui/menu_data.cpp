@@ -194,7 +194,7 @@ void cMenu_Main::Init(void) {
   pMenuCore->m_handler.Add_Menu_Item(std::move(temp_item));
   // Quit
   m_menu_pos_y += 60;
-  temp_item = pMenuCore->Auto_Menu("quit.png", "", m_menu_pos_y, true);
+  temp_item = pMenuCore->Auto_Menu("quit.png", "", m_menu_pos_y);
   temp_item->m_image_menu.Set_Pos(
       temp_item->m_pos_x + temp_item->m_col_rect.m_w + 16,
       temp_item->m_pos_y);
@@ -472,9 +472,6 @@ void cMenu_Start::Init_GUI(void) {
              CEGUI::colour(0.8f, 1, 0.6f));
 
   // events
-  listbox_levels->subscribeEvent(
-      CEGUI::Listbox::EventSelectionChanged,
-      CEGUI::Event::Subscriber(&cMenu_Start::Level_Select, this));
   listbox_levels->subscribeEvent(
       CEGUI::Listbox::EventMouseDoubleClick,
       CEGUI::Event::Subscriber(&cMenu_Start::Level_Select_Final_List, this));
@@ -1074,25 +1071,6 @@ bool cMenu_Start::World_Select_final_list(const CEGUI::EventArgs& event) {
   // load world
   if (item) {
     Load_World(item->getText().c_str());
-  }
-
-  return true;
-}
-
-bool cMenu_Start::Level_Select(const CEGUI::EventArgs& event) {
-  const CEGUI::WindowEventArgs& windowEventArgs =
-      static_cast<const CEGUI::WindowEventArgs&>(event);
-  CEGUI::ListboxItem const* item =
-      static_cast<CEGUI::Listbox*>(windowEventArgs.window)
-          ->getFirstSelectedItem();
-
-  // set level something
-  if (item) {
-    // todo : needs level manager
-  }
-  // clear
-  else {
-    // todo : needs level manager
   }
 
   return true;
@@ -2012,224 +1990,6 @@ void cMenu_Options::Update(void) {
   // only menu actions
   if (pMenuCore->m_handler.m_active > 0) {
     return;
-  }
-
-  // todo : use this functionality again
-  Change_Game_Setting(pMenuCore->m_handler.m_active);
-  Change_Video_Setting(pMenuCore->m_handler.m_active);
-  Change_Audio_Setting(pMenuCore->m_handler.m_active);
-  Change_Keyboard_Setting(pMenuCore->m_handler.m_active);
-  Change_Joystick_Setting(pMenuCore->m_handler.m_active);
-  Change_Editor_Setting(pMenuCore->m_handler.m_active);
-}
-
-void cMenu_Options::Change_Game_Setting(int setting) {
-  // always run
-  if (pMenuCore->m_handler.m_active == 5) {
-    pPreferences->m_always_run = !pPreferences->m_always_run;
-
-    if (pPreferences->m_always_run) {
-      m_game_combo_always_run->setText(UTF8_("On"));
-    } else {
-      m_game_combo_always_run->setText(UTF8_("Off"));
-    }
-  }
-  // Camera Horizontal
-  else if (pMenuCore->m_handler.m_active == 6) {
-    // nothing
-  }
-  // Camera Vertical
-  else if (pMenuCore->m_handler.m_active == 7) {
-    // nothing
-  }
-  // language
-  else if (pMenuCore->m_handler.m_active == 8) {
-    unsigned int const selected = m_game_combo_language->getItemIndex(
-        m_game_combo_language->findItemWithText(
-            m_game_combo_language->getText(),
-            nullptr));
-
-    CEGUI::ListboxItem* new_selected = nullptr;
-
-    // last item selected
-    if (selected == m_game_combo_language->getItemCount() - 1) {
-      new_selected = m_game_combo_language->getListboxItemFromIndex(0);
-    }
-    // select next item
-    else {
-      new_selected =
-          m_game_combo_language->getListboxItemFromIndex(selected + 1);
-    }
-
-    m_game_combo_language->setText(new_selected->getText());
-    m_game_combo_language->setItemSelectState(new_selected, true);
-    Game_Language_Select(CEGUI::WindowEventArgs(m_game_combo_language));
-  }
-  // menu level
-  else if (pMenuCore->m_handler.m_active == 9) {
-    unsigned int const selected = m_game_combo_menu_level->getItemIndex(
-        m_game_combo_menu_level->findItemWithText(
-            m_game_combo_menu_level->getText(),
-            nullptr));
-
-    CEGUI::ListboxItem* new_selected = nullptr;
-
-    // last item selected
-    if (selected == m_game_combo_menu_level->getItemCount() - 1) {
-      new_selected = m_game_combo_menu_level->getListboxItemFromIndex(0);
-    }
-    // select next item
-    else {
-      new_selected =
-          m_game_combo_menu_level->getListboxItemFromIndex(selected + 1);
-    }
-
-    m_game_combo_menu_level->setText(new_selected->getText());
-    m_game_combo_menu_level->setItemSelectState(new_selected, true);
-    Game_Menu_Level_Select(CEGUI::WindowEventArgs(m_game_combo_menu_level));
-  }
-}
-
-void cMenu_Options::Change_Video_Setting(int setting) {
-  // Resolution
-  if (pMenuCore->m_handler.m_active == 5) {
-    // Resolution
-    unsigned int const selected = m_video_combo_resolution->getItemIndex(
-        m_video_combo_resolution->findItemWithText(
-            m_video_combo_resolution->getText(),
-            nullptr));
-
-    CEGUI::ListboxItem* new_selected = nullptr;
-
-    // last item selected
-    if (selected == m_video_combo_resolution->getItemCount() - 1) {
-      new_selected = m_video_combo_resolution->getListboxItemFromIndex(0);
-    }
-    // select next item
-    else {
-      new_selected =
-          m_video_combo_resolution->getListboxItemFromIndex(selected + 1);
-    }
-
-    m_video_combo_resolution->setText(new_selected->getText());
-    m_video_combo_resolution->setItemSelectState(new_selected, true);
-    Video_Resolution_Select(CEGUI::WindowEventArgs(m_video_combo_resolution));
-  }
-  // BPP
-  else if (pMenuCore->m_handler.m_active == 6) {
-    if (m_vid_bpp == 16) {
-      m_vid_bpp = 32;
-    } else if (m_vid_bpp == 32) {
-      m_vid_bpp = 16;
-    }
-
-    m_video_combo_bpp->setText(
-        int_to_string(static_cast<int>(m_vid_bpp)).c_str());
-  }
-  // Fullscreen
-  else if (pMenuCore->m_handler.m_active == 7) {
-    m_vid_fullscreen = !m_vid_fullscreen;
-
-    if (m_vid_fullscreen) {
-      m_video_combo_fullscreen->setText(UTF8_("On"));
-    } else {
-      m_video_combo_fullscreen->setText(UTF8_("Off"));
-    }
-  }
-  // VSync
-  else if (pMenuCore->m_handler.m_active == 8) {
-    m_vid_vsync = !m_vid_vsync;
-
-    if (m_vid_vsync) {
-      m_video_combo_vsync->setText(UTF8_("On"));
-    } else {
-      m_video_combo_vsync->setText(UTF8_("Off"));
-    }
-  }
-  // FPS Limit
-  else if (pMenuCore->m_handler.m_active == 8) {
-    // nothing
-  }
-}
-
-void cMenu_Options::Change_Audio_Setting(int setting) {
-  // Hz
-  if (pMenuCore->m_handler.m_active == 5) {
-    unsigned int const selected = m_audio_combo_hz->getItemIndex(
-        m_audio_combo_hz->findItemWithText(m_audio_combo_hz->getText(),
-                                           nullptr));
-
-    CEGUI::ListboxItem* new_selected = nullptr;
-
-    // last item selected
-    if (selected == m_audio_combo_hz->getItemCount() - 1) {
-      new_selected = m_audio_combo_hz->getListboxItemFromIndex(0);
-    }
-    // select next item
-    else {
-      new_selected = m_audio_combo_hz->getListboxItemFromIndex(selected + 1);
-    }
-
-    m_audio_combo_hz->setText(new_selected->getText());
-    m_audio_combo_hz->setItemSelectState(new_selected, true);
-    Audio_Hz_Select(CEGUI::WindowEventArgs(m_audio_combo_hz));
-  }
-  // Music
-  else if (pMenuCore->m_handler.m_active == 6) {
-    pAudio->Toggle_Music();
-
-    if (pAudio->m_music_enabled) {
-      m_audio_combo_music->setText(UTF8_("On"));
-    } else {
-      m_audio_combo_music->setText(UTF8_("Off"));
-    }
-  }
-  // Sounds
-  else if (pMenuCore->m_handler.m_active == 7) {
-    pAudio->Toggle_Sounds();
-
-    if (pAudio->m_sound_enabled) {
-      m_audio_combo_sounds->setText(UTF8_("On"));
-    } else {
-      m_audio_combo_sounds->setText(UTF8_("Off"));
-    }
-  }
-}
-
-void cMenu_Options::Change_Keyboard_Setting(int setting) {
-  // todo
-}
-
-void cMenu_Options::Change_Joystick_Setting(int setting) {
-  // todo
-}
-
-void cMenu_Options::Change_Editor_Setting(int setting) {
-  // editor show item images
-  if (pMenuCore->m_handler.m_active == 10) {
-    pPreferences->m_editor_show_item_images =
-        !pPreferences->m_editor_show_item_images;
-
-    if (pPreferences->m_editor_show_item_images) {
-      m_game_combo_editor_show_item_images->setText(UTF8_("On"));
-    } else {
-      m_game_combo_editor_show_item_images->setText(UTF8_("Off"));
-    }
-  }
-  // editor item image size
-  else if (pMenuCore->m_handler.m_active == 11) {
-    // nothing
-  }
-  // editor auto mouse hide
-  else if (pMenuCore->m_handler.m_active == 12) {
-    pPreferences->m_editor_mouse_auto_hide =
-        !pPreferences->m_editor_mouse_auto_hide;
-
-    if (pPreferences->m_editor_mouse_auto_hide) {
-      m_game_combo_editor_show_item_images->setText(UTF8_("On"));
-    } else {
-      m_game_combo_editor_show_item_images->setText(UTF8_("Off"));
-    }
   }
 }
 
@@ -3177,7 +2937,6 @@ void cMenu_Savegames::Init(void) {
       &pMenuCore->m_handler.m_level.m_sprite_manager);
   temp_item->m_image_default.Set_Image(back1.get());
   temp_item->Set_Pos(static_cast<float>(game_res_w) / 18, 450);
-  temp_item->m_is_quit = true;
   pMenuCore->m_handler.Add_Menu_Item(std::move(temp_item), 1.5f, grey);
 
   if (m_type_save) {
@@ -3567,7 +3326,6 @@ void cMenu_Credits::Init(void) {
       &pMenuCore->m_handler.m_level.m_sprite_manager);
   temp_item->m_image_default.Set_Image(back1.get());
   temp_item->Set_Pos(static_cast<float>(game_res_w) / 18, 250);
-  temp_item->m_is_quit = true;
   pMenuCore->m_handler.Add_Menu_Item(std::move(temp_item), 2, grey);
 
   auto hud_sprite = std::make_unique<cHudSprite>(

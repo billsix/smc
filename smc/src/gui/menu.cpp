@@ -42,7 +42,6 @@ cMenu_Item::cMenu_Item(cSprite_Store* sprite_manager)
       m_image_menu(sprite_manager) {
   Set_Scale_Directions(true, true, true, true);
   m_active = false;
-  m_is_quit = false;
 }
 
 cMenu_Item::~cMenu_Item(void) = default;
@@ -438,8 +437,7 @@ bool cMenuCore::Mouse_Up(Uint8 button) {
 
 std::unique_ptr<cMenu_Item> cMenuCore::Auto_Menu(std::string imagename,
                                                  std::string imagefilename_menu,
-                                                 float ypos /* = 0 */,
-                                                 bool is_quit /* = 0 */) {
+                                                 float ypos /* = 0 */) {
   auto temp_item =
       std::make_unique<cMenu_Item>(&m_handler.m_level.m_sprite_manager);
 
@@ -462,7 +460,6 @@ std::unique_ptr<cMenu_Item> cMenuCore::Auto_Menu(std::string imagename,
   temp_item->Set_Pos(
       (game_res_w * 0.5f) - (temp_item->m_image_default.m_col_rect.m_w * 0.5f),
       ypos);
-  temp_item->m_is_quit = is_quit;
 
   return temp_item;
 }
