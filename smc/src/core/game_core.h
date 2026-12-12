@@ -42,8 +42,8 @@ extern CEGUI::XMLAttributes Game_Action_Data_End;
 extern void* Game_Action_ptr;
 
 // internal game resolution and is used for global scaling
-extern int game_res_w;
-extern int game_res_h;
+inline constexpr int game_res_w = 800;
+inline constexpr int game_res_h = 600;
 
 // global debugging
 extern bool game_debug;
