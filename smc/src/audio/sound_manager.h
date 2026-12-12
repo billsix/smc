@@ -87,8 +87,6 @@ class cSound_Cache {
   }
 
  private:
-  // sounds loaded since initialization
-  unsigned int m_load_count;
   Owning_Vector<cSound> m_objects;
   // lookup by cSound::m_filename, which is set before Add and never changes after it
   std::unordered_map<std::string, cSound*> m_by_filename;
