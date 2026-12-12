@@ -27,6 +27,16 @@ cross-cutting docs first; the per-subsystem docs are the verified detail.
 > **Removed since this snapshot (2026-12-12):** the dead code the subsystem docs list is
 > gone, except what the ledger below keeps for a reason; "Removed 2026-12-12" there
 > names each item.
+>
+> **Changed since this snapshot (2026-12-12, branch `overnight-2026-12-12`):** the
+> game's own files no longer go through CEGUI's XML classes. `CEGUI::XMLAttributes`,
+> `XMLHandler` and `XMLSerializer` became `cXml_Attributes`, `cXml_Handler` (with
+> `Parse_Xml_File`) and `cXml_Serializer` in `core/xml.h`, on the vendored pugixml, with
+> the same method names, conversions and output bytes; the fake CEGUI system `main.cpp`
+> started for the preferences parse is gone. Seventeen unscoped enums are `enum class`
+> (`using enum` in each `.cpp`), and `cEnemy` answers `Is_Killed_By_Box` and
+> `Falls_While_Frozen` instead of two tag lists. Records: `tasks/smc-cegui-0.8-port.md`
+> ("Progress") and `tasks/archive/2026/12/12/smc-modernize-step-7-enums-dispatch.md`.
 
 ## Status board
 

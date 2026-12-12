@@ -78,14 +78,15 @@ answers, made under that go-ahead:
 ## Progress (2026-12-12)
 
 - **Step 1, done:** the game's XML file I/O is off CEGUI. pugixml 1.16 is vendored in
-  `third_party/pugixml-1.16/` (`7a6c70d`), and `smc/src/core/xml.{h,cpp}` reproduce the
-  three CEGUI classes the game used (`cXml_Attributes`, `cXml_Handler` +
-  `Parse_Xml_File`, `cXml_Serializer`) with CEGUI's method names, conversions and output
-  bytes; the game moved over in `a47b038`. pugixml won over tinyxml2 for the reason
-  recorded on 2026-11-07 (its DOM maps onto the attribute reads). The fake CEGUI system
-  that `main.cpp` started only so the preferences could be parsed, and the Xerces schema
-  directory, are gone. The schema `.xsd` files stay in `data/schema/` as documentation;
-  nothing ever validated against them (CEGUI's expat parser ignores schemas).
+  `third_party/pugixml/` (`7a6c70d`, then named `pugixml-1.16/`), and
+  `smc/src/core/xml.{h,cpp}` reproduce the three CEGUI classes the game used
+  (`cXml_Attributes`, `cXml_Handler` + `Parse_Xml_File`, `cXml_Serializer`) with CEGUI's
+  method names, conversions and output bytes; the game moved over in `a47b038`. pugixml
+  won over tinyxml2 for the reason recorded on 2026-11-07 (its DOM maps onto the
+  attribute reads). The fake CEGUI system that `main.cpp` started only so the
+  preferences could be parsed, and the Xerces schema directory, are gone. The schema
+  `.xsd` files stay in `data/schema/` as documentation; nothing ever validated against
+  them (CEGUI's expat parser ignores schemas).
 - **Proof:** `tasks/adhoc/smc-cegui-0.8-port/run_xml_parity.sh` (builds `xml_parity.cpp`
   against both layers in the smc container) over all 144 shipped levels, worlds,
   campaigns and editor lists: 550,111 elements and 889,796 attributes, identical element

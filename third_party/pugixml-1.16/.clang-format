@@ -1,4 +1,0 @@
-# Third-party code (pugixml 1.16, github.com/zeux/pugixml): never reformat it, so it
-# stays diffable against upstream.
-DisableFormat: true
-SortIncludes: Never

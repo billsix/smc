@@ -110,6 +110,16 @@ format: image ## clang-format the game's C++ (opt-in; upstream style otherwise u
 	$(CONTAINER_CMD) run $(SHELL_RUN_FLAGS) /usr/local/bin/format.sh
 	$(MAKE) format-markdown
 
+.PHONY: update-cegui
+update-cegui: ## Re-vendor CEGUI from upstream + patches/cegui: make update-cegui CEGUI_REF=v0-7-9 (host; git)
+	@[ -n "$(CEGUI_REF)" ] || { echo "usage: make update-cegui CEGUI_REF=<tag|branch|sha>   (current pin: v0-7-9)"; exit 2; }
+	tools/update-cegui.sh $(CEGUI_REF)
+
+.PHONY: update-pugixml
+update-pugixml: ## Re-vendor pugixml from upstream: make update-pugixml PUGIXML_REF=v1.16 (host; git)
+	@[ -n "$(PUGIXML_REF)" ] || { echo "usage: make update-pugixml PUGIXML_REF=<tag|branch|sha>   (current pin: v1.16)"; exit 2; }
+	tools/update-pugixml.sh $(PUGIXML_REF)
+
 .PHONY: image-export
 image-export: ## Export the image to a timestamped tar in the repo root (gitignored)
 	$(CONTAINER_CMD) save $(CONTAINER_NAME) -o $(CONTAINER_NAME)-$(shell date +%m-%d-%Y_%H-%M-%S).tar

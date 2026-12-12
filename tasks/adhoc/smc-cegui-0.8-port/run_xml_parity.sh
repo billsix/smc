@@ -8,8 +8,8 @@ here=tasks/adhoc/smc-cegui-0.8-port
 out=$(mktemp -d)
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
 g++ -std=c++23 -O1 -Wno-deprecated-declarations -o "$out/xml_parity" \
-    "$here/xml_parity.cpp" smc/src/core/xml.cpp third_party/pugixml-1.16/src/pugixml.cpp \
-    -Ismc/src -Ithird_party/pugixml-1.16/src \
+    "$here/xml_parity.cpp" smc/src/core/xml.cpp third_party/pugixml/src/pugixml.cpp \
+    -Ismc/src -Ithird_party/pugixml/src \
     $(pkg-config --cflags --libs CEGUI-OPENGL) -lCEGUINullRenderer
 mapfile -d '' files < <(find smc/data/levels smc/data/world smc/data/campaign smc/data/editor \
     -type f \( -name '*.smclvl' -o -name '*.xml' \) -print0 | sort -z)

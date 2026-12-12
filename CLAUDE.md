@@ -35,9 +35,10 @@ github.com/FluXy/SMC grafted onto `v1.9` (pristine SHAs at tag
   and added `override` throughout — see `tasks/reference/refactoring-to-modern-cpp.md`.)
 - **`smc/src` is clang-format google style**, one argument per line when a call or
   declaration does not fit (`smc/.clang-format`; `make format` maintains it).
-  `third_party/` is never formatted (`third_party/cegui-0.7.9/.clang-format` holds
-  `DisableFormat: true`). The whole-tree reformat commit is listed in
-  `.git-blame-ignore-revs`, so run
+  `third_party/` is never formatted (each vendored tree, `cegui-0.7.9/` and `pugixml/`,
+  has a `.clang-format` holding `DisableFormat: true`; `make update-cegui CEGUI_REF=`
+  and `make update-pugixml PUGIXML_REF=` re-vendor them, `third_party/README.md`). The
+  whole-tree reformat commit is listed in `.git-blame-ignore-revs`, so run
   `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone and
   `git blame` skips it to the real author (GitHub does this automatically). The C++
   modernization is DONE on the `modernize-cpp-3` branch (umbrella archived at
@@ -49,13 +50,13 @@ github.com/FluXy/SMC grafted onto `v1.9` (pristine SHAs at tag
   `smc/CMakeLists.txt` sets the raised fleet set on the `smc` target
   (`-Wall -Wextra -Wpedantic -Wshadow -Wvla -Wformat=2 -Wsign-conversion`,
   `-Wno-unused-parameter`) plus `-Werror` (option `SMC_WERROR`, default ON). A warning
-  you introduce fails the build — fix it at the source. Third-party (SDL, CEGUI) come in
-  through imported pkg-config targets, which CMake passes as `-isystem`, so their
-  warnings don't count. The default build type is RelWithDebInfo **without `-DNDEBUG`**
-  (`-O2 -g`, asserts live, as the game was always built). `entrypoint/build.sh game`
-  builds out of tree in `/opt/smc-build`; the other compiler's gate is
-  `tools/compiler_gate.sh` (`CXX=g++|clang++`). **Iterate fast with one long-lived
-  container** instead of a `podman run` per build:
+  you introduce fails the build — fix it at the source. Third-party (SDL, CEGUI, the
+  vendored pugixml) come in through imported or SYSTEM include directories, which CMake
+  passes as `-isystem`, so their warnings don't count. The default build type is
+  RelWithDebInfo **without `-DNDEBUG`** (`-O2 -g`, asserts live, as the game was always
+  built). `entrypoint/build.sh game` builds out of tree in `/opt/smc-build`; the other
+  compiler's gate is `tools/compiler_gate.sh` (`CXX=g++|clang++`). **Iterate fast with
+  one long-lived container** instead of a `podman run` per build:
   `podman run -d --name smcdev --cgroups=disabled --entrypoint /bin/bash -v "$PWD":/smc/:Z smc -c 'sleep infinity'`,
   then `podman exec smcdev bash -c 'cd /opt/smc-build && ninja -k 0'`, which is an
   incremental rebuild (about 16 s for a full rebuild; `-k 0` lists every error);
