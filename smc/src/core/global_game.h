@@ -430,7 +430,6 @@ class cPath_State;
 class cRect_Request;
 class cSave_Level_Object;
 class cSaved_Texture;
-class cSize_Float;
 class cSize_Int;
 class cSprite_Store;
 class cSurface_Request;

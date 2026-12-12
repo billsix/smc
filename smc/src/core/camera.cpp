@@ -231,13 +231,6 @@ float cCamera::Get_Center_Pos_Y(void) const {
          5.0f - (game_res_h * 0.5f);
 }
 
-GL_rect cCamera::Get_Rect(void) const {
-  return GL_rect(m_x,
-                 m_y,
-                 static_cast<float>(game_res_w),
-                 static_cast<float>(game_res_h));
-}
-
 void cCamera::Set_Limits(const GL_rect& rect) {
   m_limit_rect = rect;
 

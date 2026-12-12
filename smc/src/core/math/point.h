@@ -56,29 +56,6 @@ class GL_point {
     return r;
   }
 
-  // Return a point rotated around the given axis in 3D.
-  // angle : Rotation amount
-  // a_: Axis to rotate around.
-  GL_point rotate3d(float angle,
-                    const float& a_x,
-                    const float& a_y,
-                    const float& a_z) const {
-    GL_point tmp;
-
-    float const s = static_cast<float>(sin(angle));
-    float const c = static_cast<float>(cos(angle));
-
-    tmp.m_x = m_x * (a_x * a_x * (1 - c) + c) +
-              m_y * (a_x * a_y * (1 - c) - a_z * s) +
-              /*z**/ (a_x * a_z * (1 - c) + a_y * s);
-    tmp.m_y = m_x * (a_y * a_x * (1 - c) + a_z * s) +
-              m_y * (a_y * a_y * (1 - c) + c) +
-              /*z**/ (a_y * a_z * (1 - c) - a_x * s);
-    //tmp.z = m_x*(a_x*a_z*(1-c)-a_y*s) + m_y*(a_y*a_z*(1-c)+a_x*s) + z*(a_z*a_z*(1-c)+c);
-
-    return tmp;
-  }
-
   // Returns the distance to another point
   inline float distance(const GL_point& p) const {
     return sqrt((m_x - p.m_x) * (m_x - p.m_x) + (m_y - p.m_y) * (m_y - p.m_y));

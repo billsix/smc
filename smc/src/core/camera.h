@@ -70,8 +70,6 @@ class cCamera {
   float Get_Center_Pos_X(void) const;
   // get centered player position y
   float Get_Center_Pos_Y(void) const;
-  // get camera rect
-  GL_rect Get_Rect(void) const;
 
   // reset limits
   inline void Reset_Limits(void) { m_limit_rect = m_default_limits; };

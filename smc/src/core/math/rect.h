@@ -39,28 +39,6 @@ class GL_rect {
   GL_rect(float x, float y, float w, float h)
       : m_x(x), m_y(y), m_w(w), m_h(h) {}
 
-  // returns a SDL_Rect
-  inline SDL_Rect Get_Rect(void) const {
-    SDL_Rect rect;
-    rect.x = static_cast<Sint16>(m_x);
-    rect.y = static_cast<Sint16>(m_y);
-    rect.w = static_cast<Uint16>(m_w);
-    rect.h = static_cast<Uint16>(m_h);
-
-    return rect;
-  }
-
-  // returns this as SDL_Rect
-  SDL_Rect Get_Rect_pos(float posx, float posy) const {
-    SDL_Rect rect;
-    rect.x = static_cast<Sint16>(m_x + posx);
-    rect.y = static_cast<Sint16>(m_y + posy);
-    rect.w = static_cast<Uint16>(m_w);
-    rect.h = static_cast<Uint16>(m_h);
-
-    return rect;
-  }
-
   // returns the point in the middle of the rect
   inline GL_point Get_pos_middle(void) const {
     return GL_point(m_x + (m_w / 2), m_y + (m_h / 2));
