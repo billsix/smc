@@ -156,9 +156,16 @@ Modernization is also knowing which "obvious" changes cost more than they return
   `tasks/smc-modernize-step-9-dedup-cegui.md`.
 - **CEGUI event lambdas** (~216 fire-and-forget `subscribeEvent`): high churn, modest
   value (nothing dangles today). Parked with the dedup.
-- **Rewriting the ~277 `int_to_string` call sites to `std::to_string`/`std::format`**:
-  low-value churn, plus the gettext printf issue above. (The helper *bodies* did move to
-  `<charconv>`; see "Library code → the standard library".)
+- **`int_to_string` → `std::to_string`, done 2026-12-12 for 168 calls** — not the
+  gettext `%`-format or `ostringstream` sites. The safety check is reusable: a deleted
+  catch-all `template <class T> f(T)` beside the `int` overload makes the compiler name
+  every call whose argument is not already an `int`, which matters because a `float`
+  silently truncated by an `int` parameter prints with decimals through `std::to_string`
+  (`-Wconversion` is off). Record:
+  `tasks/archive/2026/12/12/smc-modernize-step-8-strings-input.md`.
+- **A once-per-frame input struct for the player**: not timing-neutral (some reads run
+  in key-up handlers), so only the `keyboard || joystick` tests were named
+  (`cLevel_Player::Is_*_Held`).
 - **`#define` constants → `constexpr`**: most are `GAME_*_DIR`/`DATA_DIR` string macros
   used in compile-time literal concatenation (`DATA_DIR "/" GAME_LEVEL_DIR`), which only
   works with macros — they must stay. Only a few int constants are safely convertible;

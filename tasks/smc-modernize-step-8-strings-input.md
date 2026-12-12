@@ -1,54 +1,42 @@
 # Modernize step 8 (residue) — string formatting + per-frame input struct
 
-**Status:** deferred / parked (William Emerison Six <billsix@gmail.com>, 2026-09-24).
-The LOOPS part of step 8 (range-for) and the `sprintf`→`snprintf` HUD safety fix already
-landed; this task is the remaining, lower-value/behavioral residue.
+**Status:** done 2026-12-12 (branch `overnight-2026-12-12`), as far as the decisions
+below take it
 
-**Priority:** 7 · **Difficulty:** 5
+**Created:** 2026-09-24 (William Emerison Six <billsix@gmail.com>), as the residue of
+step 8; parked until the 2026-12-12 go-ahead.
 
 **Part of:** the SMC C++ modernization — umbrella archived at
 `tasks/archive/2026/09/24/smc-modernize-cpp.md`; overview in
 `tasks/reference/refactoring-to-modern-cpp.md`.
 
-## BLUF
+## What was done
 
-Two leftovers from the plan's step 8, both deliberately not done in the main run: **(a)
-string formatting** — `int_to_string`/`ostringstream` → `std::to_string`/`std::format`;
-and **(b) the once-per-frame `PlayerInput` struct** — sample input once per frame into a
-struct passed to `cLevel_Player::Update`, removing the ~26 scattered poll sites. Done =
-builds + smoke green, and the game still plays (both are gettext/behavioral-sensitive —
-see below).
-
-## Why deferred (not a clean win)
-
-- **`int_to_string`/`ostringstream` → `std::to_string`/`std::format`:** ~277 sites of
-  low-value churn (`int_to_string` in `core/property_helper` works fine). Worse, the
-  printf-style format strings that WOULD suit `std::format` come from gettext `_()`
-  (e.g. `"Points %08d"` — already converted to `snprintf`), so `std::format`'s `{}`
-  syntax would break the translation catalogs. A safe conversion is mostly
-  `int_to_string(x)` → `std::to_string(x)` (trivial but voluminous); the `ostringstream`
-  and `%`-format cases need per-site judgment.
-- **The `PlayerInput` struct** is behavioral: it changes when/where input is read (the
-  reference notes `Validate_Collision` even reads input mid-collision). Sampling once
-  per frame could change input timing/feel, so it needs the maintainer's play-test, done
-  in small commits.
-
-## Plan (if picked up)
-
-- [ ] `int_to_string` → `std::to_string` where it's a plain int→string (codemod,
-  word-boundary); leave the gettext `%`-format and `ostringstream` cases or handle
-  per-site.
-- [ ] `PlayerInput` struct: sample once per frame, pass to `cLevel_Player::Update`,
-  remove the ~26 poll sites and the `Validate_Collision` input read. Small, play-tested
-  commits.
-
-## Open questions
-
-1. Is the `int_to_string`→`std::to_string` churn (~277 sites) worth it, given the helper
-   works and the gettext cases can't use `std::format`? (My lean: skip unless you want
-   it.)
-2. The `PlayerInput` refactor changes input timing — do it (with play-test) or leave the
-   current per-site polling?
+- **8a, `int_to_string(x)` → `std::to_string(x)`** (`a8e101e`): 168 of 213 calls, by
+  `tasks/adhoc/smc-modernize-step-8/to_string.py` (idempotent). A temporary probe proved
+  the output unchanged first: a deleted `template <class T> int_to_string(T)` beside the
+  `int` overload made `ninja -k 0` name every call whose argument is not an `int`. They
+  were 9 `unsigned char`, 7 `bool`, 6 `unsigned short` (all promote to `int`) and one
+  `size_t` (a container's size, where `std::to_string` is the more correct of the two).
+  None was floating-point, which `int_to_string` truncates and `std::to_string` would
+  print with six decimals; `-Wconversion` is off, so nothing else would have caught
+  that. The 45 calls that pass an `enum class` keep `int_to_string`'s enum overload
+  (step 7), so the helper stays. The gettext `%`-format and `ostringstream` sites were
+  not touched.
+- **8b, the per-frame `PlayerInput` struct: not done; the timing-neutral part was**
+  (`78f70e2`). `cLevel_Player::Is_{Left,Right,Up,Down}_Held` replace 16
+  `keyboard || joystick` direction tests and read the same live state at the same
+  moment. A once-per-frame snapshot is not timing-neutral here: some reads run inside
+  key-up event handlers (`Action_Stop_Interact`), where a snapshot would differ from the
+  live state.
+- **For the maintainer, possibly bugs (left as they are):** seven direction reads ignore
+  the joystick: `Set_On_Ground` (duck on landing, `m_key_down`), `Start_Jump_Keytime`
+  (climbing, `m_key_up`), and `Validate_Collision` (five: `m_key_down`, and the
+  up/down/right/left chain). A joystick player cannot do what those lines check for.
+  Using the new helpers there would change gameplay, so it is a decision for you.
+- **Verification:** gcc and clang `-Werror`, `make format`, headless smoke run at the
+  menu and in `cave_1`. Play-test owed: movement with keyboard and joystick (8b); every
+  on-screen number (points, lives, time, gold) for 8a.
 
 ## Decisions (2026-12-12)
 
