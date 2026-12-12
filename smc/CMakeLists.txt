@@ -9,6 +9,7 @@
 # Dependencies come from pkg-config / CMake packages: SDL2 (+ image, mixer, ttf),
 # CEGUI 0.7 (the vendored third_party/cegui-0.7.9, built and installed first by
 # entrypoint/build.sh, found through PKG_CONFIG_PATH), OpenGL/GLU, X11, gettext.
+# pugixml is vendored (third_party/pugixml-1.16) and built here.
 # Third-party headers arrive through imported targets, so CMake passes them as
 # -isystem and their warnings never trip -Werror.
 cmake_minimum_required(VERSION 3.25)
@@ -60,6 +61,7 @@ add_executable(smc
   src/core/property_helper.cpp
   src/core/sprite_handle.cpp
   src/core/sprite_manager.cpp
+  src/core/xml.cpp
   src/enemies/bosses/turtle_boss.cpp
   src/enemies/eato.cpp
   src/enemies/enemy.cpp
@@ -120,7 +122,14 @@ add_executable(smc
   src/video/video.cpp
 )
 
+# pugixml (third_party/pugixml-1.16) reads and writes the game's own files.
+# Its include directory is SYSTEM and the library gets none of the warning
+# flags below, so third-party warnings never trip -Werror.
+add_library(pugixml STATIC ${CMAKE_CURRENT_SOURCE_DIR}/../third_party/pugixml-1.16/src/pugixml.cpp)
+target_include_directories(pugixml SYSTEM PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../third_party/pugixml-1.16/src)
+
 target_link_libraries(smc PRIVATE
+  pugixml
   PkgConfig::SDL2
   PkgConfig::CEGUI
   ${CEGUI_NULL_RENDERER}
