@@ -131,14 +131,24 @@ follow-up, because teardown is smoke-invisible (the smoke SIGKILLs).
 
 Modernization is also knowing which "obvious" changes cost more than they return:
 
-- **`enum class`** for the 36 unscoped enums: ~860 enumerator-qualification edits for
-  modest safety value (the enums work; `enum class` mainly prevents accidental
-  cross-enum compares, not a bug here), and ~17 enums have their int values *serialized*
-  in the level/save file formats, so they'd need a serialization boundary. Parked —
-  `tasks/smc-modernize-step-7-enums-dispatch.md`.
-- **Type-tag `switch` → virtual dispatch**: high value (the real "modern OO" showcase)
-  but a high-risk gameplay rewrite that is smoke-invisible; wants small, individually
-  play-tested commits.
+- **`enum class`, done for 17 enums on 2026-12-12, without the ~860 qualification
+  edits** the recon counted: each `.cpp` that uses an enum's values gets `using enum E;`
+  after `namespace SMC {` (the house standard's form), headers qualify (`E::VALUE`), and
+  the compiler lists every implicit int conversion left (12, now `static_cast`s; two
+  were file writes the recon had classed as safe: `ArrayType` in savegames,
+  `ParticleClipMode` in levels). An `int_to_string(Enum)` overload covers the
+  `Game_Action` data bus. **Still unscoped, on purpose:** `performance_timer_type`,
+  `AudioChannel` and `Maryo_imgpos`, which the code uses as integers (subscripts, SDL
+  channel numbers, slot arithmetic; scoping would add a cast at every use), and the
+  enums whose values are the level and save file format. Record:
+  `tasks/archive/2026/12/12/smc-modernize-step-7-enums-dispatch.md`.
+- **Type-tag `switch` → virtual dispatch, begun 2026-12-12:** two closed sets became
+  virtual questions on `cEnemy` (`Is_Killed_By_Box`, `Falls_While_Frozen`). The trap
+  they showed: a tag is not always the C++ type (`cFurball` re-tags itself
+  `TYPE_FURBALL_BOSS`), so an override may need to answer from the tag it replaces. The
+  rest (the `cLevel_Player` collision switches, the spika-versus-enemy rules) is a
+  high-risk, smoke-invisible gameplay rewrite:
+  `tasks/smc-type-tag-dispatch-remaining.md`.
 - **Enemy dedup** (`cWalkingEnemy` / folding `cTurtleBoss` onto `cTurtle`): the "shared"
   methods differ by state enum, sound file, and logic (the boss scales speed by hits),
   so it is a real behavioral refactor, not a mechanical fold — not worth regressing
