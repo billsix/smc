@@ -142,6 +142,9 @@ std::string cDialogBox_Text::Enter(std::string default_text,
         }
       } else if (input_event.type == SDL_KEYUP) {
         pKeyboard->CEGUI_Handle_Key_Up(input_event.key.keysym.sym);
+      } else if (input_event.type == SDL_TEXTINPUT) {
+        // SDL 2 sends the typed characters apart from the key presses
+        pKeyboard->Text_Input(input_event.text.text);
       } else {
         pMouseCursor->Handle_Event(&input_event);
       }
