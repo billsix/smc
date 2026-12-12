@@ -70,3 +70,18 @@ change.
    the 7b dispatch rewrite now (risky) or later? (My lean: defer 7a, and do 7b in small
    reviewed commits — or move to step 9 dedup / step 8 std::format first, which are
    higher value-per-risk.)
+
+## Decisions (2026-12-12)
+
+William Emerison Six <billsix@gmail.com>, 2026-12-12: work on these six tasks on branch
+`overnight-2026-12-12`, "use your discretion for all open questions". The agent's
+answers, made under that go-ahead:
+
+1. **7a: (b) plus the INDEX enums.** `enum class` for the 15 SAFE enums by a
+   word-boundary codemod plus compiler cleanup, and the 5 INDEX enums with `static_cast`
+   at the index sites. The SERIALIZED enums stay unscoped (option (c) is not done):
+   their int values are the file format, and a boundary needs save/load round-trip tests
+   that do not exist yet.
+2. **7b: now, in small commits**, one type-tag switch at a time, starting from the
+   author's own todos (`objects/box.cpp`, `enemies/spika.cpp`); each commit is
+   separately revertible and listed for the play-test.

@@ -96,3 +96,15 @@ entirely. Keep them separate; this task is (a).
 
 1. Upstream source of record for CEGUI 0.7.9 (tarball vs a git `v0-7` ref)? I'll propose
    one from research and confirm before hardcoding.
+
+## Decisions (2026-12-12)
+
+William Emerison Six <billsix@gmail.com>, 2026-12-12: work on these six tasks on branch
+`overnight-2026-12-12`, "use your discretion for all open questions". The agent's
+answers, made under that go-ahead:
+
+1. **Contingent on the 0.8 port.** If the port lands, the vendored 0.7.9 tree is deleted
+   and this task is re-scoped to the update target for what stays vendored (pugixml). If
+   it does not, the source of record for 0.7.9 is chosen from what can be fetched and
+   verified to match the vendored tree (the upstream release tarball, or a git tag),
+   recorded with the check that proved it.

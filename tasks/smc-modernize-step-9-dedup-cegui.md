@@ -62,3 +62,16 @@ mechanical pass but touches every GUI callback.
    `cWalkingEnemy` base, or skip? (Behavioral; needs per-method diffing + play-test.)
 2. 9b CEGUI lambdas: do the ~216-site conversion, or defer like the enums? (My lean:
    defer.)
+
+## Decisions (2026-12-12)
+
+William Emerison Six <billsix@gmail.com>, 2026-12-12: work on these six tasks on branch
+`overnight-2026-12-12`, "use your discretion for all open questions". The agent's
+answers, made under that go-ahead:
+
+1. **9a: the contained `cTurtleBoss` → `cTurtle` fold only**, and only for methods whose
+   bodies a diff shows to be identical apart from names; the parameterized ones (state
+   enum, sounds, speeds) are listed, not forced. The full `cWalkingEnemy` base is not
+   attempted.
+2. **9b: yes, after the CEGUI 0.8 port**, so the lambdas and stored connections are
+   written once against the 0.8 API. If the port does not land, 9b is done on 0.7.9.

@@ -59,3 +59,17 @@ GUI code only.
 3. Scaffold step-tasks: headers/bootstrap → imagesets/ImageManager → widgets/menus →
    editor → delete `third_party/` and the regex patch, and switch the build to
    `cegui-devel`.
+
+## Decisions (2026-12-12)
+
+William Emerison Six <billsix@gmail.com>, 2026-12-12: work on these six tasks on branch
+`overnight-2026-12-12`, "use your discretion for all open questions". The agent's
+answers, made under that go-ahead:
+
+- **Un-parked** by the go-ahead above. Step 1 is the 2026-11-07 decision: the game's XML
+  file I/O moves to **pugixml** (chosen for its DOM API, which maps onto the current
+  attribute reads), vendored under `third_party/` with its licence and a save/load
+  round-trip test over every shipped level, world and campaign.
+- The widget port follows against Fedora's `cegui-devel` 0.8.7. If it cannot be finished
+  and verified in this run, only the completed steps are committed,
+  `third_party/cegui-0.7.9/` stays, and the stopping point is written here.

@@ -49,3 +49,18 @@ see below).
    it.)
 2. The `PlayerInput` refactor changes input timing — do it (with play-test) or leave the
    current per-site polling?
+
+## Decisions (2026-12-12)
+
+William Emerison Six <billsix@gmail.com>, 2026-12-12: work on these six tasks on branch
+`overnight-2026-12-12`, "use your discretion for all open questions". The agent's
+answers, made under that go-ahead:
+
+1. **Yes, the mechanical half:** `int_to_string(x)` → `std::to_string(x)` where `x` is
+   an integer and no formatting option is passed; the gettext `%`-format and
+   `ostringstream` sites stay as they are. If the helper then has no callers it is
+   removed.
+2. **Yes, in small commits for the maintainer's play-test:** the once-per-frame
+   `PlayerInput` struct, done as far as the code allows without changing when a key's
+   effect lands inside a frame; any site where it would change timing is kept as a
+   direct poll and listed.

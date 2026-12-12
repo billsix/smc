@@ -111,3 +111,18 @@ removed symbols gone with no dangling references.
 ## Open questions
 
 None.
+
+## Decisions (2026-12-12)
+
+William Emerison Six <billsix@gmail.com>, 2026-12-12: work on these six tasks on branch
+`overnight-2026-12-12`, "use your discretion for all open questions". The agent's
+answers, made under that go-ahead:
+
+- **Finish the deferred remainder**, each item re-grepped at removal time. The
+  `SMC_RENDER_THREAD_TEST` block goes now: the Boost drop it was waiting for is done
+  (the modernization removed `boost::thread`), so it can go once, here.
+- **Virtual overrides** are removed only where a grep proves no call through the base
+  (or the base method is removed with all overrides); otherwise kept and listed.
+- **`cMenu_Options::Change_*_Setting`**: removed only if no subscription, call or
+  name-string reference reaches it.
+- **`game_res_w/h` → `constexpr`**: done if nothing assigns them.
