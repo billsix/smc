@@ -43,7 +43,8 @@ github.com/FluXy/SMC grafted onto `v1.9` (pristine SHAs at tag
   modernization is DONE on the `modernize-cpp-3` branch (umbrella archived at
   `tasks/archive/2026/09/24/smc-modernize-cpp.md`; worked example in
   `tasks/reference/refactoring-to-modern-cpp.md`); its deferred pieces live in
-  `tasks/smc-modernize-step-{7-enums-dispatch,8-strings-input,9-dedup-cegui}.md`.
+  `tasks/smc-modernize-step-{8-strings-input,9-dedup-cegui}.md` (step 7 is done:
+  `tasks/archive/2026/12/12/smc-modernize-step-7-enums-dispatch.md`).
 - **The build is a `-Werror` warning gate (2026-10-18), green under gcc AND clang.**
   `smc/CMakeLists.txt` sets the raised fleet set on the `smc` target
   (`-Wall -Wextra -Wpedantic -Wshadow -Wvla -Wformat=2 -Wsign-conversion`,
