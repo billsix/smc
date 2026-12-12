@@ -111,8 +111,8 @@ format: image ## clang-format the game's C++ (opt-in; upstream style otherwise u
 	$(MAKE) format-markdown
 
 .PHONY: update-cegui
-update-cegui: ## Re-vendor CEGUI from upstream + patches/cegui: make update-cegui CEGUI_REF=v0-7-9 (host; git)
-	@[ -n "$(CEGUI_REF)" ] || { echo "usage: make update-cegui CEGUI_REF=<tag|branch|sha>   (current pin: v0-7-9)"; exit 2; }
+update-cegui: ## Re-vendor CEGUI from upstream + patches/cegui: make update-cegui CEGUI_REF=v0-8-7 (host; git)
+	@[ -n "$(CEGUI_REF)" ] || { echo "usage: make update-cegui CEGUI_REF=<tag|branch|sha>   (current pin: v0-8-7)"; exit 2; }
 	tools/update-cegui.sh $(CEGUI_REF)
 
 .PHONY: update-pugixml
