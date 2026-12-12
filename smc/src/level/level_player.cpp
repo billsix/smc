@@ -623,9 +623,7 @@ void cLevel_Player::Update_Walking(void) {
   }
 
   // only if left or right is pressed
-  if (pKeyboard->m_keys[pPreferences->m_key_left] ||
-      pKeyboard->m_keys[pPreferences->m_key_right] || pJoystick->m_left ||
-      pJoystick->m_right) {
+  if (Is_Left_Held() || Is_Right_Held()) {
     float ground_mod = 1.0f;
 
     if (m_ground_object && m_ground_object->m_image) {
@@ -731,9 +729,7 @@ void cLevel_Player::Update_Staying(void) {
   }
 
   // if left and right is not pressed
-  if (!pKeyboard->m_keys[pPreferences->m_key_left] &&
-      !pKeyboard->m_keys[pPreferences->m_key_right] && !pJoystick->m_left &&
-      !pJoystick->m_right) {
+  if (!Is_Left_Held() && !Is_Right_Held()) {
     // walking
     if (m_velx) {
       if (m_ground_object->m_image &&
@@ -799,7 +795,7 @@ void cLevel_Player::Update_Flying(void) {
     }
 
     // move down
-    if (pKeyboard->m_keys[pPreferences->m_key_down] || pJoystick->m_down) {
+    if (Is_Down_Held()) {
       const float max_vel = 5.0f * Get_Vel_Modifier();
 
       if (m_vely < max_vel) {
@@ -807,7 +803,7 @@ void cLevel_Player::Update_Flying(void) {
       }
     }
     // move up
-    else if (pKeyboard->m_keys[pPreferences->m_key_up] || pJoystick->m_up) {
+    else if (Is_Up_Held()) {
       const float max_vel = -5.0f * Get_Vel_Modifier();
 
       if (m_vely > max_vel) {
@@ -826,8 +822,7 @@ void cLevel_Player::Update_Flying(void) {
   // falling
   else {
     // move left
-    if ((pKeyboard->m_keys[pPreferences->m_key_left] || pJoystick->m_left) &&
-        !m_ducked_counter) {
+    if ((Is_Left_Held()) && !m_ducked_counter) {
       if (!m_parachute) {
         const float max_vel = -10.0f * Get_Vel_Modifier();
 
@@ -845,9 +840,7 @@ void cLevel_Player::Update_Flying(void) {
       }
     }
     // move right
-    else if ((pKeyboard->m_keys[pPreferences->m_key_right] ||
-              pJoystick->m_right) &&
-             !m_ducked_counter) {
+    else if ((Is_Right_Held()) && !m_ducked_counter) {
       if (!m_parachute) {
         const float max_vel = 10.0f * Get_Vel_Modifier();
 
@@ -1084,17 +1077,15 @@ void cLevel_Player::Update_Climbing(void) {
 
   if (Is_On_Climbable()) {
     // set velocity
-    if (pKeyboard->m_keys[pPreferences->m_key_left] || pJoystick->m_left) {
+    if (Is_Left_Held()) {
       m_velx = -2.0f * Get_Vel_Modifier();
-    } else if (pKeyboard->m_keys[pPreferences->m_key_right] ||
-               pJoystick->m_right) {
+    } else if (Is_Right_Held()) {
       m_velx = 2.0f * Get_Vel_Modifier();
     }
 
-    if (pKeyboard->m_keys[pPreferences->m_key_up] || pJoystick->m_up) {
+    if (Is_Up_Held()) {
       m_vely = -4.0f * Get_Vel_Modifier();
-    } else if (pKeyboard->m_keys[pPreferences->m_key_down] ||
-               pJoystick->m_down) {
+    } else if (Is_Down_Held()) {
       m_vely = 4.0f * Get_Vel_Modifier();
     }
 
@@ -1272,8 +1263,7 @@ void cLevel_Player::Update_Jump(void) {
   }
 
   // left right physics
-  if ((pKeyboard->m_keys[pPreferences->m_key_left] || pJoystick->m_left) &&
-      !m_ducked_counter) {
+  if ((Is_Left_Held()) && !m_ducked_counter) {
     const float max_vel = -10.0f * Get_Vel_Modifier();
 
     if (m_velx > max_vel) {
@@ -1281,9 +1271,7 @@ void cLevel_Player::Update_Jump(void) {
                          max_vel);
     }
 
-  } else if ((pKeyboard->m_keys[pPreferences->m_key_right] ||
-              pJoystick->m_right) &&
-             !m_ducked_counter) {
+  } else if ((Is_Right_Held()) && !m_ducked_counter) {
     const float max_vel = 10.0f * Get_Vel_Modifier();
 
     if (m_velx < max_vel) {
@@ -3243,6 +3231,22 @@ void cLevel_Player::Action_Stop_Jump(void) {
   m_up_key_time = 0;
 }
 
+bool cLevel_Player::Is_Left_Held(void) const {
+  return pKeyboard->m_keys[pPreferences->m_key_left] || pJoystick->m_left;
+}
+
+bool cLevel_Player::Is_Right_Held(void) const {
+  return pKeyboard->m_keys[pPreferences->m_key_right] || pJoystick->m_right;
+}
+
+bool cLevel_Player::Is_Up_Held(void) const {
+  return pKeyboard->m_keys[pPreferences->m_key_up] || pJoystick->m_up;
+}
+
+bool cLevel_Player::Is_Down_Held(void) const {
+  return pKeyboard->m_keys[pPreferences->m_key_down] || pJoystick->m_down;
+}
+
 void cLevel_Player::Action_Stop_Interact(input_identifier key_type) {
   // Action
   if (key_type == INP_ACTION) {
@@ -3255,7 +3259,7 @@ void cLevel_Player::Action_Stop_Interact(input_identifier key_type) {
   // Left
   else if (key_type == INP_LEFT) {
     // if key in opposite direction is still pressed only change direction
-    if (pKeyboard->m_keys[pPreferences->m_key_right] || pJoystick->m_right) {
+    if (Is_Right_Held()) {
       m_direction = DIR_RIGHT;
     } else {
       Hold();
@@ -3264,7 +3268,7 @@ void cLevel_Player::Action_Stop_Interact(input_identifier key_type) {
   // Right
   else if (key_type == INP_RIGHT) {
     // if key in opposite direction is still pressed only change direction
-    if (pKeyboard->m_keys[pPreferences->m_key_left] || pJoystick->m_left) {
+    if (Is_Left_Held()) {
       m_direction = DIR_LEFT;
     } else {
       Hold();
@@ -3832,9 +3836,7 @@ void cLevel_Player::Handle_Collision_Massive(cObjectCollision* collision) {
   if (col_obj->m_massive_type == MASS_CLIMBABLE && m_state != STA_CLIMB &&
       m_state != STA_FLY) {
     // if not climbing and player wants to climb
-    if (pKeyboard->m_keys[pPreferences->m_key_up] || pJoystick->m_up ||
-        ((pKeyboard->m_keys[pPreferences->m_key_down] || pJoystick->m_down) &&
-         !m_ground_object)) {
+    if (Is_Up_Held() || ((Is_Down_Held()) && !m_ground_object)) {
       // start climbing
       Start_Climbing();
     }
