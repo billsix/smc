@@ -21,8 +21,9 @@ game uses for its own files. Done = smc builds against Fedora's `cegui-devel` 0.
 ## Context
 
 - Decision record: `tasks/archive/2026/11/07/smc-vendor-newer-dependencies.md` (the
-  options and research). The 0.7.9 path being kept:
-  `tasks/add-dep-update-target-cegui.md` (reproducible re-vendor + patch series).
+  options and research). The 0.7.9 path being kept: `make update-cegui` (reproducible
+  re-vendor + `patches/cegui/`; record
+  `tasks/archive/2026/12/12/add-dep-update-target-cegui.md`).
 - Scale: about 350 `CEGUI::Editbox`, 200 `Combobox`, 176 `WindowManager`, 210
   `XMLAttributes`, and 78 `XMLSerializer` references in `smc/src`.
   `tasks/reference/smc/editors.md` lists 0.7-only calls.
@@ -119,6 +120,6 @@ answers, made under that go-ahead:
 1. **What should the widget port target, now that Fedora has no CEGUI?** (a) vendor
    CEGUI 0.8.7 in place of 0.7.9 and port, as planned but without the distribution
    package; (b) stay on the vendored 0.7.9 and close this task, step 1 having already
-   taken the game's files off CEGUI (`tasks/add-dep-update-target-cegui.md` keeps 0.7.9
-   reproducible); (c) a new task to replace CEGUI with a maintained GUI library, a far
-   larger rewrite. Agent's recommendation: (b).
+   taken the game's files off CEGUI (`make update-cegui` keeps 0.7.9 reproducible); (c)
+   a new task to replace CEGUI with a maintained GUI library, a far larger rewrite.
+   Agent's recommendation: (b).
