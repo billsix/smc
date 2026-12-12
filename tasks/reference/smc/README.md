@@ -23,6 +23,10 @@ cross-cutting docs first; the per-subsystem docs are the verified detail.
 > `cSound_Cache`. `cObject_Manager<T>`, `cBackground_Manager` and
 > `cWorld_Sprite_Manager` are gone. File names and the `p*` global aliases are
 > unchanged. What replaced each: `../refactoring-to-modern-cpp.md`, "The third pass".
+>
+> **Removed since this snapshot (2026-12-12):** the dead code the subsystem docs list is
+> gone, except what the ledger below keeps for a reason; "Removed 2026-12-12" there
+> names each item.
 
 ## Status board
 
@@ -88,7 +92,8 @@ cross-cutting docs first; the per-subsystem docs are the verified detail.
 
 Everything below is verified (grep + read). "Dead" = no caller found in `src/`.
 
-**Dead code to delete (safe):**
+**Dead code at the snapshot (2026-09-23); all of it is now removed or kept for a reason,
+as the two paragraphs after this list say:**
 
 - `cObject_Manager::Switch_Array_Num` (no caller; would not compile) and
   `Delete(size_t)` (no caller; buggy) — `core/obj_manager.h`.
@@ -126,7 +131,30 @@ Enable/Disable; their reader branches are live. Verify, don't trust the ledger.)
 `string_to_double`, `Get_Ground_Type_Name`, `Delete_Dir`, `Get_File_Size`,
 `cPreferences::Apply_Audio`, `cCampaign::Save`, `cAudio::Resume_Sound`/
 `Fadeout_Sounds(channel)`/`Set_Music_Position`/`Is_Music_Paused`/`Halt_Sounds`,
-`cSound_Manager::Delete_Sounds`. The rest of the dead list is deferred (see that task).
+`cSound_Manager::Delete_Sounds`.
+
+**Removed 2026-12-12** (branch `overnight-2026-12-12`,
+`tasks/archive/2026/12/12/smc-remove-dead-code.md`; each re-grepped first): the no-op
+`cVideo::Render_Finish` and its 11 calls, `m_default_buffer`, the commented-out
+`SMC_RENDER_THREAD_TEST` switch; `GL_rect::Get_Rect`/`Get_Rect_pos`,
+`GL_line::Get_Intersection`/`Distance_to_Line`, `GL_point::rotate3d`, `cSize_Float`,
+`cCamera::Get_Rect`; `cSound_Cache::m_load_count`; the five managers' `operator[]`s;
+`cMenu_Options::Change_*_Setting` (all six), `cMenu_Start::Level_Select`,
+`cMenu_Item::m_is_quit` (and `Auto_Menu`'s `is_quit`); `cLevel::Process_Input`,
+`Unload(delayed)`/`m_delayed_unload`, `m_next_level_filename`,
+`cLevel_Player::Action_Stop_Shoot`, `cLevel_Manager::Init`;
+`cSprite_Store::Delete_All(delayed)`. `game_res_w/h` are now `inline constexpr` in
+`core/game_core.h`. Already gone before that pass: `cVideo::Get_Pixel`,
+`cGL_Surface::Save`, `cImage_Manager::Copy`, `cSprite_Manager::Copy`, `REND_TEXT`, the
+render-thread functions.
+
+**Kept after re-verification (2026-12-12):** `cVideo::m_rgb_size` and `m_double_buffer`
+(both read: the colour-depth warning and the single-buffer fallback);
+`cLevel_Player::Copy` (an override returning `nullptr` means "not copyable" to the
+editor's polymorphic copy); the `cMenuCore` `Key_Up`/`Joy_Button_Up`/`Mouse_Up` stubs
+(the input code calls them and uses their result); `cAudio::m_debug` and
+`cJoystick::m_debug` (debug switches meant to be flipped in the source, not dead code);
+the particle-editor handlers (every one is subscribed now).
 
 **Never freed (leak):** `pFramerate`.
 
