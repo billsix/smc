@@ -18,8 +18,7 @@
 
 #include "../core/global_basic.h"
 // CEGUI
-#include "elements/CEGUISpinner.h"
-#include "CEGUIWindowFactory.h"
+#include "CEGUI/CEGUI.h"
 
 namespace CEGUI {
 

@@ -45,7 +45,8 @@ void cKeyboard::Reset_Keys(void) {
 
 bool cKeyboard::CEGUI_Handle_Key_Up(SDLKey key) const {
   // inject the scancode directly
-  if (pGuiSystem->injectKeyUp(SDLKey_to_CEGUIKey(key))) {
+  if (pGuiSystem->getDefaultGUIContext().injectKeyUp(
+          static_cast<CEGUI::Key::Scan>(SDLKey_to_CEGUIKey(key)))) {
     // input was processed by the gui system
     return true;
   }
@@ -80,7 +81,8 @@ bool cKeyboard::Key_Up(SDLKey key) {
 
 bool cKeyboard::CEGUI_Handle_Key_Down(SDLKey key) const {
   // inject the scancode
-  if (pGuiSystem->injectKeyDown(SDLKey_to_CEGUIKey(key)) == 1) {
+  if (pGuiSystem->getDefaultGUIContext().injectKeyDown(
+          static_cast<CEGUI::Key::Scan>(SDLKey_to_CEGUIKey(key))) == 1) {
     // input got processed by the gui system
     return true;
   }
@@ -113,7 +115,7 @@ bool cKeyboard::Text_Input(const char* text) const {
     for (; extra > 0 && (*p & 0xC0) == 0x80; --extra, ++p) {
       cp = (cp << 6) | (*p & 0x3F);
     }
-    if (pGuiSystem->injectChar(cp)) {
+    if (pGuiSystem->getDefaultGUIContext().injectChar(cp)) {
       processed = true;
     }
   }

@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<Font Name="bluebold_medium" Filename="default_bold.ttf" Type="FreeType" Size="13" NativeHorzRes="1024" NativeVertRes="768" AutoScaled="true"/>
+<?xml version='1.0' encoding='UTF-8'?>
+<Font version="3" name="bluebold_medium" filename="default_bold.ttf" type="FreeType" size="13" nativeHorzRes="1024" nativeVertRes="768" autoScaled="true" />

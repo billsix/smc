@@ -14,6 +14,7 @@
 */
 
 #include "../core/global_basic.h"
+#include "gui_window.h"
 #include "../gui/menu.h"
 #include "../gui/menu_data.h"
 #include "../core/game_core.h"
@@ -28,9 +29,7 @@
 #include "../input/keyboard.h"
 // CEGUI
 #include "../core/xml.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIListbox.h"
-#include "elements/CEGUIListboxItem.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -310,15 +309,14 @@ bool cMenuCore::Key_Down(SDLKey key) {
     // random level name
     std::string lvl_name;
 
-    if (!CEGUI::WindowManager::getSingleton().isWindowPresent(
-            "listbox_levels")) {
+    if (!Gui_Window_Exists("listbox_levels")) {
       // Create temporary start menu
       auto menu_start = std::make_unique<cMenu_Start>();
 
       menu_start->Init();
       // get levels listbox
-      CEGUI::Listbox* listbox_levels = static_cast<CEGUI::Listbox*>(
-          CEGUI::WindowManager::getSingleton().getWindow("listbox_levels"));
+      CEGUI::Listbox* listbox_levels =
+          static_cast<CEGUI::Listbox*>(Gui_Window("listbox_levels"));
       // select a random level (only when the list is not empty)
       if (listbox_levels->getItemCount() > 0) {
         listbox_levels->setItemSelectState(
@@ -331,8 +329,8 @@ bool cMenuCore::Key_Down(SDLKey key) {
       // destroy menu
     } else {
       // Get levels listbox
-      CEGUI::Listbox* listbox_levels = static_cast<CEGUI::Listbox*>(
-          CEGUI::WindowManager::getSingleton().getWindow("listbox_levels"));
+      CEGUI::Listbox* listbox_levels =
+          static_cast<CEGUI::Listbox*>(Gui_Window("listbox_levels"));
       // select a random level (only when the list is not empty)
       if (listbox_levels->getItemCount() > 0) {
         listbox_levels->setItemSelectState(

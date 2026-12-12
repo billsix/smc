@@ -1,32 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<GUILayout >
-    <Window Type="DefaultWindow" Name="gui_editor" >
-        <Property Name="InheritsAlpha" Value="False" />
-        <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-        <Property Name="UnifiedAreaRect" Value="{{0,0},{0,0},{1,0},{1,0}}" />
-        <Property Name="MousePassThroughEnabled" Value="True" />
-        <Window Type="TaharezLook/TabControl" Name="tabcontrol_editor" >
-            <Property Name="TabHeight" Value="{0,24}" />
-            <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-            <Property Name="TabPanePosition" Value="Top" />
-            <Property Name="UnifiedAreaRect" Value="{{0,0},{0,0},{0.2,0},{1,0}}" />
-            <Window Type="DefaultWindow" Name="editor_tab_menu" >
-                <Property Name="Text" Value="Menu" />
-                <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-                <Property Name="UnifiedAreaRect" Value="{{0,0},{0,0},{1,0},{1,0}}" />
-                <Window Type="TaharezLook/Listbox" Name="editor_menu" >
-                    <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-                    <Property Name="UnifiedAreaRect" Value="{{0.0,0},{0.01,0},{0.99,0},{0.970623,0}}" />
+<?xml version='1.0' encoding='UTF-8'?>
+<GUILayout version="4">
+    <Window name="gui_editor" type="DefaultWindow">
+        <Property name="InheritsAlpha" value="False" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="True" />
+        <Window name="tabcontrol_editor" type="TaharezLook/TabControl">
+            <Property name="TabHeight" value="{0,24}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="TabPanePosition" value="Top" />
+            <Property name="Area" value="{{0,0},{0,0},{0.2,0},{1,0}}" />
+            <Window name="editor_tab_menu" type="DefaultWindow">
+                <Property name="Text" value="Menu" />
+                <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Window name="editor_menu" type="TaharezLook/Listbox">
+                    <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                    <Property name="Area" value="{{0.0,0},{0.01,0},{0.99,0},{0.970623,0}}" />
                 </Window>
             </Window>
-            <Window Type="DefaultWindow" Name="editor_tab_items" >
-                <Property Name="Text" Value="Items" />
-                <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-                <Property Name="UnifiedAreaRect" Value="{{0,0},{0,0},{1,0},{1,0}}" />
-                <Window Type="TaharezLook/Listbox" Name="editor_items" >
-                    <Property Name="UnifiedMaxSize" Value="{{1,0},{1,0}}" />
-                    <Property Name="UnifiedAreaRect" Value="{{0.0,0},{0.01,0},{0.99,0},{0.95,0}}" />
+            <Window name="editor_tab_items" type="DefaultWindow">
+                <Property name="Text" value="Items" />
+                <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Window name="editor_items" type="TaharezLook/Listbox">
+                    <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                    <Property name="Area" value="{{0.0,0},{0.01,0},{0.99,0},{0.95,0}}" />
                 </Window>
             </Window>
         </Window>

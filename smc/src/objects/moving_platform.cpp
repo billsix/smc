@@ -14,6 +14,7 @@
 */
 
 #include "../objects/moving_platform.h"
+#include "../gui/gui_window.h"
 #include "../core/camera.h"
 #include "../core/game_core.h"
 #include "../video/gl_surface.h"
@@ -27,10 +28,7 @@
 #include "../objects/path.h"
 #include "../input/mouse.h"
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
-#include "elements/CEGUIEditbox.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -1184,17 +1182,15 @@ void cMoving_Platform::Editor_Activate(void) {
 }
 
 void cMoving_Platform::Editor_State_Update(void) {
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // path identifier
   CEGUI::Editbox* editbox_path_identifier = static_cast<CEGUI::Editbox*>(
-      wmgr.getWindow("editor_moving_platform_path_identifier"));
+      Gui_Window("editor_moving_platform_path_identifier"));
   // direction
   CEGUI::Combobox* combobox_direction = static_cast<CEGUI::Combobox*>(
-      wmgr.getWindow("editor_moving_platform_direction"));
+      Gui_Window("editor_moving_platform_direction"));
   // max distance
   CEGUI::Editbox* editbox_max_distance = static_cast<CEGUI::Editbox*>(
-      wmgr.getWindow("editor_moving_platform_max_distance"));
+      Gui_Window("editor_moving_platform_max_distance"));
 
   if (m_move_type == MOVING_PLATFORM_TYPE_PATH ||
       m_move_type == MOVING_PLATFORM_TYPE_PATH_BACKWARDS) {

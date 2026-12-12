@@ -27,10 +27,7 @@
 #include "../core/filesystem/filesystem.h"
 // CEGUI
 #include "../core/xml.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
-#include "elements/CEGUIEditbox.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 

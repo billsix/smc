@@ -32,9 +32,10 @@ FILES_TO_MOUNT = -v $(CURDIR):$(REPO_MOUNT)/:Z \
 # the file $XAUTHORITY names (or ~/.Xauthority) is mounted read-only at /root/.Xauthority. If
 # X11 still refuses, `xhost +SI:localuser:root` on the host is the fallback.
 #
-# The game must run on X11 (XWayland on a Wayland session), never SDL's Wayland driver: CEGUI
-# 0.7.9's OpenGL renderer initialises GLEW, which needs a GLX context -- under Wayland/EGL it
-# dies with "OpenGLRenderer failed to initialise the GLEW library" (proven 2026-09-23). SDL here
+# The game must run on X11 (XWayland on a Wayland session), never SDL's Wayland driver: CEGUI's
+# OpenGL renderer initialises GLEW, which needs a GLX context -- under Wayland/EGL it dies with
+# "OpenGLRenderer failed to initialise the GLEW library" (proven with CEGUI 0.7.9 on 2026-09-23;
+# 0.8.7's renderer calls glewInit the same way). SDL here
 # is sdl2-compat over SDL3 and already prefers X11; the Wayland block below stays for other
 # tools in the shell, so do NOT add SDL_VIDEODRIVER=wayland.
 X_AUTH_FILE := $(if $(XAUTHORITY),$(XAUTHORITY),$(HOME)/.Xauthority)
@@ -71,7 +72,7 @@ SHELL_EXEC_ARGS = -c 'cd $(REPO_MOUNT) && $(if $(CMD),$(CMD),exec bash $(SCRIPT)
 all: shell ## Build the image and get a shell in it
 
 .PHONY: image
-image: ## Build the podman image (compiles CEGUI 0.7.9 and the game at image-build time)
+image: ## Build the podman image (compiles CEGUI 0.8.7 and the game at image-build time)
 	$(CONTAINER_CMD) build \
 	                 --build-arg USE_GRAPHICS=$(USE_GRAPHICS) \
 	                 -t $(CONTAINER_NAME) \

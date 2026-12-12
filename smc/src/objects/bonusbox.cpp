@@ -14,6 +14,7 @@
 */
 
 #include "../objects/bonusbox.h"
+#include "../gui/gui_window.h"
 #include "../objects/star.h"
 #include "../gui/hud.h"
 #include "../level/level_player.h"
@@ -27,9 +28,7 @@
 #include "../core/i18n.h"
 // CEGUI
 #include "../core/xml.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -511,11 +510,9 @@ void cBonusBox::Editor_Activate(void) {
 }
 
 void cBonusBox::Editor_State_Update(void) {
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // Force best item
   CEGUI::Combobox* combobox = static_cast<CEGUI::Combobox*>(
-      wmgr.getWindow("editor_bonusbox_force_best_item"));
+      Gui_Window("editor_bonusbox_force_best_item"));
 
   if (box_type == TYPE_UNDEFINED || box_type == TYPE_POWERUP ||
       box_type == TYPE_MUSHROOM_DEFAULT || box_type == TYPE_MUSHROOM_LIVE_1 ||
@@ -527,8 +524,8 @@ void cBonusBox::Editor_State_Update(void) {
   }
 
   // gold color
-  combobox = static_cast<CEGUI::Combobox*>(
-      wmgr.getWindow("editor_bonusbox_gold_color"));
+  combobox =
+      static_cast<CEGUI::Combobox*>(Gui_Window("editor_bonusbox_gold_color"));
 
   if (box_type != TYPE_GOLDPIECE) {
     combobox->setEnabled(false);

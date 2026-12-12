@@ -115,6 +115,49 @@ answers, made under that go-ahead:
   fonts) converted to 0.8's formats, about 2,500 `CEGUI::` uses in 73 files, and every
   menu and editor screen play-tested. Not started.
 
+- **Step 2, the port (after decision (a), below):** CEGUI 0.8.7 vendored at
+  `third_party/cegui/` (`6b68b86`; `patches/cegui/`: CMake 3.5 minimum and target probes,
+  the regex matcher on `std::regex` since 0.8.7 has no `StdRegexMatcher` either, a
+  `.clang-format`). `entrypoint/build.sh cegui` is a CMake build with every module the
+  game does not use named OFF; CEGUI's CMake puts the libraries in `/usr/local/lib64`
+  whenever that directory exists (it ignores `CMAKE_INSTALL_LIBDIR`), so `build.sh`
+  registers `lib64` with `ld.so`. `glm-devel` joined the image (the OpenGL renderer
+  needs GLM). The game links `CEGUI-0-OPENGL`; no Null renderer.
+  - **Code**, in three passes: `port_includes.py` (every 0.7 CEGUI include becomes
+    `CEGUI/CEGUI.h`; the OpenGL renderer header is included first, only in `video.cpp`
+    and `editor.cpp`, because it pulls in `GL/glew.h`), then `port_api.py` (the renames
+    with no judgment: `Rectf`/`Sizef`/`Vector2f`, `Colour`, `ToggleButton`,
+    `PropertyHelper<T>`, input and the root window through `getDefaultGUIContext()`,
+    "Set/Image" image names, `Caret`, and every window lookup through the new
+    `gui/gui_window.h`), then the compiler's list by hand (about 40 sites).
+  - **Window lookup:** 0.7 found any window by its globally unique name; 0.8 only
+    resolves paths below a parent. The game's layouts use flat unique names and look
+    windows up before they are attached, so `Gui_Window(name)` and
+    `Gui_Window_Exists(name)` search CEGUI's window registry by name, the 0.7
+    behaviour, rather than threading parent paths through 214 call sites.
+  - **Editor thumbnails:** 0.7's `Imageset` over a borrowed GL texture became a
+    `CEGUI::BasicImage` over an `OpenGLTexture` subclass that clears its handle before
+    the base destructor deletes it (the texture belongs to the game's image cache), both
+    owned by the list item.
+  - **Data:** `convert_gui_data.py` converts the 25 files (layouts, imageset, fonts,
+    scheme, looknfeel) by the rules of CEGUI's own upgrade path (CEED's compatibility
+    layers, written out rather than run: the CEED checkout is Python 2 and third-party
+    code) plus `MaxEditTextLength` -> `MaxTextLength`, which CEED misses and the first
+    run showed. Every property name the game sets, in layouts and code, was then checked
+    against the names 0.8 registers. The 0.7 XSD schemas are deleted.
+  - **Found by driving the game:** 0.8's `ListboxTextItem` has no font without an owner
+    window (0.7 fell back to the default font), so the editor's item names did not draw;
+    the inner text item now gets the listbox as owner.
+- **Verification (sandbox, 2026-12-12):** gcc and clang `-Werror` builds with zero
+  warnings, format gate clean, and the game driven under Xvfb with xdotool and
+  screenshotted (the tools installed in the throwaway dev container only): loading
+  screen, main menu, all six Options tabs (lists, sliders, spinners, comboboxes), the
+  Start menu's Campaign, World and Level tabs, Load and Save, a level with the HUD and
+  the debug overlay, the in-game text box, the level editor (menu, item thumbnails,
+  object settings with a combobox and multi-line editbox, typing, an open dropdown,
+  F1 help, the save question), level settings (three tabs and Apply), and the overworld
+  with its editor. No CEGUI exception in the game's output after the rename fix.
+
 ## Decision on the target (2026-12-12)
 
 William Emerison Six <billsix@gmail.com>, 2026-12-12, answering open question 1: **(a)**

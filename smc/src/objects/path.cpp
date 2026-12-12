@@ -14,6 +14,7 @@
 */
 
 #include "../objects/path.h"
+#include "../gui/gui_window.h"
 #include "../core/game_core.h"
 #include "../core/i18n.h"
 #include "../video/renderer.h"
@@ -24,11 +25,7 @@
 #include "../enemies/static.h"
 #include "../objects/moving_platform.h"
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
-#include "elements/CEGUIPushButton.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -848,11 +845,9 @@ void cPath::Editor_Activate(void) {
 }
 
 void cPath::Editor_State_Update(void) {
-  CEGUI::WindowManager const& wmgr = CEGUI::WindowManager::getSingleton();
-
   // selected segment
   CEGUI::Combobox* combobox =
-      static_cast<CEGUI::Combobox*>(wmgr.getWindow("path_selected_segment"));
+      static_cast<CEGUI::Combobox*>(Gui_Window("path_selected_segment"));
   combobox->resetList();
 
   for (unsigned int count = 0; count < m_segments.size(); count++) {
@@ -866,22 +861,22 @@ void cPath::Editor_State_Update(void) {
   // Set selected segment values
   // x1
   CEGUI::Editbox* editbox_x1 =
-      static_cast<CEGUI::Editbox*>(wmgr.getWindow("path_segment_x1"));
+      static_cast<CEGUI::Editbox*>(Gui_Window("path_segment_x1"));
   editbox_x1->setText(
       float_to_string(m_segments[m_editor_selected_segment].m_x1, 6, false));
   // y1
   CEGUI::Editbox* editbox_y1 =
-      static_cast<CEGUI::Editbox*>(wmgr.getWindow("path_segment_y1"));
+      static_cast<CEGUI::Editbox*>(Gui_Window("path_segment_y1"));
   editbox_y1->setText(
       float_to_string(m_segments[m_editor_selected_segment].m_y1, 6, false));
   // x2
   CEGUI::Editbox* editbox_x2 =
-      static_cast<CEGUI::Editbox*>(wmgr.getWindow("path_segment_x2"));
+      static_cast<CEGUI::Editbox*>(Gui_Window("path_segment_x2"));
   editbox_x2->setText(
       float_to_string(m_segments[m_editor_selected_segment].m_x2, 6, false));
   // y2
   CEGUI::Editbox* editbox_y2 =
-      static_cast<CEGUI::Editbox*>(wmgr.getWindow("path_segment_y2"));
+      static_cast<CEGUI::Editbox*>(Gui_Window("path_segment_y2"));
   editbox_y2->setText(
       float_to_string(m_segments[m_editor_selected_segment].m_y2, 6, false));
 

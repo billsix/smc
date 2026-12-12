@@ -23,10 +23,7 @@
 #include "../core/sprite_manager.h"
 // CEGUI
 #include "../core/xml.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 

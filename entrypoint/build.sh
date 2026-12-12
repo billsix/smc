@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# build.sh -- build the vendored CEGUI 0.7.9 into a prefix, then the game (CMake) against it,
+# build.sh -- build the vendored CEGUI 0.8.7 into a prefix, then the game (CMake) against it,
 # installing the game into a prefix beside the source. Runs at image-build time (Dockerfile) and
 # interactively (`make shell`, then `build.sh` after an edit). All paths are under the repo root
 # ($SMC, default /smc -- the bind-mount path), so a host run works too.
@@ -9,7 +9,7 @@
 #   build.sh cegui      only CEGUI
 #   build.sh game       only the game (incremental CMake/Ninja rebuild)
 #
-# Why CEGUI is built here at all: CEGUI 0.7 is not packaged anywhere current, so the image
+# Why CEGUI is built here at all: Fedora no longer packages CEGUI, so the image
 # compiles the vendored copy into /usr/local (a committed image layer -- the exported image needs
 # no network years from now); the game's CMake finds it through PKG_CONFIG_PATH.
 set -euo pipefail
@@ -23,31 +23,43 @@ PREFIX="${SMC_PREFIX:-/usr/local}"
 JOBS="${JOBS:-$(nproc)}"
 # The game's CMake build tree: fixed, and outside the bind-mounted repo.
 GAME_BUILD_DIR="${GAME_BUILD_DIR:-/opt/smc-build}"
+# CEGUI's CMake build tree, likewise outside the repo.
+CEGUI_BUILD_DIR="${CEGUI_BUILD_DIR:-/opt/cegui-build}"
 what="${1:-all}"
 
 build_cegui() {
-    if [ "$what" != cegui ] && [ -f "$PREFIX/lib/pkgconfig/CEGUI-OPENGL.pc" ]; then
+    if [ "$what" != cegui ] && [ -f "$PREFIX/lib64/pkgconfig/CEGUI-0-OPENGL.pc" ]; then
         echo "== CEGUI already built in $PREFIX (build.sh cegui to redo)"; return
     fi
-    echo "== CEGUI 0.7.9 -> $PREFIX"
-    cd "$SMC/third_party/cegui-0.7.9"
-    [ -x configure ] || ./bootstrap
-    # Only what the game uses: the OpenGL renderer, the Null renderer (smc/CMakeLists.txt links
-    # CEGUINullRenderer too), the expat XML parser, the FreeImage codec. Everything else (samples,
-    # Lua/Python, Ogre/Irrlicht/DirectFB renderers) off.
-    ./configure --prefix="$PREFIX" \
-        --disable-samples --disable-lua-module --disable-python-module \
-        --disable-ogre-renderer --disable-irrlicht-renderer --disable-directfb-renderer \
-        --enable-opengl-renderer --enable-null-renderer --enable-external-glew \
-        --enable-expat --disable-xerces-c --disable-libxml --disable-tinyxml --disable-rapidxml \
-        --enable-freeimage --disable-silly --disable-devil --disable-tga --disable-corona --disable-stb \
-        --disable-bidirectional-text --disable-minizip-resource-provider
-    make -j"$JOBS"
-    make install
-    # Fedora's ld.so does not search /usr/local/lib by default; register it once so the game
-    # finds libCEGUI*.so without LD_LIBRARY_PATH (skipped where we cannot write system config).
-    if [ -w /etc/ld.so.conf.d ] && [ ! -f /etc/ld.so.conf.d/usr-local.conf ]; then
-        echo "$PREFIX/lib" > /etc/ld.so.conf.d/usr-local.conf
+    echo "== CEGUI 0.8.7 -> $PREFIX"
+    # Only what the game uses: the old (fixed-function) OpenGL renderer, the expat XML
+    # parser, the FreeImage codec, the core window renderers and the std::regex matcher
+    # (patches/cegui). Everything else (samples, Lua/Python, the other renderers, parsers
+    # and codecs, minizip, fribidi) off, and named so that a dependency the image happens
+    # to have cannot switch a module on.
+    cmake -S "$SMC/third_party/cegui" -B "$CEGUI_BUILD_DIR" -G Ninja -Wno-dev \
+        -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        -DCEGUI_SAMPLES_ENABLED=OFF -DCEGUI_BUILD_APPLICATION_TEMPLATES=OFF -DCEGUI_BUILD_TESTS=OFF \
+        -DCEGUI_BUILD_PYTHON_MODULES=OFF -DCEGUI_BUILD_LUA_MODULE=OFF -DCEGUI_BUILD_LUA_GENERATOR=OFF \
+        -DCEGUI_BUILD_RENDERER_OPENGL=ON -DCEGUI_BUILD_RENDERER_OPENGL3=OFF \
+        -DCEGUI_BUILD_RENDERER_OGRE=OFF -DCEGUI_BUILD_RENDERER_IRRLICHT=OFF \
+        -DCEGUI_BUILD_RENDERER_OPENGLES=OFF -DCEGUI_BUILD_RENDERER_NULL=OFF \
+        -DCEGUI_BUILD_XMLPARSER_EXPAT=ON -DCEGUI_BUILD_XMLPARSER_XERCES=OFF \
+        -DCEGUI_BUILD_XMLPARSER_LIBXML2=OFF -DCEGUI_BUILD_XMLPARSER_RAPIDXML=OFF \
+        -DCEGUI_BUILD_XMLPARSER_TINYXML=OFF \
+        -DCEGUI_BUILD_IMAGECODEC_FREEIMAGE=ON -DCEGUI_BUILD_IMAGECODEC_SILLY=OFF \
+        -DCEGUI_BUILD_IMAGECODEC_DEVIL=OFF -DCEGUI_BUILD_IMAGECODEC_CORONA=OFF \
+        -DCEGUI_BUILD_IMAGECODEC_SDL2=OFF -DCEGUI_BUILD_IMAGECODEC_PVR=OFF \
+        -DCEGUI_BUILD_IMAGECODEC_STB=OFF -DCEGUI_BUILD_IMAGECODEC_TGA=OFF \
+        -DCEGUI_HAS_PCRE_REGEX=ON -DCEGUI_HAS_MINIZIP_RESOURCE_PROVIDER=OFF -DCEGUI_USE_FRIBIDI=OFF
+    cmake --build "$CEGUI_BUILD_DIR" -j"$JOBS"
+    cmake --install "$CEGUI_BUILD_DIR"
+    # CEGUI's CMake installs into $PREFIX/lib64 when that directory exists (it does on Fedora).
+    # Fedora's ld.so searches neither /usr/local/lib nor /usr/local/lib64 by default; register
+    # them so the game finds libCEGUI*.so without LD_LIBRARY_PATH (skipped where we cannot write
+    # system config).
+    if [ -w /etc/ld.so.conf.d ]; then
+        printf '%s\n' "$PREFIX/lib" "$PREFIX/lib64" > /etc/ld.so.conf.d/usr-local.conf
     fi
     command -v ldconfig >/dev/null && ldconfig || true
 }

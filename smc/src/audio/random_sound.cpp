@@ -23,9 +23,7 @@
 #include "../core/i18n.h"
 // CEGUI
 #include "../core/xml.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICheckbox.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -442,7 +440,7 @@ void cRandom_Sound::Editor_Activate(void) {
                                this));
 
   // continuous
-  CEGUI::Checkbox* checkbox = static_cast<CEGUI::Checkbox*>(
+  CEGUI::ToggleButton* checkbox = static_cast<CEGUI::ToggleButton*>(
       wmgr.createWindow("TaharezLook/Checkbox", "editor_sound_continuous"));
   Editor_Add(
       UTF8_("Continuous"),
@@ -453,7 +451,7 @@ void cRandom_Sound::Editor_Activate(void) {
 
   checkbox->setSelected(m_continuous);
   checkbox->subscribeEvent(
-      CEGUI::Checkbox::EventCheckStateChanged,
+      CEGUI::ToggleButton::EventSelectStateChanged,
       CEGUI::Event::Subscriber(&cRandom_Sound::Editor_Continuous_Changed,
                                this));
 
@@ -577,7 +575,7 @@ bool cRandom_Sound::Editor_Continuous_Changed(const CEGUI::EventArgs& event) {
   const CEGUI::WindowEventArgs& windowEventArgs =
       static_cast<const CEGUI::WindowEventArgs&>(event);
   bool const enabled =
-      static_cast<CEGUI::Checkbox*>(windowEventArgs.window)->isSelected();
+      static_cast<CEGUI::ToggleButton*>(windowEventArgs.window)->isSelected();
 
   Set_Continuous(enabled);
 

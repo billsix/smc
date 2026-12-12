@@ -94,7 +94,10 @@ cMouseCursor::~cMouseCursor(void) {
 
 void cMouseCursor::Set_Active(bool enabled) {
   cMovingSprite::Set_Active(enabled);
-  CEGUI::MouseCursor::getSingleton().setVisible(enabled);
+  CEGUI::System::getSingleton()
+      .getDefaultGUIContext()
+      .getMouseCursor()
+      .setVisible(enabled);
 }
 
 void cMouseCursor::Reset(bool clear_copy_buffer /* = 1 */) {
@@ -108,7 +111,10 @@ void cMouseCursor::Reset(bool clear_copy_buffer /* = 1 */) {
 
   // change to default cursor
   if (m_mover_mode) {
-    CEGUI::MouseCursor::getSingleton().setImage("TaharezLook", "MouseArrow");
+    CEGUI::System::getSingleton()
+        .getDefaultGUIContext()
+        .getMouseCursor()
+        .setImage("TaharezLook/MouseArrow");
   }
 
   m_mover_mode = false;
@@ -126,8 +132,9 @@ void cMouseCursor::Reset(bool clear_copy_buffer /* = 1 */) {
 bool cMouseCursor::Handle_Event(SDL_Event* ev) {
   switch (ev->type) {
     case SDL_MOUSEMOTION: {
-      pGuiSystem->injectMousePosition(static_cast<float>(ev->motion.x),
-                                      static_cast<float>(ev->motion.y));
+      pGuiSystem->getDefaultGUIContext().injectMousePosition(
+          static_cast<float>(ev->motion.x),
+          static_cast<float>(ev->motion.y));
       Update_Position();
       break;
     }
@@ -170,24 +177,27 @@ bool cMouseCursor::Handle_Mouse_Down(Uint8 button) {
   switch (button) {
     // mouse buttons
     case SDL_BUTTON_LEFT: {
-      if (CEGUI::System::getSingleton().injectMouseButtonDown(
-              CEGUI::LeftButton)) {
+      if (CEGUI::System::getSingleton()
+              .getDefaultGUIContext()
+              .injectMouseButtonDown(CEGUI::LeftButton)) {
         return true;
       }
       m_left = true;
       break;
     }
     case SDL_BUTTON_MIDDLE: {
-      if (CEGUI::System::getSingleton().injectMouseButtonDown(
-              CEGUI::MiddleButton)) {
+      if (CEGUI::System::getSingleton()
+              .getDefaultGUIContext()
+              .injectMouseButtonDown(CEGUI::MiddleButton)) {
         return true;
       }
       m_middle = true;
       break;
     }
     case SDL_BUTTON_RIGHT: {
-      if (CEGUI::System::getSingleton().injectMouseButtonDown(
-              CEGUI::RightButton)) {
+      if (CEGUI::System::getSingleton()
+              .getDefaultGUIContext()
+              .injectMouseButtonDown(CEGUI::RightButton)) {
         return true;
       }
       m_right = true;
@@ -195,13 +205,17 @@ bool cMouseCursor::Handle_Mouse_Down(Uint8 button) {
     }
     // mouse wheel
     case SDL_BUTTON_WHEELDOWN: {
-      if (CEGUI::System::getSingleton().injectMouseWheelChange(-1)) {
+      if (CEGUI::System::getSingleton()
+              .getDefaultGUIContext()
+              .injectMouseWheelChange(-1)) {
         return true;
       }
       break;
     }
     case SDL_BUTTON_WHEELUP: {
-      if (CEGUI::System::getSingleton().injectMouseWheelChange(+1)) {
+      if (CEGUI::System::getSingleton()
+              .getDefaultGUIContext()
+              .injectMouseWheelChange(+1)) {
         return true;
       }
       break;
@@ -236,22 +250,25 @@ bool cMouseCursor::Handle_Mouse_Up(Uint8 button) {
   switch (button) {
     case SDL_BUTTON_LEFT: {
       m_left = false;
-      if (CEGUI::System::getSingleton().injectMouseButtonUp(
-              CEGUI::LeftButton)) {
+      if (CEGUI::System::getSingleton()
+              .getDefaultGUIContext()
+              .injectMouseButtonUp(CEGUI::LeftButton)) {
         return true;
       }
     } break;
     case SDL_BUTTON_MIDDLE: {
       m_middle = false;
-      if (CEGUI::System::getSingleton().injectMouseButtonUp(
-              CEGUI::MiddleButton)) {
+      if (CEGUI::System::getSingleton()
+              .getDefaultGUIContext()
+              .injectMouseButtonUp(CEGUI::MiddleButton)) {
         return true;
       }
     } break;
     case SDL_BUTTON_RIGHT: {
       m_right = false;
-      if (CEGUI::System::getSingleton().injectMouseButtonUp(
-              CEGUI::RightButton)) {
+      if (CEGUI::System::getSingleton()
+              .getDefaultGUIContext()
+              .injectMouseButtonUp(CEGUI::RightButton)) {
         return true;
       }
     } break;
@@ -289,7 +306,8 @@ std::unique_ptr<cObjectCollision> cMouseCursor::Get_First_Editor_Collsion(
   }
 
   // Get CEGUI Window containing the mouse
-  CEGUI::Window const* mouse_window = pGuiSystem->getWindowContainingMouse();
+  CEGUI::Window const* mouse_window =
+      pGuiSystem->getDefaultGUIContext().getWindowContainingMouse();
 
   // if mouse is over a blocking CEGUI window
   if (mouse_window && !mouse_window->isMousePassThroughEnabled()) {
@@ -1388,10 +1406,15 @@ void cMouseCursor::Toggle_Mover_Mode(void) {
   m_mover_mode = !m_mover_mode;
 
   if (m_mover_mode) {
-    CEGUI::MouseCursor::getSingleton().setImage("TaharezLook",
-                                                "MouseMoveCursor");
+    CEGUI::System::getSingleton()
+        .getDefaultGUIContext()
+        .getMouseCursor()
+        .setImage("TaharezLook/MouseMoveCursor");
   } else {
-    CEGUI::MouseCursor::getSingleton().setImage("TaharezLook", "MouseArrow");
+    CEGUI::System::getSingleton()
+        .getDefaultGUIContext()
+        .getMouseCursor()
+        .setImage("TaharezLook/MouseArrow");
   }
 }
 

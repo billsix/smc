@@ -14,10 +14,10 @@ github.com/FluXy/SMC grafted onto `v1.9` (pristine SHAs at tag
   build); `drafts/` are the author's 2010 design drafts.
 - **Building and running:** the container-per-project template (`Dockerfile`,
   `Makefile`, `entrypoint/`). `make image` builds a Fedora 45 image that compiles the
-  vendored CEGUI 0.7.9 (`third_party/`) and the game into `/usr/local` at image-build
-  time; `make run` runs `/usr/local/bin/smc` on the host display; `make shell`
-  bind-mounts the checkout over `/smc` (`build.sh game` rebuilds from the mount,
-  `run.sh` runs it). The game is **ported to SDL 2** (the 1.2 → 2 mapping and every
+  vendored CEGUI 0.8.7 (`third_party/cegui`, patched by `patches/cegui/`) and the game
+  into `/usr/local` at image-build time; `make run` runs `/usr/local/bin/smc` on the
+  host display; `make shell` bind-mounts the checkout over `/smc` (`build.sh game`
+  rebuilds from the mount, `run.sh` runs it). The game is **ported to SDL 2** (the 1.2 → 2 mapping and every
   other change a 2026 toolchain forced: `tasks/reference/building-2010-era-smc-today.md`
   — read it before touching `video/`, `input/` or the build). Verification is the nested
   `make image` plus the headless smoke run `tools/smoke_headless.sh`
@@ -35,7 +35,7 @@ github.com/FluXy/SMC grafted onto `v1.9` (pristine SHAs at tag
   and added `override` throughout — see `tasks/reference/refactoring-to-modern-cpp.md`.)
 - **`smc/src` is clang-format google style**, one argument per line when a call or
   declaration does not fit (`smc/.clang-format`; `make format` maintains it).
-  `third_party/` is never formatted (each vendored tree, `cegui-0.7.9/` and `pugixml/`,
+  `third_party/` is never formatted (each vendored tree, `cegui/` and `pugixml/`,
   has a `.clang-format` holding `DisableFormat: true`; `make update-cegui CEGUI_REF=`
   and `make update-pugixml PUGIXML_REF=` re-vendor them, `third_party/README.md`). The
   whole-tree reformat commit is listed in `.git-blame-ignore-revs`, so run

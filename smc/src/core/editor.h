@@ -22,10 +22,7 @@
 #include "../video/img_settings.h"
 // CEGUI
 #include "xml.h"
-#include "elements/CEGUIListbox.h"
-#include "elements/CEGUIListboxTextItem.h"
-#include "CEGUIImageset.h"
-#include "RendererModules/OpenGL/CEGUIOpenGLTexture.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -46,16 +43,8 @@ class cEditor_Object_Settings_Item {
 
 /* *** *** *** *** *** *** *** *** cEditor_CEGUI_Texture *** *** *** *** *** *** *** *** *** */
 
-// Todo : Needed for CEGUI 0.7.5 to not delete our opengl texture. Remove this if CEGUI 0.8 has an option for it.
-class cEditor_CEGUI_Texture : public CEGUI::OpenGLTexture {
- public:
-  cEditor_CEGUI_Texture(CEGUI::OpenGLRenderer& owner,
-                        GLuint tex,
-                        const CEGUI::Size& size);
-  ~cEditor_CEGUI_Texture(void) override;
-
-  void cleanupOpenGLTexture(void);
-};
+// A CEGUI texture showing one of the game's GL textures (editor.cpp)
+class cEditor_CEGUI_Texture;
 
 /* *** *** *** *** *** *** *** *** cEditor_Item_Object *** *** *** *** *** *** *** *** *** */
 
@@ -68,19 +57,20 @@ class cEditor_Item_Object : public CEGUI::ListboxItem {
   void Init(std::unique_ptr<cSprite> sprite);
 
   // overridden from base class
-  CEGUI::Size getPixelSize(void) const override;
+  CEGUI::Sizef getPixelSize(void) const override;
   // overridden from base class
   void draw(CEGUI::GeometryBuffer& buffer,
-            const CEGUI::Rect& targetRect,
+            const CEGUI::Rectf& targetRect,
             float alpha,
-            const CEGUI::Rect* clipper) const override;
+            const CEGUI::Rectf* clipper) const override;
 
   // parent
   const CEGUI::Listbox* m_parent;
   // text
   std::unique_ptr<CEGUI::ListboxTextItem> list_text;
-  // cegui image
-  CEGUI::Imageset* m_image;
+  // the sprite's start image as a CEGUI texture and image
+  std::unique_ptr<cEditor_CEGUI_Texture> m_texture;
+  std::unique_ptr<CEGUI::BasicImage> m_image;
   // sprite (owned: the item is the editor's template for this object)
   std::unique_ptr<cSprite> sprite_obj;
   // preview image scale
@@ -160,7 +150,7 @@ class cEditor : public cXml_Handler {
   // Add Menu Entry
   void Add_Menu_Object(const std::string& name,
                        std::string tags,
-                       CEGUI::colour normal_color = CEGUI::colour(1, 1, 1));
+                       CEGUI::Colour normal_color = CEGUI::Colour(1, 1, 1));
   // Set Active Menu Entry
   virtual void Activate_Menu_Item(cEditor_Menu_Object* entry);
 

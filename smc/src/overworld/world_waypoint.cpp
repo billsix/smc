@@ -25,10 +25,7 @@
 #include "../video/gl_surface.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 

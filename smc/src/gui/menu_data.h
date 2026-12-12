@@ -94,7 +94,7 @@ class cMenu_Start : public cMenu_Base {
   void Draw(void) override;
 
   // Get all levels from the given directory
-  void Get_Levels(std::string dir, CEGUI::colour color);
+  void Get_Levels(std::string dir, CEGUI::Colour color);
 
   /* Highlight the given level
 	 * and activates level tab if needed

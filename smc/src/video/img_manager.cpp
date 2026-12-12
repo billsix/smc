@@ -14,11 +14,11 @@
 */
 
 #include "../video/img_manager.h"
+#include "../gui/gui_window.h"
 #include "../video/renderer.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIProgressBar.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -76,8 +76,7 @@ void cTexture_Cache::Grab_Textures(bool from_file /* = 0 */,
 
   if (draw_gui) {
     // get progress bar
-    progress_bar = static_cast<CEGUI::ProgressBar*>(
-        CEGUI::WindowManager::getSingleton().getWindow("progress_bar"));
+    progress_bar = static_cast<CEGUI::ProgressBar*>(Gui_Window("progress_bar"));
     progress_bar->setProgress(0);
     // set loading screen text
     Loading_Screen_Draw_Text(_("Saving Textures"));
@@ -121,8 +120,7 @@ void cTexture_Cache::Restore_Textures(bool draw_gui /* = 0 */) {
 
   if (draw_gui) {
     // get progress bar
-    progress_bar = static_cast<CEGUI::ProgressBar*>(
-        CEGUI::WindowManager::getSingleton().getWindow("progress_bar"));
+    progress_bar = static_cast<CEGUI::ProgressBar*>(Gui_Window("progress_bar"));
     progress_bar->setProgress(0);
     // set loading screen text
     Loading_Screen_Draw_Text(_("Restoring Textures"));

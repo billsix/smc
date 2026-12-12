@@ -24,11 +24,7 @@
 #include "../input/mouse.h"
 // CEGUI
 #include "../core/xml.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICheckbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIListboxTextItem.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -1385,7 +1381,7 @@ void cParticle_Emitter::Editor_Activate(void) {
                                this));
 
   // emitter position based on camera pos
-  CEGUI::Checkbox* checkbox = static_cast<CEGUI::Checkbox*>(
+  CEGUI::ToggleButton* checkbox = static_cast<CEGUI::ToggleButton*>(
       wmgr.createWindow("TaharezLook/Checkbox", "emitter_based_on_camera_pos"));
   Editor_Add(UTF8_("Based on camera pos."),
              UTF8_("The emitter position is based on the camera position"),
@@ -1394,7 +1390,7 @@ void cParticle_Emitter::Editor_Activate(void) {
 
   checkbox->setSelected(m_emitter_based_on_camera_pos);
   checkbox->subscribeEvent(
-      CEGUI::Checkbox::EventCheckStateChanged,
+      CEGUI::ToggleButton::EventSelectStateChanged,
       CEGUI::Event::Subscriber(
           &cParticle_Emitter::Editor_Emitter_Based_On_Camera_Pos_Changed,
           this));
@@ -1593,7 +1589,7 @@ void cParticle_Emitter::Editor_Activate(void) {
           this));
 
   // start direction is added to the z rotation
-  checkbox = static_cast<CEGUI::Checkbox*>(
+  checkbox = static_cast<CEGUI::ToggleButton*>(
       wmgr.createWindow("TaharezLook/Checkbox",
                         "emitter_start_rot_z_uses_direction"));
   Editor_Add(UTF8_("Add direction"),
@@ -1605,7 +1601,7 @@ void cParticle_Emitter::Editor_Activate(void) {
 
   checkbox->setSelected(m_start_rot_z_uses_direction);
   checkbox->subscribeEvent(
-      CEGUI::Checkbox::EventCheckStateChanged,
+      CEGUI::ToggleButton::EventSelectStateChanged,
       CEGUI::Event::Subscriber(
           &cParticle_Emitter::Editor_Start_Rot_Z_Uses_Direction_Changed,
           this));
@@ -1953,7 +1949,7 @@ bool cParticle_Emitter::Editor_Emitter_Based_On_Camera_Pos_Changed(
   const CEGUI::WindowEventArgs& windowEventArgs =
       static_cast<const CEGUI::WindowEventArgs&>(event);
   bool const enabled =
-      static_cast<CEGUI::Checkbox*>(windowEventArgs.window)->isSelected();
+      static_cast<CEGUI::ToggleButton*>(windowEventArgs.window)->isSelected();
 
   Set_Based_On_Camera_Pos(enabled);
   Pre_Update();
@@ -2128,7 +2124,7 @@ bool cParticle_Emitter::Editor_Start_Rot_Z_Uses_Direction_Changed(
   const CEGUI::WindowEventArgs& windowEventArgs =
       static_cast<const CEGUI::WindowEventArgs&>(event);
   bool const enabled =
-      static_cast<CEGUI::Checkbox*>(windowEventArgs.window)->isSelected();
+      static_cast<CEGUI::ToggleButton*>(windowEventArgs.window)->isSelected();
 
   Set_Start_Rot_Z_Uses_Direction(enabled);
   Pre_Update();

@@ -21,8 +21,7 @@
 #include "../overworld/world_editor.h"
 // CEGUI
 #include "../core/xml.h"
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIEditbox.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 

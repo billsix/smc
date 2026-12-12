@@ -46,7 +46,7 @@
 #endif
 
 // CEGUI
-#include "CEGUIDefaultLogger.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -414,8 +414,8 @@ bool Handle_Input_Global(SDL_Event* ev) {
     case SDL_WINDOWEVENT: {
       if (ev->window.event == SDL_WINDOWEVENT_SIZE_CHANGED) {
         pGuiSystem->notifyDisplaySizeChanged(
-            CEGUI::Size(static_cast<float>(ev->window.data1),
-                        static_cast<float>(ev->window.data2)));
+            CEGUI::Sizef(static_cast<float>(ev->window.data1),
+                         static_cast<float>(ev->window.data2)));
       }
       // lost focus : wait (SDL 1.2 SDL_ACTIVEEVENT with gain == 0)
       else if (ev->window.event == SDL_WINDOWEVENT_FOCUS_LOST) {

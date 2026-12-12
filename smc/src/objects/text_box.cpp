@@ -24,9 +24,7 @@
 #include "../audio/audio.h"
 #include "../level/level.h"
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIMultiLineEditbox.h"
-#include "elements/CEGUIScrollbar.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -97,7 +95,7 @@ void cText_Box::Activate(void) {
       wmgr.createWindow("TaharezLook/MultiLineEditbox", "text_box_text"));
 
   // add to main window
-  pGuiSystem->getGUISheet()->addChildWindow(editbox);
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->addChild(editbox);
 
   // set on top
   editbox->setAlwaysOnTop(true);

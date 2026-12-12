@@ -35,8 +35,13 @@
 #endif
 #include "SDL_syswm.h"
 // CEGUI
-#include "CEGUISystem.h"
-#include "RendererModules/OpenGL/CEGUIOpenGLRenderer.h"
+#include "CEGUI/CEGUI.h"
+
+// CEGUI's OpenGL renderer header includes GL/glew.h, which must come before any other GL
+// header, so only the files that use the renderer include it, first (video.cpp, editor.cpp).
+namespace CEGUI {
+class OpenGLRenderer;
+}  // namespace CEGUI
 
 namespace SMC {
 

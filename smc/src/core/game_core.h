@@ -20,7 +20,7 @@
 #include "../objects/sprite.h"
 #include "../core/camera.h"
 // CEGUI
-#include "CEGUIPropertyHelper.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 

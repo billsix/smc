@@ -29,11 +29,7 @@
 #include "../core/editor.h"
 #include "../core/i18n.h"
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "CEGUIFontManager.h"
-#include "elements/CEGUIEditbox.h"
-#include "elements/CEGUICombobox.h"
-#include "elements/CEGUIComboDropList.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -1271,7 +1267,7 @@ void cSprite::Editor_Add(const CEGUI::String& name,
   }
 
   // get gui sheet
-  CEGUI::Window* guisheet = pGuiSystem->getGUISheet();
+  CEGUI::Window* guisheet = pGuiSystem->getDefaultGUIContext().getRootWindow();
   // get window manager
   CEGUI::WindowManager& wmgr = CEGUI::WindowManager::getSingleton();
 
@@ -1308,8 +1304,8 @@ void cSprite::Editor_Add(const CEGUI::String& name,
   m_editor_windows.push_back(std::move(settings_item));
 
   // add to main window
-  guisheet->addChildWindow(window_name);
-  guisheet->addChildWindow(window_setting);
+  guisheet->addChild(window_name);
+  guisheet->addChild(window_setting);
 }
 
 void cSprite::Editor_Activate(void) {
@@ -1378,10 +1374,12 @@ void cSprite::Editor_Position_Update(void) {
 
     // get window text width
     float const window_name_width =
-        window_name->getWidth().asAbsolute(static_cast<float>(game_res_w)) *
+        CEGUI::CoordConverter::asAbsolute(window_name->getWidth(),
+                                          static_cast<float>(game_res_w)) *
         global_downscalex;
     float const window_name_height =
-        window_name->getHeight().asAbsolute(static_cast<float>(game_res_h)) *
+        CEGUI::CoordConverter::asAbsolute(window_name->getHeight(),
+                                          static_cast<float>(game_res_h)) *
         global_downscaley;
 
     // get window setting width
@@ -1390,25 +1388,29 @@ void cSprite::Editor_Position_Update(void) {
 
     // if combobox get the editbox/droplist dimension
     if (window_setting->getType() == "TaharezLook/Combobox") {
-      window_setting_width = static_cast<CEGUI::Combobox*>(window_setting)
-                                 ->getDropList()
-                                 ->getWidth()
-                                 .asAbsolute(static_cast<float>(game_res_w)) *
+      window_setting_width = CEGUI::CoordConverter::asAbsolute(
+                                 static_cast<CEGUI::Combobox*>(window_setting)
+                                     ->getDropList()
+                                     ->getWidth(),
+                                 static_cast<float>(game_res_w)) *
                              global_downscalex;
-      window_setting_height = static_cast<CEGUI::Combobox*>(window_setting)
-                                  ->getEditbox()
-                                  ->getHeight()
-                                  .asAbsolute(static_cast<float>(game_res_h)) *
+      window_setting_height = CEGUI::CoordConverter::asAbsolute(
+                                  static_cast<CEGUI::Combobox*>(window_setting)
+                                      ->getEditbox()
+                                      ->getHeight(),
+                                  static_cast<float>(game_res_h)) *
                               global_downscaley;
     }
     // get default dimension
     else {
-      window_setting_width = window_setting->getWidth().asAbsolute(
-                                 static_cast<float>(game_res_w)) *
-                             global_downscalex;
-      window_setting_height = window_setting->getHeight().asAbsolute(
-                                  static_cast<float>(game_res_h)) *
-                              global_downscaley;
+      window_setting_width =
+          CEGUI::CoordConverter::asAbsolute(window_setting->getWidth(),
+                                            static_cast<float>(game_res_w)) *
+          global_downscalex;
+      window_setting_height =
+          CEGUI::CoordConverter::asAbsolute(window_setting->getHeight(),
+                                            static_cast<float>(game_res_h)) *
+          global_downscaley;
     }
 
     // update row height

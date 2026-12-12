@@ -14,6 +14,7 @@
 */
 
 #include "../gui/hud.h"
+#include "gui_window.h"
 #include "../core/game_core.h"
 #include "../level/level_player.h"
 #include "../audio/audio.h"
@@ -26,8 +27,7 @@
 #include "../core/i18n.h"
 #include "../core/filesystem/filesystem.h"
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "CEGUIFontManager.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -775,12 +775,13 @@ cDebugDisplay::cDebugDisplay(cSprite_Store* sprite_manager)
   m_active_counter = -1;
 
   // debug text window
-  m_window_debug_text =
-      CEGUI::WindowManager::getSingleton().loadWindowLayout("debugtext.layout");
-  pGuiSystem->getGUISheet()->addChildWindow(m_window_debug_text);
+  m_window_debug_text = CEGUI::WindowManager::getSingleton().loadLayoutFromFile(
+      "debugtext.layout");
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->addChild(
+      m_window_debug_text);
   // debug text
-  m_text_debug_text = static_cast<CEGUI::Window*>(
-      CEGUI::WindowManager::getSingleton().getWindow("text_debugmessage"));
+  m_text_debug_text =
+      static_cast<CEGUI::Window*>(Gui_Window("text_debugmessage"));
   // hide
   m_text_debug_text->setVisible(false);
 
@@ -825,7 +826,8 @@ cDebugDisplay::cDebugDisplay(cSprite_Store* sprite_manager)
 }
 
 cDebugDisplay::~cDebugDisplay(void) {
-  pGuiSystem->getGUISheet()->removeChildWindow(m_window_debug_text);
+  pGuiSystem->getDefaultGUIContext().getRootWindow()->removeChild(
+      m_window_debug_text);
   CEGUI::WindowManager::getSingleton().destroyWindow(m_window_debug_text);
 
   m_sprites.clear();
@@ -876,8 +878,8 @@ void cDebugDisplay::Update(void) {
     text_height *= 1 + std::count(m_text.begin(), m_text.end(), '\n');
 
     m_text_debug_text->setSize(
-        CEGUI::UVector2(CEGUI::UDim(0, (text_width + 15) * global_upscalex),
-                        CEGUI::UDim(0, (text_height + 15) * global_upscaley)));
+        CEGUI::USize(CEGUI::UDim(0, (text_width + 15) * global_upscalex),
+                     CEGUI::UDim(0, (text_height + 15) * global_upscaley)));
     m_text_debug_text->setXPosition(CEGUI::UDim(
         0,
         ((game_res_w * 0.5f) - text_width * 0.5f) * global_upscalex));

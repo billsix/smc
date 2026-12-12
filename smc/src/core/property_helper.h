@@ -22,7 +22,7 @@
 #include <algorithm>
 #include <type_traits>
 // CEGUI
-#include "CEGUIString.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 

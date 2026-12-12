@@ -13,6 +13,9 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+// CEGUI's OpenGL renderer header includes GL/glew.h, which must come before any other GL header
+#include "CEGUI/RendererModules/OpenGL/GLRenderer.h"
+#include "../gui/gui_window.h"
 #include "../video/video.h"
 #include "../gui/hud.h"
 #include "../user/preferences.h"
@@ -32,17 +35,7 @@
 // SDL
 #include "SDL_opengl.h"
 // CEGUI
-#include "CEGUIDefaultResourceProvider.h"
-#include "CEGUIDefaultLogger.h"
-#include "CEGUIExceptions.h"
-#include "CEGUIWindowFactoryManager.h"
-#include "CEGUIImagesetManager.h"
-#include "CEGUIFontManager.h"
-#include "CEGUIWindowManager.h"
-#include "CEGUISchemeManager.h"
-#include "falagard/CEGUIFalWidgetLookManager.h"
-#include "elements/CEGUIProgressBar.h"
-#include "RendererModules/Null/CEGUINullRenderer.h"
+#include "CEGUI/CEGUI.h"
 // png
 #include <algorithm>
 #ifndef PNG_COLOR_TYPE_RGBA
@@ -98,7 +91,7 @@ void cVideo::Init_CEGUI(void) const {
     int screen_w, screen_h;
     SDL_GetWindowSize(screen, &screen_w, &screen_h);
     pGuiRenderer =
-        &CEGUI::OpenGLRenderer::create(CEGUI::Size(screen_w, screen_h));
+        &CEGUI::OpenGLRenderer::create(CEGUI::Sizef(screen_w, screen_h));
   }
   // catch CEGUI Exceptions
   catch (CEGUI::Exception& ex) {
@@ -131,7 +124,8 @@ void cVideo::Init_CEGUI(void) const {
   // set initial mouse position
   int mouse_x, mouse_y;
   SDL_GetMouseState(&mouse_x, &mouse_y);
-  CEGUI::MouseCursor::setInitialMousePosition(CEGUI::Point(mouse_x, mouse_y));
+  CEGUI::MouseCursor::setInitialMousePosition(
+      CEGUI::Vector2f(mouse_x, mouse_y));
   // add custom widgets
   CEGUI::WindowFactoryManager::addFactory<CEGUI::SMC_SpinnerFactory>();
 
@@ -169,14 +163,14 @@ void cVideo::Init_CEGUI(void) const {
 void cVideo::Init_CEGUI_Data(void) const {
   // set the default resource groups to be used
   CEGUI::Scheme::setDefaultResourceGroup("schemes");
-  CEGUI::Imageset::setDefaultResourceGroup("imagesets");
+  CEGUI::ImageManager::setImagesetDefaultResourceGroup("imagesets");
   CEGUI::Font::setDefaultResourceGroup("fonts");
   CEGUI::WidgetLookManager::setDefaultResourceGroup("looknfeels");
   CEGUI::WindowManager::setDefaultResourceGroup("layouts");
 
   // load the scheme file, which auto-loads the imageset
   try {
-    CEGUI::SchemeManager::getSingleton().create("TaharezLook.scheme");
+    CEGUI::SchemeManager::getSingleton().createFromFile("TaharezLook.scheme");
   }
   // catch CEGUI Exceptions
   catch (CEGUI::Exception& ex) {
@@ -185,19 +179,19 @@ void cVideo::Init_CEGUI_Data(void) const {
   }
 
   // default mouse cursor
-  pGuiSystem->setDefaultMouseCursor("TaharezLook", "MouseArrow");
+  pGuiSystem->getDefaultGUIContext().getMouseCursor().setDefaultImage(
+      "TaharezLook/MouseArrow");
   // force new mouse image
-  CEGUI::MouseCursor::getSingleton().setImage(
-      &CEGUI::ImagesetManager::getSingleton()
-           .get("TaharezLook")
-           .getImage("MouseArrow"));
+  pGuiSystem->getDefaultGUIContext().getMouseCursor().setImage(
+      "TaharezLook/MouseArrow");
   // default tooltip
-  pGuiSystem->setDefaultTooltip("TaharezLook/Tooltip");
+  pGuiSystem->getDefaultGUIContext().setDefaultTooltipType(
+      "TaharezLook/Tooltip");
 
   // create default root window
   CEGUI::Window* window_root =
-      CEGUI::WindowManager::getSingleton().loadWindowLayout("default.layout");
-  pGuiSystem->setGUISheet(window_root);
+      CEGUI::WindowManager::getSingleton().loadLayoutFromFile("default.layout");
+  pGuiSystem->getDefaultGUIContext().setRootWindow(window_root);
   window_root->activate();
 }
 
@@ -334,7 +328,8 @@ void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
   // if reinitialization
   if (m_initialised) {
     // check if CEGUI is initialized
-    bool const cegui_initialized = pGuiSystem->getGUISheet() != nullptr;
+    bool const cegui_initialized =
+        pGuiSystem->getDefaultGUIContext().getRootWindow() != nullptr;
 
     // show loading screen
     if (cegui_initialized) {
@@ -481,11 +476,12 @@ void cVideo::Init_Video(bool reload_textures_from_file /* = 0 */,
 
     // send new size to CEGUI
     pGuiSystem->notifyDisplaySizeChanged(
-        CEGUI::Size(static_cast<float>(screen_w),
-                    static_cast<float>(screen_h)));
+        CEGUI::Sizef(static_cast<float>(screen_w),
+                     static_cast<float>(screen_h)));
 
     // check if CEGUI is initialized
-    bool const cegui_initialized = pGuiSystem->getGUISheet() != nullptr;
+    bool const cegui_initialized =
+        pGuiSystem->getDefaultGUIContext().getRootWindow() != nullptr;
 
     // show loading screen
     if (cegui_initialized) {
@@ -705,8 +701,7 @@ void cVideo::Init_Image_Cache(bool recreate /* = 0 */,
 
   if (draw_gui) {
     // get progress bar
-    progress_bar = static_cast<CEGUI::ProgressBar*>(
-        CEGUI::WindowManager::getSingleton().getWindow("progress_bar"));
+    progress_bar = static_cast<CEGUI::ProgressBar*>(Gui_Window("progress_bar"));
     progress_bar->setProgress(0);
 
     // set loading screen text
@@ -914,7 +909,7 @@ void cVideo::Render(void) {
   // update performance timer
   pFramerate->m_perf_timer[PERF_RENDER_GAME].Update();
 
-  pGuiSystem->renderGUI();
+  pGuiSystem->renderAllGUIContexts();
 
   // update performance timer
   pFramerate->m_perf_timer[PERF_RENDER_GUI].Update();
@@ -2248,12 +2243,12 @@ void Draw_Effect_In(Effect_Fadein effect /* = EFFECT_IN_RANDOM */,
 }
 
 void Loading_Screen_Init(void) {
-  if (CEGUI::WindowManager::getSingleton().isWindowPresent("loading")) {
+  if (Gui_Window_Exists("loading")) {
     printf("Warning: Loading Screen already initialized.");
     return;
   }
 
-  CEGUI::Window* guisheet = pGuiSystem->getGUISheet();
+  CEGUI::Window* guisheet = pGuiSystem->getDefaultGUIContext().getRootWindow();
 
   // hide all windows
   for (unsigned int i = 0, gui_windows = guisheet->getChildCount();
@@ -2264,19 +2259,19 @@ void Loading_Screen_Init(void) {
 
   // Create loading window
   CEGUI::Window* loading_window =
-      CEGUI::WindowManager::getSingleton().loadWindowLayout("loading.layout");
-  guisheet->addChildWindow(loading_window);
+      CEGUI::WindowManager::getSingleton().loadLayoutFromFile("loading.layout");
+  guisheet->addChild(loading_window);
 
   // set info text
-  CEGUI::Window* text_default = static_cast<CEGUI::Window*>(
-      CEGUI::WindowManager::getSingleton().getWindow("text_loading"));
+  CEGUI::Window* text_default =
+      static_cast<CEGUI::Window*>(Gui_Window("text_loading"));
   text_default->setText(_("Loading"));
 }
 
 void Loading_Screen_Draw_Text(const std::string& str_info /* = "Loading" */) {
   // set info text
-  CEGUI::Window* text_default = static_cast<CEGUI::Window*>(
-      CEGUI::WindowManager::getSingleton().getWindow("text_loading"));
+  CEGUI::Window* text_default =
+      static_cast<CEGUI::Window*>(Gui_Window("text_loading"));
   if (!text_default) {
     printf("Warning: Loading Screen not initialized.");
     return;
@@ -2299,20 +2294,20 @@ void Loading_Screen_Draw(void) {
 
   // Render
   pRenderer->Render();
-  pGuiSystem->renderGUI();
+  pGuiSystem->renderAllGUIContexts();
   SDL_GL_SwapWindow(screen);
 }
 
 void Loading_Screen_Exit(void) {
-  CEGUI::Window* loading_window =
-      CEGUI::WindowManager::getSingleton().getWindow("loading");
+  CEGUI::Window* loading_window = Gui_Window("loading");
 
   // loading window is present
   if (loading_window) {
-    CEGUI::Window* guisheet = pGuiSystem->getGUISheet();
+    CEGUI::Window* guisheet =
+        pGuiSystem->getDefaultGUIContext().getRootWindow();
 
     // delete loading window
-    guisheet->removeChildWindow(loading_window);
+    guisheet->removeChild(loading_window);
     CEGUI::WindowManager::getSingleton().destroyWindow(loading_window);
 
     // show windows again

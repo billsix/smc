@@ -14,6 +14,7 @@
 */
 
 #include "../core/game_core.h"
+#include "../gui/gui_window.h"
 #include "../audio/audio.h"
 #include "../input/keyboard.h"
 #include "../input/mouse.h"
@@ -32,8 +33,7 @@
 #include "../user/savegame.h"
 #include "../overworld/world_editor.h"
 // CEGUI
-#include "CEGUIWindowManager.h"
-#include "elements/CEGUIProgressBar.h"
+#include "CEGUI/CEGUI.h"
 
 namespace SMC {
 
@@ -319,8 +319,7 @@ void Preload_Images(bool draw_gui /* = 0 */) {
 
   if (draw_gui) {
     // get progress bar
-    progress_bar = static_cast<CEGUI::ProgressBar*>(
-        CEGUI::WindowManager::getSingleton().getWindow("progress_bar"));
+    progress_bar = static_cast<CEGUI::ProgressBar*>(Gui_Window("progress_bar"));
     progress_bar->setProgress(0);
     // set loading screen text
     Loading_Screen_Draw_Text(_("Loading Images"));
@@ -492,8 +491,7 @@ void Preload_Sounds(bool draw_gui /* = 0 */) {
 
   if (draw_gui) {
     // get progress bar
-    progress_bar = static_cast<CEGUI::ProgressBar*>(
-        CEGUI::WindowManager::getSingleton().getWindow("progress_bar"));
+    progress_bar = static_cast<CEGUI::ProgressBar*>(Gui_Window("progress_bar"));
     progress_bar->setProgress(0);
     // set loading screen text
     Loading_Screen_Draw_Text(_("Loading Sounds"));
