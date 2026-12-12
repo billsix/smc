@@ -200,8 +200,6 @@ class cLevel_Player : public cAnimated_Sprite {
   void Action_Stop_Jump(void);
   // Stop Interacting event
   void Action_Stop_Interact(input_identifier key_type);
-  // Stop Shoot action
-  void Action_Stop_Shoot(void);
 
   /* Adds a Fire/Ice-ball
 	 * ball_start_angle : starting angle

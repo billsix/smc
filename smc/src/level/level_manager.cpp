@@ -187,7 +187,6 @@ bool cLevel_Manager::Get_Path(std::string& filename,
 
 void cLevel_Manager::Update(void) {
   // input
-  pActive_Level->Process_Input();
   pLevel_Editor->Process_Input();
 
   // update performance timer

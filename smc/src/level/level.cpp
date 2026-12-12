@@ -67,8 +67,6 @@ cLevel::cLevel(void) {
   // settings
   Reset_Settings();
 
-  m_delayed_unload = false;
-
   // add default gradient layer
   auto gradient_background = std::make_unique<cBackground>(&m_sprite_manager);
   gradient_background->Set_Type(BG_GR_VER);
@@ -141,8 +139,6 @@ bool cLevel::New(std::string filename) {
 }
 
 bool cLevel::Load(std::string filename) {
-  m_next_level_filename.clear();
-
   if (!pLevel_Manager->Get_Path(filename)) {
     // show error without directory and file type
     printf("Couldn't load level : %s\n",
@@ -204,14 +200,7 @@ bool cLevel::Load(std::string filename) {
   return true;
 }
 
-void cLevel::Unload(bool delayed /* = 0 */) {
-  if (delayed) {
-    m_delayed_unload = true;
-    return;
-  } else {
-    m_delayed_unload = false;
-  }
-
+void cLevel::Unload(void) {
   // not loaded
   if (!Is_Loaded()) {
     return;
@@ -511,15 +500,6 @@ void cLevel::Leave(const GameMode next_mode /* = MODE_NOTHING */) {
 }
 
 void cLevel::Update(void) {
-  if (m_delayed_unload) {
-    Unload();
-    return;
-  }
-
-  if (!m_next_level_filename.empty()) {
-    Load(m_next_level_filename);
-  }
-
   // if level-editor is not active
   if (!editor_level_enabled) {
     // backgrounds
@@ -610,13 +590,6 @@ void cLevel::Draw_Layer_2(LevelDrawType type /* = LVL_DRAW */) {
 
     // add request
     pRenderer->Add(std::move(request));
-  }
-}
-
-void cLevel::Process_Input(void) {
-  // only non editor
-  if (!editor_level_enabled) {
-    // none
   }
 }
 

@@ -3262,14 +3262,6 @@ void cLevel_Player::Action_Stop_Interact(input_identifier key_type) {
   else if (key_type == INP_JUMP) {
     Action_Stop_Jump();
   }
-  // Shoot
-  else if (key_type == INP_SHOOT) {
-    Action_Stop_Shoot();
-  }
-}
-
-void cLevel_Player::Action_Stop_Shoot(void) {
-  // nothing
 }
 
 bool cLevel_Player::Ball_Add(ball_effect effect_type /* = FIREBALL_DEFAULT */,

@@ -42,10 +42,8 @@ class cLevel : public CEGUI::XMLHandler {
   bool New(std::string filename);
   // Load
   bool Load(std::string filename);
-  /* Unload the current Level
-	 * if delayed is given unloads the on the next update
-	*/
-  void Unload(bool delayed = false);
+  // Unload the current Level
+  void Unload(void);
   // Save the Level
   void Save(void);
   // Delete and unload
@@ -74,9 +72,6 @@ class cLevel : public CEGUI::XMLHandler {
   // Draw Layer 2 ( Global Effects )
   void Draw_Layer_2(LevelDrawType type = LVL_DRAW);
 
-  // Function : Process_Input
-  // static input handler
-  void Process_Input(void);
   /* handle key down event
 	 * returns true processed
 	*/
@@ -149,11 +144,6 @@ class cLevel : public CEGUI::XMLHandler {
 
   // level filename
   std::string m_level_filename;
-  // if a new level should be loaded this is the next level filename
-  std::string m_next_level_filename;
-
-  // unload the level on the next update
-  bool m_delayed_unload;
 
   // the level's managers (owned values; constructed with the level)
   cSprite_Store m_sprite_manager;
