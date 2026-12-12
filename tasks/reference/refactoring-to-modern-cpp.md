@@ -149,13 +149,13 @@ Modernization is also knowing which "obvious" changes cost more than they return
   rest (the `cLevel_Player` collision switches, the spika-versus-enemy rules) is a
   high-risk, smoke-invisible gameplay rewrite:
   `tasks/smc-type-tag-dispatch-remaining.md`.
-- **Enemy dedup** (`cWalkingEnemy` / folding `cTurtleBoss` onto `cTurtle`): the "shared"
-  methods differ by state enum, sound file, and logic (the boss scales speed by hits),
-  so it is a real behavioral refactor, not a mechanical fold — not worth regressing
-  verified-working gameplay for cleanliness. Parked —
-  `tasks/smc-modernize-step-9-dedup-cegui.md`.
-- **CEGUI event lambdas** (~216 fire-and-forget `subscribeEvent`): high churn, modest
-  value (nothing dangles today). Parked with the dedup.
+- **Enemy dedup and CEGUI event lambdas, measured 2026-12-12, not done.** Of the 22
+  methods `cTurtle` and `cTurtleBoss` share, one is identical after normalising names,
+  and they share no base below `cEnemy`. Stored CEGUI connections would protect nothing:
+  every subscribed window is owned by its subscriber (editor widgets in
+  `cSprite::m_editor_windows`, menu widgets under the layout root), so lambdas would be
+  215 sites of unverifiable churn for boilerplate alone. Record:
+  `tasks/archive/2026/12/12/smc-modernize-step-9-dedup-cegui.md`.
 - **`int_to_string` → `std::to_string`, done 2026-12-12 for 168 calls** — not the
   gettext `%`-format or `ostringstream` sites. The safety check is reusable: a deleted
   catch-all `template <class T> f(T)` beside the `int` overload makes the compiler name

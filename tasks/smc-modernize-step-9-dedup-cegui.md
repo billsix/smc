@@ -1,67 +1,40 @@
 # Modernize step 9 — enemy dedup + CEGUI event lambdas
 
-**Status:** assessed, deferred as its own task (William Emerison Six
-<billsix@gmail.com>, 2026-09-24). Two distinct jobs; both are large and behavioral.
-Resume deliberately.
+**Status:** done 2026-12-12 (branch `overnight-2026-12-12`) with no code change: both
+halves were measured and neither turned out to be the change it looked like
 
-**Priority:** 5 · **Difficulty:** 7
-
-**Part of:** the SMC C++ modernization (umbrella archived at
+**Created:** 2026-09-24 (William Emerison Six <billsix@gmail.com>), deferred from the
+SMC C++ modernization (umbrella archived at
 `tasks/archive/2026/09/24/smc-modernize-cpp.md`; overview in
-`tasks/reference/refactoring-to-modern-cpp.md`)
+`tasks/reference/refactoring-to-modern-cpp.md`).
 
-## BLUF
+## What was found
 
-**(9a) Enemy dedup** — a `cWalkingEnemy` base (or folding `cTurtleBoss` onto `cTurtle`)
-to remove duplication. **(9b) CEGUI event lambdas** — the ~216 `subscribeEvent`
-fire-and-forget callbacks → lambdas with stored `Event::Connection`s disconnected in the
-destructor. Both are behavioral and smoke-invisible (gameplay / GUI events), so they
-need careful, individually play-testable commits, not autonomous batching at the tail of
-a long run — hence this is parked with the assessment below.
-
-## Assessment (2026-09-24)
-
-### 9a — enemy dedup: a real refactor, NOT a clean mechanical fold
-
-`cTurtle` and `cTurtleBoss` BOTH derive from `cEnemy` directly (turtle.h, turtle_boss.h)
-and share method *names* (`Init`, `Set_Direction`, `Turn_Around`, `DownGrade`,
-`Update_Dying`, `Set_Turtle_Moving_State`, `Update`, `Stand_Up`, …), but the bodies
-differ: the boss adds hit-counting (`Set_Max_Hits`), downgrade counts, shell time,
-`Set_Level_Ends_If_Killed`, and uses a DIFFERENT state enum (`TurtleBoss_state` vs
-`Turtle_state`). So the "~22 duplicated methods" are shaped alike but not identical — a
-correct dedup must extract the genuinely-common logic into a base while preserving the
-boss's extra behavior, verifying each method by diff. Get it wrong and enemy behavior
-changes (only caught in play-test). The reference
-(`tasks/reference/smc/object-model.md`, \[[enemies]\]) frames the broader
-`cWalkingEnemy` base (wall/edge turn, standard downgrade, standard dying) across the 13
-enemies as "the single largest dedup opportunity" — bigger still. **Recommended
-approach:** small, per-method, individually play-testable commits; start by mechanically
-diffing `cTurtle` vs `cTurtleBoss` method bodies to find the truly-identical ones.
-
-**Evidence the fold is NOT mechanical (diffed 2026-09-24):** e.g. `Stand_Up` differs by
-state enum (`TURTLE_SHELL_STAND` vs `TURTLEBOSS_SHELL_STAND`), sound file
-(`stand_up.wav` vs `power_up.ogg`), and target state; `Update_Velocity_Max` is entirely
-different (the boss scales speed by `m_hits`/`m_downgrade_count`). So a shared base must
-UNIFY the state enums and PARAMETERIZE the sounds/speeds — a real behavioral refactor,
-not extraction of identical code. Given the game is play-test-verified working and this
-dedup is cleanliness-only, it is NOT worth the regression risk without deliberate
-per-method work + play-testing. Left parked.
-
-### 9b — CEGUI event lambdas: high-churn / modest-value (like the enums)
-
-~216 `subscribeEvent` sites, all fire-and-forget (no `Event::Connection` stored or
-disconnected — `tasks/reference/smc/gui.md`). Converting to lambdas + stored connections
-disconnected in the destructor is cleanliness, not a known bug (nothing today dangles).
-Same profile as the deferred enum-class work: large mechanical/behavioral churn for
-modest value. **Recommendation:** defer unless the maintainer wants it; if done, it is a
-mechanical pass but touches every GUI callback.
-
-## Open questions
-
-1. 9a enemy dedup: do the contained `cTurtleBoss`→`cTurtle` fold, the full
-   `cWalkingEnemy` base, or skip? (Behavioral; needs per-method diffing + play-test.)
-2. 9b CEGUI lambdas: do the ~216-site conversion, or defer like the enums? (My lean:
-   defer.)
+- **9a, folding `cTurtleBoss` onto `cTurtle`:**
+  `tasks/adhoc/smc-modernize-step-9/diff_turtles.py` compared the 22 methods both
+  classes define, with class names and the `TURTLEBOSS_`/`TURTLE_` state prefixes
+  normalised. One is identical (`Editor_Direction_Select`); `Stand_Up` and
+  `Is_Update_Valid` differ by 2 lines (a sound file, a state); the other 19 differ by 4
+  to 97 lines (`Update` 97, `Editor_Activate` 71, `Set_Color` 70, `Update_Dying` 57,
+  `DownGrade` 55, `Handle_Collision_Enemy` 54). The two classes share no base below
+  `cEnemy`, so even the identical method would need a new base class, or
+  `cTurtleBoss : cTurtle`, which changes behaviour. Not done, as decided (identical
+  bodies only).
+- **9b, CEGUI event lambdas with stored connections (done on 0.7.9, the port having
+  stopped):** the stored connections would fix nothing. Every subscribed window is owned
+  by its subscriber: a sprite's editor widgets live in `cSprite::m_editor_windows`,
+  destroyed with the sprite and by `Editor_Deactivate`, and a menu's widgets go with its
+  layout root in `~cMenu_Base` (`tasks/reference/smc/gui.md` §3). What lambdas would
+  remove is boilerplate (the `WindowEventArgs` preamble), across 215 sites in editor and
+  menu code that the headless smoke run never reaches. Not done: churn that only a full
+  editor and menu play-test could check, for no behaviour gained.
+- **The duplicate found instead:** `Editor_Direction_Select` is identical, class name
+  aside, in ten classes (`cLevel_Exit`, `cLevel_Entry`, `cGee`, `cFurball`,
+  `cSpikeball`, `cRokko`, `cFlyon`, `cKrush`, `cEato`, `cThromp`). It cannot move to the
+  shared base as it stands: each class's one-argument `Set_Direction` hides
+  `cMovingSprite`'s virtual two-argument one (one of the documented
+  `-Woverloaded-virtual` suppressions), so a base-class handler would call a different
+  function. Not done.
 
 ## Decisions (2026-12-12)
 
