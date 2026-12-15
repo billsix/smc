@@ -10,19 +10,19 @@ after that task; the task doc holds the chronology.
 The game at HEAD (`smc/`, autotools until its 2026-11-07 CMake port, last upstream
 commit 2014) targets SDL 1.2, CEGUI 0.7 and a Boost of its day. Getting it to build on
 Fedora 44 (GCC 16, Boost 1.90, SDL 2.32 via `sdl2-compat`) took three things:
-**vendoring CEGUI 0.7.9** (no distribution packages the 0.7 API any more; Fedora's
-`cegui` is the incompatible 0.8) and building it into the image; **porting the game from
-SDL 1.2 to SDL 2** (16 files, ~260 lines each way, applied by one exact-match script so
-the port is reproducible and reviewable); and **one Boost include** (the umbrella header
-replaces the removed `filesystem/convenience.hpp`). The game's own C++ compiled under
-GCC 16 with no other change. CEGUI 0.7.9 compiled unpatched. On 2026-12-12 the game
-moved to **CEGUI 0.8.7** (vendored the same way, with three patches; Fedora retired its
-`cegui` package after Fedora 37, so there is nothing to depend on instead): the section
-below describes that build.
+**vendoring CEGUI 0.7.9** (no distribution packages the 0.7 API any more; Fedora 44 has
+only `cegui06`, the incompatible 0.6.2) and building it into the image; **porting the
+game from SDL 1.2 to SDL 2** (16 files, ~260 lines each way, applied by one exact-match
+script so the port is reproducible and reviewable); and **one Boost include** (the
+umbrella header replaces the removed `filesystem/convenience.hpp`). The game's own C++
+compiled under GCC 16 with no other change. CEGUI 0.7.9 compiled unpatched. On
+2026-12-12 the game moved to **CEGUI 0.8.7** (vendored the same way, with three patches;
+Fedora retired its `cegui` package after Fedora 37, so there is nothing to depend on
+instead): the section below describes that build.
 
 ## The dependencies, and where each comes from
 
-| Need (from the game's build: `smc/configure.ac`, now `smc/CMakeLists.txt`) | Fedora 44 package | Note |
+| Need (from the game's build: `smc/configure.ac`, now `smc/CMakeLists.txt`) | Fedora 45 package | Note |
 | -- | -- | -- |
 | `sdl2 >= 2.0.0` (was `sdl >= 1.2.10`) | `SDL2-devel` (provided by `sdl2-compat-devel` 2.32) | the port, below |
 | SDL2_image / SDL2_mixer / SDL2_ttf | `SDL2_image-devel`, `SDL2_mixer-devel`, `SDL2_ttf-devel` | same call names as the 1.2 libs |
