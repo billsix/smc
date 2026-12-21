@@ -1,22 +1,18 @@
 # Container template conformance: CONTAINER_CMD
 
-**Status:** in progress (fleet check, William Emerison Six <billsix@gmail.com>,
-2026-12-21: "go ahead with the fleet conformance check")
-
-**Priority:** 6
-
-**Difficulty:** 1
+**Completed:** 2026-12-21, on branch `template-conformance-2026-12-21` (fleet check,
+William Emerison Six <billsix@gmail.com>: "go ahead with the fleet conformance check").
 
 **Source:** github.com/billsix/runClaudeInContainer
 `tasks/review/2026/12/21/fleet-template-conformance.md`, finding 6.
 
-## BLUF
+## What was done
 
-The Makefile sets `CONTAINER_CMD = podman`, so neither a host with only Docker nor a
-command-line override (`make CONTAINER_CMD=docker`) is honoured the way the template's
-`CONTAINER_CMD ?= $(shell command -v podman … || echo docker)` is. Done means the
-template line is in place and `make -n` still produces the same podman commands.
+The Makefile's `CONTAINER_CMD = podman` became the template's
+`CONTAINER_CMD ?= $(shell command -v podman >/dev/null 2>&1 && echo podman || echo docker)`:
+podman when present, else Docker, and overridable from the command line.
 
-## Open questions
+## Verification
 
-None.
+`make -n shell-exec CMD=true` prints the same podman command before and after (equal
+checksums).
