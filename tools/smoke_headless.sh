@@ -36,6 +36,8 @@ if command -v import >/dev/null; then
 fi
 wait "$game"; rc=$?
 cleanup; sleep 1
+# A game or Xvfb process still running: an args line starting with the game binary or
+# "Xvfb" and this display.
 leftover="$(ps -eo args | grep -E "^$BIN|^Xvfb $disp" || true)"
 echo "game exit=$rc (137 = still running at the 30 s deadline = pass), screenshot=${shot:-NONE}"
 echo "log:"; cut -c1-160 "$out/smoke-$stamp.log"

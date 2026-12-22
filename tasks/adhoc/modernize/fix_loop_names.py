@@ -39,6 +39,8 @@ TARGET_FILES: list[str] = [
     "smc/src/level/level_editor.cpp",
 ]
 
+# A range-for over a member, e.g. "for (const auto& m_sprite :": group 1 is the "m_"
+# loop variable name.
 FOR_LINE: re.Pattern[str] = re.compile(
     r"for\s*\(\s*(?:const\s+)?auto\s*&?\s*&?\s*(m_\w+)\s*:"
 )
@@ -78,6 +80,7 @@ def fix_file(path: Path) -> tuple[int, list[str]]:
         end: int = block_end(text, brace)
         body: str = text[brace:end]
         # collision guard: does the stripped name already appear in the body as its own token?
+        # Each whole-word use of the stripped name in the loop body.
         others: int = len([w for w in re.finditer(rf"\b{re.escape(stripped)}\b", body)])
         if others:
             skipped.append(f"{m_name} -> {stripped}: '{stripped}' already used in body")
@@ -85,6 +88,7 @@ def fix_file(path: Path) -> tuple[int, list[str]]:
             continue
         # rename m_name -> stripped within [match.start, end): the for-line var + its body uses
         region: str = text[match.start() : end]
+        # Each whole-word use of the old m_ name becomes the stripped name.
         region_new: str = re.sub(rf"\b{re.escape(m_name)}\b", stripped, region)
         text = text[: match.start()] + region_new + text[end:]
         fixed += 1

@@ -11,10 +11,14 @@ for v in 0.99.1 0.99.2 0.99.3 0.99.4 0.99.5 0.99.6 0.99.7 1.0 1.1 1.2 1.3 1.4 1.
 import re, sys, html
 v = sys.argv[1]; t = sys.stdin.read()
 rows = []
+# Each file row of the SourceForge listing, <tr ... title="NAME" ...>...</tr>: group 1
+# is the file name, group 2 the row body (re.S lets it span lines).
 for m in re.finditer(r'<tr[^>]*title="([^"]+)"[^>]*>(.*?)</tr>', t, flags=re.S):
     name = html.unescape(m.group(1)); row = m.group(2)
     if "{{" in name or name == "Parent folder":
         continue
+    # The row's date, the title of its <abbr> (group 1), and its size, the text of the
+    # "files_size_h" cell (group 1).
     d = re.search(r'<abbr[^>]*title="([^"]+)"', row)
     sz = re.search(r'files_size_h"[^>]*>\s*([^<]+)<', row)
     rows.append(f"{v} | {name} | {(d.group(1) if d else '?')[:10]} | {(sz.group(1).strip() if sz else '?')}")

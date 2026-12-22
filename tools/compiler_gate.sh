@@ -15,5 +15,6 @@ trap 'rm -rf "$work"' EXIT
 export PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:/usr/local/lib64/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 cxx="${CXX:-clang++}"
 cmake -S "$src" -B "$work/build" -G Ninja -DCMAKE_CXX_COMPILER="$cxx" >/dev/null
+# On a failed build, show the first 40 error and warning lines.
 cmake --build "$work/build" >"$work/build.log" 2>&1 || { grep -E 'error|warning' "$work/build.log" | head -40; exit 1; }
 echo "$cxx -Werror build: OK ($(grep -c "warning:" "$work/build.log" || true) warnings)"

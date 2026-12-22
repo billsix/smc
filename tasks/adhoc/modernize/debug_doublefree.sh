@@ -10,6 +10,8 @@ sleep 2
 export DISPLAY="$disp" SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy LIBGL_ALWAYS_SOFTWARE=1
 unset WAYLAND_DISPLAY
 export MALLOC_CHECK_=3
+# The grep drops gdb's noise: lines starting "[" (thread notes), "no debugging
+# symbols" and "Missing sep..." lines.
 timeout -s KILL 60 gdb -batch \
     -ex 'run' -ex 'bt' -ex 'info registers' \
     /usr/local/bin/smc 2>&1 | grep -vE "^\[|no debugging symbols|Missing sep" | tail -45

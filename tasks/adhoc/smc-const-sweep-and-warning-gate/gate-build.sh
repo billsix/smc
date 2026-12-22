@@ -26,7 +26,9 @@ make -k -j"$(nproc)" >"$log" 2>&1
 rc=${PIPESTATUS:-0}
 echo "== $CXX: $(grep -c 'warning:' "$log") warnings, $(grep -c 'error:' "$log") errors, build exit via make -k"
 echo "== by class:"
+# The warning flag at the end of each warning, e.g. "[-Wdeprecated-copy]".
 grep -oE '\[-W[a-z0-9=+-]+\]' "$log" | sort | uniq -c | sort -rn
 echo "== first 20 errors (if any):"
+# The compiler error lines.
 grep -E 'error:' "$log" | head -20
 echo "== binary built? $( [ -x src/smc ] && echo yes || echo NO )"
