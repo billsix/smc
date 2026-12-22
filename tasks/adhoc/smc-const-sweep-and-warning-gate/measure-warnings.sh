@@ -31,6 +31,7 @@ make -k -j"$(nproc)" CXX="$CXX" CXXFLAGS="$flags" >"$log" 2>&1
 echo "== total warning lines: $(grep -c 'warning:' "$log")"
 echo "== total error lines:   $(grep -c 'error:' "$log")"
 echo "== by warning class:"
+# The warning flag at the end of each warning, e.g. "[-Wsign-conversion]".
 grep -oE '\[-W[a-z0-9=+-]+\]' "$log" | sort | uniq -c | sort -rn
 echo "== any hard errors (first 20):"
 grep 'error:' "$log" | head -20

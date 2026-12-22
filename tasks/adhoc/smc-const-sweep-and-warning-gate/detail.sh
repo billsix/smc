@@ -22,10 +22,14 @@ make clean >/dev/null 2>&1 || true
 make -k -j"$(nproc)" CXX="$CXX" CXXFLAGS="$flags" >"$log" 2>&1
 echo "== log: $log  ($(wc -l <"$log") lines, $(grep -c 'warning:' "$log") warnings, $(grep -c 'error:' "$log") errors)"
 echo "== by class:"
+# The warning flag at the end of each warning, e.g. "[-Wdeprecated-copy]".
 grep -oE '\[-W[a-z0-9=+-]+\]' "$log" | sort | uniq -c | sort -rn
 echo
 echo "== distinct classes behind -Wdeprecated-copy (from the 'has user-provided'/'user-declared' notes):"
+# The deprecated-copy notes ("deprecated because ... has a user-provided ..."), then the
+# quoted class name in each, e.g. "'cSprite'".
 grep -E "deprecated because .* has a user" "$log" | grep -oE "'[A-Za-z_:<>]+'" | sort -u | head -60
 echo
 echo "== -Woverloaded-virtual sites (file:line):"
+# The "path.cpp:LINE" (or .h, .hpp) at the start of each overloaded-virtual line.
 grep -B0 "overloaded-virtual" "$log" | grep -oE "^[^ ]+\.(h|cpp|hpp):[0-9]+" | sort -u | head -60

@@ -30,6 +30,7 @@ clang-tidy -fix -checks="$CHECKS" -header-filter='.*/smc/src/.*' \
     $files -- "${FLAGS[@]}" > /smc/tasks/adhoc/modernize/data/step4_out.txt 2>&1
 echo "clang-tidy exit=$?"
 echo "=== applied fixes (by check):"
+# The check name each applied fix carries, e.g. "[modernize-use-nullptr]".
 grep -oE '\[modernize-[a-z-]+\]' /smc/tasks/adhoc/modernize/data/step4_out.txt | sort | uniq -c || true
 
 # use-equals-default is safe for destructors and default ctors, but on this old code it BOTCHES

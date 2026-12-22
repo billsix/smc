@@ -23,6 +23,8 @@ REPO_ROOT: Path = Path(
 )
 SRC: Path = REPO_ROOT / "smc" / "src"
 
+# A Copy() definition returning std::unique_ptr<cSprite>, e.g.
+# "std::unique_ptr<cSprite> cBox::Copy(void) const {".
 SIG: re.Pattern[str] = re.compile(
     r"std::unique_ptr<cSprite>\s+\w+\s*::Copy\(void\) const \{"
 )

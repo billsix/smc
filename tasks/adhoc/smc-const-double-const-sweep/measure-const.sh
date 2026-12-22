@@ -40,5 +40,6 @@ else
   clang-tidy -p . -checks='-*,misc-const-correctness' $files >"$data/tidy-measure.log" 2>&1 || true
   echo "== total suggestions: $(grep -c 'misc-const-correctness' "$data/tidy-measure.log")"
   echo "== by file (top 25):"
+  # Each finding's path: drop ":LINE:COL:..." and everything up to "/smc/src/".
   grep 'misc-const-correctness' "$data/tidy-measure.log" | sed -E 's#:[0-9]+:[0-9]+:.*##; s#.*/smc/src/#src/#' | sort | uniq -c | sort -rn | head -25
 fi
