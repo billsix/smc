@@ -3,7 +3,7 @@
 # Feature flags: 1 here, 0 in the Dockerfile (bare `podman build` is lean, `make` opts in).
 USE_GRAPHICS ?= 1
 
-CONTAINER_CMD = podman
+CONTAINER_CMD ?= $(shell command -v podman >/dev/null 2>&1 && echo podman || echo docker)
 CONTAINER_NAME = smc
 REPO_MOUNT = /smc
 
