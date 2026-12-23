@@ -1,112 +1,105 @@
 # Apply the naming and scope rules, per language (Python, C++, C, bash)
 
-**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-23)
-
-**Priority:** 7 (a readability sweep with no deadline)
-
-**Difficulty:** 7 (192 tracked files in the languages below; the judgment is in which
-leads to leave alone)
-
-**Created:** 2026-11-25 (William Emerison Six <billsix@gmail.com>: "make a task in all
-of my repos for my projects in /mnt/sda1 to apply them, per language", and the same day
-"make a task for all of them, but only start work on hanoi and spimulator").
+**Completed:** 2026-12-23 (William Emerison Six <billsix@gmail.com>), by the agent in an
+overnight batch. Created 2026-11-25 (William Emerison Six <billsix@gmail.com>: "make a
+task in all of my repos for my projects in /mnt/sda1 to apply them, per language").
 
 **Source:** github.com/billsix/towersofhanoi
 `tasks/apply-naming-and-scope-rules-per-language-across-repositories.md` (the fleet task
 that wrote this one).
 
-## BLUF
+## The rules
 
-Five naming and scope rules are written for every language in the shared coding
-standards. This task applies them to the code in github.com/billsix/smc that the
-maintainer wrote: survey for leads, apply by discretion, record what was left alone and
-why, and pass the repository's own gate. Done means each language in the table has been
-surveyed and either changed or recorded as left alone, with the gate green.
+Five naming and scope rules, written per language in the coding standards of
+github.com/billsix/runClaudeInContainer `tasks/reference/` (`cpp-coding-standard.md`,
+"Locals and helpers"; `shell-and-gate-scripts.md`, "Names and scope in bash"): inline a
+binding used once; a binding used twice does not automatically earn a name; declare at
+the point of use; keep a one-caller helper next to its caller; shadow deliberately where
+the language allows it (not in C++ or bash).
 
-## Context
+## Decisions
 
-**The five rules:** inline a binding used once (a comment above the expression names
-it); a binding used twice does not automatically earn a name; declare a name at the
-point of use; nest a helper with one caller inside that caller, where the language has a
-nested function; shadow deliberately when nesting, where the language allows it. Each
-language's standard says how the rule reads there and which bindings must stay.
+The maintainer left open questions to the agent's discretion (William Emerison Six
+<billsix@gmail.com>, 2026-12-23).
 
-**Languages here** (tracked files, counted 2026-11-25 with `git ls-files`; paths
-matching `elpa/|/imgui/|doctest/|vendor|third_party|node_modules|^builddir/` left out; a
-`.h` file counts as C even in a C++ tree):
-
-| Language | Files | Where (top-level directory, files) | Section in github.com/billsix/runClaudeInContainer `tasks/reference/` | What differs from Python |
-| -- | -- | -- | -- | -- |
-| Python | 4 | `tasks` 4 | `python-coding-standard.md`, "Inline a value used once…" and "What earns an extraction" | the baseline; `nest_one_caller.py --dry-run` lists and then nests the one-caller helpers |
-| C++ | 77 | `smc` 77 | `cpp-coding-standard.md`, "Locals and helpers" | a one-caller helper stays a named function directly above its caller, never a lambda; no shadowing |
-| C | 88 | `smc` 88 | `c-coding-standard.md`, "Locals and helpers" | a one-caller helper is `static`, directly above its caller; no shadowing (`-Wshadow`) |
-| bash | 23 | `tasks` 14, `entrypoint` 6, `tools` 2, `smc` 1 | `shell-and-gate-scripts.md`, "Names and scope in bash" | rule 4 does not apply (functions are global); `local` at the point of use |
-
-**Read first:** this repository's `CLAUDE.md` if it has one (its gate, its vendored and
-generated trees, whose code each tree is), then the standard's section for each language
-above.
-
-**Whose code.** The cross-project rule is to sweep code the maintainer wrote and to
-leave another author's code alone: book examples, a game's original source, a vendored
-library and generated files are out of scope even when tracked. The first plan step
-settles this per tree.
-
-**The pattern to copy** is the Python batch of 2026-11-25,
-github.com/billsix/towersofhanoi
-`tasks/archive/2026/11/25/apply-2026-11-06-naming-and-scope-rules.md`: it surveyed
-first, applied by discretion, left GUI and GL construction blocks and tests alone, kept
-helpers that a test imports or that name a step of a teaching method, and recorded each
-group it left with the reason.
-
-**The survey tool.**
-`python3 ~/.claude/reference/survey_names_and_scope.py [--language rust] [--exclude REGEX]`
-(canonical in github.com/billsix/runClaudeInContainer `tasks/reference/`; Crush:
-`~/.config/crush/reference/`) lists functions named exactly twice and locals named
-exactly twice inside their function, for Rust, C++, C, Haskell, bash and JavaScript. Its
-counts are textual: a callback passed by name, a trait method and a name repeated in a
-comment are miscounted, so read every lead. For Python,
-`python3 ~/.claude/reference/nest_one_caller.py --dry-run FILE ...` lists the one-caller
-helpers and why it would skip each.
-
-**The `entrypoint/*.sh` scripts are done** (2026-11-26, in the fleet-wide pass recorded
-in github.com/billsix/runClaudeInContainer
-`tasks/archive/2026/11/26/survey-entrypoint-template-scripts-naming-and-scope.md`): no
-changes; none of this repository's leads was a single-use assignment the rule removes.
-This task keeps the repository's other shell scripts.
-
-## Scope and decisions (2026-12-23)
-
-The maintainer authorized the work in an overnight batch and left open questions to the
-agent's discretion (William Emerison Six <billsix@gmail.com>, 2026-12-23).
-
-1. **Whose code:** most of `smc/src` is Florian Richter's design and text, so the files
-   are not swept whole. A lead is in scope when `git blame -w` with
-   `.git-blame-ignore-revs` gives its line to the maintainer **and** he wrote or rewrote
-   the code around it. A line he only const-qualified or respelled (`nullptr`, bool
-   literals, renamed classes, reformatting) stays with its original author.
+1. **Whose code.** Most of `smc/src` is Florian Richter's, so no file of his was swept
+   whole. A lead was in scope when `git blame -w` with `.git-blame-ignore-revs` gave its
+   line to the maintainer **and** he wrote or rewrote the code around it. A line he only
+   const-qualified or respelled (`nullptr`, bool literals, renamed classes,
+   reformatting) stayed with its original author.
 2. **In scope:** the files he added (`core/owning_vector.h`, `core/sprite_handle.*`,
-   `core/xml.*`, `gui/gui_window.*`), the functions he rewrote, the range-for loops his
-   2026-09-24 conversion wrote (`c85dd8f`), and `tools/*.sh`.
+   `core/xml.*`, `gui/gui_window.*`), the functions he rewrote, the range-for loops
+   written by his 2026-09-24 conversion (`c85dd8f`), and `tools/*.sh`.
 3. **Out of scope:** `third_party/`; `smc/optipng.sh` (upstream's);
-   `tools/update_dep_common.sh` (a byte-identical vendored copy; its canonical is in
-   github.com/billsix/runClaudeInContainer); the scripts of finished tasks under
-   `tasks/adhoc/`, which holds all four Python files.
+   `tools/update_dep_common.sh` (a byte-identical vendored copy whose canonical is in
+   github.com/billsix/runClaudeInContainer); `entrypoint/*.sh` (surveyed in the
+   2026-11-26 fleet pass); the scripts of finished tasks under `tasks/adhoc/`, which
+   hold all four Python files.
 
-## Plan
+## What was done
 
-- [x] Settle scope: list the trees that are the maintainer's own code, and write the
-  excluded ones here with the reason.
-- [ ] Per language: run the survey, save its output under
-  `tasks/adhoc/apply-naming-and-scope-rules-per-language/data/`, and read the leads.
-- [ ] Per language: apply the rules by discretion, one commit-sized unit per language,
-  keeping the bindings the standard lists (guards and RAII objects, out-parameter
-  targets, values read before their source changes, calls made for a side effect, test
-  inputs and case tables, names that carry the lesson in teaching code).
-- [ ] Run the formatter on the changed files only, then the repository's gate (format,
-  type-check or build, tests), and record the result.
-- [ ] Write the done-record: what changed, what was left alone and why, per language.
+The survey (`survey_names_and_scope.py` from runClaudeInContainer's `tasks/reference/`,
+with `third_party/`, `elpa`, `tasks/`, `entrypoint/` and `makefiles` excluded) listed
+about 680 leads; blame gave 173 of those lines to the maintainer. A second search looked
+for locals that only copy a range-for variable, which the survey misses when the copy is
+read more than once.
 
-## Open questions
+**Changed, C++:**
 
-None recorded. Scope (the first plan step) is the executor's call under the whose-code
-rule; ask only if a tree's authorship is unclear.
+- **Copies of a loop variable (13).** The conversion from iterator loops turned
+  `std::string filename = (*itr);` into `std::string const filename = image_file;`, a
+  second name (and a copy) for the element. The loops now use the element:
+  `cCampaign_Manager::Load`, `cEditor::Load_Image_Items`, `Preload_Images`,
+  `Preload_Sounds`, `cDebugDisplay::Draw_Performance_Debug_Mode`,
+  `cMenu_Options::Init_GUI_Video` and `Build_Shortcut_List`, `cPath::Draw`,
+  `cOverworld_Manager::Load_Dir`, and four in `user/savegame.cpp`.
+- **`cCampaign_Manager::Load`:** `user_dir` and `game_dir` are passed to
+  `Get_Directory_Files`, which repeated their expressions, and the two `int` lengths,
+  each used once in a loop below, became `user_dir.length() + 1` and
+  `game_dir.length() + 1` at the `erase`.
+- **`cSprite::Set_Image` (the owning overload):** the single-use `view` is
+  `owned_image.get()` in the call.
+
+**Changed, bash:** `tools/compiler_gate.sh` (`here` and `src`) and
+`tools/smoke_headless.sh` (`here`): the script-relative path goes into the one command
+that uses it.
+
+**Left alone:**
+
+- **Copies that the loop then edits** (`user_name`, `game_name`, `lvl_name`, the
+  language and image-cache `filename`s).
+- **Files he added:** no change. `owned` (`owning_vector.h`) moves the object out before
+  the `erase`, `name` in `cXml_Serializer::closeTag` is read before the `pop_back`, and
+  the one-caller functions are public API or named steps.
+- **Values saved before their source changes:** `rp` and `logger` in `~cVideo`, `added`
+  in `cMenuHandler::Add_Menu_Item`, `owned` in `cSprite_Store`.
+- **Named steps in code he wrote:** `below` in `parse_number` and `source_row` in
+  `cVideo::Save_Surface`, where inlining makes a longer condition or index; `row_id`, a
+  call made for its effect.
+- **Lines he only const-qualified or respelled** in the original author's functions:
+  `file_count`, `sdlcolor`, `dir_length`, the `color` aliases of `blackalpha128`, the
+  enemy and player `*_old` and `*_orig` positions, and the like.
+- **One-caller functions in Richter's classes:** event handlers registered by address
+  and named steps of the game.
+- **C:** the survey counts `.h` files as C, but every header here is C++; its leads
+  there were default arguments, type aliases and class members.
+
+## Verification
+
+- `make image`, nested, on the final tree: built, which compiles the game under
+  `-Werror` with the default compiler and installs it. The nested store's `smc` image is
+  now that build.
+- `tools/compiler_gate.sh` (the changed script) with `CXX=g++` and `CXX=clang++`: both
+  OK with 0 warnings, in the older `smc` image after installing the current packages and
+  CEGUI 0.8.7 in the container.
+- `clang-format --dry-run -Werror` over `smc/src` in the new image: clean.
+- `tools/smoke_headless.sh` (the changed script) in the new image, once at the menu and
+  once with `SMC_ARGS="--level lvl_1"`: the game was still running at the 30-second
+  deadline both times, and no process was left behind. No screenshot was taken (the
+  image has no ImageMagick).
+- `bash -n` clean and shellcheck's findings unchanged for the two scripts; their
+  executable bits are kept.
+- **Not exercised by a run:** the options menu's resolution and shortcut lists, drawing
+  a path in the editor, loading the editor's image items, saving and loading a game, and
+  the performance debug display. The changes there substitute the loop element for a
+  `const` copy of it.
