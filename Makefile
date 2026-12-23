@@ -26,8 +26,8 @@ FILES_TO_MOUNT = -v $(CURDIR):$(REPO_MOUNT)/:Z \
                  -v $(CURDIR)/entrypoint/run.sh:/usr/local/bin/run.sh:Z \
                  $(TMUX_MOUNT)
 
-# Display passthrough: X11 over the /tmp/.X11-unix socket, Wayland over $XDG_RUNTIME_DIR; each
-# block is empty when its variable is unset, so a headless host still gets a working shell.
+# Display passthrough: X11 over the /tmp/.X11-unix socket, and the Wayland socket.  Each is left
+# out when its variable is unset, so a headless host still gets a working shell.
 #
 # X11 needs the session's auth cookie too, or Xlib fails with "Authorization required, but no
 # authorization protocol specified" (seen 2026-09-23 with the KDE Wayland session's XWayland):
@@ -47,9 +47,20 @@ X_FLAGS_FOR_CONTAINER = $(if $(DISPLAY),-e DISPLAY=$(DISPLAY) \
 	-v /tmp/.X11-unix:/tmp/.X11-unix \
 	--security-opt label=type:container_runtime_t \
 	$(X_AUTH_FLAGS))
-WAYLAND_FLAGS_FOR_CONTAINER = $(if $(WAYLAND_DISPLAY),-e WAYLAND_DISPLAY=$(WAYLAND_DISPLAY) \
-	-e XDG_RUNTIME_DIR=$(XDG_RUNTIME_DIR) \
-	-v $(XDG_RUNTIME_DIR):$(XDG_RUNTIME_DIR))
+# The host's Wayland, PulseAudio and PipeWire sockets, one by one, in a runtime directory of
+# the container's own.  Never the host's whole XDG_RUNTIME_DIR: it also holds the ssh and gpg
+# agents' sockets.  realpath follows WSL's links into /mnt/wslg, and is empty for a socket
+# that is not there; without a Wayland socket, programs use X11.
+CONTAINER_RUNTIME_DIR := /run/user/0
+host_socket = $(if $(and $(XDG_RUNTIME_DIR),$(1)),$(realpath $(XDG_RUNTIME_DIR)/$(1)))
+WAYLAND_SOCKET := $(call host_socket,$(WAYLAND_DISPLAY))
+PULSE_SOCKET := $(call host_socket,pulse/native)
+PIPEWIRE_SOCKET := $(call host_socket,pipewire-0)
+WAYLAND_FLAGS_FOR_CONTAINER = -e XDG_RUNTIME_DIR=$(CONTAINER_RUNTIME_DIR) \
+	--tmpfs $(CONTAINER_RUNTIME_DIR):rw,mode=0700 \
+	$(if $(WAYLAND_SOCKET),-e WAYLAND_DISPLAY=wayland-0 -v $(WAYLAND_SOCKET):$(CONTAINER_RUNTIME_DIR)/wayland-0) \
+	$(if $(PULSE_SOCKET),-v $(PULSE_SOCKET):$(CONTAINER_RUNTIME_DIR)/pulse/native) \
+	$(if $(PIPEWIRE_SOCKET),-v $(PIPEWIRE_SOCKET):$(CONTAINER_RUNTIME_DIR)/pipewire-0)
 DISPLAY_FLAGS = $(X_FLAGS_FOR_CONTAINER) $(WAYLAND_FLAGS_FOR_CONTAINER)
 
 # Game controllers / joysticks, the same way runClaudeInContainer passes them: SDL reads gamepads
