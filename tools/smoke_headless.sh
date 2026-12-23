@@ -11,8 +11,8 @@
 # Output: tasks/adhoc/container-build/data/smoke-<date>.log (+ .png when ImageMagick exists) in the mounted
 # repo. Paths are relative to this script; nothing container-absolute except the install prefix.
 set -u
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-out="$here/../tasks/adhoc/container-build/data"   # the worklog dir (gitignored logs are fine to keep)
+# the worklog dir (gitignored logs are fine to keep), from the repo root above tools/
+out="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/tasks/adhoc/container-build/data"
 mkdir -p "$out"
 stamp="$(date +%Y-%m-%d_%H-%M-%S)"
 BIN="${SMC_PREFIX:-/usr/local}/bin/smc"

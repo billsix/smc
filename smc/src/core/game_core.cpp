@@ -461,11 +461,8 @@ void Preload_Images(bool draw_gui /* = 0 */) {
 
   // load images
   for (const auto& image_file : image_files) {
-    // get filename
-    std::string const filename = image_file;
-
     // preload image
-    pVideo->Get_Surface(filename);
+    pVideo->Get_Surface(image_file);
 
     // count files
     loaded_files++;
@@ -589,11 +586,8 @@ void Preload_Sounds(bool draw_gui /* = 0 */) {
 
   // load images
   for (const auto& sound_file : sound_files) {
-    // get filename
-    std::string const filename = sound_file;
-
     // preload it
-    pAudio->Get_Sound_File(filename);
+    pAudio->Get_Sound_File(sound_file);
 
     // count files
     loaded_files++;

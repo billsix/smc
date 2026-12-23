@@ -1226,12 +1226,9 @@ void cEditor::Load_Image_Items(std::string dir) {
 
   // load all available objects
   for (const auto& image_file : image_files) {
-    // get filename
-    std::string const filename = image_file;
-
     // load settings
     std::unique_ptr<cImage_Settings_Data> settings =
-        pSettingsParser->Get(filename);
+        pSettingsParser->Get(image_file);
 
     // if settings are available
     if (settings) {
@@ -1239,7 +1236,7 @@ void cEditor::Load_Image_Items(std::string dir) {
       if (settings->m_editor_tags.find(m_editor_item_tag) !=
           std::string::npos) {
         // set base to the filename
-        settings->m_base = filename;
+        settings->m_base = image_file;
         // add real image
         m_tagged_item_images.push_back(std::move(settings));
       }

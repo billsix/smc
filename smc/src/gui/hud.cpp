@@ -1375,10 +1375,8 @@ void cDebugDisplay::Draw_Performance_Debug_Mode(void) {
       ypos += 10;
     }
 
-    const std::string current_text = text_string;
-
     std::unique_ptr<cGL_Surface> surface_temp =
-        pFont->Render_Text(pFont->m_font_small, current_text, white);
+        pFont->Render_Text(pFont->m_font_small, text_string, white);
 
     // create request
     auto request = std::make_unique<cSurface_Request>();

@@ -83,11 +83,9 @@ void cOverworld_Manager::Load_Dir(const std::string& dir,
 
   for (const auto& subdir : subdirs) {
     try {
-      std::string const current_dir = subdir;
-
       // only directories with an existing description
-      if (File_Exists(current_dir + "/description.xml")) {
-        cOverworld* overworld = Get_from_Path(current_dir);
+      if (File_Exists(subdir + "/description.xml")) {
+        cOverworld* overworld = Get_from_Path(subdir);
 
         // already available
         if (overworld) {
@@ -98,7 +96,7 @@ void cOverworld_Manager::Load_Dir(const std::string& dir,
         auto created = std::make_unique<cOverworld>();
 
         // get relative path
-        std::string const relative_path(current_dir, current_dir.rfind('/'));
+        std::string const relative_path(subdir, subdir.rfind('/'));
 
         // set relative path
         created->m_description.m_path = relative_path;

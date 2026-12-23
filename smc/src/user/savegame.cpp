@@ -59,9 +59,7 @@ cSave_Level_Object::~cSave_Level_Object(void) { m_properties.clear(); }
 
 bool cSave_Level_Object::exists(const std::string& val_name) {
   for (const auto& property : m_properties) {
-    cSave_Level_Object_Property const obj = property;
-
-    if (obj.m_name.compare(val_name) == 0) {
+    if (property.m_name.compare(val_name) == 0) {
       // found
       return true;
     }
@@ -73,11 +71,9 @@ bool cSave_Level_Object::exists(const std::string& val_name) {
 
 std::string cSave_Level_Object::Get_Value(const std::string& val_name) {
   for (const auto& property : m_properties) {
-    cSave_Level_Object_Property const obj = property;
-
-    if (obj.m_name.compare(val_name) == 0) {
+    if (property.m_name.compare(val_name) == 0) {
       // found
-      return obj.m_value;
+      return property.m_value;
     }
   }
 
@@ -579,8 +575,7 @@ int cSavegame::Save(unsigned int save_slot, cSave* savegame) {
 
       // Properties
       for (const auto& property : save_object->m_properties) {
-        cSave_Level_Object_Property const Property = property;
-        Write_Property(stream, Property.m_name, Property.m_value);
+        Write_Property(stream, property.m_name, property.m_value);
       }
 
       // end object
@@ -842,9 +837,7 @@ void cSavegame_XML_Handler::Handle_Level_Object(
 
   // remove used properties
   for (const auto& property : object->m_properties) {
-    cSave_Level_Object_Property const Property = property;
-
-    m_xml_attributes.remove(Property.m_name);
+    m_xml_attributes.remove(property.m_name);
   }
 
   // add object
