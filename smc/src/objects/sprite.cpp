@@ -398,8 +398,7 @@ void cSprite::Save_To_XML(cXml_Serializer& stream) {
 
 void cSprite::Set_Image(std::unique_ptr<cGL_Surface> owned_image,
                         bool new_start_image /* = 0 */) {
-  cGL_Surface* view = owned_image.get();
-  Set_Image(view, new_start_image);
+  Set_Image(owned_image.get(), new_start_image);
   m_owned_image = std::move(owned_image);
 }
 

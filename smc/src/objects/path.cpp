@@ -635,8 +635,6 @@ void cPath::Draw(cSurface_Request* request /* = nullptr */) {
   // draw segments
   int count = 0;
   for (const auto& segment : m_segments) {
-    cPath_Segment const obj = segment;
-
     Color line_color = m_editor_color;
 
     if (count % 2 != 1) {
@@ -645,10 +643,10 @@ void cPath::Draw(cSurface_Request* request /* = nullptr */) {
 
     // create request
     auto line_request = std::make_unique<cLine_Request>();
-    pVideo->Draw_Line(m_col_rect.m_x + obj.m_x1 - pActive_Camera->m_x,
-                      m_col_rect.m_y + obj.m_y1 - pActive_Camera->m_y,
-                      m_col_rect.m_x + obj.m_x2 - pActive_Camera->m_x,
-                      m_col_rect.m_y + obj.m_y2 - pActive_Camera->m_y,
+    pVideo->Draw_Line(m_col_rect.m_x + segment.m_x1 - pActive_Camera->m_x,
+                      m_col_rect.m_y + segment.m_y1 - pActive_Camera->m_y,
+                      m_col_rect.m_x + segment.m_x2 - pActive_Camera->m_x,
+                      m_col_rect.m_y + segment.m_y2 - pActive_Camera->m_y,
                       m_editor_pos_z + 0.00001f,
                       &line_color,
                       line_request.get());

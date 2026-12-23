@@ -45,26 +45,16 @@ void cCampaign_Manager::Load(void) {
   std::string const game_dir = DATA_DIR "/" GAME_CAMPAIGN_DIR;
 
   vector<std::string> const user_files =
-      Get_Directory_Files(pResource_Manager->user_data_dir + USER_CAMPAIGN_DIR,
-                          "smccpn",
-                          false,
-                          false);
+      Get_Directory_Files(user_dir, "smccpn", false, false);
   vector<std::string> game_files =
-      Get_Directory_Files(DATA_DIR "/" GAME_CAMPAIGN_DIR,
-                          "smccpn",
-                          false,
-                          false);
-
-  // get directory length for erasing
-  int const user_dir_length = user_dir.length() + 1;
-  int const game_dir_length = game_dir.length() + 1;
+      Get_Directory_Files(game_dir, "smccpn", false, false);
 
   for (const auto& user_file : user_files) {
     std::string user_name = user_file;
     std::unique_ptr<cCampaign> loaded = Load_Campaign(user_name);
 
-    // remove base directory
-    user_name.erase(0, static_cast<size_t>(user_dir_length));
+    // remove base directory and its slash
+    user_name.erase(0, user_dir.length() + 1);
 
     if (loaded) {
       cCampaign* campaign = Add(std::move(loaded));
@@ -74,8 +64,8 @@ void cCampaign_Manager::Load(void) {
       for (auto game_itr = game_files.begin(); game_itr != game_files.end();
            ++game_itr) {
         std::string game_name = (*game_itr);
-        // remove base directory
-        game_name.erase(0, static_cast<size_t>(game_dir_length));
+        // remove base directory and its slash
+        game_name.erase(0, game_dir.length() + 1);
 
         if (user_name.compare(game_name) == 0) {
           campaign->m_user = 2;
@@ -87,9 +77,7 @@ void cCampaign_Manager::Load(void) {
   }
 
   for (const auto& game_file : game_files) {
-    std::string const name = game_file;
-
-    std::unique_ptr<cCampaign> campaign = Load_Campaign(name);
+    std::unique_ptr<cCampaign> campaign = Load_Campaign(game_file);
 
     if (campaign) {
       Add(std::move(campaign));

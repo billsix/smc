@@ -1354,19 +1354,17 @@ void cMenu_Options::Init_GUI_Video(void) {
 
   // add to listbox
   for (const auto& valid_resolution : valid_resolutions) {
-    // get resolution
-    cSize_Int const res = valid_resolution;
-
-    if (res.m_width <= 0 || res.m_height <= 0) {
+    if (valid_resolution.m_width <= 0 || valid_resolution.m_height <= 0) {
       continue;
     }
 
     // calculate aspect ratio
-    float const ar =
-        static_cast<float>(res.m_width) / static_cast<float>(res.m_height);
+    float const ar = static_cast<float>(valid_resolution.m_width) /
+                     static_cast<float>(valid_resolution.m_height);
 
-    item = new CEGUI::ListboxTextItem(std::to_string(res.m_width) + "x" +
-                                      std::to_string(res.m_height));
+    item = new CEGUI::ListboxTextItem(
+        std::to_string(valid_resolution.m_width) + "x" +
+        std::to_string(valid_resolution.m_height));
     CEGUI::Colour color(0, 0, 0);
     // if a badly stretched resolution, display it in red
     if (ar < 1.1f || ar > 1.5f) {
@@ -2047,12 +2045,8 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
 
   // add all available shortcuts
   for (const auto& shortcut : shortcuts) {
-    cShortcut_item const shortcut_item = shortcut;
-
     CEGUI::ListboxTextItem* item =
-        new CEGUI::ListboxTextItem(shortcut_item.m_name,
-                                   0,
-                                   shortcut_item.m_key);
+        new CEGUI::ListboxTextItem(shortcut.m_name, 0, shortcut.m_key);
     item->setSelectionColours(CEGUI::Colour(0.33f, 0.33f, 0.33f));
     item->setSelectionBrushImage("TaharezLook/ListboxSelectionBrush");
     unsigned int const row_id = listbox->addRow(item, 0);
@@ -2063,9 +2057,9 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
 
     // Keyboard
     if (!joystick) {
-      SDLKey const* key = static_cast<SDLKey*>(shortcut_item.m_key);
+      SDLKey const* key = static_cast<SDLKey*>(shortcut.m_key);
       const SDLKey* key_default =
-          static_cast<const SDLKey*>(shortcut_item.m_key_default);
+          static_cast<const SDLKey*>(shortcut.m_key_default);
       shortcut_key = SDL_GetKeyName(*key);
 
       if (*key != *key_default) {
@@ -2074,9 +2068,9 @@ void cMenu_Options::Build_Shortcut_List(bool joystick /* = 0 */) {
     }
     // Joystick
     else {
-      Uint8 const* button = static_cast<Uint8*>(shortcut_item.m_key);
+      Uint8 const* button = static_cast<Uint8*>(shortcut.m_key);
       const Uint8* button_default =
-          static_cast<const Uint8*>(shortcut_item.m_key_default);
+          static_cast<const Uint8*>(shortcut.m_key_default);
       shortcut_key = std::to_string(*button);
 
       if (*button != *button_default) {
