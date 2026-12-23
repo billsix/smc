@@ -1,6 +1,6 @@
 # Apply the naming and scope rules, per language (Python, C++, C, bash)
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-23)
 
 **Priority:** 7 (a readability sweep with no deadline)
 
@@ -74,9 +74,27 @@ in github.com/billsix/runClaudeInContainer
 changes; none of this repository's leads was a single-use assignment the rule removes.
 This task keeps the repository's other shell scripts.
 
+## Scope and decisions (2026-12-23)
+
+The maintainer authorized the work in an overnight batch and left open questions to the
+agent's discretion (William Emerison Six <billsix@gmail.com>, 2026-12-23).
+
+1. **Whose code:** most of `smc/src` is Florian Richter's design and text, so the files
+   are not swept whole. A lead is in scope when `git blame -w` with
+   `.git-blame-ignore-revs` gives its line to the maintainer **and** he wrote or rewrote
+   the code around it. A line he only const-qualified or respelled (`nullptr`, bool
+   literals, renamed classes, reformatting) stays with its original author.
+2. **In scope:** the files he added (`core/owning_vector.h`, `core/sprite_handle.*`,
+   `core/xml.*`, `gui/gui_window.*`), the functions he rewrote, the range-for loops his
+   2026-09-24 conversion wrote (`c85dd8f`), and `tools/*.sh`.
+3. **Out of scope:** `third_party/`; `smc/optipng.sh` (upstream's);
+   `tools/update_dep_common.sh` (a byte-identical vendored copy; its canonical is in
+   github.com/billsix/runClaudeInContainer); the scripts of finished tasks under
+   `tasks/adhoc/`, which holds all four Python files.
+
 ## Plan
 
-- [ ] Settle scope: list the trees that are the maintainer's own code, and write the
+- [x] Settle scope: list the trees that are the maintainer's own code, and write the
   excluded ones here with the reason.
 - [ ] Per language: run the survey, save its output under
   `tasks/adhoc/apply-naming-and-scope-rules-per-language/data/`, and read the leads.
