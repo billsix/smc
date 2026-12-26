@@ -16,7 +16,7 @@ ambiguous; they are the current snapshot and will rot).
 | `img_settings.h/.cpp` | 107 / 604 | `.settings` sidecar parser (`cImage_Settings_Parser : cFile_parser`) and the value object `cImage_Settings_Data` | live |
 | `font.h/.cpp` | 80 / 186 | `cFont_Manager`: three `TTF_Font`s, text → `cGL_Surface`, grab/restore | live |
 | `animation.h/.cpp` | 402 / 2,278 | `cAnimation` family, `cParticle`/`cParticle_Emitter` (particle system, its XML I/O and 37 editor handlers), `cAnimation_Manager` | live; 6 editor handlers never subscribed |
-| `color.h` | 180 | header-only `Color` (4×`Uint8`) + 22 `static const` named colours | live |
+| `color.h` | 180 | header-only `Color` (4×`Uint8`) + 22 `static const` named colors | live |
 
 Git: everything but `video.cpp/.h` last changed in upstream commits (2011–2014);
 `video.cpp/.h` were changed by `d438165 update to SDL2` (+95/−128 lines, the only port
@@ -89,7 +89,7 @@ any caller): `SDL_SetWindowFullscreen` + `SDL_SetWindowSize`
 **Fixed-function state** (`video.cpp:Init_OpenGL`, `Init_Geometry`,
 `Init_Texture_Detail`): `glViewport(0,0,pref_w,pref_h)`; `GL_PROJECTION` ←
 `glOrtho(0, w, h, 0, -1, 1)` (y down, z in [-1,1]); `GL_MODELVIEW` identity;
-`glShadeModel(GL_SMOOTH)`; clear colour black; `GL_DEPTH_TEST` on with `GL_LEQUAL`,
+`glShadeModel(GL_SMOOTH)`; clear color black; `GL_DEPTH_TEST` on with `GL_LEQUAL`,
 `glClearDepth(1)`; `GL_BLEND` with `GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA`;
 `GL_ALPHA_TEST` with `GL_GREATER 0.01`; `GL_POINT_SMOOTH`/`GL_LINE_SMOOTH` + hints by
 `m_geometry_quality` (`GL_POLYGON_SMOOTH` commented out, "open source ATi drivers
@@ -171,7 +171,7 @@ target):**
    destroyed the context; with a persistent `SDL_GLContext` only the projection
    (`Init_OpenGL`) and `notifyDisplaySizeChanged` are needed. `Delete_Hardware_Textures`
    (the `glIsTexture` sweep over ids `0..m_high_texture_id`) goes with it.
-5. `Toggle_Fullscreen`'s clear-colour save/restore.
+5. `Toggle_Fullscreen`'s clear-color save/restore.
 6. `Init_Video(reload_textures_from_file, use_preferences)`: the `use_preferences=0`
    path is unreachable.
 7. `Init_SDL` still does `SDL_Init(SDL_INIT_VIDEO)` then two `SDL_InitSubSystem` calls
@@ -247,7 +247,7 @@ is `font.cpp:Font_Delete_Ref`).
   when over `GL_MAX_TEXTURE_SIZE`), `glGenTextures` + parameters + `Create_GL_Texture`
   (mipmapped or not), frees the `SDL_Surface`, and records
   `pImage_Manager->m_high_texture_id`. The caller owns the result.
-- `cVideo::Get_Surface(filename)` (`video.cpp:1080`) is the cache front door: normalises
+- `cVideo::Get_Surface(filename)` (`video.cpp:1080`) is the cache front door: normalizes
   `.settings`→`.png` and prefixes `DATA_DIR/pixmaps/`,
   `pImage_Manager->Get_Pointer(path)` (linear scan over `objects` comparing
   `m_filename`), else `Load_GL_Surface` + `pImage_Manager->Add`. The header says "should
@@ -293,12 +293,12 @@ message prints `parts[1]` for every failing index (copy-paste).
 `cRender_Request_Advanced` {`m_global_scale`, `m_no_camera` (default 1; when 0,
 `pActive_Camera->m_x/y` is subtracted), rotations, blend factors, `m_shadow_pos/color`,
 `m_combine_type/color`} → `cLine_Request` (width, stipple), `cRect_Request` (filled or
-outline, scale, width, stipple), `cGradient_Request` (two colours,
+outline, scale, width, stipple), `cGradient_Request` (two colors,
 `DIR_VERTICAL/HORIZONTAL` only; any other `m_dir` draws nothing), `cCircle_Request`
 (radius, `m_line_width` 0 = filled), `cSurface_Request` (`m_texture_id`, pos, scale,
 `m_w/h`, `m_color`, `m_delete_texture`). `REND_TEXT = 5` is declared "todo" and has no
 class. `cSurface_Request::Draw` implements the drop shadow by recursively calling itself
-once with `m_shadow_pos` temporarily 0, colour black×`m_shadow_color.alpha`, and
+once with `m_shadow_pos` temporarily 0, color black×`m_shadow_color.alpha`, and
 `GL_REPLACE` combine with `m_shadow_color/260` — two quads per shadowed sprite.
 
 **Ownership:** requests are heap objects created by the caller (`new cXxx_Request()`, or
@@ -342,7 +342,7 @@ call sites outside `video/`, typically `Set_Image( pFont->Render_Text(...), 0, 1
 erase) runs from the surface's destructor. The destructor closes fonts and `TTF_Quit()`s
 if `TTF_WasInit()`. `Color::Get_SDL_Color` (`color.h:73`) fills `r,g,b` only; under SDL
 2 `SDL_Color` has an `a` member (`/usr/include/SDL2/SDL_pixels.h:328`), left
-uninitialised — see §9.
+uninitialized — see §9.
 
 ## 7. animation.cpp/h — the particle system
 
@@ -358,7 +358,7 @@ steady-state). `cParticle : cMovingSprite` (owned by its emitter's `m_objects`,
 `m_parent` back-pointer; `Update` fades `m_fade_pos` by
 `speedfactor_fps*0.001*speed/ttl`, moves, adds gravity, rotates; `Draw` builds its
 request via `Draw_Image_Normal` then applies `BLEND_ADD` (`GL_SRC_ALPHA, GL_ONE`) /
-`BLEND_DRIVE` (`GL_SRC_COLOR, GL_DST_ALPHA`), colour and alpha fading). Emission
+`BLEND_DRIVE` (`GL_SRC_COLOR, GL_DST_ALPHA`), color and alpha fading). Emission
 (`Emit`): `Set_Quota` clamps 1..1000 particles per interval; `Update_Particles` erases
 finished particles in-loop, emits while `m_emit_counter > interval`, deactivates the
 emitter once its TTL is over and no particles remain. Clipping: `Keep_Particles_In_Rect`
@@ -438,10 +438,10 @@ workaround ×2 (`video.cpp:98,170`, Windows-only), "use opengl in only one threa
   `height = height / scale_down; width = m_max_texture_size;` — integer division, so a
   1500-wide image on a 1024 limit gets `scale_down = 1`, width clamped, height
   unchanged: aspect not preserved.
-- `color.h:73` `Get_SDL_Color` returns an `SDL_Color` with `a` uninitialised; it feeds
+- `color.h:73` `Get_SDL_Color` returns an `SDL_Color` with `a` uninitialized; it feeds
   `TTF_RenderUTF8_Blended` (`font.cpp:125`). SDL2_ttf (header here is 2.24) documents
   Blended output as ARGB "using alpha blending … with the given color"; whether `fg.a`
-  is honoured was not verified from the library source in this pass — if it is, text
+  is honored was not verified from the library source in this pass — if it is, text
   alpha is garbage-dependent. Cheap fix either way.
 - `color.h:88–115` `operator+`/`+=`/`-` on `Uint8` wrap silently (e.g. `Color + Color`
   used by `cParticle_Emitter::Emit` via `rand() % m_color_rand.red` adds, guarded only
@@ -459,7 +459,7 @@ workaround ×2 (`video.cpp:98,170`, Windows-only), "use opengl in only one threa
   creates no logger, so CEGUI's own default logger is used there (writes `CEGUI.log` in
   the cwd unless the fake's `/dev/null` path applies; it does: the `logFile` argument to
   `System::create`).
-- `video.cpp:Init_OpenGL` runs `glClear` + `SDL_GL_SwapWindow` as part of initialisation
+- `video.cpp:Init_OpenGL` runs `glClear` + `SDL_GL_SwapWindow` as part of initialization
   (a visible black frame), and every `Init_Geometry`/`Init_Texture_Detail` call (from
   the options menu) re-swaps nothing but calls the no-op `Render_Finish`.
 

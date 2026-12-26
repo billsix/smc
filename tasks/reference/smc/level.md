@@ -60,7 +60,7 @@ consumed in `elementEnd` level.cpp:1104):
 - `information`: `game_version`, `engine_version`, `save_time`.
 - `settings`: `lvl_author`, `lvl_version`, `lvl_music`, `lvl_description`,
   `lvl_difficulty`, `lvl_land_type`, `cam_limit_{x,y,w,h}`, `cam_fixed_hor_vel`.
-- `background` (0..n): `type` (int of `BackgroundType`), gradient colours or
+- `background` (0..n): `type` (int of `BackgroundType`), gradient colors or
   image/pos/speed/const_vel (`cBackground::Load_From_XML` level_background.cpp:67).
 - `player`: `posx`, `posy`, `direction`.
 - Object elements, gated by `cLevel::Is_Level_Object_Element` (level.h:135, a 20-string
@@ -299,7 +299,7 @@ near-identical loops); `Ball_Clear` :3848 `TYPE_BALL` with
 `m_duck_direction` from `m_velx` (the 720a789 fix) so `Start_Jump` :1377-1393 only lets
 you hop *backwards* out of a hole; power jump after 1 s ducked (`Action_Jump` :3295:
 `m_force_jump`, +2 power). `Stop_Ducking` refuses if standing up would collide (:1101).
-**Climbing**: `Is_On_Climbable` probes a 4×4 rect at the feet centre (:1244);
+**Climbing**: `Is_On_Climbable` probes a 4×4 rect at the feet center (:1244);
 up/down/left/right set fixed velocities (±2/±4 × modifier); refuses to climb above the
 top (:1230). **Flying** (CAPE only): entered from RUN by `Start_Jump`; ±15 x, ±5 y,
 rotation clamped ±70° (:907); leaving sets a parachute (`m_gravity_max` 25→10, :982).
@@ -356,7 +356,7 @@ author, version, difficulty (spinner ↔ slider kept in sync by
 `Spinner_Difficulty_Changed`/`Slider_Difficulty_Changed` :587-608, name via
 `Get_Difficulty_Name`), land type (combobox over `LLT_LAST`), description, camera limit
 w/h and fixed horizontal velocity (written straight into `pLevel_Manager->m_camera` and
-copied back to the level :271-277), last-save time (read-only), gradient colours (six
+copied back to the level :271-277), last-save time (read-only), gradient colors (six
 editboxes, live-tinted :462-473), and the image background layer list (listbox keyed by
 `pos_z` text, user-data = `cBackground*`; add/delete/select/update :351-569; max 10
 layers :502). `Update_BG_Image` validates the image path with `File_Exists` and clears
@@ -376,8 +376,8 @@ is discarded in every case and nothing is ever disconnected — the connections 
 (h:30) is an unscoped enum with **non-contiguous values serialized raw into XML**
 (`BG_NONE=0, BG_IMG_TOP=3, BG_IMG_BOTTOM=1, BG_IMG_ALL=2, BG_GR_VER=103, BG_GR_HOR=104`;
 `Write_Property(stream,"type",m_type)` level_background.cpp:99). Two modes: gradient
-(`Draw_Gradient` :334 — a single `Draw_Rect` if both colours equal, else a
-`Draw_Gradient` whose start colour is bent toward colour 2 as the camera rises above y =
+(`Draw_Gradient` :334 — a single `Draw_Rect` if both colors equal, else a
+`Draw_Gradient` whose start color is bent toward color 2 as the camera rises above y =
 −0.1, :348-360) or image (`Draw` :257 — parallax
 `posx = m_pos_x − camera.x·0.2·speed_x`, y likewise ·0.3, then `while` loops to tile
 horizontally and, for `BG_IMG_ALL`, vertically; skipped when

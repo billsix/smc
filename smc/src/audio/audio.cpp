@@ -27,7 +27,7 @@ namespace SMC {
 /* *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** */
 
 // Highest SDL_mixer channel the finished-callback tracks; m_max_sounds stays well under
-// this. Zero-initialised (static storage) to false.
+// this. Zero-initialized (static storage) to false.
 static const int SMC_MAX_MIX_CHANNELS = 256;
 // Set by Finished_Sound (which SDL_mixer may call from its audio thread) and reaped on the
 // main thread in cAudio::Update, so m_active_sounds is only ever touched from one thread.

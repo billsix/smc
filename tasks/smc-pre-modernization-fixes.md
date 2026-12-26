@@ -31,7 +31,7 @@ fixes that make sense first.
 
 ## The fix tasks (child tasks)
 
-**Real bugs** (crash / wrong behaviour), one task each:
+**Real bugs** (crash / wrong behavior), one task each:
 
 | Task | Priority | What |
 | -- | -- | -- |

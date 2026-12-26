@@ -243,7 +243,7 @@ bool Col_Circle(float x1,
   float const xdiff = x2 - x1;  // x plane difference
   float const ydiff = y2 - y1;  // y plane difference
 
-  /* distance between the circles centres squared */
+  /* distance between the circles centers squared */
   float const dcentre_sq = (ydiff * ydiff) + (xdiff * xdiff);
 
   /* calculate sum of radiuses squared */
@@ -269,7 +269,7 @@ bool Col_Circle(cGL_Surface* a,
 
   x1 += a->m_w / 2;  // offset x and y
   y1 += a->m_h / 2;  // co-ordinates into
-                     // centre of image
+                     // center of image
   x2 += b->m_w / 2;
   y2 += b->m_h / 2;
 

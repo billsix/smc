@@ -70,7 +70,7 @@ spelling in the game compiling.
 A large `switch` mapping each `SDLK_*` to `CEGUI::Key::*` (Scan codes). Arrow keys,
 letters, digits, keypad, function keys, modifiers all covered (verified arrows map at
 `keyboard.cpp:400-403`). A modern rewrite could drop it entirely by injecting scancodes
-CEGUI already understands, but that is a behaviour change, out of scope for the port.
+CEGUI already understands, but that is a behavior change, out of scope for the port.
 
 ## 5. `cMouseCursor` (mouse.cpp) — cursor + editor
 

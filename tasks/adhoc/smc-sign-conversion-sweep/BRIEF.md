@@ -46,7 +46,7 @@ Guidance:
 - Use `static_cast<T>(…)`, never a C-style `(T)` cast.
 - Match the exact DEST spelling from the warning (`unsigned int`, `int`, `size_t`,
   `Uint32`, etc.); `std::size_t`/`size_t` are fine as written in the file's style.
-- If a site is genuinely unclear or wrapping would change behaviour, SKIP it and note it
+- If a site is genuinely unclear or wrapping would change behavior, SKIP it and note it
   — don't guess.
 
 ## Report back

@@ -9,7 +9,7 @@ REPO_MOUNT = /smc
 
 # Extra flags for every container `run` (never `build`). Auto-set when running nested inside a
 # runClaudeInContainer/runCrushInContainer sandbox (which exports NESTED_PODMAN=1); empty -- and
-# byte-identical behaviour -- on a normal host. Overridable per invocation.
+# byte-identical behavior -- on a normal host. Overridable per invocation.
 # Only where the cgroup tree is read-only (an older host stack); elsewhere a nested run keeps
 # its cgroup, so --memory, --cpus, --pids-limit and podman stats work.
 PODMAN_RUN_FLAGS ?= $(if $(filter 1,$(NESTED_PODMAN)),$(if $(shell test -w /sys/fs/cgroup/cgroup.subtree_control || echo ro),--cgroups=disabled))
@@ -35,8 +35,8 @@ FILES_TO_MOUNT = -v $(CURDIR):$(REPO_MOUNT)/:Z \
 # X11 still refuses, `xhost +SI:localuser:root` on the host is the fallback.
 #
 # The game must run on X11 (XWayland on a Wayland session), never SDL's Wayland driver: CEGUI's
-# OpenGL renderer initialises GLEW, which needs a GLX context -- under Wayland/EGL it dies with
-# "OpenGLRenderer failed to initialise the GLEW library" (proven with CEGUI 0.7.9 on 2026-09-23;
+# OpenGL renderer initializes GLEW, which needs a GLX context -- under Wayland/EGL it dies with
+# "OpenGLRenderer failed to initialize the GLEW library" (proven with CEGUI 0.7.9 on 2026-09-23;
 # 0.8.7's renderer calls glewInit the same way). SDL here
 # is sdl2-compat over SDL3 and already prefers X11; the Wayland block below stays for other
 # tools in the shell, so do NOT add SDL_VIDEODRIVER=wayland.

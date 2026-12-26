@@ -23,7 +23,7 @@ namespace SMC {
 /* *** *** *** *** *** *** cSpika *** *** *** *** *** *** *** *** *** *** *** */
 /* Waits for you and wheel you if you can't run fast enough :D
  * 
- * Colors : Orange, Green and Grey
+ * Colors : Orange, Green and Gray
  */
 class cSpika : public cEnemy {
  public:

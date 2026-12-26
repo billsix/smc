@@ -29,7 +29,7 @@ completeness and only skimmed. Every `rg` was run from `smc/src/`; counts exclud
 | `core/math/size.h` | 78 | `cSize_Int`, `cSize_Float` | `cSize_Int` live (21 uses); `cSize_Float` **only forward-declared** (global_game.h:452), never instantiated |
 | `core/math/utilities.cpp/.h` | 69/82 | `Clamp`, `Get_Random_Float`, `Get_Power_of_2`, `Is_Valid_Number`, `Is_Float_Equal` | live; 17 includers (`Is_Float_Equal` 62, `Get_Random_Float` 30) |
 | `core/math/vector.cpp/.h` | 99/157 | `GL_Vector` (x,y,z,w) ClanLib port | **effectively dead**: 4 uses, all in `input/mouse.cpp:Get_Copy_Object_Base` which only reads `.x/.y`; `norm/normalize/dot/angle/cross/rotate/round` have **zero** callers |
-| `core/global_basic.h` | 73 | std includes, `debug_print`, `using std::vector` etc. | live (61 includers). Contains the SDL2-port `typedef SDL_Keycode SDLKey;` **pasted 4 times** (lines 51–62) — a sed artefact of commit d438165 |
+| `core/global_basic.h` | 73 | std includes, `debug_print`, `using std::vector` etc. | live (61 includers). Contains the SDL2-port `typedef SDL_Keycode SDLKey;` **pasted 4 times** (lines 51–62) — a sed artifact of commit d438165 |
 | `core/global_game.h` | 467 | version macros, DATA_DIR/`*_DIR` macros, all the game-wide unscoped enums, forward decls | live |
 | `core/collision.cpp/.h` | 314/219 | `cObjectCollision`, `cObjectCollisionType : cObject_Manager<cObjectCollision>` | live (other reader's scope) |
 | `core/file_parser.cpp/.h` | 131/51 | `cFile_parser` line tokenizer | live (other reader's scope) |
@@ -589,7 +589,7 @@ tolerance is 100× the z-spacing.
    `char[60]` → `std::format("{:%Y-%m-%d %H:%M:%S}")`). Fix `string_trim` while there
    (or drop it for `std::string_view` trimming).
 
-Honourable mentions: 42 `virtual` / 0 `override` (add `override`, mark `cEditor` hooks
+Honorable mentions: 42 `virtual` / 0 `override` (add `override`, mark `cEditor` hooks
 `final` where appropriate); 120 `( void )`; `bool` returned as `0/1` at 74 sites;
 `printf` logging ×41 → one logger; `GL_Vector`/`cSize_Float`/dead `GL_line` methods →
 delete; `Preload_Images` gold-piece list → generated with a loop or `std::format`.
