@@ -51,7 +51,7 @@ into `pMenuCore->m_animation_manager` (`menu_data.cpp:3493-3536`).
 `core/global_game.h:367-376`:
 `MENU_NOTHING=0, MENU_MAIN=1, MENU_OPTIONS=2, MENU_LOAD=3, MENU_SAVE=4, MENU_START=5, MENU_CREDITS=6`
 (note MAIN..SAVE are 1-4 and START is 5: numbering is historical). Unscoped enum,
-serialised as an integer string through
+serialized as an integer string through
 `Game_Action_Data_Middle.add("load_menu", int_to_string(id))` and read back with
 `static_cast<MenuID>(getValueAsInteger(...))` at `core/game_core.cpp:163`.
 
@@ -434,8 +434,7 @@ Everything else builds strings with `+` and `int_to_string`/`float_to_string` (`
    `cMenu_Credits` `:3557`): give `cMenu_Item` a `std::function<void()> on_activate` (or
    a `MenuAction` scoped enum) and let `cMenuHandler` invoke it, deleting `m_is_quit`,
    the `m_action` flag round-trip, and the `m_active == N` chains. `MenuID`/`GameMode`
-   become `enum class` and stop travelling through `int_to_string` in
-   `Game_Action_Data`.
+   become `enum class` and stop traveling through `int_to_string` in `Game_Action_Data`.
 5. **`cShortcut_item{void*, const void*, bool joystick}` →
    `std::variant<SDLKey*, Uint8*>` or two typed lists** (`menu_data.h:288-301`,
    `menu_data.cpp:2134-2298`): `Build_Shortcut_List` and `Set_Shortcut` `static_cast`

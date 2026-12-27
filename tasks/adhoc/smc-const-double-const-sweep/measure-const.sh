@@ -23,7 +23,7 @@ bear -- make -j"$(nproc)" >/dev/null 2>&1 || { echo "bear/make failed"; exit 1; 
 
 files=$(find src \( -iname '*.cpp' -o -iname '*.h' \))
 if [ "$mode" = fix ]; then
-  # Apply SERIALLY, one .cpp at a time, applying each file's fixes before analysing the next.
+  # Apply SERIALLY, one .cpp at a time, applying each file's fixes before analyzing the next.
   # (run-clang-tidy computes every TU's fix against the ORIGINAL sources then stacks them, so a
   # header included by N TUs gets `const` inserted N times -> `const const const ...`. Serial
   # fix-then-next means a shared header is already `const` when the next TU sees it = fixed once.)

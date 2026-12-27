@@ -25,7 +25,7 @@ selection/copy/paste/mover machinery lives in `cMouseCursor` (\[[input-flow]\]).
 
 `cLevel_Settings` (`MODE_LEVEL_SETTINGS`) is the per-level settings screen — a separate
 mode, entered via `GA_ENTER_LEVEL_SETTINGS`, whose `Leave()` **is the save step**. It
-edits filename, music, author, difficulty, land type, camera limits, gradient colours,
+edits filename, music, author, difficulty, land type, camera limits, gradient colors,
 and the background-image layer list, all through CEGUI widgets fetched by global name.
 
 ## The CEGUI subscribeEvent census (fire-and-forget)

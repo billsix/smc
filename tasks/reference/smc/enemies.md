@@ -116,7 +116,7 @@ leaves.
 2. `virtual cX *Copy() const` (13×) → `std::unique_ptr<cEnemy> Clone() const override`.
 3. Add `override` to 192 virtuals (deep override chains — will catch real signature
    drift).
-4. The 19 `TYPE_*` special-cases in the player → virtual behaviour on `cEnemy`
+4. The 19 `TYPE_*` special-cases in the player → virtual behavior on `cEnemy`
    (`On_Player_Hit`, `Gives_Star()`), per spika.cpp:404's own todo.
 5. Inline magic numbers → named `constexpr` per enemy; `enum`→`enum class`;
    `NULL`→`nullptr` (19).

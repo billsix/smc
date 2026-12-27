@@ -2,7 +2,7 @@
 
 You are fixing compiler warnings in **one** directory of smc's first-party C++ game
 (`smc/src/<DIR>/`). smc is Secret Maryo Chronicles, a 2006-era C++ SDL2 game. The goal
-is a behaviour-preserving pass that drives a raised warning gate to zero. Your edits are
+is a behavior-preserving pass that drives a raised warning gate to zero. Your edits are
 reviewed and built centrally by the coordinator — you do NOT build.
 
 ## Absolute rules
@@ -14,7 +14,7 @@ reviewed and built centrally by the coordinator — you do NOT build.
   mutations.** You only Read / Grep / Edit source files. (If you have those tools, do
   not use them.)
 - **Behaviour-preserving only.** Renames and `using`-declarations and casts that change
-  no runtime behaviour. If a fix would change behaviour, skip it and note it in your
+  no runtime behavior. If a fix would change behavior, skip it and note it in your
   report.
 - Do **not** touch `-Wsign-conversion` / integer-conversion issues — a separate task
   owns those.
@@ -43,7 +43,7 @@ warning line gives `file:line:col: warning: … [-Wclass]`; `-Wshadow` is follow
 2. **`-Woverloaded-virtual`**: a derived class declares a function that hides a base
    `virtual` of the same name but different signature. Fix by adding a
    `using <Base>::<name>;` in the derived class's `public:` section (un-hides the base
-   overload; behaviour-preserving). The exact declarations to add for files in YOUR dir
+   overload; behavior-preserving). The exact declarations to add for files in YOUR dir
    are given in your launch prompt. Add nothing if none are listed for your dir.
 
 3. **Small classes** (only if the grep shows them in your dir):

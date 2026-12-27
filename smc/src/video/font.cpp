@@ -55,7 +55,7 @@ cFont_Manager::~cFont_Manager(void) {
 }
 
 void cFont_Manager::Init(void) {
-  // if already initialised
+  // if already initialized
   if (TTF_WasInit()) {
     return;
   }

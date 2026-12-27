@@ -123,7 +123,7 @@ deadline, nothing left behind. The game's reference frame (main menu, sandbox bu
   read-only at `/root/.Xauthority`. **Do not switch SDL to Wayland**
   (`SDL_VIDEODRIVER=wayland`): SDL then opens a window, but CEGUI's OpenGL renderer
   calls `glewInit()`, which needs a GLX display, and under Wayland/EGL the game dies at
-  "OpenGLRenderer failed to initialise the GLEW library" (proven with CEGUI 0.7.9 on
+  "OpenGLRenderer failed to initialize the GLEW library" (proven with CEGUI 0.7.9 on
   2026-09-23 from the sandbox; 0.8.7's `RendererBase.cpp` calls `glewInit` the same
   way). On a Wayland desktop the game runs on XWayland. Fallback if X11 still refuses:
   `xhost +SI:localuser:root` on the host.

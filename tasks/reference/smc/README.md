@@ -169,7 +169,7 @@ Enable/Disable; their reader branches are live. Verify, don't trust the ledger.)
 render-thread functions.
 
 **Kept after re-verification (2026-12-12):** `cVideo::m_rgb_size` and `m_double_buffer`
-(both read: the colour-depth warning and the single-buffer fallback);
+(both read: the color-depth warning and the single-buffer fallback);
 `cLevel_Player::Copy` (an override returning `nullptr` means "not copyable" to the
 editor's polymorphic copy); the `cMenuCore` `Key_Up`/`Joy_Button_Up`/`Mouse_Up` stubs
 (the input code calls them and uses their result); `cAudio::m_debug` and

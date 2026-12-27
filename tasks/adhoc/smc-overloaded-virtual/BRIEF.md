@@ -9,7 +9,7 @@ You apply the exact edits named in your launch prompt. You do NOT build.
 
 - **Edit ONLY files under `smc/src/<YOUR-DIR>/`.** Never other dirs, never
   `third_party/`, never `configure.ac`. NO git/build/configure/clang-format. Read / Edit
-  only. Behaviour-preserving.
+  only. Behavior-preserving.
 
 ## Two edit kinds
 

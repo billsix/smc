@@ -11,7 +11,7 @@ Scope: `smc/src/user/{preferences,savegame}.{h,cpp}` (2475 lines total) at commi
 | -- | -- | -- | -- |
 | `user/preferences.h` | 221 | `cPreferences : public CEGUI::XMLHandler` — 44 public settings fields + 46 `static const m_*_default` + `Load/Save/Reset_*/Update/Apply/Apply_Video/Apply_Audio`; `extern cPreferences *pPreferences` | live: read from 14 files, 500+ `pPreferences->m_` sites (`rg -n 'pPreferences->m_' . \| cut -d: -f1 \| sort \| uniq -c`) |
 | `user/preferences.cpp` | 885 | the 46 default definitions, XML load (`handle_item`, a 60-branch `name.compare()` chain) and save (`Write_Property` list), reset groups, apply | live; only file in `user/` the SDL2 port touched (26 lines: 9 `SDLK_*` renames + 17 guard edits, `git show d438165 --stat -- smc/src/user`) |
-| `user/savegame.h` | 258 | value-ish data classes `cSave_Overworld_Waypoint`, `cSave_Overworld`, `cSave_Level_Object_Property`, `cSave_Level_Object`, `cSave_Level`, `cSave`; the facade `cSavegame`; the parser `cSavegame_XML_Handler`; `#define SAVEGAME_VERSION 12` / `SAVEGAME_VERSION_UNSUPPORTED 5`; `extern cSavegame *pSavegame` | live: `cSave_Level_Object` is the type 21 sprite/enemy classes serialise through (`rg -l 'Save_To_Savegame' . -g '!user/*'` = 33 files) |
+| `user/savegame.h` | 258 | value-ish data classes `cSave_Overworld_Waypoint`, `cSave_Overworld`, `cSave_Level_Object_Property`, `cSave_Level_Object`, `cSave_Level`, `cSave`; the facade `cSavegame`; the parser `cSavegame_XML_Handler`; `#define SAVEGAME_VERSION 12` / `SAVEGAME_VERSION_UNSUPPORTED 5`; `extern cSavegame *pSavegame` | live: `cSave_Level_Object` is the type 21 sprite/enemy classes serialize through (`rg -l 'Save_To_Savegame' . -g '!user/*'` = 33 files) |
 | `user/savegame.cpp` | 1111 | dtors that free the pointer graph; `cSavegame::Load_Game/Save_Game/Load/Save/Get_Description/Is_Valid`; the XML handler with old-format (`.save`, capitalised elements) compatibility | live: called from `gui/menu_data.cpp:3101-3230` (slot menu) and `core/game_core.cpp:246` (`load_savegame` action) |
 
 Nothing in `user/` is dead at file level. Dead/vestigial *pieces* are in §5.
@@ -112,7 +112,7 @@ Fields with **no** `_default` static (reset inline in
   whatever parsed before the error.
 - After parsing, a non-empty `m_force_user_data_dir` overrides the user dir
   (`pResource_Manager->Set_User_Directory`, `preferences.cpp:160`); the setter
-  normalises separators and appends `/` (`handle_item`, 491-500). `main.cpp:286`
+  normalizes separators and appends `/` (`handle_item`, 491-500). `main.cpp:286`
   `Init_User_Directory()` then creates the subdirs.
 - Save: `Update()` pulls live values from `pLevel_Manager->m_camera`, `pAudio`,
   `pJoystick` (`preferences.cpp:354-372`), then a `CEGUI::XMLSerializer` writes one

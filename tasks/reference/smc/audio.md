@@ -1,7 +1,7 @@
 # `src/audio/` — verified source analysis
 
 Scope: the game's own audio code under `smc/src/audio/` (6 files, 2228 lines). SDL_mixer
-is the seam the game calls, not analysed. Build pins SDL2 + SDL2_mixer
+is the seam the game calls, not analyzed. Build pins SDL2 + SDL2_mixer
 (`smc/CMakeLists.txt`
 `pkg_check_modules(SDL2 … sdl2>=2.0.0 SDL2_image SDL2_mixer SDL2_ttf)`; commit
 `d438165 update to SDL2`). Every `Mix_*` call in the game lives in this directory

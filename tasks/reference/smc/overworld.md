@@ -39,7 +39,7 @@ to an end point; `Get_End_Waypoint` walks it. `cOverworld_Player::Start_Walk(dir
 `m_access`, and animates along the segment; on arrival `Activate_Waypoint`. Access is
 granted by `Set_Progress`/`Set_Access` and persisted through the savegame
 (`user/savegame.cpp` writes `access` per waypoint) — this is why "can't move at the
-start" is correct behaviour, not a bug (documented in the build reference doc).
+start" is correct behavior, not a bug (documented in the build reference doc).
 
 **Input:** arrows are hard-wired to the cursor keys in `cOverworld::Key_Down` (not the
 `m_key_*` preferences — verified: `SDLK_LEFT/RIGHT/UP/DOWN` literally). The joystick
