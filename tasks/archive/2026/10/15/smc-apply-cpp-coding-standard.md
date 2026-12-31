@@ -49,9 +49,9 @@ documented hand-off, zero owning `delete` outside CEGUI's own-contract sites, th
 Read first: `tasks/reference/refactoring-to-modern-cpp.md` (what the modernization did
 and deliberately skipped), `tasks/reference/smc/ownership-and-lifetime.md` (the
 pre-modernization map; still accurate for *who owns whom*),
-`github.com/billsix/runClaudeInContainer:tasks/reference/cpp-coding-standard.md` (the
-standard this task applies — its "Ownership and lifetime" and "`auto`" sections are the
-yardstick), and
+`github.com/billsix/runClaudeInContainer:tasks/reference/coding-standards/cpp-coding-standard.md`
+(the standard this task applies — its "Ownership and lifetime" and "`auto`" sections are
+the yardstick), and
 `github.com/billsix/runClaudeInContainer:tasks/reference/cpp-ownership-migration.md`
 (the method; the double-free trap).
 

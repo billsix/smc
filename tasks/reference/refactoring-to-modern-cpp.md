@@ -240,7 +240,8 @@ classes** and the **stored borrows**. Record:
 
 The general rule (four categories of stored borrow; when a container class earns its
 existence) is in the shared standard's section "Stored borrows and 'manager' classes"
-(github.com/billsix/runClaudeInContainer `tasks/reference/cpp-coding-standard.md`).
+(github.com/billsix/runClaudeInContainer
+`tasks/reference/coding-standards/cpp-coding-standard.md`).
 
 ## Verification status
 

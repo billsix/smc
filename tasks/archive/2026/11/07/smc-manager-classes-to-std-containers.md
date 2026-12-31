@@ -8,8 +8,8 @@ gameplay, teardown, save/load, or the editor.
 - **Replace, not just remove** (William Emerison Six <billsix@gmail.com>, 2026-11-07):
   modern C++ should make lifetime "managers" much simpler. The agent's design input went
   into the shared C++ standard (github.com/billsix/runClaudeInContainer
-  `tasks/reference/cpp-coding-standard.md`, section "Stored borrows and 'manager'
-  classes"):
+  `tasks/reference/coding-standards/cpp-coding-standard.md`, section "Stored borrows and
+  'manager' classes"):
   - raw `T*`/`T&` parameters are correct (Core Guidelines `F.7`, `R.30`);
   - the hazard is stored pointers whose target can die first;
   - a container class must earn its existence with an invariant, hold its storage
