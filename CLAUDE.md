@@ -66,7 +66,7 @@ github.com/FluXy/SMC grafted onto `v1.9` (pristine SHAs at tag
   gate sweeps are archived under `tasks/archive/2026/10/18/` (warning gate, const,
   sign-conversion, overloaded-virtual).
 - **The C++ style is the shared cross-project standard**
-  (`github.com/billsix/runClaudeInContainer:tasks/reference/cpp-coding-standard.md`,
+  (`github.com/billsix/runClaudeInContainer:tasks/reference/coding-standards/cpp-coding-standard.md`,
   mirrored from runClaudeInContainer). A follow-up pass applied it to smc
   (`tasks/archive/2026/10/15/smc-apply-cpp-coding-standard.md`): ownership now goes
   through the manager APIs (`Add(std::unique_ptr<T>)` returning a borrowed `T*`),

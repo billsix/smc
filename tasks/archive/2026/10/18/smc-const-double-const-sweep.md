@@ -14,7 +14,7 @@ had a `const`-by-default pass on 2026-10-15
 ## BLUF
 
 Apply the two independent `const` opportunities from the shared standard
-(`github.com/billsix/runClaudeInContainer:tasks/reference/cpp-coding-standard.md`,
+(`github.com/billsix/runClaudeInContainer:tasks/reference/coding-standards/cpp-coding-standard.md`,
 "Initialize everything; `const` by default") across smc's first-party `src/` (never
 `third_party/`): pointee-`const` (`const T* p`) and top-level `const` (`T* const p`).
 The 2026-10-15 pass had already done broad `const`-by-default, so the delta was mainly
